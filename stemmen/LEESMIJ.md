@@ -49,3 +49,9 @@ Die onthoudt de keuze in `stemmen/keuze.json`, haalt weg wat dat figuur met een 
 - **Een losse klank kan de stem niet zeggen** ("aan mijn mmm" werd "aan mijn oom"). Die mengt `brok.py` er zelf in (`meng`). En een trage stem rekt een korte klinker uit: *hup* werd "hoop". Geef zo'n woord een kleine `keer`.
 - **Met de hand, zoals bij Los:** zet het blok `krul-2` uit `wie.json` in de `wie.json` van dat spel, kopieer `ankers/krul-2.flac` mee, en zet het label van die stem (`TOON` in `rollen.py`) voor elk stukje regie. Zonder dat label zakt de stem terug naar het gemiddelde.
 - Figuren die in meer spellen zitten (Reiger, Otter, Bever, Geit) hebben een keuze nodig, niet een per spel: `keuze.json` geldt voor alle spellen.
+
+## Knippen (1 januari 2027, avond)
+De eigenaar hoorde in Hup "ka" voor kat. Een los woord en een zin in stukjes worden in een keer ingesproken en daarna geknipt. Eerst gebeurde dat bij elke stilte van een vijfde tel, maar voor een p, t of k zit ook zo'n stilte. Nu:
+- `brok.py` legt wat de klankenherkenner hoort naast wat er moet staan, en knipt tussen twee stukjes in de langste stilte (`knip_op_klank`); lukt dat niet, dan in de langste stiltes (`knip`). Elk stukje wordt nageluisterd (`mist`): begint en eindigt het zoals het moet? De poging met de minste missers wint.
+- `stukkijk.py <spel>` en `woordkijk.py <map>` lopen achteraf alles na. Wat ze melden is een vermoeden: de herkenner mist vaak een l of een n aan het eind.
+- Hup haalt zijn woorden uit Los (`spellen/hup/gereedschap/stem/klank.py` en `kunst/spelletjes/geluid.py`); daar viel een zachte laatste klank er nog eens af bij het bijknippen. Die drempel is nu lager.

@@ -59,9 +59,10 @@ def rand(x, op=3, neer=12):
     if a: x[:a] *= np.linspace(0, 1, a)
     if b: x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))
     return x
-def knip(x, db=-38, voor=4, na=12):
-    e = om(x); w = np.where(e > e.max() * 10 ** (db / 20))[0]
-    return rand(x[max(0, w[0] - ms(voor)):min(len(x), w[-1] + ms(na))], 2, 12)
+def knip(x, db=-38, voor=4, na=12, staart=None):
+    """staart: een lagere drempel voor het eind, zodat een zachte laatste klank (de t van kat) er niet af valt."""
+    e = om(x); w = np.where(e > e.max() * 10 ** (db / 20))[0]; z = np.where(e > e.max() * 10 ** ((staart if staart is not None else db) / 20))[0]
+    return rand(x[max(0, w[0] - ms(voor)):min(len(x), z[-1] + ms(na))], 2, 12)
 def toon(x):
     """De toonhoogte in het luidste stuk, in Hz (0 = geen)."""
     m = int(np.argmax(om(x, 30))); y = x[max(0, m - ms(25)):m + ms(25)]; y = y - y.mean()
@@ -147,9 +148,9 @@ if __name__ == "__main__":
         k = [s.split() for s in stukken]; alles = [q for s in k for q in s]; los = f"{LOS}/woord/{w}.ogg"; echt = os.path.exists(los)
         wat[w] = {"stukken": len(k), "klanken": alles} | ({} if echt or w in ECHT else {"geplakt": True})
         if w in ECHT:
-            if len(k) == 1: schrijf(knip(lees(f"{DOEL}/stem/woord/{w}.ogg"), -42), f"{DOEL}/stem/stuk/{w}_1.ogg", even=True)
+            if len(k) == 1: schrijf(knip(lees(f"{DOEL}/stem/woord/{w}.ogg"), -42, staart=-58, na=25), f"{DOEL}/stem/stuk/{w}_1.ogg", even=True)
             continue
-        x = knip(lees(los), -42) if echt else plak(alles); schrijf(x, f"{DOEL}/stem/woord/{w}.ogg", even=True)
+        x = knip(lees(los), -42, staart=-58, na=25) if echt else plak(alles); schrijf(x, f"{DOEL}/stem/woord/{w}.ogg", even=True)
         i = 0
         for nr, s in enumerate(k):
             if f"spelletjes/stem/stuk/{w}_{nr + 1}" in INGESPROKEN: i += len(s); continue

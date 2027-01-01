@@ -27,9 +27,10 @@ def even_hard(x, db=-16.5):
 def om(x, ms=4):
     n = max(1, int(SR * ms / 1000)); k = np.ones(n) / n
     return np.sqrt(np.convolve(x * x, k, 'same'))
-def knip(x, db=-38, voor=4, na=12):
-    e = om(x); w = np.where(e > e.max() * 10 ** (db / 20))[0]
-    a, b = max(0, w[0] - int(SR * voor / 1000)), min(len(x), w[-1] + int(SR * na / 1000))
+def knip(x, db=-38, voor=4, na=12, staart=None):
+    """staart: een lagere drempel voor het eind. De t van kat is veel zachter dan de a; met dezelfde drempel viel hij eraf (de eigenaar hoorde "ka", 1 januari 2027)."""
+    e = om(x); w = np.where(e > e.max() * 10 ** (db / 20))[0]; z = np.where(e > e.max() * 10 ** ((staart if staart is not None else db) / 20))[0]
+    a, b = max(0, w[0] - int(SR * voor / 1000)), min(len(x), z[-1] + int(SR * na / 1000))
     return rand(x[a:b], 2, 12)
 def rand(x, op=3, neer=12):
     x = x.copy(); a, b = min(len(x), int(SR * op / 1000)), min(len(x), int(SR * neer / 1000))
@@ -55,7 +56,7 @@ def stuk(k, duur, eerste, laatste):
     return rand(x, 6, 30 if laatste else 14)
 def staart(woord):
     """wat er van een opgenomen woord over is als je de eerste klank weghaalt: 'an' uit van, 'en' uit ben. Dat klinkt echter dan losse klanken"""
-    x = knip(lees(f'{LOS}/woord/{woord}.ogg'), -42); e = om(x, 12); w = np.where(e > e.max() * .55)[0][0]
+    x = knip(lees(f'{LOS}/woord/{woord}.ogg'), -42, staart=-58, na=25); e = om(x, 12); w = np.where(e > e.max() * .55)[0][0]
     return rand(x[max(0, w - ms(8)):], 10, 12)
 def voor(k, woord, duur=None):
     y = staart(woord); y = y / np.abs(y).max(); x = stuk(k, duur or LANG.get(k, 110), True, False)
@@ -108,7 +109,7 @@ if __name__ == '__main__':
     echt = {p[11:] for p in json.load(open(f'{SPEL}/stem/echt.json')) if p.startswith('stem/woord/')}      # ingesproken (stemmen/neem.sh hup): daar blijft dit af
     nodig = sorted({''.join(k) for k in re.findall(r'\["([a-z]+)", "([a-z]+)", "([a-z]+)"\]', open(f'{SPEL}/verhaal/hoofdstuk0.gd').read())} | set(PLAK) | set(ERBIJ) | set(gemaakt))
     woorden = [w for w in nodig if w not in echt and os.path.exists(f'{LOS}/woord/{w}.ogg')]
-    for w in woorden: schrijf(knip(lees(f'{LOS}/woord/{w}.ogg'), -42), f'{SPEL}/stem/woord/{w}.ogg')
+    for w in woorden: schrijf(knip(lees(f'{LOS}/woord/{w}.ogg'), -42, staart=-58, na=25), f'{SPEL}/stem/woord/{w}.ogg')
     for w, k in PLAK.items():
         if w not in woorden and w not in echt: schrijf(even_hard(voor(*ECHTER[w]) if w in ECHTER else plak(k)), f'{SPEL}/stem/woord/{w}.ogg')
     maten = {}
