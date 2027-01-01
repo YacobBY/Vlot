@@ -1,8 +1,21 @@
 # Wat de eigenaar moet beslissen (verzameld in de nacht van 1 januari 2027)
 
+## Al beslist (1 januari 2027)
+- **Online:** van Los hoofdstukje 1 tot en met 5 en de spelletjes. Gedaan.
+- **GitHub:** ja, openbaar, met een betere naam: **Vlot**. Gedaan.
+- **Eerst Hup.** Daar werken we nu aan.
+- **Startblad:** op elk bord staat ook de naam van het spel. Gedaan.
+- **Geen poep**, ook niet als grapje. In Hup is het nu *pop*.
+- **Leesspel** blijft staan zoals het is, op GitHub en online. Kopiëren mag.
+- De andere vragen beantwoordt hij na het proefspelen.
+
+## Nieuw om te vragen
+- **Los, hoofdstukje 11:** Kip zit op een hoop *mest* (nest wordt mest). Mag dat, of valt dat ook onder "geen poep"? Het staat nog niet online.
+- **Hup:** in de denkballon van Krul komen na een verkeerde volgorde de gekleurde mondjes in de goede volgorde te staan. Goed zo, of moet een kind het langer zelf uitzoeken?
+- **Stemmen:** alles praat nu met voorlopige stemmen (`stemmen/keuze.json`). Kiezen kan nog steeds met de menu's.
+
 ## Hup
 - Mag het spel twee keer naar het kind luisteren (*mmm* terugzeggen, meekraaien)? Er staat steeds een manier met de vinger naast. (schrijver)
-- Het geheim met *poep*: bij de put of bij de waslijn? (schrijver)
 - Mag Hup eindigen met de enige letter in het hele spel, de *o* die naar het dorp van Los waait? (schrijver)
 - In het aftelversje staat nu «een voor Poes, want Poes is baas» in plaats van Geit met kaas.
 - Verhaal 4, 5 en 6 (`verhalen/later/hup.md`): De geeuw, Het beest met de lange naam, Das is zijn d kwijt. De schrijver zou 6 het eerst maken. Mag *tas - jas* ook hier (in Los is het een letterruil)? Mag *dik*? Mag het beest met de lange naam hetzelfde beest zijn als in Los?

@@ -1,25 +1,31 @@
-# Hoe het ervoor staat (1 januari 2027, 03:20)
+# Hoe het ervoor staat (1 januari 2027, ochtend)
+
 
 **Alles proberen:** `gereedschap/speelhoek.sh` bouwt alle spellen met het startblad bij elkaar in `tmp/speel/`; dan `node spellen/hup/gereedschap/spel/serveer.js tmp/speel 8700` en http://localhost:8700/ (met `--lan` erachter ook op een telefoon of tablet in huis).
 
 | spel | speelbaar | nog niet |
 |---|---|---|
-| **Hup** (2) | verhaal 1 helemaal, vijf spelletjes | stemmen (kies in `stemmen/keuze-hup.html`), een mens moet de geplakte klanken beluisteren |
-| **Los** (3) | hoofdstukje 1 tot en met 15, vier spelletjes | 1 en 2 staan online; stemmen voor Koe, de vent, Kip, het spook, het vosje; de klanken f, g, ui, eu; verhaal 4 (zomer, tekst en tekeningen zijn er) |
-| **Klopt** (6) | zaak 1 helemaal, vier spelletjes | stemmen, zaak 2 en 3 (tekst en tekeningen zijn er) |
-| **Tenzij** (7) | verhaal 1 helemaal, een vrije straat, vier spelletjes | stemmen, verhaal 2 en 3 (tekst en tekeningen zijn er) |
-| **Bron** (8) | verhaal 1 helemaal, vier spelletjes | stemmen, verhaal 2 en 3 (tekst en tekeningen zijn er) |
+| **Hup** (2) | verhaal 1 en 2 helemaal (hoofdstukje 1 tot en met 10), vijf spelletjes, overal stemmen | verhaal 3 (tekst en tekeningen zijn er); meeluisteren bij *mmm* (kan nu met een vinger op het huisje) |
+| **Los** (3) | hoofdstukje 1 tot en met 15 en vier spelletjes, overal stemmen | online staan 1 tot en met 5 en de spelletjes; verhaal 4 (zomer, tekst en tekeningen zijn er) |
+| **Klopt** (6) | zaak 1 helemaal, vier spelletjes | zaak 2 en 3 (tekst en tekeningen zijn er) |
+| **Tenzij** (7) | verhaal 1 helemaal, een vrije straat, vier spelletjes | verhaal 2 en 3 (tekst en tekeningen zijn er) |
+| **Bron** (8) | verhaal 1 helemaal, vier spelletjes | verhaal 2 en 3 (tekst en tekeningen zijn er) |
 
+- **De stemmen zijn voorlopig**, gekozen op metingen en niet met oren (`stemmen/keuze.json`). Alleen Punt, Vos en Das in Los koos de eigenaar zelf. Die van Klopt, Tenzij en Bron werden op 1 januari ingesproken.
 - **Verhalen:** van Hup, Los, Klopt, Tenzij en Bron zijn drie verhalen helemaal uitgeschreven (`verhalen/uitgeschreven/`, met `redactie-*.md`), en er liggen er vijftien voor later (`verhalen/later/`: drie per spel, ook voor Leesspel).
 - **Tekeningen:** `kast/` (overzichten in `productie/overzicht/`, wat waarbij hoort in `productie/UITKOMST.md` en `productie/gaten-*.md`).
 - **Geluid en muziek:** `kast/geluid/luister.html`. **Startblad:** `startblad/`.
-- **Stemmen:** zie `stemmen/LEESMIJ.md`.
+- **Hoe de stemmen gemaakt worden:** `stemmen/LEESMIJ.md`.
 - **Proefspelers:** een eenvoudig model speelt als kind (`spellen/PROEFSPELER.md`), de verslagen heten `PROEFVERSLAG-*.md`.
 - **Wat de eigenaar moet beslissen:** `BESLISSINGEN.md`.
-- Er speelde nog geen kind mee, en niemand hoorde de geluiden.
+- Er speelde nog geen kind mee, en niemand beluisterde de voorlopige stemmen en de geluiden.
 
-## Het eerste voor de volgende keer (uit de laatste proefspelers)
-- **Los, het lege bord:** vegen over de letters om te lezen verschuift ze ("kim" werd "imk"), en een letter weghalen kan alleen door slepen; een tik moet dat ook kunnen. Op het kleine bordje in hoofdstukje 11 stond na het schrijven "est" in plaats van "nest". (`avi1/tmp/proefspeler-lente/PROEFVERSLAG-lente.md`)
-- **Hup:** na de eerste soep weet een kind niet wat het moet doen; eerst stemmen, dan opnieuw laten spelen. (`spellen/hup/PROEFVERSLAG-tweede.md`)
-- **Tenzij:** op straat is onduidelijk wat je met de brief en de friet moet; Puntkomma en de duif reageren niet op een tik. (`spellen/tenzij/PROEFVERSLAG-verhaal-tweede.md`)
-- **Bron en Klopt:** wat de tweede proefspelers vonden is opgelost, maar daarna niet opnieuw gespeeld.
+## Opgelost op 1 januari 2027, na de laatste proefspelers
+- **Los, het lege bord:** vegen leest nu voor en verschuift niets meer; na het lezen komt het wolkje naar het bord toe om het leeg te blazen. Het kleine bordje in hoofdstukje 11 klopt.
+- **Hup:** wie klanken in een verkeerde volgorde plakt krijgt meteen hulp (de volgorde in gekleurde mondjes, dan het handje, dan plakt het handje mee). Waar je moet tikken klopt een ring. De stapstenen en de plassen doen het nu echt.
+- **Tenzij:** op straat klopt er een ring om de borden die je nog niet las, Puntkomma en de duif wijzen er een aan, en iets net naast Otter loslaten telt ook.
+
+## Het eerste voor de volgende keer
+- Alles wat nieuw is laten proefspelen: Hup verhaal 2, en de andere spellen met stemmen.
+- Klopt: de lange lijsten met zinnen slaat een kind over (`spellen/klopt/PROEFVERSLAG-zaak1-tweede.md`).
+- Bron: het eerste hoofdstukje legt veel tegelijk uit, en de brieven zijn lang (`spellen/bron/PROEFVERSLAG-tweede.md`).

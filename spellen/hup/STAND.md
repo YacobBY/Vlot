@@ -1,6 +1,13 @@
-# Hup, het kunstje en verhaal 1: hoe het ervoor staat (1 januari 2027)
+# Hup, het kunstje en verhaal 1 en 2: hoe het ervoor staat (1 januari 2027)
 
-Een kind van vijf kan nu heel verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das. Er staat nergens een letter in beeld.
+Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das, en verhaal 2: er woont iemand in Krul. Er staat nergens een letter in beeld.
+
+## Erbij sinds de ochtend van 1 januari
+- **Verhaal 2** (`hoofdstuk6.gd` tot `hoofdstuk10.gd`, met `huisje.gd` voor alles wat uit Krul steekt), woord voor woord uit `verhalen/uitgeschreven/hup-2.md`. Nieuw om te doen: je vinger op het huisje houden en meebrommen (`r.hou`), en een zwaar ding slepen (`r.sleep`). Binnen in het huisje klinken de stemmen van buiten hol (`r.hol`).
+- **Alles heeft een stem**, ook de losse woorden en de stukjes van Haas. Voorlopig gekozen: `../../stemmen/LEESMIJ.md`.
+- **Hulp bij een verkeerde volgorde** komt meteen, en steeds een beetje meer (`_help_mee` in `kern/regie.gd`).
+- **Waar het spel op wacht is altijd te raken**, ook als er iemand voor staat, en er klopt een ring omheen (`_vang` en `_klop_ring`).
+- **Het beginscherm** heeft de huisjes van de tekenaar, en een pijl naar de huisjes van verhaal 2.
 
 ## Wat er is
 - **De trekharmonica** (`spel/ui/harmonica.gd`, los van het verhaal te gebruiken; bovenin staat hoe).
@@ -10,7 +17,7 @@ Een kind van vijf kan nu heel verhaal 1 spelen, van de dauwdruppel op Kruls huis
   - Een geplakt woord pak je aan een eind en draai je om als een stokje: soep is dan poes. Recht naar buiten trekken maakt los.
 - **Van Haas**: een dichte harmonica van drie of vier brokken met een plaatje erop (Haas, huis, Das, soep), veel te vlug. Veeg of tik, en hij wordt langzamer, tot ze los hangen. Bij Das gaat het verder: tot hij zo langzaam praat als Krul.
 - **Verhaal 1**: Soep, Pet, Boot, Maan en Das, naar de tekst van `verhalen/uitgeschreven/hup-1.md` (met de redactie erin). Elke volgorde doet iets: soep, poes en oeps; pen en nep; pan en nap; maan en naam.
-- **Los spelen met de bollen** (`spel/verhaal/hoofdstuk0.gd`, de knop met drie bollen): Krul zegt steeds een ander woord, het kind plakt het, en het ding valt in het gras. Eend draait het om: kat wordt tak. Elke vierde keer zoeft Haas langs met een dichtgeknepen woord dat je eerst open moet trekken (s - o - k). Wat er ligt zegt zijn naam als je het aantikt. Ook erin: pot en top, lip en pil, maan en naam, en het geheim: *poep* achterstevoren is nog steeds poep. Hier voel je het kunstje het vlugst.
+- **Los spelen met de bollen** (`spel/verhaal/hoofdstuk0.gd`, de knop met drie bollen): Krul zegt steeds een ander woord, het kind plakt het, en het ding valt in het gras. Eend draait het om: kat wordt tak. Elke vierde keer zoeft Haas langs met een dichtgeknepen woord dat je eerst open moet trekken (s - o - k). Wat er ligt zegt zijn naam als je het aantikt. Ook erin: pot en top, lip en pil, maan en naam, en het geheim: *pop* achterstevoren is nog steeds pop. Hier voel je het kunstje het vlugst.
 - **Het beginscherm** zonder woorden: vijf huisjes langs het paadje, Krul is de speelknop, rechts de spelletjes (sok en bal), links los spelen met de bollen. Kom je terug van een hoofdstukje, dan gaat in dat huisje het licht aan en kruipt het zilveren spoor een huisje verder. Na twee hoofdstukjes kruipt Krul in zijn huisje; een tik maakt hem wakker.
 - **Zonder geluid te snappen** (na een proefspeler die een kind van vijf deed en niets hoorde, `PROEFVERSLAG-kind.md`): Krul houdt een denkballon met wat hij wil (soep, een pet) tot het er is. De allereerste keer plakt het handje de eerste twee bollen echt voor, de laatste is voor het kind. Daarna doet het voor wat er kan: schuiven, omdraaien, trekken, tikken, vegen.
 - **Niemand zit vast**: werd de klont iets anders, dan hangen de bollen daarna weer in de volgorde waarin Krul het zei. Wie alleen maar tikt komt er ook: een getikte bol hupst naar zijn buur, en de harmonica van Haas springt bij elke tik en elke veeg verder open, waar je hem ook raakt.
@@ -28,19 +35,15 @@ Een kind van vijf kan nu heel verhaal 1 spelen, van de dauwdruppel op Kruls huis
 - `gereedschap/stem/klank.py`: klanken en woorden uit Los, bijgeknipt, en woorden die geplakt zijn. `gereedschap/geluid/maak.py`: de eigen geluidjes en het gemompel.
 
 ## Wat nog niet goed is
-- De proefspeler speelde een versie van voor deze verbeteringen. Laat hem, of liever een echt kind, het nog eens proberen.
-- **Ik kan het niet zelf horen.** Lengte en sterkte zijn nagemeten, meer niet. Het luisterprogramma van Los verstond *poes*, *pet* en *sok* alleen met een lijstje van twaalf woorden erbij; *soep* hoorde het als "snoep", en de klanken vlak achter elkaar in de harmonica verstond het niet. Iemand moet luisteren voor een kind dit krijgt.
-- **Woorden die geplakt zijn uit losse klanken** (soep, poes, pet, en bijna alles wat Haas zegt): `spel/stem/klanken.json`, "geplakt". Het is geen stem. Leg een echte opname in de map `stem/woord` van Los en draai `klank.py` opnieuw: dan neemt hij die.
-- De *g* (van *weg*) is nagemaakt met ruis; een goede opname ontbreekt.
-- Een paar kleine dingen uit de tekst ontbreken: het groene oog van de poes (Maan), de kikker op het dak van de put (Boot), de lepels en het raam (Das).
-- Nog niet op een echte telefoon geprobeerd.
-- De plaatjes zijn van de tekenaar (`beeld/hup_spul`, `hup_weg`, `hup_woord`, `woorden1`, en dieren als `krul@onder` en `das@pyjama`), met `productie/gaten-hup-wissel.py` op hun plek gezet. Wat daar niet in zit tekent `ui/plaatje.gd` zelf. De huisjes op het beginscherm zijn nog van mij; `hup_titel` ligt klaar in de kast.
-- **Wat waar geprobeerd is.** Zonder beeld: elk hoofdstukje van begin tot eind, met drie soorten kinderen en met weglopen (`test.sh`). In een echte browser, in stukken: Soep vanaf Haas, Boot vanaf het aftellen en Maan vanaf "is het al morgen" tot het eind, op de versie van 03:05, vlak voor de nieuwe platen; Maan van de slapende dieren tot het licht ook. Het begin van Soep op een versie van vlak daarvoor. Das vanaf de keuken tot het eind met de nieuwe platen (03:20). Pet, het begin van Boot en het begin van Das alleen op een oudere versie, van voor de denkballon en de nieuwe platen. De spelletjes heb ik na mijn veranderingen alleen zonder beeld en met foto's nagekeken, niet in een browser, en de put niet met een echte microfoon.
-- Uit de kopie van Los zijn dertien bestanden weg die met letters en lezen te maken hadden (`kern/schrijver.gd`, en `ui/leeskaart`, `leeszin`, `letter*`, `naambord`, `paneel`, `tekenvlak`, `veegwijzer`, `woordbord`). In Los staan ze nog.
+- **Niemand heeft de stemmen beluisterd.** Ze zijn nagemeten (elke zin verstaan, elke klank herkend), meer niet.
+- De klanken *ie*, *ui* en *g* zijn nieuw (1 januari 2027) en nog niet met oren gekozen.
+- Meeluisteren bij *mmm* zit er niet in: dat wacht op de eigenaar. Het gaat nu met een vinger op het huisje.
+- Nog niet op een echte telefoon geprobeerd, en er speelde nog geen kind mee.
+- Een paar kleine dingen uit de tekst van verhaal 1 ontbreken: het groene oog van de poes (Maan), de kikker op het dak van de put (Boot), de lepels en het raam (Das).
 
 ## Wat de eigenaar moet beslissen
 1. **De losse klanken** komen van Los. Klinken de *p* en de *t* in deze bollen goed, zonder "uh"? En de *d*: die duurt een halve tel.
 2. **De stemmen** van Krul, Eend, Haas, Geit en Das (`zinnen.json` heeft bij elke zin hoe hij gespeeld wordt).
-3. **Het gemompel** tot er stemmen zijn: leuk genoeg, of liever stil?
+3. (Het gemompel is weg: alles heeft nu een stem.)
 4. **De denkballon** verklapt al wat het woord wordt voor het kind het hoort. Zonder stemmen moet dat; mag hij weg (of later komen) als de stemmen er zijn?
 5. **Omdraaien als een stokje** heb ik erbij bedacht, omdat het verhaal "draai je ze om" zegt. Losse bollen langs elkaar schuiven kan ook.
