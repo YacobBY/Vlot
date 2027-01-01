@@ -1,8 +1,10 @@
-# Hup, het kunstje en verhaal 1 en 2: hoe het ervoor staat (1 januari 2027)
+# Hup, het kunstje en verhaal 1, 2 en 3: hoe het ervoor staat (1 januari 2027)
 
-Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das, en verhaal 2: er woont iemand in Krul. Er staat nergens een letter in beeld.
+Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das, verhaal 2: er woont iemand in Krul, en verhaal 3: het lied van Haan ligt in vier stukken. Er staat nergens een letter in beeld, op een na: de *o* die aan het eind wegwaait.
 
 ## Erbij sinds de ochtend van 1 januari
+- **Verhaal 3** (`hoofdstuk11.gd` tot `hoofdstuk15.gd`, met `erf.gd`), woord voor woord uit `verhalen/uitgeschreven/hup-3.md`. Nieuw: brokken, hele stukken van een lied met een eigen mond en een eigen dier (`ui/harmonica.gd`, `r.brokken`, `r.leg_lied`); wat er ligt zingt Haan, en de zon doet wat hij hoort. Twee brokken die verkeerd aan elkaar zitten trek je gewoon los.
+- **Haan, Koe en Schaap** hebben een voorlopige stem. De tussenstappen van dier naar Haan (`ku_koe_1`, `ku_koe_2` ...) en het fluitje van Geit maakt `gereedschap/stem/klank.py`.
 - **Verhaal 2** (`hoofdstuk6.gd` tot `hoofdstuk10.gd`, met `huisje.gd` voor alles wat uit Krul steekt), woord voor woord uit `verhalen/uitgeschreven/hup-2.md`. Nieuw om te doen: je vinger op het huisje houden en meebrommen (`r.hou`), en een zwaar ding slepen (`r.sleep`). Binnen in het huisje klinken de stemmen van buiten hol (`r.hol`).
 - **Alles heeft een stem**, ook de losse woorden en de stukjes van Haas. Voorlopig gekozen: `../../stemmen/LEESMIJ.md`.
 - **Hulp bij een verkeerde volgorde** komt meteen, en steeds een beetje meer (`_help_mee` in `kern/regie.gd`).

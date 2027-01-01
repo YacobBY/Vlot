@@ -458,11 +458,14 @@ func _groep_beweegt(g: Groep, dt: float) -> void:
 		var k := g.l.find(d)
 		var af := (k - (n - 1) * 0.5) * _stap_breed()
 		var was := g.m
-		if brokken and vol():                                      # een lied: aan elk brok kun je trekken, welke kant je ook op gaat. Het geeft een beetje mee, en dan schiet alles los
+		if brokken:                                                # een lied: aan elk brok kun je trekken, welke kant je ook op gaat. Het geeft een beetje mee, en dan schiet het los (en is het hele lied geplakt, dan alles)
 			var trek := d.p - _plek_in(g, k)
 			g.m += trek * (1.0 - exp(-1.6 * dt))
 			_rekt(trek.length() / REK)
-			if trek.length() > REK: return los([], d)
+			if trek.length() > REK:
+				if vol(): los([], d)
+				else: _laat_los(d)                                   # twee die verkeerd aan elkaar zaten sleepte je eerst samen rond, en je kreeg ze niet los
+				return
 		elif vol() and absf(af) > 1.0 and vast.size() == 1:        # het hele woord: pak je een eind, dan draait het als een stokje
 			var w := d.p - g.m
 			if w.length() > 3.0: g.hoek = lerp_angle(g.hoek, (w * signf(af)).angle(), 1.0 - exp(-15.0 * dt))

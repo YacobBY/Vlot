@@ -17,7 +17,10 @@ def lees(pad):
 def schrijf(x, pad, db=None):
     if db is not None: x = x * (10 ** (db / 20) / max(1e-6, np.abs(x).max()))
     os.makedirs(os.path.dirname(pad), exist_ok=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'libvorbis', '-q:a', '5', pad], input=np.clip(x, -1, 1).astype('f4').tobytes(), check=True)
+    if os.path.exists(pad):                                              # klinkt het al zo, dan blijft het bestand zoals het is: anders ziet git elke keer alles als nieuw
+        y = lees(pad); n = min(len(x), len(y))
+        if abs(len(x) - len(y)) < ms(30) and n and np.abs(om(x[:n], 10) - om(y[:n], 10)).mean() < .06 * om(x[:n], 10).mean(): return
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-c:a', 'libvorbis', '-q:a', '5', pad], input=np.clip(x, -1, 1).astype('f4').tobytes(), check=True)
 def even_hard(x, db=-16.5):
     """zo hard als de opnamen van Los: die zijn op het gehoor gelijk gemaakt (het hardste stukje van 50 ms op ongeveer -16 dB), niet op hun piek. Dan is de mmm niet harder dan de s"""
     y = x * 10 ** (db / 20) / max(1e-6, om(x, 50).max()); return y * min(1.0, .89 / max(1e-6, np.abs(y).max()))
@@ -38,7 +41,7 @@ ms = lambda t: int(SR * t / 1000)
 ERBIJ = ['tak', 'kat', 'boom', 'pop', 'riem', 'zee', 'mier', 'mat', 'tam', 'maan', 'zwaar', 'lamp', 'palm', 'bus', 'toet', 'tuis', 'eez']      # ook te maken of aan te tikken: achterstevoren, of in het gras
 KLANKEN = {k[:-4]: knip(lees(f'{LOS}/klank/{k}')) for k in sorted(os.listdir(f'{LOS}/klank')) if k.endswith('.ogg')}
 PLOF = {'p', 't', 'k', 'b', 'd'}
-LANG = {'s': 150, 'z': 110, 'f': 130, 'm': 110, 'n': 120, 'l': 90, 'r': 90, 'v': 100, 'w': 80, 'h': 70, 'j': 80,
+LANG = {'uu': 190, 's': 150, 'z': 110, 'f': 130, 'm': 110, 'n': 120, 'l': 90, 'r': 90, 'v': 100, 'w': 80, 'h': 70, 'j': 80,
         'oe': 150, 'oo': 190, 'ee': 190, 'aa': 210, 'ie': 150, 'ij': 200, 'e': 125, 'a': 130, 'o': 120, 'i': 110, 'u': 120}
 LUID = {'s': .42, 'p': .75, 't': .62, 'k': .7, 'b': .8, 'd': .75, 'm': .75, 'n': .75, 'z': .5, 'v': .5, 'h': .45, 'f': .4}
 def stuk(k, duur, eerste, laatste):
@@ -77,9 +80,33 @@ KLANKEN['uh'] = KLANKEN['u'][:ms(140)]
 PLAK = {'soep': ['s', 'oe', 'p'], 'poes': ['p', 'oe', 's'], 'pet': ['p', 'e', 't'], 'pen': ['p', 'e', 'n'], 'pan': ['p', 'a', 'n'], 'sok': ['s', 'o', 'k'],
         'maan': ['m', 'aa', 'n'], 'naam': ['n', 'aa', 'm'], 'pot': ['p', 'o', 't'], 'top': ['t', 'o', 'p'], 'lip': ['l', 'i', 'p'], 'pil': ['p', 'i', 'l'],
         'nep': ['n', 'e', 'p'], 'nap': ['n', 'a', 'p'], 'oeps': ['oe', 'p', 's'], 'mier': ['m', 'i', 'r'], 'zee': ['z', 'ee'], 'weg': ['w', 'e', 'g'], 'sad': ['s', 'a', 't'], 'pe': ['p', 'e'], 'tep': ['t', 'e', 'p'], 'toob': ['t', 'oo', 'p'], 'oep': ['oe', 'p']}
+# ------------------------------------------------------------------ het lied van Haan (verhaal 3): wat gemaakt wordt uit de brokken die ingesproken zijn
+LIED = {'ku_koe': ('ku_haan', 2), 'ke_eend': ('ke_haan', 1), 'le_schaap': ('le_haan', 1), 'ku_geit': ('ku_haan', 1)}      # brok: naar welke van Haan, en in hoeveel stappen daartussen (hoofdstuk14.gd, KEER)
+def toonhoogte(x, laag=70, hoog=620):
+    """de toon van het hardste stukje, in Hz"""
+    n = ms(70); i = int(np.argmax(om(x, 40)[n // 2:len(x) - n // 2])); y = x[i:i + n] * np.hanning(len(x[i:i + n])); c = np.correlate(y, y, 'full')[len(y) - 1:]
+    a, b = int(SR / hoog), min(len(c) - 1, int(SR / laag)); return SR / (a + int(np.argmax(c[a:b])))
+def hoger(x, toon, vlug):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', f'rubberband=pitch={toon:.4f}:tempo={vlug:.4f}', '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(r, 'f4').astype('f8').copy()
+def fluitje(x):
+    """er is een hap uit het brok, en daar fluit het door: zacht, vanaf halverwege, en het gaat nog even door"""
+    n = len(x) + ms(160); uit = np.zeros(n); uit[:len(x)] += x; i = int(len(x) * .38); m = n - i; t = np.arange(m) / SR; f = 1750 + 420 * t / t[-1] + 45 * np.sin(2 * np.pi * 6.5 * t)
+    zacht = np.minimum(1, t / .06) * np.minimum(1, (t[-1] - t) / .12); ruis = np.fft.irfft(np.fft.rfft(np.random.default_rng(5).normal(size=m)) * np.exp(-((np.fft.rfftfreq(m, 1 / SR) - 2000) / 350) ** 2), m)
+    uit[i:] += np.abs(x).max() * zacht * (.13 * np.sin(2 * np.pi * np.cumsum(f) / SR) + .05 * ruis / np.abs(ruis).max()); return uit
+def lied():
+    """ku_geit met zijn fluitje; en elk brok op weg naar Haan: ku_koe_1 is al wat hoger en korter dan Koe, ku_koe_2 is bijna Haan"""
+    w = lambda n: f'{SPEL}/stem/woord/{n}.ogg'; gemaakt = []
+    if os.path.exists(w('ku_geit0')): schrijf(even_hard(fluitje(knip(lees(w('ku_geit0'))))), w('ku_geit')); gemaakt.append('ku_geit')
+    for b, (h, n) in LIED.items():
+        if not os.path.exists(w(b)) or not os.path.exists(w(h)): print('nog niet ingesproken:', b, h); continue
+        x, y = knip(lees(w('ku_geit0' if b == 'ku_geit' else b))), knip(lees(w(h))); a, c = toonhoogte(x), toonhoogte(y); print(f'{b}: {a:.0f} Hz, {len(x) / SR:.2f} s -> {h}: {c:.0f} Hz, {len(y) / SR:.2f} s')
+        for i in range(1, n + 1): deel = i / (n + 1); z = hoger(x, (c / a) ** deel, min(2.0, max(.6, (len(x) / len(y)) ** deel))); schrijf(even_hard(knip(z)), w(f'{b}_{i}')); gemaakt.append(f'{b}_{i}')
+    return gemaakt
 if __name__ == '__main__':
+    gemaakt = lied()
     echt = {p[11:] for p in json.load(open(f'{SPEL}/stem/echt.json')) if p.startswith('stem/woord/')}      # ingesproken (stemmen/neem.sh hup): daar blijft dit af
-    nodig = sorted({''.join(k) for k in re.findall(r'\["([a-z]+)", "([a-z]+)", "([a-z]+)"\]', open(f'{SPEL}/verhaal/hoofdstuk0.gd').read())} | set(PLAK) | set(ERBIJ))
+    nodig = sorted({''.join(k) for k in re.findall(r'\["([a-z]+)", "([a-z]+)", "([a-z]+)"\]', open(f'{SPEL}/verhaal/hoofdstuk0.gd').read())} | set(PLAK) | set(ERBIJ) | set(gemaakt))
     woorden = [w for w in nodig if w not in echt and os.path.exists(f'{LOS}/woord/{w}.ogg')]
     for w in woorden: schrijf(knip(lees(f'{LOS}/woord/{w}.ogg'), -42), f'{SPEL}/stem/woord/{w}.ogg')
     for w, k in PLAK.items():

@@ -441,5 +441,77 @@
   "voorbeeld": "ankers/lees-1.flac",
   "cfg": 1.4,
   "wie": "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "haan-1": {
+  "voorbeeld": "ankers/haan-1.flac",
+  "cfg": 1.9,
+  "wie": "A proud, dignified man of about sixty with a warm, husky, slightly hoarse tenor voice, like an old opera singer who has lost his voice, playing a rooster in an audio drama for very young children. Formal, careful with every word, a little vain, secretly kind. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A proud, dignified man of about sixty with a warm, husky, slightly hoarse tenor voice, like an old opera singer who has lost his voice, playing a rooster in an audio drama for very young children. Formal, careful with every word, a little vain, secretly kind.",
+  "in_het_kort": "een oude zanger die zijn stem kwijt is",
+  "spel": "hup"
+ },
+ "haan-2": {
+  "voorbeeld": "ankers/haan-2.flac",
+  "cfg": 1.9,
+  "wie": "A vain young man of about twenty-eight with a bright, ringing, slightly sharp, nasal tenor voice, playing a rooster in a cartoon for very young children. Chest out, formal, very precise, easily offended. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A vain young man of about twenty-eight with a bright, ringing, slightly sharp, nasal tenor voice, playing a rooster in a cartoon for very young children. Chest out, formal, very precise, easily offended.",
+  "in_het_kort": "jong en ijdel, met een scherp randje",
+  "spel": "hup"
+ },
+ "haan-3": {
+  "voorbeeld": "ankers/haan-3.flac",
+  "cfg": 1.9,
+  "wie": "A stiff little old gentleman of about eighty with a thin, scratchy, creaking, rather high voice, playing a rooster in an audio play for young children. Old-fashioned manners, every syllable exact, deeply serious. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A stiff little old gentleman of about eighty with a thin, scratchy, creaking, rather high voice, playing a rooster in an audio play for young children. Old-fashioned manners, every syllable exact, deeply serious.",
+  "in_het_kort": "een krakend oud heertje, heel precies",
+  "spel": "hup"
+ },
+ "koe-1": {
+  "voorbeeld": "ankers/koe-1.flac",
+  "cfg": 1.6,
+  "wie": "A large, kind woman of about fifty with a low, round, warm, slow alto voice, playing a cow in an audio drama for very young children. Unhurried, helpful, a little sleepy, every vowel long and soft. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A large, kind woman of about fifty with a low, round, warm, slow alto voice, playing a cow in an audio drama for very young children. Unhurried, helpful, a little sleepy, every vowel long and soft.",
+  "in_het_kort": "laag, rond en heel vriendelijk",
+  "spel": "hup"
+ },
+ "koe-2": {
+  "voorbeeld": "ankers/koe-2.flac",
+  "cfg": 1.9,
+  "wie": "A gentle young woman of about twenty-five with a full, dreamy, slightly dopey, mid-range voice, playing a cow in a cartoon for very young children. Slow, trusting, always pleased, a wide smile. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A gentle young woman of about twenty-five with a full, dreamy, slightly dopey, mid-range voice, playing a cow in a cartoon for very young children. Slow, trusting, always pleased, a wide smile.",
+  "in_het_kort": "jong en dromerig, met een brede glimlach",
+  "spel": "hup"
+ },
+ "koe-3": {
+  "voorbeeld": "ankers/koe-3.flac",
+  "cfg": 1.6,
+  "wie": "A very big woman of about sixty with an exceptionally deep, broad, husky contralto voice, almost a moo, playing a cow in a comic audio play for young children. Heavy, slow, good-natured, unbothered by anything. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A very big woman of about sixty with an exceptionally deep, broad, husky contralto voice, almost a moo, playing a cow in a comic audio play for young children. Heavy, slow, good-natured, unbothered by anything.",
+  "in_het_kort": "heel diep, ze loeit bijna",
+  "spel": "hup"
+ },
+ "schaap-1": {
+  "voorbeeld": "ankers/schaap-1.flac",
+  "cfg": 1.9,
+  "wie": "A soft-spoken woman of about forty-five with a woolly, gentle, quavering, slightly bleating voice, playing a sheep in an audio drama for very young children. Content with everything, slow, cosy, knitting while she talks. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A soft-spoken woman of about forty-five with a woolly, gentle, quavering, slightly bleating voice, playing a sheep in an audio drama for very young children. Content with everything, slow, cosy, knitting while she talks.",
+  "in_het_kort": "zacht en wollig, met een trilling",
+  "spel": "hup"
+ },
+ "schaap-2": {
+  "voorbeeld": "ankers/schaap-2.flac",
+  "cfg": 1.9,
+  "wie": "A tiny old grandmother of about eighty with a high, shaky, bleating, tremulous voice, playing a sheep in an audio play for young children. Sweet, slow, pleased with everything and everyone. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A tiny old grandmother of about eighty with a high, shaky, bleating, tremulous voice, playing a sheep in an audio play for young children. Sweet, slow, pleased with everything and everyone.",
+  "in_het_kort": "een beverig omaatje",
+  "spel": "hup"
+ },
+ "schaap-3": {
+  "voorbeeld": "ankers/schaap-3.flac",
+  "cfg": 1.9,
+  "wie": "A relaxed girl of about eighteen with a light, airy, lazy, slightly nasal voice, playing a sheep in a cartoon for very young children. Drawling, drowsy, perfectly content. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A relaxed girl of about eighteen with a light, airy, lazy, slightly nasal voice, playing a sheep in a cartoon for very young children. Drawling, drowsy, perfectly content.",
+  "in_het_kort": "jong en loom, ze vindt alles best",
+  "spel": "hup"
  }
 }

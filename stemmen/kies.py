@@ -14,7 +14,7 @@ def even_hard(w, sr, doel=-20.0):
     h = sr // 100; e = np.array([np.sqrt(np.mean(w[i:i + h] ** 2)) for i in range(0, max(1, len(w) - h), h)]); aan = np.flatnonzero(e > e.max() * 10 ** (-40 / 20)); w = w[max(0, aan[0] * h - 2 * h):(aan[-1] + 9) * h].copy(); f = sr // 120
     w[:f] *= np.linspace(0, 1, f); w[-3 * f:] *= np.linspace(1, 0, len(w[-3 * f:])); w *= 10 ** (doel / 20) / np.sqrt(np.mean(e[e > e.max() * .1] ** 2)); p = np.abs(w).max(); return w if p < .9 else np.tanh(w / p * 1.2) / np.tanh(1.2) * .9
 def buiten(f0, b): return 12 if not f0 else max(0, 12 * np.log2(b[0] / f0), 12 * np.log2(f0 / b[1]))
-kort = lambda p: (p or "").split("/tmp/stemmen/")[-1]      # een oude lijst heeft het hele pad, een nieuwe alleen het eind
+kort = lambda p: re.sub(r"^.*tmp/stemmen/", "", p or "")      # een oude lijst heeft het hele pad, een nieuwe alleen het eind
 def cijfer(q):
     """eerst elk woord goed, heel en zonder ruis; dan hoe Nederlands; dan hoeveel de stem beweegt (vlak = voorgelezen)"""
     return (-2.5 - 5 * min(1, q["wer"]) if q["wer"] else 0) - .3 * q["uitspraak"] + 1.2 * q["lp"] - 1.5 * q["afgekapt"] - 1.0 * (not q["klaar"]) + .15 * min(q["spreiding"], 6) - (1.2 if q["spreiding"] < 1.5 else 0) - .08 * max(0, q["ruis"] + 42)
@@ -34,7 +34,7 @@ def anker(spel, mappen):
         ver = lambda a, b: (1 - float(a["v"] @ b["v"])) * 2.2 + min(8, abs(12 * np.log2(max(50, a["f0"]) / max(50, b["f0"])))) * .12
         best = max(itertools.product(*T), key=lambda S: sum(q["c"] for q in S) + (2 * min([ver(a, b) for a, b in itertools.combinations(S, 2)] or [0])))
         for q in best:
-            w, sr = sf.read(q["pad"], dtype="float64"); w = even_hard(w, sr)[:int(sr * 14.9)]; w = w if len(w) > 5.1 * sr else np.concatenate([w, np.zeros(int(5.2 * sr) - len(w))]); sf.write(f"{HIER}/ankers/{q['naam']}.flac", w, sr, subtype="PCM_16"); A[q["naam"]] = {x: q[x] for x in ("zaad", "pad", "f0", "spreiding", "tempo", "hees", "helder", "wer", "uitspraak", "hoor", "stem")}
+            w, sr = sf.read(q["pad"], dtype="float64"); w = even_hard(w, sr)[:int(sr * 14.9)]; w = w if len(w) > 5.1 * sr else np.concatenate([w, np.zeros(int(5.2 * sr) - len(w))]); sf.write(f"{HIER}/ankers/{q['naam']}.flac", w, sr, subtype="PCM_16"); A[q["naam"]] = {x: "tmp/stemmen/" + kort(q[x]) if x == "pad" else q[x] for x in ("zaad", "pad", "f0", "spreiding", "tempo", "hees", "helder", "wer", "uitspraak", "hoor", "stem")}
             print(f"{q['naam']:13} poging {q['zaad']:3} f0 {q['f0']:3} {R[k]['stemmen'][int(q['naam'][-1]) - 1]['f0']} beweegt {q['spreiding']:4} tempo {q['tempo']:4} hees {q['hees']:5} ruis {q['ruis']} wer {q['wer']} uitspraak {q['uitspraak']:5} | {q['hoor']}")
     schrijf(A, HIER + "/gekozen.json")
 def zwak(spel, mappen): menu(spel, mappen, True)
