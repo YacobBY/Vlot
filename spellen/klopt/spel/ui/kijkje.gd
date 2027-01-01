@@ -8,12 +8,14 @@ var toneel := Toneel.new()
 var _raam := SubViewport.new()
 var _beeld := TextureRect.new()
 var _plek := ""
+var _boven := 8.0                        ## vanaf deze rij van de plaat zie je het
 var _klaarzet := Callable()
 var _vak := Rect2()
 var tot := INF                           ## tot hier wordt het beeld donker: wie er praat moet je kunnen lezen
 
-static func maak(plek: String, klaarzet := Callable()) -> Kijkje:
+static func maak(plek: String, klaarzet := Callable(), boven_ := 8.0) -> Kijkje:
 	var k := Kijkje.new()
+	k._boven = boven_
 	k._plek = plek
 	k._klaarzet = klaarzet
 	return k
@@ -32,7 +34,7 @@ func _ready() -> void:
 	if _klaarzet.is_valid(): _klaarzet.call(toneel)
 	var a := AtlasTexture.new()
 	a.atlas = _raam.get_texture()
-	a.region = Rect2(0, Toneel.LUCHT + 8.0, 270, 214)
+	a.region = Rect2(0, Toneel.LUCHT + _boven, 270, 214)
 	_beeld.texture = a
 	_beeld.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_beeld.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

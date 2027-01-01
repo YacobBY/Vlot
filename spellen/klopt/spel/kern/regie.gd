@@ -110,11 +110,19 @@ func vlakken() -> Dictionary:
 		uit["doek"] = doek.get_global_rect()
 	if str(_wacht.get("doel", "")) != "": uit["doel"] = doek.vlak_op_scherm(vlak_van(str(_wacht["doel"])))
 	if stroken != null and is_instance_valid(stroken):
-		for i in stroken.stroken.size(): uit["strook_%d%s" % [i + 1, "_goed" if vel_van(str(_wacht["wat"]))["zinnen"][i].get("klopt_niet", false) else ""]] = stroken.stroken[i].get_global_rect()
+		for i in stroken.stroken.size(): uit["strook_%d%s" % [i + 1, "_goed" if stroken_van(str(_wacht["wat"]))["zinnen"][i].get("klopt_niet", false) else ""]] = stroken.stroken[i].get_global_rect()
 		if stroken.hand != null and not stroken.bezig: uit["hand"] = stroken.hand.get_global_rect()
 	if filmblad != null and is_instance_valid(filmblad) and not filmblad.bezig: uit.merge(filmblad.strook_vlakken())
-	if _wacht["soort"] == "pas":
-		uit["bakje"] = zaak.bakje.vlak_van(str(_wacht["wat"]))
+	if typen != null and is_instance_valid(typen) and not typen.bezig:
+		var t := typen.toetsen()
+		for k: String in t: uit["typ_" + (k if k != " " else "spatie")] = Rect2(typen.global_position + (t[k] as Rect2).position, (t[k] as Rect2).size)
+	if bladen != null and is_instance_valid(bladen) and not bladen.bezig:
+		for id: String in bladen.volgorde: uit["blad_" + id] = bladen.blad_vlak(id)
+	if _wacht["soort"] == "sleep":
+		uit["ding"] = doek.vlak_op_scherm(vlak_van(str(_wacht["wat"])))
+		uit["doel"] = doek.vlak_op_scherm(vlak_van(str(_wacht["op"])))
+	if _wacht["soort"] in ["pas", "leg"]:
+		uit["bakje"] = zaak.bakje.vlak_van(str(_wacht["wat"]).get_slice("|", 0))
 		uit["doel"] = doek.vlak_op_scherm(vlak_van(str(_wacht["op"])))
 	return uit
 
@@ -164,7 +172,7 @@ func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
 		else: _vraag = true)
 	zaak.dossier.connect(_open_dossier)
 	zaak.bakje.losgelaten.connect(_op_knipsel)
-	zaak.bakje.getikt.connect(func(_id: String) -> void: _vraag = _wacht["soort"] == "pas")
+	zaak.bakje.getikt.connect(func(_id: String) -> void: _vraag = _wacht["soort"] in ["pas", "leg"])
 	_vul_bakje()
 	zaak.terug_van = func() -> bool:
 		if stroken == null or not is_instance_valid(stroken): return false
@@ -256,6 +264,7 @@ func _zeg_een(id: String) -> void:
 	var was := praters.map(func(d: Node2D) -> String: return d.houding)
 	for d: Node2D in praters:
 		if d.houding.begins_with("hangt"): d.houding = "hangt_praat"
+		elif d.houding != "" and (d.heeft(d.houding + "_praat") or d.heeft(d.houding + "_praatA")): d.houding += "_praat"      # breien, liggen of een blad omhoog houden gaat gewoon door
 		elif not d.houding in ["zit", "slaapt", "knipper"]: d.houding = "haakjes_praat" if wie == "haak" and d.kant() in [0, 3] else "praat"
 	var lang := BASIS_S + PER_LETTER * str(z["tekst"]).length()
 	if Geluid.stem("nl/" + id) and not Hoofd.vlug: lang = Geluid.stem_duur() + 0.2
@@ -263,7 +272,7 @@ func _zeg_een(id: String) -> void:
 	var mond := lang * 0.62
 	await tot(func() -> bool: return _sneller or b != _beurt, minf(0.12, lang) if Hoofd.vlug else mond)
 	if is_instance_valid(zaak) and b == _beurt: zaak.praat.hoofd.praat = false
-	for i in praters.size(): if is_instance_valid(praters[i]) and praters[i].houding in ["praat", "haakjes_praat", "hangt_praat"]: praters[i].houding = was[i]
+	for i in praters.size(): if is_instance_valid(praters[i]) and (praters[i].houding == "praat" or praters[i].houding.ends_with("_praat")): praters[i].houding = was[i]
 	if gestopt or b != _beurt: return
 	zaak.praat.klaar = true
 	if not Hoofd.vlug: await tot(func() -> bool: return _sneller or b != _beurt, lang - mond)
@@ -323,9 +332,12 @@ func _op_tik(p: Vector2, in_versie_: bool) -> void:
 		if raak != "":
 			_raak(raak.get_slice(":", 1))
 			return
-	if _wacht["soort"] == "pas" and zaak.bakje.gekozen != "":      # tik op het knipsel, tik op het dier: dat mag ook, zonder slepen
+	if _wacht["soort"] in ["pas", "leg"] and zaak.bakje.gekozen != "":      # tik op het knipsel, tik op het dier: dat mag ook, zonder slepen
 		_op_knipsel(zaak.bakje.gekozen, doek.op_scherm(p))
 		zaak.bakje.gekozen = ""
+		return
+	if _wacht["soort"] == "sleep" and _sleep_gekozen and vlak_van(str(_wacht["op"])).grow(12.0).has_point(p):
+		_sleep_klaar = true
 		return
 	if not _alvast.is_empty() and _wacht["soort"] == "":
 		var al := t.wie_op(p, _alvast).get_slice(":", 1)
@@ -345,7 +357,12 @@ func _op_tik(p: Vector2, in_versie_: bool) -> void:
 		var vak_ := ""
 		for q: String in vakken: if (vakken[q] as Rect2).has_point(p): vak_ = q
 		var bij: Array = _wacht.get("bij", [])
-		if wie.get_slice(":", 1) in bij or vak_ in bij or in_versie_ and wie != "":
+		if in_versie_ and _wacht.get("echt", false) and wie != "" and not wie.begins_with("gat:"):
+			_beurt += 1
+			_spreekt = ""
+			_plek = {"id": "?versie", "p": p}
+			return
+		if wie.get_slice(":", 1) in bij or vak_ in bij or in_versie_ and wie != "" and not _wacht.get("echt", false):
 			var r := t.vlak_van(wie.get_slice(":", 1)) if wie != "" else Rect2(p, Vector2.ZERO)
 			_beurt += 1
 			_spreekt = ""
@@ -489,8 +506,15 @@ func tik(wat: Variant, hints: Array = []) -> String:
 
 static var _vellen := {}
 static func vel_van(id: String) -> Dictionary:
+	if id == "eigen": return {"soort": "getypt", "naam": "Wat jij typte", "knop": "In het dossier", "regels": [str(Staat.gegevens["eigen"])]}      # op de machine, in zaak 2
 	if not _vellen.has(id): _vellen[id] = JSON.parse_string(FileAccess.get_file_as_string("res://verhaal/vellen/%s.json" % id))
 	return _vellen[id]
+
+## De verklaring zoals hij als stroken terugkomt. Is hij lang, dan staat er in het vel "stroken": [4, 5, 6, 7]: alleen deze zinnen gaan over de plek waar het wringt. De rest staat in het dossier.
+static func stroken_van(id: String) -> Dictionary:
+	var g := vel_van(id)
+	if not g.has("stroken"): return g
+	return g.merged({"zinnen": g["stroken"].map(func(n: float) -> Dictionary: return g["zinnen"][int(n) - 1]), "nummers": g["stroken"]}, true)
 
 func _toon_vel(id: String, hoe: String) -> void:
 	var v := Vel.maak(vel_van(id))
@@ -553,15 +577,17 @@ var stroken: Stroken
 var _plek := {}                         ## waar het kind tikte: {"id", "p"}
 
 ## Het kind schuift het vel heen en weer, tikt op de plek waar het wringt, en kiest de zin die niet kan.
-##   o: "bij" = op deze dingen komen de stroken; "hints" bij het rondkijken (daarna wijst een hand, en dan komen de stroken vanzelf); "stroken_hints" bij de stroken; "wenk" = [strooknummers]; "doel" = waar het wringt
+##   o: "raak" = f(): wat er gebeurt als het kind het echte ding aanraakt, en "versie" = de zin als het op het verhaal tikt in plaats van op het echte ding (zaak 2);  "zoom" = zo dichtbij
+##      "bij" = op deze dingen komen de stroken; "hints" bij het rondkijken (daarna wijst een hand, en dan komen de stroken vanzelf); "stroken_hints" bij de stroken; "wenk" = [strooknummers]; "doel" = waar het wringt
 func zoek(id: String, o := {}) -> void:
 	if not op_plek(): return
-	var g := vel_van(id)
+	var g := stroken_van(id)
 	var hints: Array = o.get("hints", [])
 	var waar := Vector2.ZERO
+	var geraakt := false
 	while not gestopt:
 		_plek = {}
-		_wacht = {"soort": "zoek", "wat": id, "bij": o.get("bij", []), "doel": o.get("doel", "")}
+		_wacht = {"soort": "zoek", "wat": id, "bij": o.get("bij", []), "doel": o.get("doel", ""), "echt": o.has("raak")}
 		var doel := str(o.get("doel", ""))
 		var hulp := [0]
 		await _hints(func() -> bool: return not _plek.is_empty(), hints, func() -> void:
@@ -569,6 +595,18 @@ func zoek(id: String, o := {}) -> void:
 			if hulp[0] < 3: await _doe_voor([doel])
 			else: _plek = {"id": doel, "p": vlak_van(doel).get_center()})      # dan komen de stroken vanzelf
 		if gestopt: return
+		if o.has("raak"):
+			var hier := _plek
+			_wacht = {"soort": "", "wat": ""}
+			_hand_weg()
+			if hier["id"] == "?versie":
+				await zeg(o["versie"])
+				if op_plek() and doek.scheur > 30.0: await doek.naar(Doek.WEG, 0.6)      # lag het er nog overheen, dan schuift het nu vanzelf opzij
+				continue
+			if not geraakt: await o["raak"].call()
+			geraakt = true
+			if gestopt: return
+			_plek = hier
 		waar = _plek["p"]
 		if await _met_stroken(id, g, o): break
 	if gestopt: return
@@ -588,7 +626,7 @@ func _met_stroken(id: String, g: Dictionary, o: Dictionary) -> bool:
 	_plek["p"] = p
 	haak_naar(p + Vector2(-96.0 if p.x > 150.0 else 96.0, 6.0))      # uit de weg: hier moet je kunnen vergelijken
 	var onder := clampf(zaak.size.y * 0.30, 180.0, 300.0) + Hoofd.randen[1]
-	doek.kijk_op(p, 2.0, (onder * 0.54) / doek.size.y)
+	doek.kijk_op(p, float(o.get("zoom", 2.0)), (onder * 0.54) / doek.size.y, 0.45, onder / doek.size.y)
 	await doek.naar(p.x, 0.5)                                 # de scheurlijn loopt dwars door de plek: links zijn versie, rechts hoe het is
 	if gestopt: return false
 	doek.wieg(p.x, 17.0)
@@ -614,7 +652,7 @@ func _met_stroken(id: String, g: Dictionary, o: Dictionary) -> bool:
 				if hints[nr] is Array: s.wenk(hints[nr])
 				else: await _even_zeggen(s, [hints[nr]])
 			else:
-				for i in g["zinnen"].size(): if g["zinnen"][i].get("klopt_niet", false): s.wenk([i])
+				for i in g["zinnen"].size(): if g["zinnen"][i].get("klopt_niet", false): s.wenk([int(g["nummers"][i]) - 1 if g.has("nummers") else i])
 			nr += 1
 			continue
 		if gestopt or weg[0]: break
@@ -669,7 +707,7 @@ func _even_zeggen(s: Control, ids: Array) -> void:
 func probeer(id: String, waar: Vector2, heel: Array) -> void:
 	if not op_plek(): return
 	_plek = {"id": "", "p": waar}
-	await _met_stroken(id, vel_van(id), {"heel": heel})
+	await _met_stroken(id, stroken_van(id), {"heel": heel})
 	_plek = {}
 	gat_stil = false
 	_wacht = {"soort": "", "wat": ""}
@@ -842,9 +880,17 @@ var _knipsel := {}                      ## waar het net losgelaten is: {"id", "p
 
 func _vul_bakje() -> void:
 	if not op_plek(): return
+	if nummer > 5:                                            # zaak 2: wat het kind uit de versies knipte
+		zaak.bakje.bovenaan = true
+		for d: String in Staat.gegevens["tas"]: if d.begins_with("knip/") and not Staat.heeft("zeil/" + d.get_file()) and (nummer < 8 or d == "knip/lijn") and nummer < 10:
+			zaak.bakje.erbij(d.get_file(), Toneel.knipsel(Platen.plaat("klopt_ding", deel_plaat(d.get_file())), d.get_file() != "lijn"))
+		zaak.zet_bakje()
+		return
 	for d: String in Staat.gegevens["tas"]: if d.begins_with("strook/"): zaak.bakje.erbij("stroken")
 	if Staat.heeft("knipsel/lang"): zaak.bakje.erbij("lang", Toneel.knipsel(Platen.dier("reiger", "sluipM", 0, "kettingsok")))      # het lange, smalle knipsel van de trap
 	zaak.zet_bakje()
+
+static func deel_plaat(id: String) -> String: return "snoer" if id == "lijn" else "i_" + id
 
 ## Wacht tot het kind op het gat tikt; een schaar knipt langs de rand, en het stuk valt in het bakje.
 func knip(gat: String, hints: Array = []) -> void:
@@ -853,29 +899,35 @@ func knip(gat: String, hints: Array = []) -> void:
 	_wacht = {"soort": "tik", "wat": gat}
 	await tik(gat, hints)
 	if gestopt or not versie.gaten.has(gat): return
+	await schaar(gat, Toneel.knipsel(versie.plaat_van_gat(gat)))
+
+## De schaar langs de rand van dit gat, en het stuk (`k`) in het bakje.
+func schaar(gat: String, k: Platen.Plaat) -> void:
+	if not op_plek() or not versie.gaten.has(gat): return
 	var q := versie.plaat_van_gat(gat)
 	var s: Sprite2D = versie.gaten[gat]["s"]
 	var vlak := Rect2(s.position + s.offset, q.maat())
-	var schaar := Sprite2D.new()
-	schaar.texture = Platen.plaat("klopt", "schaar").tex
-	doek.voor.add_child(schaar)
+	var knip_s := 1.6 if nummer < 6 else 1.0                  # in zaak 2 knipt het kind veel vaker
+	var mes := Sprite2D.new()
+	mes.texture = Platen.plaat("klopt", "schaar").tex
+	doek.voor.add_child(mes)
 	var rand := _omtrek(s, vlak)
 	if not Hoofd.rust:
-		for i in 9: get_tree().create_timer(i * 0.17).timeout.connect(func() -> void: hoor("knip", -4.0))
+		for i in int(knip_s * 5.6): get_tree().create_timer(i * 0.17).timeout.connect(func() -> void: hoor("knip", -4.0))
 		var t := create_tween()
 		t.tween_method(func(g: float) -> void:
-			if not is_instance_valid(schaar): return
+			if not is_instance_valid(mes): return
 			var i := mini(int(g * rand.size()), rand.size() - 1)
-			var v := (rand[(i + 6) % rand.size()] - rand[i]).angle()
-			schaar.position = rand[i]
-			schaar.rotation = v
-			schaar.scale = Vector2(1, 1.0 - 0.35 * absf(sin(g * 40.0))), 0.0, 1.0, 1.6)
+			mes.position = rand[i]
+			mes.rotation = (rand[(i + 6) % rand.size()] - rand[i]).angle()
+			mes.scale = Vector2(1, 1.0 - 0.35 * absf(sin(g * 40.0))), 0.0, 1.0, knip_s)
 		await t.finished
-	schaar.queue_free()
+	mes.queue_free()
 	if not op_plek(): return
-	zaak.praat.stil()
+	if _ruim_op != null and is_instance_valid(_ruim_op): _ruim_op.queue_free()
+	_ruim_op = null
+	if onderblad == null: zaak.praat.stil()
 	versie.knip_uit(gat)                                      # nu is het een echt gat: je ziet erdoorheen hoe het is
-	var k := Toneel.knipsel(q)
 	var los := Sprite2D.new()
 	los.texture = k.tex
 	los.position = vlak.get_center()
@@ -898,6 +950,298 @@ func knip(gat: String, hints: Array = []) -> void:
 	los.queue_free()
 	if op_plek(): zaak.bakje.terug = {}
 	hoor("tas_in")
+
+# ------------------------------------------------------------------ zaak 2: uitknippen wat er op het blad staat
+
+var onderblad: Onderblad
+## Onder de tekening ligt het getypte blad. Wat erop staat (`goed` = {ding: zin}) knipt het kind uit de versie, en het valt in het bakje; wat de getuige erbij bedacht (`bedacht` = {ding: zin})
+## verkreukelt tot een propje. `romp` = {ding: zin}: daar zegt Haak alleen iets over. Klaar als alles wat erop staat is uitgeknipt.
+func knip_delen(vel: String, goed: Dictionary, bedacht: Dictionary, romp: Dictionary, hints: Array) -> void:
+	if not op_plek(): return
+	if doek.scheur < 200.0: await doek.naar(Doek.DICHT, 0.5)
+	onderblad = Onderblad.maak(vel_van(vel))
+	zaak.leg_onder(onderblad)
+	zaak.praat.stil()
+	while not gestopt:
+		var over := goed.keys().filter(func(id: String) -> bool: return versie.heeft(id))
+		if over.is_empty(): break
+		var id := await tik(over + (bedacht.keys() + romp.keys()).filter(func(d: String) -> bool: return versie.heeft(d)), hints)
+		if gestopt: return
+		_wacht = {"soort": "", "wat": ""}
+		if goed.has(id):
+			await _knip_ding(id)
+			if str(goed[id]) != "": await zeg(goed[id])
+		elif bedacht.has(id):
+			await verkreukel(id)
+			await zeg(bedacht[id])
+		else: await zeg(romp[id])
+	if is_instance_valid(onderblad): onderblad.weg()
+	onderblad = null
+
+## Een onderdeel uit de versie: nu zit er een gat in het papier, in de vorm van dat onderdeel.
+func _knip_ding(id: String) -> void:
+	var d: Dictionary = versie.dingen[id]
+	var q := Platen.plaat(str(d["vel"]), str(d["naam"]))
+	var wat := str(d["naam"]).trim_prefix("i_")
+	var k := Toneel.knipsel(q, true)
+	versie.zet_gat(wat, {"vel": d["vel"], "plaat": d["naam"], "px": [d["px"].x, d["px"].y], "laag": d["s"].z_index})
+	_ruim_op = d["s"]                                         # de tekening blijft te zien tot er omheen geknipt is
+	_ruim_op.z_index += 1
+	versie.dingen.erase(id)
+	await schaar(wat, k)
+	Staat.pak("knip/" + wat)
+
+var _ruim_op: Sprite2D
+## Bedacht: het papier verkreukelt tot een propje, en rolt weg.
+func verkreukel(id: String) -> void:
+	if not op_plek() or not versie.dingen.has(id): return
+	var d: Dictionary = versie.dingen[id]
+	var s: Sprite2D = d["s"]
+	var q := Sprite2D.new()                                   # om zijn eigen midden, en niet om zijn voet
+	q.texture = s.texture
+	q.position = s.position + s.offset + s.texture.get_size() * 0.5
+	q.z_index = 3900
+	versie.add_child(q)
+	versie.weg_ding(id)
+	hoor("ritsel")
+	if not Hoofd.rust:
+		for i in 4:
+			q.scale = Vector2(1, 1) * [0.82, 0.6, 0.4, 0.24][i]
+			q.rotation = [0.16, -0.22, 0.3, -0.1][i]
+			if i == 2: hoor("papier", -4.0)
+			await pauze(0.09)
+			if not op_plek(): return
+	q.texture = Platen.plaat("klopt_ding", "prop").tex
+	q.scale = Vector2(1.6, 1.6)
+	var van := q.position
+	var grond := maxf(van.y + 20.0, 292.0)
+	var kant := -1.0 if van.x < 135.0 else 1.0
+	if not Hoofd.rust:
+		var t := create_tween()
+		t.tween_method(func(g: float) -> void:
+			if not is_instance_valid(q): return
+			var b := absf(cos(g * PI * 1.5)) * (1.0 - g)        # twee keer stuiteren
+			q.position = Vector2(van.x + kant * 74.0 * g, grond - (grond - van.y) * b).round()
+			q.rotation = kant * snappedf(g * 9.0, PI * 0.25), 0.0, 1.0, 0.75)
+		t.tween_property(q, "modulate:a", 0.0, 0.25)
+		get_tree().create_timer(0.25).timeout.connect(func() -> void: hoor("plop", -6.0))
+		await t.finished
+	if is_instance_valid(q): q.queue_free()
+
+## Het dunne witte lijntje, in elke versie: wie het ziet knipt het uit.
+func knip_lijn() -> void:
+	if Staat.heeft("knip/lijn"):
+		zaak.bakje.wiebel = 0.8
+		hoor("schuif", -8.0)
+		await pauze(0.5)
+		return
+	await schaar("lijn", Toneel.knipsel(versie.plaat_van_gat("lijn")))
+	Staat.pak("knip/lijn")
+
+## Wacht tot het kind deze knipsels uit het bakje op `op` heeft gelegd (een ding of een vak). Na elk knipsel: `f.call(id, p)`. De volgorde kiest het zelf.
+func leg(ids: Array, op: String, hints: Array, f: Callable) -> void:
+	var over := ids.duplicate()
+	while op_plek() and not over.is_empty():
+		_wacht = {"soort": "leg", "wat": "|".join(PackedStringArray(over)), "op": op}
+		zaak.bakje.voordoen = func() -> Vector2: return doek.op_scherm(vlak_van(op).get_center()) if op_plek() else Vector2.INF
+		_knipsel = {}
+		await _hints(func() -> bool: return not _knipsel.is_empty(), hints)
+		if gestopt: return
+		var q := _knipsel
+		_knipsel = {}
+		if not q["id"] in over or not vlak_van(op).grow(26.0).has_point(q["p"]): continue
+		_beurt += 1
+		_spreekt = ""
+		_wacht = {"soort": "", "wat": ""}
+		zaak.bakje.voordoen = Callable()
+		zaak.bakje.terug = {}
+		over.erase(q["id"])
+		zaak.bakje.weg(q["id"])
+		zaak.zet_bakje()
+		await f.call(q["id"], q["p"])
+	if op_plek(): zaak.bakje.voordoen = Callable()
+	_wacht = {"soort": "", "wat": ""}
+
+## Het kind sleept een ding op de plek naar een ander ding of een vak (de stekker naar het stopcontact). Aantikken en dan de plek aantikken mag ook. `los` = f(v) tijdens het slepen: zo ver is het van zijn plek.
+var _sleep_klaar := false
+var _sleep_gekozen := false
+func sleep_ding(id: String, op: String, hints: Array, los := Callable()) -> void:
+	if not op_plek(): return
+	_wacht = {"soort": "sleep", "wat": id, "op": op}
+	_sleep_klaar = false
+	_sleep_gekozen = false
+	var beet := [Vector2.INF, Vector2.ZERO]
+	var zet_ := func(v: Vector2) -> void:
+		echt.schuif(id, v)
+		if los.is_valid(): los.call(v)
+	doek.pak = func(p: Vector2, fase: String) -> bool:
+		if fase == "neer":
+			if not echt.vlak_van(id).grow(14.0).has_point(p): return false
+			beet[0] = p
+			_hand_weg()
+			hoor("blad")
+			return true
+		if beet[0] == Vector2.INF: return true
+		beet[1] = p - beet[0]
+		if fase == "sleep": zet_.call(beet[1])
+		else:
+			if (beet[1] as Vector2).length() < 3.0: _sleep_gekozen = true      # aangetikt
+			elif echt.vlak_van(id).get_center().distance_to(vlak_van(op).get_center()) < 14.0: _sleep_klaar = true
+			else:
+				hoor("plof", -10.0)
+				if Hoofd.rust: zet_.call(Vector2.ZERO)
+				else: create_tween().tween_method(func(g: float) -> void: zet_.call((beet[1] as Vector2) * (1.0 - g)), 0.0, 1.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			beet[0] = Vector2.INF
+		return true
+	await _hints(func() -> bool: return _sleep_klaar, hints, func() -> void:
+		if not op_plek() or Hoofd.rust: return
+		_hand_weg()
+		var t0 := Time.get_ticks_msec()
+		_hand = Handje.bij(func() -> Vector2: return vlak_van(id).get_center().lerp(vlak_van(op).get_center(), smoothstep(0.2, 0.7, fmod((Time.get_ticks_msec() - t0) / 1900.0, 1.0))))
+		doek.voor.add_child(_hand))
+	if op_plek(): doek.pak = Callable()
+	_wacht = {"soort": "", "wat": ""}
+
+var typen: Typen
+## Het kind typt zelf op de machine. Geeft wat het schreef ("" = niets).
+func typ() -> String:
+	if not op_plek(): return ""
+	var boven := clampf(zaak.size.y * 0.27, 150.0, 300.0) + Hoofd.randen[1]
+	doek.kijk_op(Vector2(104, 234), 1.9, boven * 0.5 / doek.size.y, 0.5, boven / doek.size.y)
+	zaak.bakje.hide()
+	await zaak.praat_weg()
+	if not op_plek(): return ""
+	var t := Typen.maak(boven)
+	typen = t
+	zaak.boven.add_child(t)
+	var uit := [""]
+	var af := [false]
+	var haak_ := [0]
+	t.klaar.connect(func(s: String) -> void:
+		uit[0] = s
+		af[0] = true)
+	t.haakt.connect(func() -> void: haak_[0] += 1)
+	_wacht = {"soort": "typ", "wat": ""}
+	while not gestopt and not af[0]:
+		await tot(func() -> bool: return af[0] or haak_[0] > 0)
+		if haak_[0] > 0 and not af[0]:
+			haak_[0] = 0
+			await _even_zeggen(t, ["meeuw_dat_stond_bij_ons"])
+			t._vast.clear()
+	_wacht = {"soort": "", "wat": ""}
+	typen = null
+	if is_instance_valid(t): t.queue_free()
+	if not op_plek(): return ""
+	zaak.praat.stil()
+	zaak.praat_terug()
+	return uit[0]
+
+var bladen: Bladen
+## Het kind legt de bladen van de machine op volgorde en draait aan de slinger, tot elk stuk heel is. `waar` = hier kijken we intussen naar. `na` = f(beurt, heel, beter) na elke keer draaien.
+## De hints komen om de beurt, als het stil blijft of als het drie keer niet beter wordt.
+func leg_bladen(rij: Array, waar: Vector2, na: Callable, hints: Array) -> void:
+	if not op_plek(): return
+	zaak.bakje.hide()
+	var boven := clampf(zaak.size.y * 0.235, 136.0, 280.0) + Hoofd.randen[1]
+	doek.kijk_op(waar, 2.0, boven * 0.56 / doek.size.y, 0.5, boven / doek.size.y)
+	await zaak.praat_weg()
+	if not op_plek(): return
+	var b := Bladen.maak(rij, boven)
+	bladen = b
+	zaak.boven.add_child(b)
+	var heel := [-1]
+	var wil := [""]
+	var viel := [0]
+	b.gedraaid.connect(func(n: int) -> void: heel[0] = n)
+	b.wil_lezen.connect(func(id: String) -> void: wil[0] = id)
+	b.viel.connect(func(n: int) -> void: viel[0] = n)
+	await pauze(0.5)
+	b.draai(true)                                             # het kind draaide al: dit is wat eruit komt
+	var beurt := 0
+	var beste := 0
+	var zonder := 0
+	var nr := 0
+	while not gestopt:
+		_wacht = {"soort": "bladen", "wat": ",".join(PackedStringArray(b.volgorde))}
+		if not await tot(func() -> bool:
+				_wacht["wat"] = ",".join(PackedStringArray(b.volgorde))
+				return heel[0] >= 0 or wil[0] != "" or viel[0] > 0, HINT_S + 6.0 if b.ooit else 6.0):
+			if gestopt: return
+			if b.bezig or not b._druk.is_empty(): continue
+			if b.verlegd: await b.wenk_slinger()                # het ligt anders, maar er is nog niet gedraaid
+			elif not b.ooit:                                    # het kind weet nog niet dat je de bladen kunt verslepen
+				await _even_zeggen(b, ["hint_sleep_ze"])
+				b.doe_voor()
+				await pauze(2.7)
+			else: await _even_zeggen(b, [hints[nr % hints.size()]])
+			nr += 1
+			continue
+		if gestopt: return
+		if wil[0] != "":                                      # een tik op een blad: het hele blad om te lezen
+			var v := Vel.maak(vel_van("blad_" + str(wil[0])).merged({"knop": "Leg terug"}, true))
+			wil[0] = ""
+			zaak.boven.add_child(v)
+			_wacht = {"soort": "vel", "wat": "blad"}
+			var uit := [false]
+			v.gelezen.connect(func() -> void: uit[0] = true)
+			await tot(func() -> bool: return uit[0])
+			if is_instance_valid(v): await v.weg()
+			continue
+		if viel[0] > 0:
+			if viel[0] >= 3: await _even_zeggen(b, ["u_i_t", "dat_zijn_letters"])
+			viel[0] = 0
+			continue
+		beurt += 1
+		gelezen.append("bladen:%d" % heel[0])
+		if heel[0] == 5: break
+		var beter: bool = heel[0] > beste
+		beste = maxi(beste, heel[0])
+		zonder = 0 if beter else zonder + 1
+		await na.call(beurt, heel[0], beter and beurt > 1)
+		heel[0] = -1
+		if zonder >= 3:
+			zonder = 0
+			await _even_zeggen(b, [hints[nr % hints.size()]])
+			nr += 1
+	_wacht = {"soort": "", "wat": ""}
+	if gestopt: return
+	await b.bijna()
+	bladen = null
+	if is_instance_valid(b): b.queue_free()
+	if not op_plek(): return
+	zaak.praat.stil()
+	zaak.praat_terug()
+	zaak.zet_bakje()
+	await doek.kijk_op()
+
+## Iemand zegt iets terwijl de bladen er liggen.
+func bij_de_bladen(ids: Array) -> void: if bladen != null and is_instance_valid(bladen): await _even_zeggen(bladen, ids)
+
+## Even een paar woorden midden in beeld: wat voor dag het is.
+func bordje(t: String, s := 1.5) -> void:
+	if not op_plek() or Hoofd.rust: return
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_override("font", Stijl.TYP)
+	l.add_theme_font_size_override("font_size", 30)
+	l.add_theme_color_override("font_color", Color("fff4dc"))
+	l.add_theme_color_override("font_outline_color", Color("3d3245"))
+	l.add_theme_constant_override("outline_size", 10)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	zaak.praat_laag.add_child(l)
+	l.position = Vector2(0, 12.0 + Hoofd.randen[1])
+	l.size = Vector2(zaak.size.x, 40)
+	l.visible_ratio = 0.0
+	var tw := create_tween()
+	for i in t.length():
+		tw.tween_callback(func() -> void:
+			l.visible_characters = i + 1
+			hoor("tik", -8.0))
+		tw.tween_interval(0.09)
+	tw.tween_interval(s)
+	tw.tween_property(l, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(l.queue_free)
 
 ## Het kind knipte dit gat al uit, voor het ophield: het knipsel ligt in het bakje, en het gat is open.
 func al_geknipt(gat: String) -> void:
@@ -922,7 +1266,7 @@ func _omtrek(s: Sprite2D, vlak: Rect2) -> PackedVector2Array:
 var knipsel_vondst := Callable()         ## f(id, p): het kind hield een knipsel ergens tegenaan terwijl het verhaal daar niet op wachtte
 func _op_knipsel(id: String, p: Vector2) -> void:
 	_knipsel = {"id": id, "p": doek.naar_kunst(p - doek.global_position)}
-	if _wacht["soort"] != "pas" and knipsel_vondst.is_valid() and not _vondst_bezig:
+	if not _wacht["soort"] in ["pas", "leg"] and knipsel_vondst.is_valid() and not _vondst_bezig:
 		_vondst_bezig = true
 		await knipsel_vondst.call(id, _knipsel["p"])
 		_vondst_bezig = false
@@ -990,7 +1334,7 @@ func proef_stap() -> void:
 			var r := vlak_van(str(_wacht["doel"]))
 			_plek = {"id": _wacht["doel"], "p": r.get_center()}
 		"stroken": if stroken != null and is_instance_valid(stroken) and not stroken.bezig:
-			var z: Array = vel_van(str(_wacht["wat"]))["zinnen"]
+			var z: Array = stroken_van(str(_wacht["wat"]))["zinnen"]
 			var goed := 0
 			for i in z.size(): if z[i].get("klopt_niet", false): goed = i
 			if stroken.hand == null: stroken.pak(goed if gelezen.any(func(q: String) -> bool: return q.begins_with(str(_wacht["wat"]) + ":")) else posmod(goed - 2, z.size()))
@@ -1004,6 +1348,14 @@ func proef_stap() -> void:
 				while not filmblad.rij.is_empty(): filmblad.haal_uit(0)
 			var al := gelezen.any(func(q: String) -> bool: return q.begins_with("film:"))
 			filmblad.leg_neer((goed if al else ["twaalf", "geit", "boven", "wacht", "sok", "tik"])[filmblad.rij.size()])
+		"bladen": if bladen != null and is_instance_valid(bladen) and not bladen.bezig:
+			if gelezen.any(func(q: String) -> bool: return q.begins_with("bladen:")): bladen.volgorde = Bladen.GOED.duplicate()      # eerst zoals ze lagen, dan goed
+			bladen.draai(false)
+		"sleep": _sleep_klaar = true
+		"typ": if typen != null and is_instance_valid(typen) and not typen.bezig:
+			for k: String in "hoi praatum": typen.sla(k)
+			typen.sla("klaar")
+		"leg": if _knipsel.is_empty() and not _vondst_bezig: _knipsel = {"id": str(_wacht["wat"]).get_slice("|", 0), "p": vlak_van(str(_wacht["op"])).get_center()}
 		"pas":
 			var d := echt.dier(str(_wacht["op"]))
 			if doek.scheur > 100.0: doek.scheur = 0.0

@@ -40,7 +40,7 @@ func _ready() -> void:
 	_rol.add_child(_lijst)
 	var nr := 0
 	for z: Dictionary in _vel["zinnen"]:
-		var s := Strook.maak(str(z["t"]), nr + 1 if _vel["zinnen"].size() > 1 else 0, _breed(), "Stap %d." if _vel.get("stappen", false) else "%d.")
+		var s := Strook.maak(str(z["t"]), int(_vel["nummers"][nr]) if _vel.has("nummers") else nr + 1 if _vel["zinnen"].size() > 1 else 0, _breed(), "Stap %d." if _vel.get("stappen", false) else "%d.")
 		s.filter = Control.MOUSE_FILTER_PASS
 		s.mouse_filter = Control.MOUSE_FILTER_PASS
 		s.gui_input.connect(_op_strook.bind(nr))
@@ -251,10 +251,12 @@ func _luister() -> void:
 			return
 		await get_tree().create_timer(0.2).timeout
 
-## Kijk eens naar deze: ze komen een stukje naar voren.
+## Kijk eens naar deze (0 = de eerste zin van de verklaring): ze komen een stukje naar voren.
 func wenk(welke: Array) -> void:
-	for i: int in welke:
-		if i >= stroken.size() or Hoofd.rust: continue
+	for n_: int in welke:
+		var i := n_
+		if _vel.has("nummers"): i = _vel["nummers"].map(func(q: float) -> int: return int(q)).find(n_ + 1)
+		if i < 0 or i >= stroken.size() or Hoofd.rust: continue
 		var s := stroken[i]
 		var t := create_tween()
 		for n in 2:

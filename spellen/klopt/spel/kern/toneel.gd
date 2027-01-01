@@ -122,6 +122,15 @@ func vlak_van(id: String) -> Rect2:
 
 static func _vlak(s: Sprite2D) -> Rect2: return Rect2(s.position + s.offset, s.texture.get_size()) if s.texture != null else Rect2(s.position, Vector2.ZERO)
 
+## Een los ding krijgt een ander plaatje uit zijn vel (de slinger draait, het zeil bolt op).
+func wissel(id: String, naam: String) -> void:
+	if not dingen.has(id) or not dingen[id].get("los", false): return
+	var q := Platen.plaat(str(dingen[id]["vel"]), naam)
+	if q == null: return
+	dingen[id]["naam"] = naam
+	dingen[id]["s"].texture = q.tex
+	dingen[id]["s"].offset = q.schuif
+
 ## Iets wat niet bij de plek hoort: een plaatje uit een vel in beeld/ (zet_ding("taart", "klopt", "taart", Vector2(44, 212), 1400)).
 func zet_ding(id: String, vel: String, naam: String, waar: Vector2, laag := -1) -> Sprite2D:
 	weg_ding(id)
@@ -132,7 +141,7 @@ func zet_ding(id: String, vel: String, naam: String, waar: Vector2, laag := -1) 
 	s.offset = q.schuif
 	s.position = waar
 	s.material = _licht_dier if avond else null
-	dingen[id] = {"g": {}, "s": s, "px": waar, "lus": [naam], "ms": 200.0, "naam": naam, "bezig": true, "los": true}
+	dingen[id] = {"g": {}, "s": s, "px": waar, "lus": [naam], "ms": 200.0, "naam": naam, "bezig": true, "los": true, "vel": vel}
 	return s
 func weg_ding(id: String) -> void:
 	if not dingen.has(id): return
@@ -203,15 +212,18 @@ func loop(id: String, naar: Variant) -> void:
 
 # ------------------------------------------------------------------ het witte gat
 
-## Een gat in het papier, in de vorm van {"dier": "luiaard", "houding": "hangt", "kijkt": 0} of {"ding": "zeil"}, met zijn voet op "px" (kunstpixels) of "waar" (een staplek).
+## Een gat in het papier, in de vorm van {"dier": "luiaard", "houding": "hangt", "kijkt": 0}, {"ding": "zeil"} of {"vel": "klopt_ding", "plaat": "snoer"}, met zijn voet op "px" (kunstpixels) of
+## "waar" (een staplek). Zonder "laag" ligt het voor alles.
 func zet_gat(id: String, g: Dictionary) -> void:
 	var q: Platen.Plaat
 	if g.has("dier"):
 		var p := str(g["dier"])
 		q = Platen.dier(p.get_slice("@", 0), str(g.get("houding", "rust")), int(g.get("kijkt", 0)), p.get_slice("@", 1) if p.contains("@") else "")
+	elif g.has("vel"): q = Platen.plaat(str(g["vel"]), str(g["plaat"]))
 	else: q = Platen.ding(plek["id"], str(g["ding"]))
 	if q == null: return
-	var s := _plaat(Dier.VOOR - 1)
+	if gaten.has(id): gaten[id]["s"].queue_free()
+	var s := _plaat(int(g.get("laag", Dier.VOOR - 1)))
 	s.texture = q.tex
 	s.offset = q.schuif
 	if g.has("px"): s.position = Vector2(g["px"][0], g["px"][1])
@@ -222,6 +234,11 @@ func zet_gat(id: String, g: Dictionary) -> void:
 	s.material.shader = GAT
 	gaten[id] = {"s": s, "uit": false, "past": str(g.get("past", "")), "plaat": q}
 
+func haal_gat(id: String) -> void:
+	if not gaten.has(id): return
+	gaten[id]["s"].queue_free()
+	gaten.erase(id)
+
 ## Uitgeknipt: nu is het een echt gat, en zie je erdoorheen hoe het werkelijk is.
 func knip_uit(id: String) -> void:
 	if not gaten.has(id): return
@@ -229,14 +246,15 @@ func knip_uit(id: String) -> void:
 	gaten[id]["s"].material.set_shader_parameter("kleur", Color(0, 1, 0))
 
 static var _knipsels := {}
-## Het stuk dat uit een gat komt: dezelfde vorm in wit papier, met een rafelrandje.
-static func knipsel(q: Platen.Plaat) -> Platen.Plaat:
-	var k := str(q.tex.atlas.resource_path) + str(q.tex.region)
+## Het stuk dat uit een gat komt: dezelfde vorm in wit papier, met een rafelrandje. `getekend` = de tekening staat er nog op, met een randje papier eromheen.
+static func knipsel(q: Platen.Plaat, getekend := false) -> Platen.Plaat:
+	var k := str(q.tex.atlas.resource_path) + str(q.tex.region) + ("+" if getekend else "")
 	if _knipsels.has(k): return _knipsels[k]
 	var bron := _uit_bestand(q.tex.atlas).get_region(Rect2i(q.tex.region))
 	bron.convert(Image.FORMAT_RGBA8)
 	var b := bron.get_width()
 	var h := bron.get_height()
+	if getekend: return _met_tekening(k, q, bron, b, h)
 	var uit := Image.create_empty(b + 2, h + 2, false, Image.FORMAT_RGBA8)
 	var dekt := func(x: int, y: int) -> bool: return x >= 0 and y >= 0 and x < b and y < h and bron.get_pixel(x, y).a > 0.5
 	for y in h + 2: for x in b + 2:
@@ -249,6 +267,24 @@ static func knipsel(q: Platen.Plaat) -> Platen.Plaat:
 	p.tex.atlas = ImageTexture.create_from_image(uit)
 	p.tex.region = Rect2(0, 0, b + 2, h + 2)
 	p.schuif = q.schuif - Vector2.ONE
+	_knipsels[k] = p
+	return p
+
+static func _met_tekening(k: String, q: Platen.Plaat, bron: Image, b: int, h: int) -> Platen.Plaat:
+	var uit := Image.create_empty(b + 6, h + 6, false, Image.FORMAT_RGBA8)
+	var dekt := func(x: int, y: int) -> bool: return x >= 0 and y >= 0 and x < b and y < h and bron.get_pixel(x, y).a > 0.5
+	for y in h: for x in b: if dekt.call(x, y) and not (dekt.call(x - 1, y) and dekt.call(x + 1, y) and dekt.call(x, y - 1) and dekt.call(x, y + 1)):      # eerst de rand, dan het papier, dan de tekening
+		for d in range(3, 0, -1): for v: Vector2i in [Vector2i(d, 0), Vector2i(-d, 0), Vector2i(0, d), Vector2i(0, -d), Vector2i(d - 1, 1), Vector2i(1 - d, 1), Vector2i(d - 1, -1), Vector2i(1 - d, -1)]:
+			var p := Vector2i(x + 3, y + 3) + v
+			var was := uit.get_pixelv(p)
+			if d == 3 and was.a < 0.5: uit.set_pixelv(p, Color("7d5c3e"))
+			elif d < 3: uit.set_pixelv(p, Color("fffefa"))
+	for y in h: for x in b: if bron.get_pixel(x, y).a > 0.5: uit.set_pixel(x + 3, y + 3, bron.get_pixel(x, y))
+	var p := Platen.Plaat.new()
+	p.tex = AtlasTexture.new()
+	p.tex.atlas = ImageTexture.create_from_image(uit)
+	p.tex.region = Rect2(0, 0, b + 6, h + 6)
+	p.schuif = q.schuif - Vector2(3, 3)
 	_knipsels[k] = p
 	return p
 

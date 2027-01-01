@@ -561,5 +561,77 @@
   "beschrijving": "A very polite, thin old gentleman of about eighty with a high, nasal, fluting voice, playing an old tortoise in a comic audio play for children. Prim, exact, easily hurt, hides behind good manners.",
   "in_het_kort": "dun en door zijn neus, heel netjes",
   "spel": "bron"
+ },
+ "hamster-1": {
+  "voorbeeld": "ankers/hamster-1.flac",
+  "cfg": 1.9,
+  "wie": "A plump, busy woman of about forty-five with a warm, round, slightly muffled voice, playing a hamster who is a baker in an audio drama for children. Talks with her cheeks full, brisk, practical, never in doubt. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A plump, busy woman of about forty-five with a warm, round, slightly muffled voice, playing a hamster who is a baker in an audio drama for children. Talks with her cheeks full, brisk, practical, never in doubt.",
+  "in_het_kort": "rond en bedrijvig, met volle wangen",
+  "spel": "klopt"
+ },
+ "hamster-2": {
+  "voorbeeld": "ankers/hamster-2.flac",
+  "cfg": 1.9,
+  "wie": "A tiny, quick woman with a high, chirpy, bubbly voice, playing a hamster who is a baker in a cartoon for children. Cheeks full of crumbs, bossy, cheerful, always busy. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A tiny, quick woman with a high, chirpy, bubbly voice, playing a hamster who is a baker in a cartoon for children. Cheeks full of crumbs, bossy, cheerful, always busy.",
+  "in_het_kort": "klein, hoog en vlug",
+  "spel": "klopt"
+ },
+ "hamster-3": {
+  "voorbeeld": "ankers/hamster-3.flac",
+  "cfg": 1.6,
+  "wie": "A sturdy baker's wife of about sixty with a low, floury, husky voice, playing a hamster in a comic audio play for children. Plain words, mouth full, stubborn, kind-hearted. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A sturdy baker's wife of about sixty with a low, floury, husky voice, playing a hamster in a comic audio play for children. Plain words, mouth full, stubborn, kind-hearted.",
+  "in_het_kort": "laag en stevig, een echte bakkersvrouw",
+  "spel": "klopt"
+ },
+ "wolf-1": {
+  "voorbeeld": "ankers/wolf-1.flac",
+  "cfg": 1.6,
+  "wie": "A very large, very gentle man of about fifty-five with a deep, soft, velvety voice, playing a grey wolf who is a tailor in an audio drama for children. Speaks quietly and kindly, as if a baby is asleep in the room. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A very large, very gentle man of about fifty-five with a deep, soft, velvety voice, playing a grey wolf who is a tailor in an audio drama for children. Speaks quietly and kindly, as if a baby is asleep in the room.",
+  "in_het_kort": "diep en fluweelzacht",
+  "spel": "klopt"
+ },
+ "wolf-2": {
+  "voorbeeld": "ankers/wolf-2.flac",
+  "cfg": 1.9,
+  "wie": "A shy, mild man of about forty with a light, breathy, gentle tenor voice, playing a big wolf who knits, in a comic audio play for children. Hushed, friendly, apologising for his own size. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A shy, mild man of about forty with a light, breathy, gentle tenor voice, playing a big wolf who knits, in a comic audio play for children. Hushed, friendly, apologising for his own size.",
+  "in_het_kort": "licht en verlegen, bijna een fluistering",
+  "spel": "klopt"
+ },
+ "wolf-3": {
+  "voorbeeld": "ankers/wolf-3.flac",
+  "cfg": 1.9,
+  "wie": "A kind old grandfather of about seventy with a warm, slightly hoarse, rumbling voice, playing a grey wolf who is a tailor, in an audio play for children. Slow, cosy, patient, always a small smile. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A kind old grandfather of about seventy with a warm, slightly hoarse, rumbling voice, playing a grey wolf who is a tailor, in an audio play for children. Slow, cosy, patient, always a small smile.",
+  "in_het_kort": "een opa die bromt en glimlacht",
+  "spel": "klopt"
+ },
+ "specht-1": {
+  "voorbeeld": "ankers/specht-1.flac",
+  "cfg": 1.9,
+  "wie": "A lean, quick carpenter of about fifty with a dry, sharp, staccato tenor voice, playing a woodpecker in an audio drama for children. Clipped little sentences like hammer taps, matter-of-fact, never stops working. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A lean, quick carpenter of about fifty with a dry, sharp, staccato tenor voice, playing a woodpecker in an audio drama for children. Clipped little sentences like hammer taps, matter-of-fact, never stops working.",
+  "in_het_kort": "droog en kort, tik tik",
+  "spel": "klopt"
+ },
+ "specht-2": {
+  "voorbeeld": "ankers/specht-2.flac",
+  "cfg": 1.9,
+  "wie": "A wiry little man with a high, rattling, nasal voice, playing a woodpecker in a cartoon for children. Rapid, repeating himself, cheerful, knocking every word into place. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A wiry little man with a high, rattling, nasal voice, playing a woodpecker in a cartoon for children. Rapid, repeating himself, cheerful, knocking every word into place.",
+  "in_het_kort": "hoog en ratelend",
+  "spel": "klopt"
+ },
+ "specht-3": {
+  "voorbeeld": "ankers/specht-3.flac",
+  "cfg": 1.6,
+  "wie": "A gruff old workman of about sixty with a low, hoarse, short voice, playing a woodpecker who is a carpenter in a comic audio play for children. Speaks with nails between his lips, few words, good-natured. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A gruff old workman of about sixty with a low, hoarse, short voice, playing a woodpecker who is a carpenter in a comic audio play for children. Speaks with nails between his lips, few words, good-natured.",
+  "in_het_kort": "laag en hees, met spijkers in zijn mond",
+  "spel": "klopt"
  }
 }

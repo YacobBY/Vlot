@@ -1,0 +1,23 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij Praatum",
+ "stappen": true,
+ "knop": "In het dossier",
+ "zinnen": [
+  {
+   "t": "Word wakker."
+  },
+  {
+   "t": "Doe daarna je ogen open."
+  },
+  {
+   "t": "Vertel het aan iemand."
+  },
+  {
+   "t": "Geloof niet alles."
+  },
+  {
+   "t": "Ga slapen als de sok om de klok zit."
+  }
+ ]
+}

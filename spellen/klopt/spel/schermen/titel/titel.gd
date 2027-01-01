@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
-## Het beginscherm: Praatum bij ochtendlicht, met de naam van het spel op stukjes papier, Haak ervoor, en een stapel dossiers: een per zaak. Zaak 1 heeft een tabje per hoofdstukje.
+## Het beginscherm: Praatum bij ochtendlicht, met de naam van het spel op stukjes papier, Haak ervoor, en een stapel dossiers: een per zaak. Het voorste ligt open, met een tabje per hoofdstukje; een tik op het oor van een ander haalt dat naar voren.
 const ZAKEN := [["Zaak 1", "Iedereen heeft het gedaan"], ["Zaak 2", "Zet hem nooit uit"], ["Zaak 3", "Gisteren is er niets gebeurd"]]
-const HOOFDSTUKKEN: Array[String] = ["De bekentenissen", "Geit", "Bever", "Luiaard en de dichter", "De klok"]
 const SPELLETJES := "res://schermen/spelletjes/spelletjes.gd"
 var _doek := Doek.new()
 var _haak: Node2D
@@ -40,21 +39,23 @@ func begin(_g: Dictionary) -> void:
 		m.name = "zaak%d" % (i + 1)
 		m.mouse_filter = Control.MOUSE_FILTER_STOP
 		m.draw.connect(_teken_map.bind(m, i))
-		if i == 0:
-			m.add_to_group("tikbaar")
-			m.gui_input.connect(func(e: InputEvent) -> void: if is_tik(e): _begin_met(_waar()))
-		else: m.gui_input.connect(func(e: InputEvent) -> void: if is_tik(e): _nog_dicht(m, i))
+		m.add_to_group("tikbaar")
+		m.gui_input.connect(func(e: InputEvent) -> void:
+			if not is_tik(e): return
+			if i == _voor: _begin_met(_waar_in(i))
+			elif Hoofd.is_er(i * Hoofd.PER_ZAAK + 1): _naar_voren(i)
+			else: _nog_dicht(m, i))
 		_mappen.append(m)
-	for i in [2, 1, 0]: add_child(_mappen[i])
+		add_child(m)
 	for nr in range(1, Hoofd.LAATSTE + 1):
 		var b := Button.new()
 		b.name = "hoofdstuk%d" % nr
-		b.text = str(nr)
-		b.theme_type_variation = "Gekozen" if nr == _waar() else "Zacht"
+		b.text = str((nr - 1) % Hoofd.PER_ZAAK + 1)
+		b.theme_type_variation = "Gekozen" if nr == _waar_in((nr - 1) / Hoofd.PER_ZAAK) else "Zacht"
 		b.disabled = not Hoofd.is_er(nr)
 		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func() -> void: _begin_met(nr))
-		_mappen[0].add_child(b)
+		_mappen[(nr - 1) / Hoofd.PER_ZAAK].add_child(b)
 		_tabs.append(b)
 	_spelletjes.name = "spelletjes"
 	_spelletjes.text = "Spelletjes"
@@ -73,7 +74,31 @@ func begin(_g: Dictionary) -> void:
 	add_child(_ouder)
 	resized.connect(_leg)
 	Hoofd.nu.randen_veranderd.connect(_leg)
+	_voor = (_waar() - 1) / Hoofd.PER_ZAAK
+	_stapel()
 	_leg()
+
+var _voor := 0                           ## deze zaak ligt vooraan
+## De voorste map als laatste getekend; de rest ligt erachter, op volgorde.
+func _stapel() -> void:
+	var n := 0
+	for k in range(1, ZAKEN.size() + 1):
+		var i := posmod(_voor - k, ZAKEN.size())
+		move_child(_mappen[i], _naam.get_index() + 1 + n)
+		n += 1
+	for i in _tabs.size(): _tabs[i].visible = i / Hoofd.PER_ZAAK == _voor
+
+func _naar_voren(i: int) -> void:
+	Geluid.speel("blad")
+	_voor = i
+	_stapel()
+	var was := _mappen.map(func(m: Control) -> Vector2: return m.position)
+	_leg()
+	if Hoofd.rust: return
+	for k in _mappen.size():
+		var naar: Vector2 = _mappen[k].position
+		_mappen[k].position = was[k]
+		create_tween().tween_property(_mappen[k], "position", naar, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 ## Deze zaak is er nog niet: de map schudt even, en op het oor staat waarom.
 var _dicht := -1
@@ -94,6 +119,14 @@ func _nog_dicht(m: Control, i: int) -> void:
 func _waar() -> int:
 	for nr in range(1, Hoofd.LAATSTE + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
 	return 1
+func _waar_in(zaak: int) -> int:
+	for nr in range(zaak * Hoofd.PER_ZAAK + 1, (zaak + 1) * Hoofd.PER_ZAAK + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
+	return zaak * Hoofd.PER_ZAAK + 1
+func _oor(i: int) -> Rect2: return Rect2(Vector2(14 + i * 92.0, 0), Vector2(86, 20))
+func vlakken() -> Dictionary:
+	var uit := {}
+	for i in _mappen.size(): uit["oor%d" % (i + 1)] = Rect2(_mappen[i].global_position + _oor(i).position, _oor(i).size)
+	return uit
 
 func _leg() -> void:
 	var v := veilig()
@@ -110,14 +143,15 @@ func _leg() -> void:
 		_spelletjes.position = Vector2((size.x - _spelletjes.size.x) * 0.5, onder - 56.0)
 		onder -= 62.0
 	var h := 142.0
-	_mappen[0].size = Vector2(b, h)
-	_mappen[0].position = Vector2(x, onder - h - 4.0)
-	for i in [1, 2]:
-		_mappen[i].size = Vector2(b - 18.0 * i, 90.0)
-		_mappen[i].position = Vector2(x + 9.0 * i, _mappen[0].position.y - 31.0 * i)
+	_mappen[_voor].size = Vector2(b, h)
+	_mappen[_voor].position = Vector2(x, onder - h - 4.0)
+	for k in range(1, ZAKEN.size()):                          # de voorste ligt open; achter hem steken de andere eruit
+		var i := posmod(_voor + k, ZAKEN.size())
+		_mappen[i].size = Vector2(b - 18.0 * k, 90.0)
+		_mappen[i].position = Vector2(x + 9.0 * k, onder - h - 4.0 - 31.0 * k)
 	var bt := (b - 28.0 - 4.0 * 6.0) / 5.0
 	for i in _tabs.size():
-		_tabs[i].position = Vector2(14.0 + i * (bt + 6.0), h - 62.0)
+		_tabs[i].position = Vector2(14.0 + (i % Hoofd.PER_ZAAK) * (bt + 6.0), h - 62.0)
 		_tabs[i].size = Vector2(bt, 48)
 	_naam.position = Vector2(0, v.position.y + 16.0)
 	_naam.size = Vector2(size.x, 92.0)
@@ -155,23 +189,23 @@ func _teken_naam() -> void:
 func _teken_map(m: Control, i: int) -> void:
 	var kleur: Color = [Color("e6b566"), Color("cfa35c"), Color("b98f52")][i]
 	var r := Rect2(Vector2(0, 14), m.size - Vector2(0, 14))
-	var oor := Rect2(Vector2(14 + i * 62.0, 0), Vector2(86, 20))
+	var oor := _oor(i)
 	m.draw_rect(Rect2(r.position + Vector2(3, 5), r.size), Color(0.1, 0.05, 0.1, 0.3))
 	for q: Array in [[oor.grow(2.0), Color("6b4630")], [r.grow(2.0), Color("6b4630")], [oor, kleur], [r, kleur], [Rect2(r.position, Vector2(r.size.x, 3.0)), kleur.lightened(0.35)]]: m.draw_rect(q[0], q[1])
 	m.draw_rect(Rect2(oor.position + Vector2(0, 2), Vector2(oor.size.x, 20)), kleur)
 	m.draw_string(Stijl.LEES_VET, oor.position + Vector2(13, 20), ZAKEN[i][0] if _dicht != i else "Komt nog", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("4a2f22"))
-	if i > 0: return
+	if i != _voor: return
 	var wit := Rect2(12, 30, m.size.x - 24, 42)
 	m.draw_rect(wit.grow(1.5), Color("9a7650"))
 	m.draw_rect(wit, Color("fff6df"))
-	m.draw_string(Stijl.LEES_VET, Vector2(22, 48), ZAKEN[0][1], HORIZONTAL_ALIGNMENT_LEFT, wit.size.x - 20, 17, Color("3d3245"))
-	m.draw_string(Stijl.LEES, Vector2(22, 67), "%d. %s" % [_waar(), HOOFDSTUKKEN[_waar() - 1]], HORIZONTAL_ALIGNMENT_LEFT, wit.size.x - 20, 15, Color("7d5c3e"))
+	m.draw_string(Stijl.LEES_VET, Vector2(22, 48), ZAKEN[i][1], HORIZONTAL_ALIGNMENT_LEFT, wit.size.x - 20, 17, Color("3d3245"))
+	m.draw_string(Stijl.LEES, Vector2(22, 67), "%d. %s" % [(_waar_in(i) - 1) % Hoofd.PER_ZAAK + 1, Kaart.NAMEN[_waar_in(i) - 1]], HORIZONTAL_ALIGNMENT_LEFT, wit.size.x - 20, 15, Color("7d5c3e"))
 
 func _begin_met(nr: int) -> void:
 	if _bezig: return
 	_bezig = true
 	Geluid.speel("blad")
-	create_tween().tween_property(_mappen[0], "position:y", _mappen[0].position.y - 14.0, 0.12).set_trans(Tween.TRANS_BACK)      # de map komt omhoog: er gebeurt iets
+	create_tween().tween_property(_mappen[_voor], "position:y", _mappen[_voor].position.y - 14.0, 0.12).set_trans(Tween.TRANS_BACK)      # de map komt omhoog: er gebeurt iets
 	Hoofd.nu.speel(nr)
 
 func stand() -> Dictionary: return {"waar": _waar()}

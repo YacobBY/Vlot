@@ -1,2 +1,14 @@
 {"haak_hint_wet": {"wie": "haak", "tekst": "(Er hangt een bord naast de deur. Van koper. Hij is er trots op.)", "kijk": "wetbord", "regie": "Dry whisper."},
- "haak_niet_deze": {"wie": "haak", "tekst": "(Hm. Nee. Daar zit het niet.)", "kijk": "", "regie": "Short and thoughtful, never scolding."}}
+ "haak_niet_deze": {"wie": "haak", "tekst": "(Hm. Nee. Daar zit het niet.)", "kijk": "", "regie": "Short and thoughtful, never scolding."},
+ "hint_raak_het_echte": {"wie": "haak", "tekst": "(Dat is maar een verhaal. Schuif het weg, en voel aan het echte zeil.)", "kijk": "zeil", "regie": "Dry, patient nudge, close to the microphone."},
+ "dat_zegt_het_blad_niet": {"wie": "haak", "tekst": "(Dat zegt het blad niet.)", "kijk": "", "regie": "Short and dry, shaking his head."},
+ "nog_drie_bladen": {"wie": "haak", "tekst": "(Nog drie. En ze hebben alle drie een blad.)", "kijk": "wolf", "regie": "A tired, suspicious aside."},
+ "hint_zijn_blad": {"wie": "haak", "tekst": "(Lees zijn blad nog eens. Welk ding noemt het?)", "kijk": "", "regie": "Patient nudge."},
+ "hint_hun_blad": {"wie": "haak", "tekst": "(Lees hun blad nog eens. Welk ding noemt het?)", "kijk": "", "regie": "Patient nudge."},
+ "wie_eerst": {"wie": "haak", "tekst": "(Drie bladen. Kies maar wie er eerst mag.)", "kijk": "", "regie": "Dry, resigned, a little curious."},
+ "hint_luister_eens": {"wie": "haak", "tekst": "(Hij hoort hem ratelen, zegt hij. Luister eens aan het zeil.)", "kijk": "zeil", "regie": "Hushed, an invitation to listen."},
+ "hint_onder_de_rand": {"wie": "haak", "tekst": "(Vier poten, zegt hij. Kijk eens onder de rand van het zeil.)", "kijk": "wielen", "regie": "Sly little nudge."},
+ "hint_kijk_naar_de_keien": {"wie": "haak", "tekst": "(Rails, dwars over het plein. Kijk eens naar de keien.)", "kijk": "keien", "regie": "Slow nudge, looking down."},
+ "hint_begin_dan_pas": {"wie": "haak", "tekst": "(Wacht tot hij zoemt, en begin dan pas. Dat klinkt als het begin.)", "kijk": "", "regie": "Reading it out, then a slow thought."},
+ "hint_zit_alles_erin": {"wie": "haak", "tekst": "(Zit alles erin, staat er. Wat moest er dan eerst nog in?)", "kijk": "", "regie": "Reading it out, then a light little question."},
+ "hint_sleep_ze": {"wie": "haak", "tekst": "(Leg ze eens anders. Sleep er maar een omhoog, of omlaag.)", "kijk": "", "regie": "Encouraging whisper, curious."}}

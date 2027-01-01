@@ -1,0 +1,116 @@
+{
+ "titel": "De verklaring van Specht",
+ "wie": "specht",
+ "knop": "Stap in zijn verhaal",
+ "vlek": "zaagsel",
+ "zinnen": [
+  {
+   "t": "Het is een schuurmachine. Dat is zo klaar als een klontje.",
+   "letterlijk": [
+    "specht_dat_zeg_je_zo",
+    "weer_zo_een"
+   ]
+  },
+  {
+   "t": "Je geeft hem elke dag een vers vel schuurpapier.",
+   "haak": "vel_en_rol"
+  },
+  {
+   "t": "Dat draai je om de rol, en dan schuurt hij alles glad.",
+   "haak": "vel_en_rol"
+  },
+  {
+   "t": "Hij staat op vier poten van eikenhout.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Die heb ik zelf kunnen voelen, onder het zeil door.",
+   "klopt_niet": true
+  }
+ ],
+ "versie": {
+  "klok": [
+   9,
+   10
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "zaagsel",
+    "vel": "klopt_ding",
+    "plaat": "zaagsel",
+    "px": [
+     116,
+     264
+    ],
+    "laag": 1
+   },
+   {
+    "id": "poten",
+    "vel": "klopt_ding",
+    "plaat": "schuur_poten",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1414
+   },
+   {
+    "id": "schuur",
+    "vel": "klopt_ding",
+    "plaat": "schuur",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1416
+   },
+   {
+    "id": "rol",
+    "vel": "klopt_ding",
+    "plaat": "i_rol",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1418
+   },
+   {
+    "id": "stapel",
+    "vel": "klopt_ding",
+    "plaat": "stapel",
+    "px": [
+     52,
+     280
+    ],
+    "laag": 1530
+   },
+   {
+    "id": "klontje",
+    "vel": "klopt_ding",
+    "plaat": "klontje",
+    "px": [
+     96,
+     316
+    ],
+    "laag": 1670
+   }
+  ],
+  "gaten": [
+   {
+    "id": "lijn",
+    "vel": "klopt_ding",
+    "plaat": "snoer",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1200
+   }
+  ]
+ }
+}

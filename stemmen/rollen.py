@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """De rolverdeling: per figuur wie hij is, wat hij zegt (uit zijn eigen verhaal) en drie stemmen die ver uit elkaar liggen. Geen stem lijkt op een bestaand mens: het programma bedenkt ze uit de beschrijving.
 stukken: [regie in het Engels, woorden, keer zo lang (mag weg)], of een getal = stilte. f0 = tussen welke toonhoogtes (Hz) de stem hoort te liggen. proef = de tekst waarmee de stem bedacht wordt (zo min mogelijk r na een klinker)."""
-SPELLEN = {"hup": ["krul", "haas", "geit", "eend", "mier", "haan", "koe", "schaap"], "klopt": ["haak", "reiger", "bever", "luiaard", "nachtegaal"], "tenzij": ["puntkomma", "otter", "raaf", "uil"], "bron": ["enzo", "meeuw", "aanhaal", "zeehond", "huib", "siem"]}
+SPELLEN = {"hup": ["krul", "haas", "geit", "eend", "mier", "haan", "koe", "schaap"], "klopt": ["haak", "reiger", "bever", "luiaard", "nachtegaal", "hamster", "wolf", "specht"], "tenzij": ["puntkomma", "otter", "raaf", "uil"], "bron": ["enzo", "meeuw", "aanhaal", "zeehond", "huib", "siem"]}
 R = {}
 def rol(id, naam, hij, wie, uitleg, proef, gewoon, grappig, gevoel, *stemmen): R[id] = dict(naam=naam, hij=hij, wie=wie, uitleg=uitleg, proef=proef, zinnen=dict(gewoon=gewoon, grappig=grappig, gevoel=gevoel), stemmen=[dict(wat=w, stem=s, f0=f, **(o[0] if o else {})) for w, s, f, *o in stemmen])
 
@@ -115,6 +115,32 @@ rol("nachtegaal", "Nachtegaal", "He", "de stadsdichter, die op rijm getuigt", "H
     ("een oude toneelspeler die van zijn eigen verzen geniet", "A grand old stage actor of about seventy with a rich, rolling, deep, velvety voice, playing a nightingale who is the town poet in a comic audio play for children. Reciting with relish, dramatic pauses, in love with his own verses.", (75, 140)),
     ("zacht en hees, een nachtstem dicht bij je oor", "A shy, melancholy man of about thirty with a soft, breathy, husky voice, half whispering, playing a nightingale who writes poems at night in an audio drama for children. Tender, wistful, very close to the microphone.", (95, 165)))
 
+# zaak 2: wie denkt te weten wat er onder het zeil staat
+rol("hamster", "Bakker Hamster", "She", "een bakker met haar wangen vol", "Zij weet het zeker: onder het zeil staat een oven.",
+    [["mouth full, brisk and practical", "Het is een oven, en die moet je aansteken."], .3, ["busy, certain", "Ik bak al de hele nacht."], .3, ["after a big swallow, unbothered", "Goed. Maar het had gekund."], .3, ["smug, cheeks full", "Zie je wel."]],
+    [["busy and certain, cheeks full", "Daar ben je.", 1.1], .2, ["brisk, tapping the paper", "Het is een oven. Hier staat het.", 1.1]],
+    [["smug, cheeks full", "Zie je wel. Je moest hem alleen aansteken.", 1.1]],
+    [["after a big swallow, unbothered", "Goed. Ik rook mijn eigen brood.", 1.1], .4, ["a little stubborn", "Maar het had gekund.", 1.1]],
+    ("rond en bedrijvig, met volle wangen", "A plump, busy woman of about forty-five with a warm, round, slightly muffled voice, playing a hamster who is a baker in an audio drama for children. Talks with her cheeks full, brisk, practical, never in doubt.", (165, 275)),
+    ("klein, hoog en vlug", "A tiny, quick woman with a high, chirpy, bubbly voice, playing a hamster who is a baker in a cartoon for children. Cheeks full of crumbs, bossy, cheerful, always busy.", (240, 400)),
+    ("laag en stevig, een echte bakkersvrouw", "A sturdy baker's wife of about sixty with a low, floury, husky voice, playing a hamster in a comic audio play for children. Plain words, mouth full, stubborn, kind-hearted.", (125, 210)))
+rol("wolf", "Wolf", "He", "een kleermaker: groot, grijs, en heel vriendelijk", "Hij breit onder het praten. Hij hoort iets ratelen, en dat is hij zelf.",
+    [["very soft and kind", "Het is een naaimachine, hoor."], .4, ["gentle, unhurried, knitting on", "Ik maak een sok, een hele lange."], .3, ["soft, mildly surprised at himself", "O. Dat ben ik zelf, hoor."], .3, ["kind", "Kijk maar."]],
+    [["very soft and kind, knitting on", "Het is een naaimachine, hoor.", 1.15], .2, ["gentle", "Kijk maar.", 1.15]],
+    [["soft, mildly surprised at his own needles", "O.", 1.2], .3, ["soft, a little embarrassed", "Dat ben ik zelf, hoor. Dat getik.", 1.15]],
+    [["gentle and unhurried", "Voor de burgemeester.", 1.15], .3, ["soft, a little sad, knitting on anyway", "Hij wil hem niet, hoor.", 1.2]],
+    ("diep en fluweelzacht", "A very large, very gentle man of about fifty-five with a deep, soft, velvety voice, playing a grey wolf who is a tailor in an audio drama for children. Speaks quietly and kindly, as if a baby is asleep in the room.", (75, 135)),
+    ("licht en verlegen, bijna een fluistering", "A shy, mild man of about forty with a light, breathy, gentle tenor voice, playing a big wolf who knits, in a comic audio play for children. Hushed, friendly, apologising for his own size.", (115, 200)),
+    ("een opa die bromt en glimlacht", "A kind old grandfather of about seventy with a warm, slightly hoarse, rumbling voice, playing a grey wolf who is a tailor, in an audio play for children. Slow, cosy, patient, always a small smile.", (65, 130)))
+rol("specht", "Specht", "He", "een timmerman die praat als een hamer", "Hij zegt alles twee keer. Hij voelde iets ronds, en dacht: een ronde poot.",
+    [["quick, clipped, like hammer taps", "Schuurmachine. Ja ja. Schuurmachine."], .3, ["quick, curious", "Ik maak alles van hout."], .25, ["short, satisfied", "Zo. Nog een."], .3, ["quick and patient", "Dat zeg je zo. Ja ja."]],
+    [["fast and clipped, like hammer taps", "Schuurmachine. Ja ja. Schuurmachine.", .95]],
+    [["quick, unembarrassed", "Wielen. Ja ja.", .95], .25, ["working it out as he talks", "Ik voelde iets ronds. Ik dacht: een ronde poot.", .95]],
+    [["quick, curious, tap tap", "Hier zit een slinger. Ja ja.", .95], .3, ["slower, impressed", "Een slinger.", 1.05]],
+    ("droog en kort, tik tik", "A lean, quick carpenter of about fifty with a dry, sharp, staccato tenor voice, playing a woodpecker in an audio drama for children. Clipped little sentences like hammer taps, matter-of-fact, never stops working.", (110, 195)),
+    ("hoog en ratelend", "A wiry little man with a high, rattling, nasal voice, playing a woodpecker in a cartoon for children. Rapid, repeating himself, cheerful, knocking every word into place.", (170, 300)),
+    ("laag en hees, met spijkers in zijn mond", "A gruff old workman of about sixty with a low, hoarse, short voice, playing a woodpecker who is a carpenter in a comic audio play for children. Speaks with nails between his lips, few words, good-natured.", (75, 150)))
+
 # ---------- Tenzij ----------
 rol("puntkomma", "Puntkomma", "He", "een wezel die te netjes is", "Hij werkte op het stadhuis, tot niemand meer wist waar hij voor was.",
     [["precise, pleased with something small", "Het is een mooi stempel; het past."], .3, ["gentle, matter-of-fact", "Hij ziet u niet; dat is zo."], .3, ["resigned, a small sigh, no self-pity", "Ik ben iemand; ik loop wel om."], .3, ["a little put out, polite", "Dat geeft niet."]],
@@ -215,6 +241,9 @@ TOON = {
     "bever": ["clear, firm woman's voice", "low, husky, smoky older woman's voice", "high, bright, quick young woman's voice"],
     "luiaard": ["extremely deep, soft bass voice", "light, hazy, dreamy young man's voice", "thin, creaky old man's voice"],
     "nachtegaal": ["clear, high, silvery young man's voice, lilting", "deep, rich, rolling old stage actor's voice", "soft, husky, low young man's voice, close by"],
+    "hamster": ["warm, round, muffled woman's voice", "tiny, high, chirpy woman's voice", "low, husky, sturdy older woman's voice"],
+    "wolf": ["deep, soft, velvety man's voice, very quiet", "light, breathy, gentle young man's voice, hushed", "warm, hoarse, rumbling old man's voice, gentle"],
+    "specht": ["dry, sharp, clipped man's voice", "high, rattling, nasal little man's voice", "low, hoarse, gruff old man's voice"],
     "puntkomma": ["light, thin, careful young man's voice", "soft, low, dry older man's voice", "high, warm, boyish voice"],
     "otter": ["bright, open young man's voice", "broad, deep, booming man's voice", "hoarse, cracking teenage boy's voice"],
     "raaf": ["low, dark, silky man's voice", "sharp, dry, nasal young man's voice", "hoarse, croaking old man's voice"],

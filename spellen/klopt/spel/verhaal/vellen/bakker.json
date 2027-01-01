@@ -1,0 +1,133 @@
+{
+ "titel": "De verklaring van Bakker",
+ "wie": "hamster",
+ "knop": "Stap in haar verhaal",
+ "vlek": "meel",
+ "zinnen": [
+  {
+   "t": "Het is een oven, dat lees je zo.",
+   "haak": "dat_vindt_zij"
+  },
+  {
+   "t": "Hij wordt warm, en wat eruit komt geeft af. Dat is meel.",
+   "haak": "dat_laat_ik_staan"
+  },
+  {
+   "t": "Aan de achterkant zit een rooster, en daar komt de warmte uit.",
+   "haak": "dat_laat_ik_staan"
+  },
+  {
+   "t": "Bovenop staat een schoorsteen, en voorin zit een deur voor het deeg.",
+   "haak": "bedacht_niet_te_zien"
+  },
+  {
+   "t": "Hij is nog warm van vannacht. Ik rook het brood tot in mijn bed.",
+   "klopt_niet": true
+  }
+ ],
+ "versie": {
+  "klok": [
+   9,
+   10
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "meel",
+    "vel": "klopt_ding",
+    "plaat": "meel",
+    "px": [
+     116,
+     264
+    ],
+    "laag": 1
+   },
+   {
+    "id": "oven",
+    "vel": "klopt_ding",
+    "plaat": "oven",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1416
+   },
+   {
+    "id": "deur",
+    "vel": "klopt_ding",
+    "plaat": "oven_deur",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1417
+   },
+   {
+    "id": "schoorsteen",
+    "vel": "klopt_ding",
+    "plaat": "oven_schoorsteen",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1418
+   },
+   {
+    "id": "rooster",
+    "vel": "klopt_ding",
+    "plaat": "i_rooster",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1419
+   },
+   {
+    "id": "brood1",
+    "vel": "klopt_ding",
+    "plaat": "brood",
+    "px": [
+     36,
+     58
+    ],
+    "laag": 1500
+   },
+   {
+    "id": "brood2",
+    "vel": "klopt_ding",
+    "plaat": "brood",
+    "px": [
+     214,
+     44
+    ],
+    "laag": 1500
+   },
+   {
+    "id": "brood3",
+    "vel": "klopt_ding",
+    "plaat": "brood",
+    "px": [
+     240,
+     104
+    ],
+    "laag": 1500
+   }
+  ],
+  "gaten": [
+   {
+    "id": "lijn",
+    "vel": "klopt_ding",
+    "plaat": "snoer",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1200
+   }
+  ]
+ }
+}

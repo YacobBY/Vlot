@@ -62,7 +62,7 @@
 - Spelletjes van Bron: mag de burgemeester een olifant zijn? Mogen "Geit eet buurman op" en "Wezel tilt een poot op"?
 - Spelletjes van Hup: drie vragen staan in `spellen/hup/STAND-spelletjes.md`.
 - Zaak 1: komt Ooievaar erbij als tweede verdachte (al getekend, geen stem nodig; staat klaar onderaan `klopt-1.md`)? De schrijver zegt ja.
-- Zaak 2: mogen Specht en Schildpad de slager en de schipper vervangen (dan zijn er stemmen nodig voor Hamster, Wolf en Specht)? Mag de machine van "Regelrecht, afdeling Uitleg" komen?
+- Zaak 2 is gebouwd met Specht en Schildpad in plaats van de slager en de schipper, en op het kaartje aan het zeil staat "Regelrecht, afdeling Uitleg": akkoord? De stemmen van Bakker, Wolf en Specht zijn voorlopig (kiezen: `stemmen/keuze-klopt.html`). Wat het kind op de machine typt blijft op het toestel, in het dossier: goed zo?
 - Na zaak 1 draagt de burgemeester voortaan een sok: akkoord? (Let op: `paard` draagt vier sokken en in zijn kamer hangen `sokken`; in zaak 1 mag verder niemand iets aan zijn voeten hebben.)
 - Bron: 41 eigen zinnen van de bouwer moet de schrijver nog nalezen (`spellen/bron/STAND.md`).
 - Tenzij: blijft de speler een wasbeer met een rode trui? Houdt "De straat" een eigen knop op het beginscherm?

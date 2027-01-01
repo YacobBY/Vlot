@@ -1,0 +1,11 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij een sok",
+ "stappen": true,
+ "knop": "Voor de burgemeester",
+ "zinnen": [
+  {
+   "t": "Het zijn er twee."
+  }
+ ]
+}

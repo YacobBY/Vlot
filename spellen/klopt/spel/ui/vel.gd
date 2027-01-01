@@ -4,10 +4,11 @@ extends Control
 ## Een vel papier om te lezen: een verklaring met genummerde zinnen, een brief, of een wet op een bord. Het kind leest in zijn eigen tempo, en doet dan zelf de volgende stap.
 ##   var v := Vel.maak({"titel": "De verklaring van Geit", "wie": "geit", "zinnen": [{"t": "..."}], "knop": "Stap in haar verhaal"})
 ##   boven.add_child(v)     await v.gelezen     v.weg("links")
-## Velden: titel, kop (rechts boven, zoals bij een brief), zinnen (elk {"t", "inkt"}), regels (zonder nummer), slot, knop, wie, soort ("vel" of "bord").
+## Velden: titel, kop (rechts boven, zoals bij een brief), zinnen (elk {"t", "inkt"}), regels (zonder nummer), slot, knop, wie, soort ("vel", "bord", "gedicht" of "getypt": van de machine in zaak 2),
+## veeg (er stond een nummer, en dat is uitgeveegd), vlek ("meel", "wol", "zaagsel", "stempel": wat de schrijver erop achterliet), leeg (zoveel eenheden wit onder de tekst).
 signal gelezen()
 
-const INKT := {"": "3d3245", "blauw": "2b62a3", "groen": "2f7a49", "rood": "a8433a", "bruin": "6b4630"}
+const INKT := {"": "3d3245", "blauw": "2b62a3", "groen": "2f7a49", "rood": "a8433a", "bruin": "6b4630", "typ": "2b2733"}
 const PX := PixelVak.PX
 var gegevens := {}
 var _papier := Control.new()
@@ -61,6 +62,7 @@ func _pas() -> void:
 		if _leg(): break
 
 func _bord() -> bool: return gegevens.get("soort", "") == "bord"
+func _getypt() -> bool: return gegevens.get("soort", "") == "getypt"
 
 func _bouw() -> void:
 	for k in _kolom.get_children(): _kolom.remove_child(k); k.free()
@@ -69,16 +71,17 @@ func _bouw() -> void:
 		var l := _regel(str(gegevens["kop"]), _maat, false, "bruin")
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	for r: Variant in gegevens.get("regels", []): _regel(str(r), _maat, false, "" if gegevens.get("soort", "") != "gedicht" else "blauw")
-	var nr := 0
+	var nr := int(gegevens.get("vanaf", 1)) - 1               # op de achterkant telt het door
 	for z: Dictionary in gegevens.get("zinnen", []):
 		nr += 1
 		var rij := HBoxContainer.new()
 		rij.add_theme_constant_override("separation", 6)
 		var n := Label.new()
-		n.text = ("Stap %d" if gegevens.get("stappen", false) else "%d.") % nr
+		n.text = (("Stap %d" if not _getypt() else "Stap %d:") if gegevens.get("stappen", false) else "%d.") % nr
 		n.custom_minimum_size.x = _nummer()
 		n.add_theme_font_size_override("font_size", _maat)
-		n.add_theme_color_override("font_color", Color("a5845c"))
+		n.add_theme_color_override("font_color", Color("a5845c") if not _getypt() else Color("2b2733"))
+		if _getypt(): n.add_theme_font_override("font", Stijl.TYP)
 		n.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		rij.add_child(n)
 		var l := _label(str(z["t"]), _maat, false, str(z.get("inkt", "")))
@@ -89,7 +92,7 @@ func _bouw() -> void:
 	if gegevens.has("ps"): _regel(str(gegevens["ps"]), _maat, false, "blauw")
 
 ## Zo breed is de kolom met "1." of "Stap 1".
-func _nummer() -> float: return _maat * (3.1 if gegevens.get("stappen", false) else 1.1)
+func _nummer() -> float: return _maat * ((3.1 if not _getypt() else 4.0) if gegevens.get("stappen", false) else 1.1)
 
 func _label(t: String, maat: int, vet: bool, inkt: String) -> Label:
 	var l := Label.new()
@@ -97,6 +100,9 @@ func _label(t: String, maat: int, vet: bool, inkt: String) -> Label:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", maat)
 	if vet: l.add_theme_font_override("font", Stijl.LEES_VET)
+	if _getypt():
+		l.add_theme_font_override("font", Stijl.TYP)
+		inkt = "typ"
 	l.add_theme_color_override("font_color", Color(INKT.get(inkt, INKT[""])) if not _bord() else Color("4a2418"))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
@@ -115,6 +121,7 @@ func _leg() -> bool:
 		var l: Label = k if k is Label else k.get_child(1)
 		var br := binnen - (0.0 if k is Label else _nummer() + 6.0)
 		if gegevens.has("wie") and k.get_index() == 0: br -= 66.0
+		if gegevens.get("veeg", false) and k.get_index() == 0: br -= 68.0      # naast de veeg, en niet erdoorheen
 		l.custom_minimum_size = Vector2(br + 3.0, 0)             # een haartje ruimer meten: een zin die precies past telde anders voor twee regels
 		l.size = Vector2(br + 3.0, 0)
 		var h := l.get_line_count() * (l.get_line_height() + l.get_theme_constant("line_spacing")) as float
@@ -123,7 +130,9 @@ func _leg() -> bool:
 		if gegevens.has("wie") and k.get_index() == 0:
 			l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if gegevens.get("veeg", false) and k.get_index() == 0: l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		hoog += h + 7.0
+	hoog += float(gegevens.get("leeg", 0.0))
 	var meest := size.y - r[1] - r[3] - 24.0
 	var h := minf(hoog + 44.0 + 74.0, meest)
 	_papier.size = Vector2(b, h)
@@ -131,7 +140,10 @@ func _leg() -> bool:
 	_papier.pivot_offset = _papier.size * 0.5
 	_rol.position = Vector2(24, 22)
 	_rol.size = Vector2(binnen + 4.0, h - 22.0 - 78.0)
-	_knop.reset_size()
+	for f in range(22, 15, -1):                               # een lange vraag op de knop past ook
+		_knop.add_theme_font_size_override("font_size", f)
+		_knop.reset_size()
+		if _knop.get_combined_minimum_size().x <= b - 36.0: break
 	_knop.size = Vector2(maxf(_knop.size.x, 190.0), 50)
 	_knop.position = Vector2((b - _knop.size.x) * 0.5, h - 68.0)
 	_foto.position = Vector2(b - 24.0 - 66.0, 14)
@@ -177,6 +189,9 @@ func _draw() -> void: draw_rect(Rect2(Vector2.ZERO, size), Color(0.10, 0.09, 0.2
 ## Het papier zelf: rafels aan alle kanten, een vouw, een theekring, en een paperclip bij de foto.
 func _teken() -> void:
 	var m := _papier.size
+	if _getypt():
+		_teken_getypt(m)
+		return
 	var papier := Color("fbefd2") if not _bord() else Color("d9965a")
 	var rand := Color("8a6a48") if not _bord() else Color("7a3f26")
 	_papier.draw_rect(Rect2(Vector2(6, 8), m), Color(0.1, 0.06, 0.1, 0.30))
@@ -198,7 +213,8 @@ func _teken() -> void:
 		return
 	_papier.draw_rect(Rect2(6, m.y * 0.5, m.x - 12, PX), Color("e6d2a4"))
 	_papier.draw_rect(Rect2(6, m.y * 0.5 + PX, m.x - 12, PX), Color("fffaee"))
-	_papier.draw_arc(Vector2(m.x * 0.80, m.y * 0.80), 30.0, 0.3, 5.6, 30, Color("d9b882", 0.45), 3.0)
+	if gegevens.has("vlek"): _vlek(str(gegevens["vlek"]), m)
+	else: _papier.draw_arc(Vector2(m.x * 0.80, m.y * 0.80), 30.0, 0.3, 5.6, 30, Color("d9b882", 0.45), 3.0)
 	if gegevens.has("wie"):
 		var f := Rect2(_foto.position - Vector2(3, 3), Vector2(PratendPortret.BREED, PratendPortret.HOOG) * 0.74 + Vector2(6, 2))
 		_papier.draw_rect(Rect2(f.position + Vector2(2, 3), f.size), Color(0.2, 0.1, 0.1, 0.22))
@@ -207,3 +223,38 @@ func _teken() -> void:
 		_papier.draw_arc(f.position + Vector2(12, 1), 5.0, PI, TAU, 8, Color("7d8699"), 2.0)
 		_papier.draw_line(f.position + Vector2(7, 1), f.position + Vector2(7, 15), Color("7d8699"), 2.0)
 		_papier.draw_line(f.position + Vector2(17, 1), f.position + Vector2(17, 11), Color("7d8699"), 2.0)
+
+## Een blad van de machine: wit, recht, met gaatjes langs de kant. Rechtsboven stond een nummer, en iemand veegde erover toen de inkt nog nat was.
+func _teken_getypt(m: Vector2) -> void:
+	_papier.draw_rect(Rect2(Vector2(5, 7), m), Color(0.1, 0.06, 0.1, 0.30))
+	_papier.draw_rect(Rect2(Vector2.ZERO, m), Color("8d8798"))
+	_papier.draw_rect(Rect2(PX, PX, m.x - 2.0 * PX, m.y - 2.0 * PX), Color("fdfcf5"))
+	for i in int(m.y / 34.0): _papier.draw_circle(Vector2(9.0, 20.0 + i * 34.0), 2.6, Color("b9b3c4"))
+	if not gegevens.get("veeg", false): return
+	var c := Vector2(m.x - 74.0, 20.0)
+	for i in 15:                                             # de veeg: van links donker naar rechts dun
+		var g := i / 15.0
+		var h := 20.0 * (1.0 - g * 0.55) + _rand[i] * 5.0
+		_papier.draw_rect(Rect2(floorf((c.x + i * 3.8) / PX) * PX, floorf((c.y + _rand[i + 20] * 6.0) / PX) * PX, 4.2, h), Color("3a3550", 0.62 * (1.0 - g) + 0.06))
+	_papier.draw_string(Stijl.TYP, c + Vector2(-5.0, 19.0), str(gegevens.get("nummer", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("2b2733", 0.5))
+
+## Wat de schrijver erop achterliet: meelvingers, een draad wol, zaagsel, een stempel van de tram.
+func _vlek(wat: String, m: Vector2) -> void:
+	match wat:
+		"meel":
+			for q: Array in [[0.90, 0.30, 11.0], [0.93, 0.345, 9.0], [0.06, 0.80, 11.0], [0.10, 0.84, 10.0], [0.15, 0.825, 8.0], [0.86, 0.92, 9.0]]:
+				_papier.draw_circle(Vector2(m.x * q[0], m.y * q[1]), q[2], Color(1, 1, 1, 0.85))
+				for k in 3: _papier.draw_arc(Vector2(m.x * q[0], m.y * q[1]), q[2] * (0.3 + k * 0.22), 0.4, 5.2, 14, Color("e8d9b4"), 1.2)
+		"wol":
+			var l := PackedVector2Array()
+			for i in 60: l.append(Vector2(m.x * (0.58 + i * 0.0072), m.y - 84.0 + sin(i * 0.34) * 7.0 + cos(i * 0.9) * 2.0))
+			_papier.draw_polyline(l, Color("c98f2e"), 3.2)
+			for i in 9: _papier.draw_line(l[i * 6 + 2], l[i * 6 + 4], Color("3f6fa8"), 3.2)
+		"zaagsel": for i in 46: _papier.draw_rect(Rect2(floorf(_rand[i] * m.x / PX) * PX, floorf((0.62 + _rand[i + 50] * 0.36) * m.y / PX) * PX, PX * (1.0 + float(i % 2)), PX), Color(["d9a860", "c08a44", "e9c888"][i % 3]))
+		"stempel":
+			var c := Vector2(m.x * 0.80, m.y - 96.0)
+			_papier.draw_set_transform(c, -0.2)
+			_papier.draw_arc(Vector2.ZERO, 27.0, 0.0, TAU, 32, Color("3f6fa8", 0.55), 2.6)
+			_papier.draw_arc(Vector2.ZERO, 21.0, 0.0, TAU, 32, Color("3f6fa8", 0.45), 1.4)
+			_papier.draw_string(Stijl.KNOP, Vector2(-17, 5), "TRAM", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("3f6fa8", 0.65))
+			_papier.draw_set_transform(Vector2.ZERO)

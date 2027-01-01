@@ -8,6 +8,7 @@ Uitgeschreven uit `verhalen/6-klopt.md`. Wat het kind leest staat in een eigen b
 - **Wat het kind uitknipt**: uit elke versie het ene onderdeel dat echt op de bladzij staat. De rest heeft de getuige erbij bedacht. Leg je de vijf knipsels op het zeil, dan zie je wat eronder staat.
 - **Elke versie scheurt op iets wat je aan het echte zeil kunt zien of voelen**: koud, laag, stil, op wielen, geen rails. Twee daarvan (koud en stil) zijn ook het spoor naar het eind: hij staat uit.
 - **Het snoer is een wit gat.** In elke versie loopt dezelfde dunne witte lijn van het ding naar de lantaarn. Niemand heeft het erover, want het stond op de laatste bladzij, en die heeft niemand.
+- **Bij het bouwen veranderd** (1 januari 2027): de bladen liggen in hoofdstukje 3 onder elkaar en niet naast elkaar (dan kun je ze lezen zonder ze te openen), dus Bever zegt *van boven naar beneden*. Het getypte blad ligt tijdens het uitknippen onder de tekening: lezen en kijken tegelijk. Haak zegt *Dat witte lijntje* terwijl de versie van de meeuwen er nog ligt: dan is het lijntje ook te zien.
 - **De laatste bladzij plakt aan Luiaard.** Hij viel erop, met de inkt nog nat. Zo is er bewijs dat alleen bij hem past, en zegt hij het niet alleen zelf.
 - **Hoe iedereen aan een bladzij komt**: de machine was zijn eigen uitleg aan het typen toen hij werd uitgezet. De bladen waaiden onder het zeil vandaan, de stad in.
 - **De slinger typt geen wartaal maar zinnen in de verkeerde volgorde.** Het kind kan dan lezen waar het misgaat. Een stuk dat op de verkeerde plek ligt, komt er wel met haperende letters uit. (Redactie: hij laat in elk verkeerd stuk precies drie letters vallen, steeds dezelfde: een u, een i en een t. De machine zegt zelf wat er mis is. Daarvoor zijn de stukken een paar woorden anders geworden.)
@@ -313,7 +314,7 @@ Het plein. Op het zeil staat de inkttekening van zes onderdelen. Aan de zijkant 
      > eerst word ik rustig warm tot ik zoem, n- sla je m-jn -oetsen aan tot de bel, dan d-w je m-jn klep open voor een lin-, daarna een vel erin en druk je mijn klep dicht, en na de bel sch-ift m-jn wagen -erug.
 
    - Haak: «(Hij praat. Slecht. Maar hij praat.)» «(Ik. Hij zegt ik.)»
-   - Bever: «Stap een: hij leest de bladen. Stap twee: van links naar rechts. Stap drie: ze liggen verkeerd.»
+   - Bever: «Stap een: hij leest de bladen. Stap twee: van boven naar beneden. Stap drie: ze liggen verkeerd.»
    - *Blijft het stil:* (1) Haak: «(Specht gaf er een tik tegen. Draai jij er eens aan.)» (2) De slinger draait uit zichzelf een kwart slag terug en piept.
 2. **Leggen.** Het kind sleept de bladen in een andere volgorde en draait opnieuw, zo vaak het wil. Het kan de bladen altijd teruglezen door erop te tikken. Wat het kan vinden:
    - Op het blad van Specht staat *Doe daarna de klep dicht.* Dan stond de klep dus eerst open: het blad van Wolf (*Til de klep op*) ligt ervoor.
@@ -333,7 +334,7 @@ Het plein. Op het zeil staat de inkttekening van zes onderdelen. Aan de zijkant 
 ### Kleine dingen om te vinden
 - **Bever en de slinger.** Tik op Bever: «Stap een: die wil ik hebben. Stap twee: die wil ik echt hebben.»
 - **Een strook die mislukt is.** De meeuwen pakken hem af en lezen hem voor, om de beurt, met de haperingen erin. Daarna eet Geit hem op. (Geit staat in de deur van het café. Geit: «Zonde om weg te gooien.»)
-- **De letters die hij laat vallen.** Tik op een streepje in een strook die mislukt is: de letter die daar hoort valt uit de strook en blijft onderaan liggen. Bij elk stuk zijn het er drie, en het zijn steeds dezelfde: **u i t**. Haak leest ze een voor een: «(U. I. T.)» Hij schudt zijn kop. «(Dat is geen woord. Dat zijn letters.)» (Haak snapt het niet. Het kind wel, nu of in hoofdstukje 4 bij de stekker.)
+- **De letters die hij laat vallen.** Tik op een streepje in een strook die mislukt is: de letter die daar hoort valt uit de strook en blijft onderaan liggen. Bij elk stuk zijn het er drie, en het zijn steeds dezelfde: **u i t**. Haak leest ze een voor een: «(Een u. Een i. En een t.)» Hij schudt zijn kop. «(Dat is geen woord. Dat zijn letters.)» (Haak snapt het niet. Het kind wel, nu of in hoofdstukje 4 bij de stekker.)
 - **Eerst word ik warm.** Tik op die woorden op een strook: het kind raakt het zeil aan. Blauwe rilling. Haak: «(Eerst word ik warm, zegt hij. Hij is koud.)»
 
 ### Het haakje
@@ -356,7 +357,7 @@ Het plein, begin van de middag. Het zeil met de tekening, de vijf bladen op een 
    - Het kind sleept het knipsel naar het echte plein. Het past op een plek: van onder het zeil, over de keien, naar de voet van de lantaarn. Waar het ligt, waait het stof weg. Eronder ligt **een snoer**.
    - *Blijft het stil:* (1) Haak: «(Waar liep die lijn naartoe? Naar de lantaarn, toch?)» (2) Bij de lantaarn waait een blad op; er komt een stukje snoer onder vandaan.
 2. **De stekker.** Het kind volgt het snoer (tikken op het eind). Onderaan de lantaarn zit een stopcontact. De stekker ligt ernaast, op de keien.
-   - Haak: «(Eruit.)»
+   - Haak: «(De stekker ligt eruit.)»
    - In het stof naast de stekker staat een afdruk: een lijf, en twee heel lange armen, wijd. Er loopt een breed sleepspoor vandaan, het plein over. En er loopt nog een spoor: een klauw, een sok, een klauw, een sok. Dat stapt hoog over het snoer heen, en het snoer ligt daar kaarsrecht.
    - Het kind tikt op een spoor.
      - Het spoor met de sok: Haak: «(Klauw, sok. Die ken ik. Maar hij stapte eroverheen. Kijk, het snoer ligt recht.)» De burgemeester, van ver: «Ik ben er netjes overheen gestapt!»
@@ -566,7 +567,7 @@ Het wordt avond. De machine zoemt zacht. Schildpad loopt het plein af, recht en 
   "wolf_dat_ben_ik_zelf": {"wie": "wolf", "tekst": "O. Dat ben ik zelf, hoor. Dat getik.", "kijk": "wolf", "regie": "Soft, mildly surprised at his own needles."},
   "een_klontje": {"wie": "haak", "tekst": "(Een klontje! Met een koffer! Hij liegt!)", "kijk": "klontje", "regie": "Excited stage whisper, sure of it."},
   "specht_dat_zeg_je_zo": {"wie": "specht", "tekst": "Zo klaar als een klontje. Dat zeg je zo. Ja ja.", "kijk": "klontje", "regie": "Quick and patient, tap tap."},
-  "weer_zo_een": {"wie": "haak", "tekst": "(Weer zo een.)", "kijk": "klontje", "regie": "Deflated mutter."},
+  "weer_zo_een": {"wie": "haak", "tekst": "(Weer zo een.)", "kijk": "klontje", "regie": "Deflated, slow and clear, three separate little words."},
   "vel_en_rol": {"wie": "haak", "tekst": "(Vel en rol. Staat op het blad. Schuurpapier niet.)", "kijk": "rol", "regie": "Counting it off, the last two words pointed."},
   "specht_een_ronde_poot": {"wie": "specht", "tekst": "Wielen. Ja ja. Ik voelde iets ronds. Ik dacht: een ronde poot.", "kijk": "wielen", "regie": "Quick, unembarrassed, working it out as he talks."},
   "dezelfde_bel": {"wie": "haak", "tekst": "(Dezelfde bel. Twee bladen, een bel.)", "kijk": "bel", "regie": "Quietly pleased."},
@@ -585,12 +586,12 @@ Het wordt avond. De machine zoemt zacht. Schildpad loopt het plein af, recht en 
   "meeuw_nee_3": {"wie": "meeuw3", "tekst": "nee.", "kijk": "zeil", "regie": "Sulkiest."},
   "die_neem_ik_mee": {"wie": "haak", "tekst": "(Die neem ik mee. Ik weet nog niet waarvoor.)", "kijk": "lijn", "regie": "Magpie greed, pleased."},
   "wolf_voor_de_burgemeester": {"wie": "wolf", "tekst": "Voor de burgemeester. Hij wil hem niet, hoor. Hij zegt dat hij er een heeft.", "kijk": "breiwerk", "regie": "Gentle and unhurried, knitting on."},
-  "een_knoop_die_ik_niet_ken": {"wie": "haak", "tekst": "(Er zit een knoop in die ik niet ken.)", "kijk": "touw", "regie": "Grudging respect."},
+  "een_knoop_die_ik_niet_ken": {"wie": "haak", "tekst": "(Er zit een knoop in die ik niet ken.)", "kijk": "rode_touw", "regie": "Grudging respect."},
   "specht_een_slinger": {"wie": "specht", "tekst": "Hier zit een slinger. Ja ja. Een slinger.", "kijk": "slinger", "regie": "Quick, curious, tap tap."},
   "hij_zegt_e": {"wie": "haak", "tekst": "(Hij zegt e.)", "kijk": "strook", "regie": "Baffled, flat."},
   "hij_praat": {"wie": "haak", "tekst": "(Hij praat. Slecht. Maar hij praat.)", "kijk": "strook", "regie": "Astonished whisper, three beats."},
   "hij_zegt_ik": {"wie": "haak", "tekst": "(Ik. Hij zegt ik.)", "kijk": "strook", "regie": "Uneasy, slow."},
-  "bever_ze_liggen_verkeerd": {"wie": "bever", "tekst": "Stap een: hij leest de bladen. Stap twee: van links naar rechts. Stap drie: ze liggen verkeerd.", "kijk": "bladen", "regie": "Orderly and delighted, in her element."},
+  "bever_ze_liggen_verkeerd": {"wie": "bever", "tekst": "Stap een: hij leest de bladen. Stap twee: van boven naar beneden. Stap drie: ze liggen verkeerd.", "kijk": "bladen", "regie": "Orderly and delighted, in her element."},
   "hint_draai_jij_eens": {"wie": "haak", "tekst": "(Specht gaf er een tik tegen. Draai jij er eens aan.)", "kijk": "slinger", "regie": "Nudging."},
   "hint_wat_was_er_eerst": {"wie": "haak", "tekst": "(Doe daarna de klep dicht, staat er. Daarna. Wat was er dan eerst?)", "kijk": "blad_specht", "regie": "Reading it out slowly, leaning on 'Daarna'."},
   "hint_wie_had_een_bel": {"wie": "haak", "tekst": "(Na de bel. Wie had er een bel?)", "kijk": "blad_schildpad", "regie": "Light little question."},
@@ -599,12 +600,12 @@ Het wordt avond. De machine zoemt zacht. Schildpad loopt het plein af, recht en 
   "bever_die_wil_ik_hebben": {"wie": "bever", "tekst": "Stap een: die wil ik hebben. Stap twee: die wil ik echt hebben.", "kijk": "slinger", "regie": "Orderly on the outside, pure longing inside."},
   "geit_zonde": {"wie": "geit", "tekst": "Zonde om weg te gooien.", "kijk": "geit", "regie": "Mouth full of paper, content."},
   "hij_is_koud": {"wie": "haak", "tekst": "(Eerst word ik warm, zegt hij. Hij is koud.)", "kijk": "zeil", "regie": "Slow, something dawning."},
-  "u_i_t": {"wie": "haak", "tekst": "(U. I. T.)", "kijk": "strook", "regie": "Three separate letters spelled out in Dutch (uu, ie, tee), one by one with a pause between, flat and puzzled; never blended into the word 'uit'."},
+  "u_i_t": {"wie": "haak", "tekst": "(Een u. Een i. En een t.)", "kijk": "strook", "regie": "Naming three letters one by one, flat and puzzled, a pause after each."},
   "dat_zijn_letters": {"wie": "haak", "tekst": "(Dat is geen woord. Dat zijn letters.)", "kijk": "strook", "regie": "Dismissive, sure of himself, completely missing it."},
   "wie_heeft_het_zesde": {"wie": "haak", "tekst": "(Vijf bladen. Vijf bewoners. Wie heeft het zesde?)", "kijk": "steen", "regie": "Counting, then sharp on the question."},
   "niemand_zegt_er_iets_over": {"wie": "haak", "tekst": "(Dat witte lijntje. In elke versie. Vijf getuigen, en niemand zegt er iets over.)", "kijk": "lijn", "regie": "Thinking aloud, slow and suspicious."},
   "hint_naar_de_lantaarn": {"wie": "haak", "tekst": "(Waar liep die lijn naartoe? Naar de lantaarn, toch?)", "kijk": "lantaarn", "regie": "Nudging."},
-  "eruit": {"wie": "haak", "tekst": "(Eruit.)", "kijk": "stekker", "regie": "One quiet word."},
+  "eruit": {"wie": "haak", "tekst": "(De stekker ligt eruit.)", "kijk": "stekker", "regie": "One quiet word."},
   "klauw_sok": {"wie": "haak", "tekst": "(Klauw, sok. Die ken ik. Maar hij stapte eroverheen. Kijk, het snoer ligt recht.)", "kijk": "spoor_reiger", "regie": "Quick recognition, then fair and careful."},
   "reiger_netjes_overheen": {"wie": "reiger", "tekst": "Ik ben er netjes overheen gestapt!", "kijk": "reiger", "regie": "Shouted from a distance, offended and for once telling the truth."},
   "hier_is_iemand_gevallen": {"wie": "haak", "tekst": "(Hier is iemand gevallen. Languit. En daarna is hij gaan schuiven.)", "kijk": "afdruk", "regie": "Low, reading the ground like a tracker."},
@@ -627,7 +628,7 @@ Het wordt avond. De machine zoemt zacht. Schildpad loopt het plein af, recht en 
   "hij_staat_uit": {"wie": "haak", "tekst": "(Nooit uitzetten, staat er. En hij staat uit. Sinds dinsdag.)", "kijk": "stekker", "regie": "Slow, each sentence lower, worried."},
   "ik_wil_weten_wat_er_dan": {"wie": "haak", "tekst": "(Want dan. Ik wil weten wat er dan.)", "kijk": "stekker", "regie": "Restless, almost pleading, the sentence left hanging on purpose."},
   "hint_stekker_erin": {"wie": "haak", "tekst": "(Stekker erin: aan. Dat stond er.)", "kijk": "stekker", "regie": "Nudging."},
-  "bever_stekker_nu": {"wie": "bever", "tekst": "Stap een: stekker. Stap twee: nu.", "kijk": "stekker", "regie": "Clipped, cannot wait."},
+  "bever_stekker_nu": {"wie": "bever", "tekst": "Stap een: stekker. Stap twee: nu.", "kijk": "stekker", "regie": "Orderly and eager, two short clear steps, a tiny pause after each."},
   "warm": {"wie": "haak", "tekst": "(Warm.)", "kijk": "zeil", "regie": "One surprised syllable, rising."},
   "bakker_zie_je_wel": {"wie": "hamster", "tekst": "Zie je wel. Je moest hem alleen aansteken.", "kijk": "zeil", "regie": "Smug, cheeks full."},
   "dat_was_alles": {"wie": "haak", "tekst": "(Dat was het? Dat was alles?)", "kijk": "blad_zes", "regie": "Outraged whisper."},
@@ -636,7 +637,7 @@ Het wordt avond. De machine zoemt zacht. Schildpad loopt het plein af, recht en 
   "bakker_wel_een_rooster": {"wie": "hamster", "tekst": "Geen oven. Maar wel een rooster.", "kijk": "rooster", "regie": "Fair, then pleased with her part."},
   "wolf_en_een_lint": {"wie": "wolf", "tekst": "En een lint, hoor.", "kijk": "klep", "regie": "Soft and proud."},
   "specht_rol": {"wie": "specht", "tekst": "Rol. Ja ja.", "kijk": "rol", "regie": "Two quick taps, satisfied."},
-  "meeuw_toetsen": {"wie": "meeuw1", "tekst": "Toetsen!", "kijk": "toetsen", "regie": "Shrieked."},
+  "meeuw_toetsen": {"wie": "meeuw1", "tekst": "Toetsen!", "kijk": "toetsen", "regie": "Bright and proud, calling it out, a crisp T at the start."},
   "meeuw_van_ons": {"wie": "meeuw2", "tekst": "Van ons!", "kijk": "toetsen", "regie": "Shrieked."},
   "meeuw_vier_rijen": {"wie": "meeuw3", "tekst": "Vier rijen!", "kijk": "toetsen", "regie": "Shrieked."},
   "schildpad_schuift_terug": {"wie": "schildpad", "tekst": "En de wagen schuift vanzelf terug.", "kijk": "wagen", "regie": "Calm, exact, a little comfort in it."},

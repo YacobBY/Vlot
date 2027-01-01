@@ -57,6 +57,9 @@ func _leg() -> void:
 	praat.position = Vector2(0, vlak.end.y)
 	praat.size = Vector2(size.x, size.y - vlak.end.y)
 	praat.leg()
+	if _onder != null and is_instance_valid(_onder):
+		_onder.position = praat.position
+		_onder.size = praat.size
 	bakje.leg(vlak, s)
 	_map.position = Vector2(8 + r[0], 8 + r[1])
 	_uit.position = Vector2(size.x - 56 - r[2], 8 + r[1])
@@ -90,6 +93,15 @@ func _schuif_praat(y: float) -> void:
 ## Bij de film ligt er een blad over het hele scherm; dan komen het mapje en het kruisje erbovenop.
 func knoppen_boven(ja: bool) -> void:
 	for b: Button in [_map, _uit]: move_child(b, -1 if ja else bakje.get_index())
+
+## Iets op de plek van het praatvak: het getypte blad onder de tekening. Het bakje en de knoppen blijven erboven.
+var _onder: Control
+func leg_onder(c: Control) -> void:
+	if _onder != null and is_instance_valid(_onder): _onder.queue_free()
+	_onder = c
+	add_child(c)
+	move_child(c, praat.get_index() + 1)
+	_leg()
 
 func zet_bakje() -> void: bakje.leg(vlak, doek.schaal)
 

@@ -1,0 +1,113 @@
+{
+ "titel": "De verklaring van Schildpad",
+ "wie": "schildpad",
+ "knop": "Stap in haar verhaal",
+ "vlek": "stempel",
+ "zinnen": [
+  {
+   "t": "Het is een tram. Een nieuwe.",
+   "haak": "als_er_rails_liggen"
+  },
+  {
+   "t": "Er zit een bel op, en na de bel schuift de wagen vanzelf terug.",
+   "haak": "bel_en_wagen"
+  },
+  {
+   "t": "Hij vertrekt elk kwartier van het plein naar de rivier.",
+   "haak": "als_er_rails_liggen"
+  },
+  {
+   "t": "De oude tram mag dan eindelijk met pensioen.",
+   "haak": "als_er_rails_liggen"
+  },
+  {
+   "t": "De nieuwe rails liggen er al, dwars over het plein.",
+   "klopt_niet": true
+  }
+ ],
+ "versie": {
+  "klok": [
+   9,
+   10
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "rails",
+    "vel": "klopt_ding",
+    "plaat": "rails",
+    "px": [
+     116,
+     262
+    ],
+    "laag": 1
+   },
+   {
+    "id": "oude_tram",
+    "vel": "klopt_ding",
+    "plaat": "oude_tram",
+    "px": [
+     222,
+     118
+    ],
+    "laag": 2
+   },
+   {
+    "id": "tram",
+    "vel": "klopt_ding",
+    "plaat": "tram",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1416
+   },
+   {
+    "id": "wagen",
+    "vel": "klopt_ding",
+    "plaat": "i_wagen",
+    "px": [
+     116,
+     232
+    ],
+    "laag": 1418
+   },
+   {
+    "id": "bel2",
+    "vel": "klopt_ding",
+    "plaat": "i_bel",
+    "px": [
+     150,
+     234
+    ],
+    "laag": 1419
+   },
+   {
+    "id": "halte",
+    "vel": "klopt_ding",
+    "plaat": "halte",
+    "px": [
+     28,
+     284
+    ],
+    "laag": 1540
+   }
+  ],
+  "gaten": [
+   {
+    "id": "lijn",
+    "vel": "klopt_ding",
+    "plaat": "snoer",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1200
+   }
+  ]
+ }
+}

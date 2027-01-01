@@ -1,0 +1,12 @@
+{
+ "soort": "getypt",
+ "naam": "Het blad van Wolf",
+ "veeg": true,
+ "knop": "Wat schreef Wolf erbij?",
+ "regels": [
+  "Til de klep op.",
+  "Leg er een nieuw lint in, van de ene klos naar de andere.",
+  "Trek het lint strak, maar niet te strak.",
+  "Een oud lint geeft geen kleur meer af."
+ ]
+}

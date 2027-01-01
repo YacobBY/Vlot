@@ -10,6 +10,7 @@ extends RefCounted
 const LEES := preload("res://letters/Leesletter-Regular.ttf")          ## leestekst: Andika, ingekort
 const LEES_VET := preload("res://letters/Leesletter-Bold.ttf")         ## voor namen, en voor een diepe letter
 const KNOP := preload("res://letters/Nunito-Bold.ttf")
+const TYP := preload("res://letters/Typletter-Bold.ttf")              ## van de typemachine: Courier Prime, ingekort
 
 const INKT := Color("4b3f52")
 const PAPIER := Color("fffaf0")

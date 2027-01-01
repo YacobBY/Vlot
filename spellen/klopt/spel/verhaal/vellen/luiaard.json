@@ -2,7 +2,7 @@
  "titel": "De verklaring van Luiaard",
  "wie": "luiaard",
  "knop": "Stap in zijn verhaal",
- "zinnen": [
+ "stroken": [5, 7, 8, 9, 10], "zinnen": [
   {
    "t": "Vorige week dinsdag heb ik een brief geschreven, en daarna ben ik vertrokken."
   },

@@ -1,0 +1,17 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij het zeil",
+ "stappen": true,
+ "knop": "In het dossier",
+ "zinnen": [
+  {
+   "t": "Zoek het rode touw."
+  },
+  {
+   "t": "Trek eraan."
+  },
+  {
+   "t": "Ga daarna een stap naar achteren."
+  }
+ ]
+}

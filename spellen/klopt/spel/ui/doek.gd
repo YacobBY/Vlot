@@ -92,7 +92,7 @@ func _zet_blad() -> void:
 	var om := (_om + Vector2(0.0, _rijen - 360.0)) * schaal * _zoom
 	var p := size * Vector2(0.5, _hoogte) - om
 	p.x = clampf(p.x, size.x - vol.x, 0.0) if vol.x > size.x else (size.x - vol.x) * 0.5
-	p.y = clampf(p.y, size.y - vol.y, 0.0) if vol.y > size.y else size.y - vol.y
+	p.y = clampf(p.y, size.y * _zicht - vol.y, 0.0) if vol.y > size.y else size.y - vol.y
 	_blad.position = p if _zoom > 1.0 else Vector2((size.x - vol.x) * 0.5, size.y - vol.y)
 
 func naar_kunst(p: Vector2) -> Vector2: return (p - _blad.position) / (schaal * _zoom) - Vector2(0.0, _rijen - 360.0)
@@ -103,13 +103,15 @@ func in_versie(p: Vector2) -> bool: return aan and p.x < scheur
 # ------------------------------------------------------------------ dichterbij
 
 var _hoogte := 0.5                       ## waar in het vlak (0 boven, 1 onder) dat punt dan komt
-func kijk_op(p := Vector2.INF, keer := 1.0, hoogte := 0.5, s := 0.45) -> void:
-	var van := [_zoom, _om, _hoogte]
+var _zicht := 1.0                        ## zoveel van het vlak is te zien: de stroken liggen over de rest heen, dus daar hoeft geen beeld onder
+func kijk_op(p := Vector2.INF, keer := 1.0, hoogte := 0.5, s := 0.45, zicht := 1.0) -> void:
+	var van := [_zoom, _om, _hoogte, _zicht]
 	var naar_ := [keer if p != Vector2.INF else 1.0, p if p != Vector2.INF else _om, hoogte]
 	var stap := func(t: float) -> void:
 		_zoom = lerpf(van[0], naar_[0], t)
 		_om = van[1].lerp(naar_[1], t) if van[0] > 1.01 else naar_[1]
 		_hoogte = lerpf(van[2], naar_[2], t)
+		_zicht = lerpf(van[3], zicht, t)
 		_zet_blad()
 	if Hoofd.rust or not is_inside_tree():
 		stap.call(1.0)
@@ -203,17 +205,28 @@ var _wieg_t := 0.0
 
 # ------------------------------------------------------------------ de vinger
 
+var pak := Callable()                    ## f(p, "neer" | "sleep" | "op") -> bool: is dit een ding dat het kind mag verslepen? p in kunstpixels
+
 func _gui_input(e: InputEvent) -> void:
 	var w := _vinger.wat(e)
 	if w in ["neer", "op"]:
-		if w == "neer": _druk = {"p": e.position, "x": e.position.x, "t": Time.get_ticks_msec(), "sleept": false}
+		if w == "neer":
+			_druk = {"p": e.position, "x": e.position.x, "t": Time.get_ticks_msec(), "sleept": false}
+			if pak.is_valid() and pak.call(naar_kunst(e.position), "neer"): _druk["ding"] = true
 		elif not _druk.is_empty():
 			var d := _druk
 			_druk = {}
+			if d.has("ding"):
+				if pak.is_valid(): pak.call(naar_kunst(e.position), "op")
+				accept_event()
+				return
 			if not d["sleept"]:
 				var p := naar_kunst(e.position)
 				getikt.emit(p, in_versie(p))
 			else: _los()
+		accept_event()
+	elif w == "sleep" and _druk.has("ding"):
+		if pak.is_valid(): pak.call(naar_kunst(e.position), "sleep")
 		accept_event()
 	elif w == "sleep" and not _druk.is_empty():
 		if not _druk["sleept"] and absf(e.position.x - _druk["p"].x) > SLEEP:

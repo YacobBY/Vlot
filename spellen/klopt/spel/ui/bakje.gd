@@ -6,6 +6,7 @@ extends Control
 signal losgelaten(id: String, p: Vector2)
 signal sleept(id: String, p: Vector2)
 const VAK := 54.0
+var vak := VAK                           ## zo breed is een vakje: liggen er veel, dan worden ze smaller
 var spullen: Array = []                  ## {id, plaat: Platen.Plaat} of {id, strook: true}
 var schaal := 4.0 / 3.0                  ## eenheden per kunstpixel van de plek: zo groot is het knipsel in je hand
 var hand := {}                           ## {id, p}
@@ -23,10 +24,12 @@ func _init() -> void:
 	name = "bakje"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
+var bovenaan := false                    ## in zaak 2 staan er vooraan zoveel bewoners dat het bakje bovenaan ligt, tussen de twee knoppen
 func leg(vlak: Rect2, schaal_: float) -> void:
 	schaal = schaal_
-	size = Vector2(maxf(1, spullen.size()) * VAK + 10.0, VAK + 6.0)
-	position = Vector2(vlak.end.x - size.x - 6.0, vlak.end.y - size.y - 5.0)
+	vak = minf(VAK, floorf((vlak.size.x - (136.0 if bovenaan else 22.0)) / maxf(1, spullen.size())))
+	size = Vector2(maxf(1, spullen.size()) * vak + 10.0, (48.0 if bovenaan else VAK) + 6.0)
+	position = Vector2(vlak.end.x - size.x - 6.0, vlak.end.y - size.y - 5.0) if not bovenaan else Vector2((vlak.size.x - size.x) * 0.5, 5.0 + Hoofd.randen[1])
 	visible = not spullen.is_empty()
 	queue_redraw()
 
@@ -35,9 +38,9 @@ func erbij(id: String, plaat: Platen.Plaat = null) -> void:
 	spullen.append({"id": id, "plaat": plaat})
 func weg(id: String) -> void: spullen = spullen.filter(func(s: Dictionary) -> bool: return s["id"] != id)
 func heeft(id: String) -> bool: return spullen.any(func(s: Dictionary) -> bool: return s["id"] == id)
-func vak_van(i: int) -> Rect2: return Rect2(5.0 + i * VAK, 3.0, VAK, VAK)
+func vak_van(i: int) -> Rect2: return Rect2(5.0 + i * vak, 3.0, vak, size.y - 6.0)
 func vlak_van(id: String) -> Rect2:
-	for i in spullen.size(): if spullen[i]["id"] == id: return Rect2(global_position + vak_van(i).position, Vector2(VAK, VAK))
+	for i in spullen.size(): if spullen[i]["id"] == id: return Rect2(global_position + vak_van(i).position, vak_van(i).size)
 	return Rect2()
 
 func _gui_input(e: InputEvent) -> void:
@@ -97,7 +100,7 @@ func _draw() -> void:
 			for n in 2: _strookje(v.get_center() + Vector2(-2.0 + n * 3.0, -5.0 + n * 11.0), n)
 			continue
 		var m: Vector2 = s["plaat"].maat()
-		var f := minf((VAK - 12.0) / m.x, (VAK - 12.0) / m.y)
+		var f := minf((vak - 8.0) / m.x, (size.y - 16.0) / m.y)
 		if gekozen == s["id"]:                                 # opgetild: waar moet het heen?
 			draw_rect(v.grow(-2.0), Color("ffe9a8"))
 			f *= 1.25
@@ -109,7 +112,7 @@ func _draw() -> void:
 		for i in spullen.size(): if spullen[i]["id"] == terug["id"]:
 			var m: Vector2 = terug["plaat"].maat()
 			var g := smoothstep(0.0, 1.0, terug["t"])
-			_knipsel(terug["plaat"], (terug["van"] as Vector2).lerp(vak_van(i).get_center(), g), lerpf(schaal, minf((VAK - 12.0) / m.x, (VAK - 12.0) / m.y), g))
+			_knipsel(terug["plaat"], (terug["van"] as Vector2).lerp(vak_van(i).get_center(), g), lerpf(schaal, minf((vak - 8.0) / m.x, (size.y - 16.0) / m.y), g))
 	if not hand.is_empty(): _knipsel(hand["plaat"], _midden(hand), schaal)
 	elif _doet > 0.0: _teken_voordoen()
 
@@ -134,7 +137,7 @@ func _teken_voordoen() -> void:
 		if a <= 0.0: return
 		var van := vak_van(i).get_center()
 		var p := van.lerp(doel, g) - Vector2(0, sin(g * PI) * 24.0)
-		var f := lerpf(minf((VAK - 12.0) / q.maat().x, (VAK - 12.0) / q.maat().y), schaal, clampf(g * 2.0, 0.0, 1.0))
+		var f := lerpf(minf((vak - 8.0) / q.maat().x, (size.y - 16.0) / q.maat().y), schaal, clampf(g * 2.0, 0.0, 1.0))
 		draw_texture_rect(q.tex, Rect2(p - q.maat() * f * 0.5, q.maat() * f), false, Color(1, 1, 1, 0.82 * a))
 		if g >= 1.0: draw_arc(p, 30.0 + 26.0 * clampf((_doet - 1.75) / 0.6, 0.0, 1.0), 0.0, TAU, 34, Color(1.0, 0.97, 0.82, a * (1.0 - clampf((_doet - 1.75) / 0.6, 0.0, 1.0))), 4.0)
 		var h := Platen.plaat("gemeen", "klein/hand")

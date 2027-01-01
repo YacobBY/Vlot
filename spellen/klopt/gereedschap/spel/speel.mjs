@@ -39,7 +39,7 @@ while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
   const hier = `${s.scherm}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
   if (hier !== was && s.scherm) { was = hier; await slaap(vlag('rust') ? 60 : 550); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
-  if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } if (s.oor === 'luistert' || s.oor === 'opent') await p.evaluate(() => window.nepOor?.lees(1).catch(() => {})); else if (k.mag) await tik(k.mag); else if (k["hoofdstuk" + opt("hoofdstuk", "1")]) { await tik(k["hoofdstuk" + opt("hoofdstuk", "1")]); } await slaap(400); continue; }
+  if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } if (s.oor === 'luistert' || s.oor === 'opent') await p.evaluate(() => window.nepOor?.lees(1).catch(() => {})); else if (k.mag) await tik(k.mag); else if (k["hoofdstuk" + opt("hoofdstuk", "1")]) { await tik(k["hoofdstuk" + opt("hoofdstuk", "1")]); } else { const o = k["oor" + Math.ceil(+opt("hoofdstuk", "1") / 5)]; if (o) { await tik(o); await slaap(500); await maakFoto("titel_zaak"); } } await slaap(400); continue; }
   if (r) speelt = true;
   if (r?.stap === opt('stop', '-')) break;
   const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
@@ -52,13 +52,24 @@ while (Date.now() - begin < max) {
     else { const n = Object.keys(k).filter((q) => q.startsWith('strook_')), goed = n.find((q) => q.endsWith('_goed')), eerst = gezocht.has('fout' + w.wat); gezocht.add('fout' + w.wat); const kies = eerst ? goed : n.filter((q) => q !== goed)[2]; if (kies) await tik(k[kies]); await slaap(500); }
   }
   else if (w.soort === 'rijm') { for (const l of ['s', 'o', 'k', 'klaar']) { const q = (await stand()).knoppen?.['toets_' + l]; if (q) await tik(q); await slaap(250); } await slaap(1200); }
-  else if (w.soort === 'kaart' && k.stop) { await slaap(900); await maakFoto('kaart'); await tik(k.stop); await slaap(1500); }
+  else if (w.soort === 'kaart' && (k.stop || k.verder)) { await slaap(900); await maakFoto('kaart'); await tik(k.stop || k.verder); await slaap(1500); }
   else if (w.soort === 'film') {
     const volgorde = ['twaalf', 'geit', 'boven', 'wacht', 'sok', 'tik'], goed = ['twaalf', 'boven', 'wacht', 'boink', 'sok', 'tik'];
     const over = Object.keys(k).filter((q) => q.startsWith('film_')).map((q) => q.slice(5));
     if (over.length === 3) { gezocht.add('film'); if (k.vak1) for (let i = 0; i < 6; i++) { await tik((await stand()).knoppen.vak1); await slaap(250); } }
     else if (over.length) { const lijst = gezocht.has('film') ? goed : volgorde, n = lijst.find((q) => over.includes(q)); let v = k['film_' + n]; for (let i = 0; i < 6 && v && v[1] + v[3] > h - 4; i++) { await sleep([b / 2, h - 60], [b / 2, h - 190], 350); await slaap(500); v = (await stand()).knoppen?.['film_' + n]; } if (v) { await tik(v); await maakFoto('film_' + n); } await slaap(700); }
   }
+  else if (w.soort === 'sleep' && k.ding && k.doel) { await slaap(500); await maakFoto('slepen'); await sleep(mid(k.ding), mid(k.doel), 700); await slaap(500); }
+  else if (w.soort === 'typ' && k.typ_klaar) { for (const l of ['h', 'o', 'i', 'spatie', 'j', 'i', 'j']) { const q = (await stand()).knoppen?.['typ_' + l]; if (q) await tik(q); await slaap(120); } await maakFoto('getypt'); const q = (await stand()).knoppen?.typ_klaar; if (q) await tik(q); await slaap(900); }
+  else if (w.soort === 'bladen' && k.slinger && k.blad_bakker) {      // een blad lezen, een paar letters laten vallen, en dan op volgorde slepen: telkens een
+    const goed = ['bakker', 'wolf', 'specht', 'meeuwen', 'schildpad'], nu = w.wat.split(',');
+    if (!gezocht.has('blad')) { gezocht.add('blad'); const v = k.blad_meeuwen; await tik([v[0], v[1], v[2], v[3] * 0.3]); await slaap(900); continue; }
+    if (!gezocht.has('uit')) { gezocht.add('uit'); for (let i = 0; i < 3; i++) { const v = (await stand()).knoppen?.blad_meeuwen; if (v) await tik([v[0], v[1] + v[3] * 0.6, v[2], v[3] * 0.3]); await slaap(500); } await maakFoto('letters'); await slaap(3500); continue; }
+    const i = goed.findIndex((g, n) => nu[n] !== g);
+    if (i >= 0) { const a = k['blad_' + goed[i]], z = k['blad_' + nu[i]]; await sleep([a[0] + a[2] * 0.6, a[1] + a[3] * 0.3], [a[0] + a[2] * 0.6, z[1] + a[3] * 0.3], 600); await slaap(400); if (i !== 1) await maakFoto('gesleept'); if (i === 1 && !gezocht.has('tussen')) { gezocht.add('tussen'); await tik((await stand()).knoppen.slinger); await slaap(3500); await maakFoto('tussendoor'); } }
+    else { await tik(k.slinger); await slaap(3500); }
+  }
+  else if (w.soort === 'leg' && k.bakje && k.doel) { await slaap(300); const v = mid(k.bakje), n = mid(k.doel); await sleep(v, [n[0], n[1] + 26 * (b / 360)], 700); await maakFoto('gelegd'); await slaap(500); }
   else if (w.soort === 'pas' && k.bakje && k.doel) { if (k.greep) await sleep(mid(k.greep), [10, mid(k.greep)[1]], 500); await slaap(300); const v = mid(k.bakje), n = mid(k.doel); await sleep(v, [n[0], n[1] + 26 * (b / 360)], 900); await maakFoto('gepast'); }
   await slaap(vlag('rust') ? 30 : 120);
 }

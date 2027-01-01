@@ -1,0 +1,12 @@
+{
+ "soort": "getypt",
+ "naam": "Het blad van Bakker",
+ "veeg": true,
+ "knop": "Wat schreef Bakker erbij?",
+ "regels": [
+  "Hij wordt warm. Dat hoort zo.",
+  "De warmte komt eruit door het rooster aan de achterkant.",
+  "Wacht tot hij zoemt, en begin dan pas.",
+  "Wat er vers uit komt, geeft nog af."
+ ]
+}

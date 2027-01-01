@@ -1,0 +1,11 @@
+{
+ "soort": "getypt",
+ "naam": "Het zesde blad",
+ "knop": "Leg het bij de rest",
+ "regels": [
+  "Is het vel vol, haal het er dan uit en geef hem een nieuw.",
+  "Hij stopt vanzelf als hij klaar is.",
+  "Zet hem nooit uit, want dan"
+ ],
+ "leeg": 110
+}

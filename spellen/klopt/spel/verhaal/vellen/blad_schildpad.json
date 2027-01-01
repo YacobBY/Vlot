@@ -1,0 +1,11 @@
+{
+ "soort": "getypt",
+ "naam": "Het blad van Schildpad",
+ "veeg": true,
+ "knop": "Wat schreef zij erbij?",
+ "regels": [
+  "Na de bel schuift de wagen vanzelf terug.",
+  "Blijf met je vingers uit de buurt van de wagen.",
+  "Daarna begint hij aan de volgende regel."
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "titel": "De verklaring van de drie meeuwen",
+ "naam": "De drie meeuwen, over een orgel",
+ "wie": "meeuw1",
+ "knop": "Stap in hun verhaal",
+ "zinnen": [
+  {
+   "t": "Het is een orgel, en wij hebben het het eerst gezien.",
+   "inkt": "blauw",
+   "haak": "dat_vinden_zij"
+  },
+  {
+   "t": "Je slaat de toetsen aan, en aan het eind klinkt een bel.",
+   "inkt": "groen",
+   "haak": "dat_staat_op_het_blad"
+  },
+  {
+   "t": "De pijpen zijn hoger dan het café.",
+   "inkt": "rood",
+   "klopt_niet": true
+  },
+  {
+   "t": "Als wij erop spelen, moet heel Praatum huilen, zo mooi.",
+   "inkt": "blauw",
+   "haak": "dat_wil_ik_niet"
+  },
+  {
+   "t": "Het is van ons, want wij kunnen er het beste bij.",
+   "inkt": "groen",
+   "haak": "dat_vinden_zij"
+  }
+ ],
+ "versie": {
+  "klok": [
+   9,
+   10
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "tranen",
+    "vel": "klopt_ding",
+    "plaat": "tranen",
+    "px": [
+     116,
+     274
+    ],
+    "laag": 1
+   },
+   {
+    "id": "pijpen",
+    "vel": "klopt_ding",
+    "plaat": "orgel_pijpen",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1415
+   },
+   {
+    "id": "orgel",
+    "vel": "klopt_ding",
+    "plaat": "orgel",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1416
+   },
+   {
+    "id": "toetsen",
+    "vel": "klopt_ding",
+    "plaat": "i_toetsen",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1418
+   },
+   {
+    "id": "bel",
+    "vel": "klopt_ding",
+    "plaat": "i_bel",
+    "px": [
+     146,
+     244
+    ],
+    "laag": 1419
+   },
+   {
+    "id": "bordje",
+    "vel": "klopt_ding",
+    "plaat": "orgel_bordje",
+    "px": [
+     36,
+     294
+    ],
+    "laag": 1580
+   }
+  ],
+  "gaten": [
+   {
+    "id": "lijn",
+    "vel": "klopt_ding",
+    "plaat": "snoer",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1200
+   }
+  ],
+  "dieren": [
+   {
+    "id": "meeuw1",
+    "plaat": "meeuw",
+    "px": [
+     72,
+     276
+    ],
+    "kijkt": 0,
+    "houding": "blij"
+   },
+   {
+    "id": "meeuw2",
+    "plaat": "meeuw",
+    "px": [
+     96,
+     290
+    ],
+    "kijkt": 0
+   },
+   {
+    "id": "meeuw3",
+    "plaat": "meeuw",
+    "px": [
+     150,
+     60
+    ],
+    "kijkt": 3,
+    "houding": "vlieg"
+   }
+  ]
+ }
+}

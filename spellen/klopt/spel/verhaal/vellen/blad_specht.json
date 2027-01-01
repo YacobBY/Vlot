@@ -1,0 +1,12 @@
+{
+ "soort": "getypt",
+ "naam": "Het blad van Specht",
+ "veeg": true,
+ "knop": "Wat schreef Specht erbij?",
+ "regels": [
+  "Doe daarna de klep dicht.",
+  "Geef hem elke dag een vers vel.",
+  "Draai het vel om de rol, tot je de bovenrand ziet.",
+  "Een vel dat scheef zit, loopt vast."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "soort": "getypt",
+ "naam": "Het blad van de meeuwen",
+ "veeg": true,
+ "knop": "Wat schreven zij erbij?",
+ "regels": [
+  "Zit alles erin? Sla dan de toetsen aan, een voor een.",
+  "Sla je er twee tegelijk aan, dan blijven ze haken.",
+  "Aan het eind van elke regel klinkt een bel."
+ ]
+}

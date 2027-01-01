@@ -1,0 +1,93 @@
+{
+ "titel": "De verklaring van Wolf",
+ "wie": "wolf",
+ "knop": "Stap in zijn verhaal",
+ "vlek": "wol",
+ "zinnen": [
+  {
+   "t": "Het is een naaimachine, de grootste die ik ooit zag.",
+   "haak": "dat_kan_ik_hier_niet_horen"
+  },
+  {
+   "t": "Onder de klep zitten twee klossen, met een lint ertussen.",
+   "haak": "staat_op_het_blad"
+  },
+  {
+   "t": "Voorop zit een naald, zo lang als een bezemsteel.",
+   "haak": "dat_hoor_ik_niet"
+  },
+  {
+   "t": "Hij naait helemaal vanzelf, dag en nacht.",
+   "haak": "dat_kan_ik_hier_niet_horen"
+  },
+  {
+   "t": "Ik hoor hem nu ook ratelen, tot in mijn winkel.",
+   "klopt_niet": true
+  }
+ ],
+ "versie": {
+  "klok": [
+   9,
+   10
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "lap",
+    "vel": "klopt_ding",
+    "plaat": "naai_lap",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 2
+   },
+   {
+    "id": "naai",
+    "vel": "klopt_ding",
+    "plaat": "naai",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1416
+   },
+   {
+    "id": "naald",
+    "vel": "klopt_ding",
+    "plaat": "naai_naald",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1419
+   },
+   {
+    "id": "klep",
+    "vel": "klopt_ding",
+    "plaat": "i_klep",
+    "px": [
+     126,
+     234
+    ],
+    "laag": 1418
+   }
+  ],
+  "gaten": [
+   {
+    "id": "lijn",
+    "vel": "klopt_ding",
+    "plaat": "snoer",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1200
+   }
+  ]
+ }
+}

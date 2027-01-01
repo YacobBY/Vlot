@@ -3,7 +3,7 @@
  "wie": "bever",
  "knop": "In het dossier",
  "stappen": true,
- "zinnen": [
+ "stroken": [3, 4, 5, 6], "zinnen": [
   {
    "t": "Om half twaalf pakte ik mijn Klokstiller en liep ik naar de toren.",
    "haak": "half_twaalf_kan"

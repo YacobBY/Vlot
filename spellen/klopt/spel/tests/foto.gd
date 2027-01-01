@@ -104,7 +104,7 @@ func _speel(r: Node, w: Dictionary) -> void:
 				await r.doek.naar(x, 0.35)
 				await foto("veeg_%d" % x)
 			bezig = false
-		"zoek", "stroken", "pas", "film", "rijm":
+		"zoek", "stroken", "pas", "film", "rijm", "leg", "bladen", "sleep", "typ":
 			bezig = true
 			await create_timer(0.7).timeout
 			if is_instance_valid(r):
