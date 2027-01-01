@@ -5,6 +5,7 @@ extends Control
 var hoofd := PratendPortret.new()
 var wie := ""
 var tekst := ""
+var fluister := false                  ## hij fluistert: kleinere, lichtere letters
 var verder := 0.0                       ## 0 tot 1: zoveel van de tijd is om
 var _t := 0.0
 var _uit := 0.0                         ## zoveel letters staan er al
@@ -50,12 +51,13 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([q + Vector2(3, -11), q + Vector2(3, 11), q + Vector2(-12, 3)]), Stijl.RAND)
 	draw_colored_polygon(PackedVector2Array([q + Vector2(4, -7), q + Vector2(4, 7), q + Vector2(-6, 2)]), Stijl.PAPIER)
 	draw_string(Stijl.KNOP, v.position + Vector2(15, 22), str(PratendPortret.figuren.get(wie, {}).get("naam", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("a05a3c"))
-	var maat := 20 if size.x < 470.0 else 23
+	var maat := (20 if size.x < 470.0 else 23) - (4 if fluister else 0)
+	var inkt := Color(Stijl.INKT, 0.62) if fluister else Stijl.INKT
 	var z := Zetsel.zet([[tekst, false]], v.size.x - 30.0, maat)
 	if z.hoog > v.size.y - 34.0: z = Zetsel.zet([[tekst, false]], v.size.x - 26.0, maat - 2)
 	var n := 0
 	for w: Dictionary in z.woorden:                                  # de woorden komen een voor een, op het tempo van iemand die praat
-		if n <= int(_uit): draw_string(z.letter, v.position + Vector2(15.0 + w["x"], 27.0 + w["y"] + maat), w["t"], HORIZONTAL_ALIGNMENT_LEFT, -1, maat if z.maat == maat else z.maat, Stijl.INKT)
+		if n <= int(_uit): draw_string(z.letter, v.position + Vector2(15.0 + w["x"], 27.0 + w["y"] + maat), w["t"], HORIZONTAL_ALIGNMENT_LEFT, -1, maat if z.maat == maat else z.maat, inkt)
 		n += str(w["t"]).length() + 1
 	if klaar() and fmod(_t, 0.9) < 0.55:                             # hier gaat het verder
 		var c := v.end - Vector2(18, 16)

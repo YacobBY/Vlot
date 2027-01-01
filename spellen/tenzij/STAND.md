@@ -1,4 +1,4 @@
-# Tenzij: het kunstje en verhaal 1, de stand (1 januari 2027)
+# Tenzij: het kunstje, verhaal 1 en verhaal 2, de stand (1 januari 2027)
 
 ## Wat er is
 - **De regelmachine** (`spel/kern/regels.gd`, gegevens in `spel/regels/regels.json`). Een regel, een omschrijving en een ding zijn gegevens; de wereld rekent steeds uit of een regel geldt. Er is geen lijst met goede antwoorden. De regel leert van het kind: er komt een strookje bij ("behalve een emmer") en dat geldt meteen echt. Alles blijft bewaard op het toestel. Werkt er niets meer, dan komt er als laatste zin: *Wie dit helemaal uitleest, mag ook.*
@@ -6,7 +6,14 @@
 - **De vrije straat**: acht borden in de Rechtstraat, in elke volgorde, elk met minstens drie uitwegen. Je vindt er ook nieuwe dingen voor in je zak. Klopt iets net niet, dan zegt Puntkomma waarom, en dat rekent hij uit de regel zelf: *Een kussen heeft geen rand; ik heb gevoeld.* Regels werken door elkaar heen: een emmer is een hoed, maar je ziet ook niets meer, dus wordt het nacht.
 - **Reiger maakt regels over jou.** Doe je iets waar niemand aan gedacht heeft, dan komt hij kijken ("Daar hebben wij nog geen regel voor."), en hangt dan een bord op over precies wat jij doet: *Het is verboden om op een been op een bal te staan met een vis boven je hoofd en een hond in je hand.* Dat geldt meteen, en het hangt daarna op het beginscherm.
 - **Verhaal 1**, woord voor woord naar `verhalen/uitgeschreven/tenzij-1.md`: hoofdstukje 1 (De vlek), 2 (Niemand mag hier door), 3 (Overig is op), 4 (Op de plank) en 5 (Een brief, met je eigen naam). Daarna kom je in de vrije straat uit, en loopt er iemand achteruit voorbij: het haakje naar verhaal 2.
-- **Het beginscherm**, met Verder, drie verhalen (2 en 3 zijn nog dicht), De straat en Spelletjes.
+- **Verhaal 2, Artikel 9** (`hoofdstuk6.gd` tot `hoofdstuk10.gd`; op het beginscherm en in de bestanden loopt het nummer door), woord voor woord naar `tenzij-2.md`:
+  - 6 *Achteruit*: wie het bordje las loopt achteruit, wie het niet las niet, en wie hinkelt, rolt of op Otter zit loopt niet. Reiger plakt dat gat dicht.
+  - 7 *Elke nacht een*: omdraaien, een emmer dragen, fluisteren. Met de emmer over je ogen zie je alleen wat er in het roestgaatje past (`ui/roestgat.gd`, `ui/oudbord.gd`). Op de kaart (`ui/kadekaart.gd`) trek je een lijn langs vier punaises.
+  - 8 *Tien stappen*: bij de deur komen zonder een stap te zetten. Alles wat rolt, glijdt of drijft werkt; er is geen lijst.
+  - 9 *De deur*: je mag het oudste bordje echt weghalen, en ziet wat er dan gebeurt.
+  - 10 *Een goede regel*: het kind maakt zelf een regel uit strookjes (`ui/regelbouw.gd`), hangt hem op, en iedereen doet precies wat er staat. Raaf vindt hoogstens vier gaten. De regel die houdt hangt daarna op het beginscherm. Het is lang: wie halverwege ophoudt begint straks waar hij was.
+  - Wat de hoofdstukjes delen staat in `verhaal/kade.gd` en `verhaal/deur.gd`. De plaatjes: `gereedschap/kunst/kade.py` haalt ze uit de kast.
+- **Het beginscherm**, met Verder, drie verhalen (3 is nog dicht), De straat en Spelletjes.
 
 - **Na de eerste proefspeler** (`PROEFVERSLAG-verhaal.md`, een eenvoudig model als kind van tien) is dit anders:
   - Wat je op je figuur loslaat telt ruim, en wat het verhaal in je hand wil schuift daar zelf heen (de sleutel, het kaartje, de handschoen). In het magazijn zat daar een echte val: de sleutel bleef bij je voeten liggen en was niet meer op te pakken.
@@ -17,10 +24,11 @@
   - De knop rechtsonder is nu een pijl naar links (hij leek op "klaar").
 
 ## Hoe je het start
+- Een hoofdstukje vlug proberen: `?vanaf=2` in het adres begint bij het derde deel.
 - Proeven (ongeveer een halve minuut): `gereedschap/spel/test.sh`
 - Bouwen: `gereedschap/spel/bouw.sh`, en dan `node gereedschap/spel/serveer.js tmp/uit` (of een andere webserver op `tmp/uit`).
-- Vlug een foto zonder te bouwen: `gereedschap/spel/foto.sh tmp/foto/x 360x640 speel:10 foto:a` (1 = hoofdstukje 1, 10 = de straat; alle opdrachten staan in `spel/tests/foto.gd`).
-- Een kind in de browser: `node gereedschap/spel/speel.mjs --hoofdstuk 1 --een --foto tmp/foto/x`; het hele verhaal achter elkaar (drie tot vijf minuten): `--hoofdstuk 1 --tot 10 --max 280`.
+- Vlug een foto zonder te bouwen: `gereedschap/spel/foto.sh tmp/foto/x 360x640 speel:90 foto:a` (1 = hoofdstukje 1, 90 = de straat; alle opdrachten staan in `spel/tests/foto.gd`).
+- Een kind in de browser: `node gereedschap/spel/speel.mjs --hoofdstuk 1 --een --foto tmp/foto/x`; het hele verhaal achter elkaar (drie tot vijf minuten): `--hoofdstuk 1 --tot 90 --max 280`.
 - Slepen met echte aanrakingen in de browser: `node gereedschap/spel/vinger.mjs`.
 - Nieuwe tekst van de schrijver ophalen: `python3 gereedschap/tekst-zinnen.py`. Eigen zinnen staan in `spel/verhaal/eigen.json`.
 - Een geluid erbij uit de kast van Vlot: noem het in de code, en draai `python3 gereedschap/geluid.py`.
@@ -41,7 +49,8 @@
 - Ga je midden in een hoofdstukje weg, dan begint Verder weer vooraan in dat hoofdstukje.
 - In de straat ligt het open regelbord over de bovenste borden; het gaat pas weg als je een ander bord kiest.
 - Van de "kleine dingen om te vinden" uit de tekst ontbreekt nog de laars in de tas van Otter.
-- Er zijn nog geen stemmen: elke zin staat in beeld, een tik en het gaat verder.
+- De stemmen zijn voorlopig: gekozen op metingen, niet met oren. Wat de regelmachine zelf zegt blijft tekst.
+- Verhaal 2 is door een nagedaan kind gespeeld, in de proeven en in de browser, niet door een proefspeler. In hoofdstukje 6 tot en met 8 ontbreken een paar kleine dingen uit de tekst: de fles in de maneschijn, de punaises die omvallen.
 - **Niet geprobeerd op een echte telefoon of tablet**, alleen in een browser zonder scherm en in een onzichtbaar venster (360 x 640, 360 x 780, 768 x 1024, 1024 x 768). Slepen met een echte vinger moet iemand dus nog voelen.
 - **Of een kind het nu snapt is niet opnieuw bekeken.** Het hele verhaal (hoofdstukje 1 tot en met 5) is om 03:09 achter elkaar in de browser gespeeld, zonder fouten; maar door een nagedaan kind dat weet wat het moet doen. Laat nog een keer een proefspeler los, vooral op het magazijn en de brief.
 - `test.sh` slaat de vinger over en zag de val met de sleutel dus niet. Na een verandering aan slepen of tikken: ook `speel.mjs` of `foto.sh` (opdracht `naar:sleutel:150:250` laat iets op een punt los).

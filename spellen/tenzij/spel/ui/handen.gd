@@ -29,6 +29,10 @@ var til := ""                           ## dit ding is met een tik opgetild: het
 var wil := ""                           ## hier wacht het verhaal op: laat je iets midden op je figuur los, dan komt het daar
 var enig := ""                          ## er is maar een plek waar dit heen kan (de brief naar Reiger): dan geeft een tweede tik het meteen
 var overal_blad := false                ## er is een papier om te lezen: dan is elke tik een tik op het papier
+var overal := false                     ## er hangt een bord om te lezen: waar je ook tikt, het gaat weg (behalve op een woord met een stippellijn)
+var figuur_tik := Callable()            ## een tik op je figuur doet nu dit, en zet hem niet op een been
+var vangt := Callable()                 ## f(punt) -> bool: iets dat eroverheen ligt wil deze tik zelf (de kaart, het oude bordje)
+var veeg := Callable()                  ## f(punt, ver): een vinger veegt over het beeld (mos krabben, een lijn trekken)
 var _til_t := 0.0
 var _van := ""                          ## "tas", "boven", "hand", "voet" of "los:<id>"
 var _druk := {}
@@ -72,6 +76,9 @@ func neer(p: Vector2, vinger := -1) -> void:
 	tas.queue_redraw()
 
 func schuif(p: Vector2) -> void:
+	if veeg.is_valid() and sleept == "":
+		veeg.call(p, p.distance_to(_druk.get("v", _druk["p"])))
+		_druk["v"] = p
 	if sleept != "":
 		_v += (p.x - _s.get_meta("p", p).x) * 0.02
 		_s.set_meta("p", p)
@@ -96,6 +103,7 @@ func op(p: Vector2) -> void:
 func _wat(p: Vector2) -> String:
 	if gesprek.visible and gesprek.get_global_rect().has_point(p): return "gesprek"
 	if not gesprek.visible and Rect2(tas.global_position + tas.terug().position, tas.terug().size).has_point(p): return "terug"
+	if overal and not (bord.visible and bord.get_global_rect().has_point(p)): return "overal"
 	if blad != null and blad.visible and (overal_blad or blad.get_global_rect().has_point(p)): return "blad"
 	if til != "" and (_s.position.distance_to(p) < 40.0 or Rect2(tas.global_position + tas.vak(til).position, tas.vak(til).size).has_point(p)): return "til"
 	if bord.visible and bord.get_global_rect().has_point(p): return "bord"
@@ -292,6 +300,7 @@ func _vlieg_terug(id: String) -> void:
 
 func _tik(w: String, p: Vector2) -> void:
 	laatste = p
+	if vangt.is_valid() and not w in ["gesprek", "terug"] and vangt.call(p): return
 	if til != "" and w == "til":                                       # nog een tik op wat er hangt: geven, of terug in de zak
 		if enig != "": _til_neer(enig)
 		else: _til_terug()
@@ -304,7 +313,7 @@ func _tik(w: String, p: Vector2) -> void:
 		if waar != "": return _til_neer(waar)
 		_til_terug()
 	match w.get_slice(":", 0):
-		"gesprek", "terug": getikt.emit(w)
+		"gesprek", "terug", "overal": getikt.emit(w)
 		"blad": getikt.emit("blad")
 		"bord":
 			var id := bord.tik(p - bord.global_position)
@@ -316,12 +325,14 @@ func _tik(w: String, p: Vector2) -> void:
 				else: tas.schud[id] = 1.0
 			elif til != "": _til_terug()
 		"boven", "hand", "voet":
-			if figuur.houdt_vast:
+			if figuur_tik.is_valid(): figuur_tik.call()               # wat hij vasthoudt hoort dan bij hem
+			elif figuur.houdt_vast:
 				var id := figuur.haal(w)
 				Geluid.speel("plop", -8.0)
 				terug_naar(id)
 		"figuur":
-			if mag_slepen: figuur.draai_stand()
+			if figuur_tik.is_valid(): figuur_tik.call()
+			elif mag_slepen: figuur.draai_stand()
 			getikt.emit("figuur")
 		"los": getikt.emit("los:" + w.trim_prefix("los:"))
 		_:

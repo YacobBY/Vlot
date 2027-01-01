@@ -44,7 +44,7 @@ func zet(slot: String, id: String) -> String:
 	_wieg[slot] = [0.34 if slot != "voet" else 0.0, 0.0]
 	if slot == "voet":
 		add_child(s)
-		move_child(s, 1)                                        # na zijn schaduw, voor zijn lijf
+		if not "kuip" in Regels.ding(id)["is"]: move_child(s, 1)    # na zijn schaduw, voor zijn lijf; waar hij in staat (een badkuip, twee emmers) hoort over zijn benen heen
 	else:
 		s.show_behind_parent = slot == "boven" and not _over(id)      # zijn handen houden het aan de zijkant vast
 		_lijf.add_child(s)
@@ -151,7 +151,7 @@ func _hang() -> void:
 	if _ding.has("voet"):
 		var id: String = t["voet"]
 		var hoog: float = _ding["voet"].texture.get_height() if _ding["voet"].texture != null else 0.0
-		_til = roundf(hoog * {"rolplank": 0.72, "puntkomma": 0.96, "hond": 0.66, "vis": 0.8, "kussen": 0.55, "slee": 0.6, "koekenpan": 0.55, "bord": 0.6, "boek": 0.8}.get(id, 0.9))
+		_til = roundf(hoog * {"rolplank": 0.72, "puntkomma": 0.96, "hond": 0.66, "vis": 0.8, "kussen": 0.55, "slee": 0.6, "koekenpan": 0.55, "bord": 0.6, "boek": 0.8, "badkuip": 0.3, "emmers": 0.35}.get(id, 0.9))
 		_ding["voet"].position = Vector2(0, 3 if not Regels.ding(id).has("dier") else 0)
 	else: _til = 0.0
 	if _ding.has("hand"): _ding["hand"].position = anker("hand") + Vector2(0, 8 if not Regels.ding(t["hand"]).has("dier") else 18)

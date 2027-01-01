@@ -16,11 +16,19 @@
 "natuur",
 1
 ],
+"blaat": [
+"dier",
+1
+],
 "blad": [
 "knop",
 1
 ],
 "boing": [
+"grap",
+1
+],
+"bonk": [
 "grap",
 1
 ],
@@ -36,6 +44,14 @@
 "dier",
 1
 ],
+"bubbel": [
+"grap",
+1
+],
+"camera": [
+"zacht",
+1
+],
 "deur": [
 "ding",
 1
@@ -45,6 +61,10 @@
 1
 ],
 "doek": [
+"ding",
+1
+],
+"draai": [
 "ding",
 1
 ],
@@ -59,6 +79,10 @@
 "een_voet": [
 "ding",
 1
+],
+"eend_kwak": [
+"dier",
+2
 ],
 "einde": [
 "deun",
@@ -128,9 +152,17 @@
 "ding",
 1
 ],
+"krijs": [
+"dier",
+1
+],
 "krijt": [
 "zacht",
 1
+],
+"kwaak": [
+"dier",
+2
 ],
 "kwak": [
 "dier",
@@ -224,12 +256,24 @@
 "natuur",
 1
 ],
+"schaap": [
+"dier",
+1
+],
+"scheur": [
+"zacht",
+2
+],
 "schuif": [
 "ding",
 1
 ],
 "sluisdeur": [
 "ding",
+1
+],
+"snuif": [
+"dier",
 1
 ],
 "snurk": [
@@ -251,6 +295,10 @@
 "stap_steen": [
 "stap",
 2
+],
+"steentoon": [
+"ding",
+1
 ],
 "stempel_bonk": [
 "ding",
@@ -414,6 +462,7 @@
 "redactie": -27.0,
 "regen": -24.0,
 "regenbrug": -24.0,
+"sneeuw": -30.0,
 "stad": -24.0,
 "straat": -25.0,
 "toren": -25.5,
@@ -809,10 +858,24 @@
 "blaadjes"
 ]
 },
+"slakkenbocht": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
 "slakkenhuis": {
 "sfeer": "binnen",
 "los": [
 "krak"
+]
+},
+"sluisdeur": {
+"grond": "steen",
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
 ]
 },
 "sluiskade": {
@@ -828,6 +891,13 @@
 "los": [
 "vogel",
 "blaadjes"
+]
+},
+"stadhuis": {
+"grond": "steen",
+"sfeer": "stad",
+"los": [
+"vleugels"
 ]
 },
 "stadspoort": {

@@ -5,6 +5,7 @@ extends Control
 ##   tas.vul(["koekenpan", "vis"])     tas.weg["vis"] = true     tas.op(punt) -> "vis"     tas.vak("vis") -> Rect2
 var spullen: Array = []
 var weg := {}
+var hangt: Array = []                   ## [[zin, kleur], ...]: is je zak leeg, dan staat hier wat er nu allemaal hangt en geldt
 var labels := {}                        ## id -> wat erop staat (de twee stempels)
 var schud := {}                         ## id -> 1 tot 0: dit vakje wiebelt
 var druk := ""                          ## hier ligt een vinger op
@@ -90,6 +91,16 @@ func _draw() -> void:
 			var o := Rect2(r.get_center().x - b * 0.5 - 4.0, r.end.y - 15.0, b + 8.0, 15.0)
 			draw_rect(o, Stijl.PAPIER)
 			draw_string(Stijl.KNOP, o.position + Vector2(4, 11.5), labels[id], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("a33226"))
+	if spullen.is_empty():
+		var rij := minf(33.0, (size.y - Hoofd.randen[3] - 24.0) / maxf(1.0, hangt.size()))
+		for i in hangt.size():
+			var b := Rect2(14, 16 + i * rij, size.x - 28.0 - (54.0 if i >= hangt.size() - 2 and hangt.size() > 2 else 0.0), rij - 5.0)
+			draw_rect(Rect2(b.position + Vector2(3, 3), b.size), Color("BF4F41"))
+			draw_rect(b, Color(hangt[i][1]))
+			draw_rect(b.grow(-3.0), Stijl.PAPIER)
+			var maat := 17
+			while maat > 11 and Stijl.LEES_VET.get_string_size(hangt[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, maat).x > b.size.x - 18.0: maat -= 1
+			draw_string(Stijl.LEES_VET, Vector2(b.position.x + 10.0, b.get_center().y + maat * 0.36), hangt[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, maat, Stijl.INKT)
 	var k := terug()
 	draw_style_box(PixelVak.maak(Color("F9D9C8"), Color("7d3329"), Vector2.ZERO), k)
 	var c := k.get_center() - Vector2(0, 2)

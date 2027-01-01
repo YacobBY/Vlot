@@ -13,6 +13,7 @@ func _initialize() -> void:
 	var L: Dictionary = R.LEEG
 	TAS = R.alles()["zak"] + R.alles()["op_straat"].values()
 	for id: String in R.alles()["regels"]:
+		if R.regel(id).has("verhaal"): continue                          # de bordjes van de Sluiskade zijn geen raadsels op zichzelf
 		R.geleerd = {}
 		var w: String = R.regel(id)["leert"]
 		var eerst: Array = R.uitwegen(id, TAS)
@@ -46,6 +47,6 @@ func _initialize() -> void:
 	R.leer("rij", {"ding": "vis"}, TAS)
 	ok(not R.klopt("rij", L.merged({"hand": "vis"}, true)) and R.klopt("rij", L.merged({"hand": "vis", "boven": "hond"}, true)), "een vis telt niet mee, maar de hond ernaast nog wel")
 	R.geleerd = {}
-	for id: String in R.alles()["dingen"]: ok(R.een(id).begins_with("een "), "%s heeft een naam: %s" % [id, R.een(id)]) if not R.een(id).begins_with("een ") else null
+	for id: String in R.alles()["dingen"]: ok(R.een(id).begins_with("een "), "%s heeft een naam: %s" % [id, R.een(id)]) if not R.een(id).begins_with("een ") and not R.een(id).begins_with("twee ") else null
 	print("REGELS GOED" if mis == 0 else "REGELS: %d MIS" % mis)
 	quit(0 if mis == 0 else 1)

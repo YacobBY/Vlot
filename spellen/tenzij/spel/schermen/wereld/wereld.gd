@@ -1560,6 +1560,7 @@ func _let_op_zicht(delta: float) -> void:
 	_schik()
 
 func _schik() -> void:
+	if gegevens.get("blijf", false): return               # het verhaal zegt zelf waar iedereen staat (de Sluiskade)
 	if _zit_vast(_leider()): return
 	var l := _leider()
 	var m := _volger()

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends SceneTree
 ## Maakt foto's van het spel zonder te bouwen, in een onzichtbaar venster (gereedschap/spel/foto.sh). Opdrachten, na elkaar:
-##   speel:1  speel:10(de straat)  op:regel (wacht tot het verhaal op een regel wacht; ook leg weg tik lees)  stap:formulier
+##   speel:1  speel:90(de straat)  op:regel (wacht tot het verhaal op een regel wacht; ook leg weg tik lees)  stap:formulier
 ##   tik:woord:paraplu  tik:figuur  tik:ding:bord3  sleep:vis:boven  neer:vis:boven (slepen en nog niet loslaten)  los  zet:vis:boven  benen:1  pauze:0.5  foto:naam  ga:titel  geleerd:paraplu=vis,hond  klaar
 var uit := ""
 func _initialize() -> void:
@@ -41,15 +41,21 @@ func _initialize() -> void:
 			"naam": r.figuur.t["naam"] = d[1]
 			"tik":
 				var v: Rect2 = vlak(r, ":".join(d.slice(1)))
+				if d[1] in ["strook", "rij", "hamer", "eraf"]:                # het bordje dat je zelf maakt voelt zijn eigen vingers
+					r._script.b.neer(v.get_center())
+					r._script.b.op(v.get_center())
+					continue
 				r.handen.neer(v.get_center())
 				r.handen.op(v.get_center())
 			"punt":
 				r.handen.neer(r.wereld.op_scherm(Vector2(float(d[1]), float(d[2]))))
 				r.handen.op(r.wereld.op_scherm(Vector2(float(d[1]), float(d[2]))))
 			"sleep", "neer":
+				var slot: String = ""
+				for q: String in ["boven", "hand", "voet"]: if r.figuur.t[q] == d[1]: slot = q
 				for l: String in r.handen.los: if r.handen.los[l] == d[1]: d[1] = l if not l.contains(":") else d[1]
-				if not vlak(r, "tas:" + d[1]).has_area(): for l: String in r.handen.los: if r.handen.los[l] == d[1] and l.contains(":"): d[1] = l
-				var v := vlak(r, "tas:" + d[1]) if vlak(r, "tas:" + d[1]).has_area() else vlak(r, "los:" + d[1])
+				if slot == "" and not r.vlakken().has("tas:" + d[1]): for l: String in r.handen.los: if r.handen.los[l] == d[1] and l.contains(":"): d[1] = l
+				var v := vlak(r, slot) if slot != "" else vlak(r, "tas:" + d[1]) if r.vlakken().has("tas:" + d[1]) else vlak(r, "los:" + d[1])
 				r.handen.neer(v.get_center())
 				r.handen.schuif(v.get_center() - Vector2(0, 30))
 				await pauze(0.15)
@@ -92,6 +98,7 @@ func _initialize() -> void:
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().save_png("%s/%s.png" % [uit, d[1]])
 			"stand": print(r.stand())
+			"waar": print("WAAR ", r.wereld.dieren().keys().map(func(i: String) -> String: return "%s %s%s" % [i, r.wereld.dier(i).position.round(), " loopt" if r.wereld.dier(i).loopt() else ""]))
 	quit(0)
 func vlak(r: Node, naam: String) -> Rect2:
 	var l: Dictionary = r.vlakken()

@@ -80,6 +80,7 @@ var om := false:                   ## in spiegelbeeld te zien: de wereld doet di
 		if om == w: return
 		om = w
 		_beeld(_naam)
+var achteruit := false             ## hij loopt met zijn rug naar waar hij heen gaat (de Sluiskade)
 var staart_weg := false:           ## en is er aan geen van beide kanten plaats, dan houdt ze haar staart zolang achter haar rug
 	set(w):
 		if staart_weg == w: return
@@ -266,6 +267,8 @@ static func richting(d: Vector2, nu := 0, helling := 0.12) -> int:
 	var op := d.y < -absf(d.x) * helling
 	if rechts: return 1 if op else 0
 	return 2 if op else 3
+
+func _kant_op(d: Vector2) -> int: return richting(d, kijkt) if not achteruit else (richting(d, (kijkt + 2) % 4) + 2) % 4
 
 func doe(naam: String, ms := 900) -> void:
 	if _loopt or _druk or Hoofd.rust: return
@@ -487,7 +490,7 @@ func ga(punten: PackedVector2Array) -> bool:
 	if hoogte > 0.0 and not await _eraf(punten[0]): return false
 	if Hoofd.rust:
 		var vorig := voxel if punten.size() < 2 else punten[-2]
-		draai(richting(Platen.naar_pixel(punten[-1].x - vorig.x, punten[-1].y - vorig.y), kijkt))
+		draai(_kant_op(Platen.naar_pixel(punten[-1].x - vorig.x, punten[-1].y - vorig.y)))
 		zet_neer(punten[-1])
 		_stop()
 		return true
@@ -585,7 +588,7 @@ func _loop(delta: float) -> void:
 	if _sprongen > 0: _gang = _sprongen * (1.0 - clampf(_rest() / _ver, 0.0, 1.0))
 	else: _gang += _v * delta / (maat[1] * 16.0 * PAS * sqrt(_vmax / basis))      # wie harder gaat, neemt grotere stappen
 	if int(_gang) != vorige: stapt.emit()
-	if kijk != Vector2.ZERO: kijkt = richting(Vector2((kijk.x - kijk.y) * 2.0, kijk.x + kijk.y), kijkt)
+	if kijk != Vector2.ZERO: kijkt = _kant_op(Vector2((kijk.x - kijk.y) * 2.0, kijk.x + kijk.y))
 	var been: String = ["A", "M", "B", "M"][int(_gang * 2.0) % 4]
 	var stap: String = {"draagt": "draagt", "sjouw": "sjouw", "sip": "sjok"}.get(houding, "loop")
 	var hup := _hupt and stap != "sjok"

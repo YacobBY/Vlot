@@ -1,24 +1,28 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
 ## De hoofdstukjes van een verhaal: een bord met een regel per hoofdstukje.
-const NAMEN := ["De vlek", "Niemand mag hier door", "Overig is op", "Op de plank", "Een brief"]
+const NAMEN := [["De vlek", "Niemand mag hier door", "Overig is op", "Op de plank", "Een brief"], ["Achteruit", "Elke nacht een", "Tien stappen", "De deur", "Een goede regel"]]
+const VERHAAL := ["Niemand", "Artikel 9"]
+var _verhaal := 0
 var _knoppen: Array[Button] = []
 var _dicht := Button.new()
 
-func begin(_g: Dictionary) -> void:
+func begin(g: Dictionary) -> void:
+	_verhaal = clampi(int(g.get("verhaal", 1)) - 1, 0, NAMEN.size() - 1)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	for i in NAMEN.size():
+	for i in NAMEN[_verhaal].size():
+		var nr: int = _verhaal * 5 + i + 1
 		var b := Button.new()
-		b.name = "hoofdstuk%d" % (i + 1)
-		b.text = "%d   %s" % [i + 1, NAMEN[i]]
+		b.name = "hoofdstuk%d" % nr
+		b.text = "%d   %s" % [i + 1, NAMEN[_verhaal][i]]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.theme_type_variation = "Gekozen" if Staat.is_uit(i + 1) else "Zacht"
+		b.theme_type_variation = "Gekozen" if Staat.is_uit(nr) else "Zacht"
 		b.add_theme_font_size_override("font_size", 19)
-		b.disabled = not Hoofd.is_er(i + 1)
+		b.disabled = not Hoofd.is_er(nr)
 		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func() -> void:
 			klaar.emit({})
-			Hoofd.nu.speel(i + 1))
+			Hoofd.nu.speel(nr))
 		add_child(b)
 		_knoppen.append(b)
 	_dicht.name = "dicht"
@@ -50,4 +54,4 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.12, 0.1, 0.2, 0.45))
 	var v := _vak()
 	PixelVak.maak(Stijl.ROOM, Color("2f6e73"), Vector2.ZERO, 3, 5).draw(get_canvas_item(), v)
-	draw_string(Stijl.KNOP, v.position + Vector2(20, 44), "Niemand", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Stijl.INKT)
+	draw_string(Stijl.KNOP, v.position + Vector2(20, 44), VERHAAL[_verhaal], HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Stijl.INKT)

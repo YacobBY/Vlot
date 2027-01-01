@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends SceneTree
 ## Speelt een hoofdstukje van begin tot eind, zonder beeld en zonder wachten, met een nagedaan kind dat leest en doet.
-##   godot --headless --path spel --script res://tests/speel.gd -- 1              hoofdstukje 1 (10 = de vrije straat)
+##   godot --headless --path spel --script res://tests/speel.gd -- 1              hoofdstukje 1 (90 = de vrije straat)
 ##   ... -- 1 traag      het kind doet eerst een hele tijd niets (alle hints), en dan iets verkeerds
 ## Eindigt met UIT en code 0, of met VAST en code 1.
 var nr := 1
@@ -56,6 +56,14 @@ func _speel(r: Node) -> void:
 	wachtte += 1
 	if w["soort"] == "" or wachtte < (4 if not traag else 130): return
 	var R: GDScript = load("res://kern/regels.gd")
+	var kind: Array = r.stand()["kind"]                        # het hoofdstukje zegt zelf wat een kind hier kan doen
+	if not kind.is_empty():
+		if wachtte % 6 == 0 and not r.gesprek.visible:
+			if OS.has_environment("KIJK"): print("KIND ", kind[gedaan % kind.size()], " ", w)
+			_doe(r, kind[gedaan % kind.size()])
+			if OS.has_environment("KIJK"): print("     -> ", r.figuur.t, " los ", r.handen.los, " herkomst ", r.handen._herkomst)
+			gedaan += 1
+		return
 	match w["soort"]:
 		"tik": r._op_tik(w["wat"])
 		"lees": r._op_tik("blad")
@@ -78,14 +86,14 @@ func _speel(r: Node) -> void:
 		"woord": if wachtte % 5 == 0: r.bord.open_woord(w["wat"])
 		"borden":
 			if wachtte % 5 != 0: return
-			var l := ["bord2", "bord1", "bord3", "bord6", "bord4", "bord7", "bord8"] if nr != 10 else ["bord1", "bord2", "bord3", "bord4", "bord6", "bord7", "bord8", "boom"]
+			var l := ["bord2", "bord1", "bord3", "bord6", "bord4", "bord7", "bord8"] if nr != 90 else ["bord1", "bord2", "bord3", "bord4", "bord6", "bord7", "bord8", "boom"]
 			r._op_tik(l[gedaan % l.size()])
 			gedaan += 1
 		"otter":
 			if wachtte % 6 == 0: r._op_tik("otter")
 			elif wachtte > 14 and wachtte % 6 == 3: r.handen.gelegd.emit("friet", "otter")
 		"regel":
-			if nr == 10 and wachtte % 5 == 0:                              # de vrije straat: bij elk bord twee gaten, dan het volgende, en aan het eind naar huis
+			if nr == 90 and wachtte % 5 == 0:                              # de vrije straat: bij elk bord twee gaten, dan het volgende, en aan het eind naar huis
 				if per_bord >= 2:
 					per_bord = 0
 					rondjes += 1
@@ -105,3 +113,27 @@ func _speel(r: Node) -> void:
 				var was: String = r.figuur.haal(p)
 				if was != "": r.handen.terug_naar(was)
 				if t[p] != "": r.figuur.zet(p, t[p])
+
+## Echte aanrakingen: ["tik", "dier:bever"], ["sleep", "tas:emmer", "kring:hand"], ["veeg", "steen"] of ["roep", ...] (het hoofdstukje doet het zelf).
+func _doe(r: Node, a: Array) -> void:
+	if a[0] == "roep": return r._script.roep(a[1])
+	var k: Dictionary = current_scene.scherm.vlakken()
+	k.merge(r.vlakken(), true)
+	for n: String in a.slice(1): if not k.has(n):
+		print("NIET IN BEELD ", a, "  ", k.keys())
+		return
+	var mid := func(n: String) -> Vector2: return (k[n] as Rect2).get_center()
+	var p: Vector2 = mid.call(a[1])
+	if a[1].begins_with("strook:") or a[1].begins_with("rij:") or a[1] in ["hamer", "eraf"]:      # het bordje dat je zelf maakt voelt zijn eigen vingers
+		r._script.b.neer(p)
+		r._script.b.op(p)
+		return
+	r.handen.neer(p)
+	if a[0] == "sleep":
+		r.handen.schuif(p + Vector2(12, -12))
+		r.handen.schuif(mid.call(a[2]))
+		r.handen.op(mid.call(a[2]))
+	elif a[0] == "veeg":
+		for i in 8: r.handen.schuif(Vector2(k[a[1]].position.x + k[a[1]].size.x * (0.1 if i % 2 else 0.9), p.y + i * 3.0))
+		r.handen.op(p)
+	else: r.handen.op(p)

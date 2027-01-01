@@ -10,7 +10,7 @@ signal veranderd()
 signal instelling_veranderd(naam: String, waarde: Variant)
 
 const BESTAND := "user://tenzij.json"
-const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "geleerd": {}, "gevonden": [], "verboden": [], "naam": "", "verder": "", "was": "paraplu", "instellingen": {}}
+const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "geleerd": {}, "gevonden": [], "verboden": [], "naam": "", "kaderegel": "", "kade": 0, "verder": "", "was": "paraplu", "instellingen": {}}
 
 var plek := "loketten"
 var gegevens: Dictionary = LEEG.duplicate(true)
@@ -23,7 +23,7 @@ func laad() -> void:
 	if FileAccess.file_exists(pad):
 		var j := JSON.new()
 		if j.parse(FileAccess.get_file_as_string(pad)) == OK and j.data is Dictionary:      # kapot: dan begint het vooraan, zonder melding
-			for k: String in LEEG: if typeof(j.data.get(k)) == typeof(LEEG[k]) or LEEG[k] is int and j.data.get(k) is float: gegevens[k] = j.data[k]
+			for k: String in LEEG: if typeof(j.data.get(k)) == typeof(LEEG[k]) or LEEG[k] is int and j.data.get(k) is float: gegevens[k] = j.data[k] if not LEEG[k] is int else int(j.data[k])
 	gegevens["uit"] = gegevens["uit"].map(func(n: Variant) -> int: return int(n))
 	gegevens["hoofdstuk"] = int(gegevens["hoofdstuk"])
 	for w: String in gegevens["geleerd"]: for s: Dictionary in gegevens["geleerd"][w]: if s.has("benen"): s["benen"] = int(s["benen"])

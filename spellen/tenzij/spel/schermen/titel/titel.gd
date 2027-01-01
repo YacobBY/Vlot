@@ -35,13 +35,14 @@ func begin(_g: Dictionary) -> void:
 		Hoofd.nu.ga("spelletjes"))
 	for i in 3:
 		var b := Button.new()
-		_knop(b, "verhaal%d" % (i + 1), ["1  Niemand", "2  Artikel 9\nkomt nog", "3  De race\nkomt nog"][i], "Gekozen" if i == 0 else "Zacht", 15 if i == 0 else 13)
-		b.disabled = i > 0
+		var er := Hoofd.is_er(i * 5 + 1)
+		_knop(b, "verhaal%d" % (i + 1), ["1  Niemand", "2  Artikel 9", "3  De race"][i] + ("" if er else "\nkomt nog"), "Gekozen" if er else "Zacht", 15 if er else 13)
+		b.disabled = not er
 		b.clip_text = true
 		for st: String in ["normal", "hover", "pressed", "disabled", "focus"]:      # drie naast elkaar op een smalle telefoon: minder rand
-			var vak := PixelVak.maak((Stijl.PAARS if i == 0 else Stijl.PAPIER).lerp(Stijl.ROOM, 0.0 if i == 0 else 0.5), Stijl.RAND if i == 0 else Stijl.RAND.lerp(Stijl.ROOM, 0.45), Vector2(6, 8 if i == 0 else 3), 3 if st != "pressed" else 0)
+			var vak := PixelVak.maak((Stijl.PAARS if er else Stijl.PAPIER).lerp(Stijl.ROOM, 0.0 if er else 0.5), Stijl.RAND if er else Stijl.RAND.lerp(Stijl.ROOM, 0.45), Vector2(6, 8 if er else 3), 3 if st != "pressed" else 0)
 			b.add_theme_stylebox_override(st, vak)
-		b.pressed.connect(func() -> void: Hoofd.nu.vraag("hoofdstukjes"))
+		b.pressed.connect(func() -> void: Hoofd.nu.vraag("hoofdstukjes", {"verhaal": i + 1}))
 		_verhalen.append(b)
 	_knop(_ouder, "ouder", "Voor grote mensen", "Zacht", 14)
 	_ouder.pressed.connect(func() -> void: Hoofd.nu.vraag("ouder"))
@@ -69,6 +70,7 @@ func _verzamel() -> Array:
 	var uit := []
 	var l: Array = Staat.gegevens["verboden"].duplicate()
 	l.reverse()                                                    # de nieuwste voorop
+	if Staat.gegevens["kaderegel"] != "": uit.append([[Staat.gegevens["kaderegel"], false]])      # jouw goede regel, van de Sluiskade
 	for v: Dictionary in l: uit.append([[Regels.verbod(v), true]])
 	var w: Array = Regels.geleerd.keys()
 	w.sort_custom(func(p: String, q: String) -> bool: return Regels.geleerd[p].size() > Regels.geleerd[q].size())

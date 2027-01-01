@@ -13,6 +13,7 @@ var extra := ""                         ## een tweede zin die er los onder hangt
 var open: Array[String] = []
 var gelezen := {}                       ## woorden waar het kind al eens op tikte
 var licht := {}
+var verder := false                     ## hier hoef je alleen te lezen: rechtsonder knippert waar het verder gaat
 var breed := 340.0
 var _zin: Zetsel
 var _onder := []                        ## [id, Zetsel] van elk open woord
@@ -20,6 +21,8 @@ var _t := 0.0
 var _strook := 1.0
 var _hoogte := 0.0
 var _kleur := Color("8B4A3A")
+var thuis := 8.0                        ## hier hangt het, op het scherm (de regie zegt het)
+var _gaat: Tween
 
 func _init() -> void:
 	name = "regelbord"
@@ -49,17 +52,21 @@ func _verschijn(nieuw: bool) -> void:
 	leg()
 	if not nieuw: return
 	Geluid.speel("regel_hangt", -4.0)
+	if _gaat != null: _gaat.kill()                                   # het ging misschien net weg
+	position.y = thuis
 	if Hoofd.rust: return
-	var naar := position.y
 	position.y = -size.y - 20.0
-	create_tween().tween_property(self, "position:y", naar, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_gaat = create_tween()
+	_gaat.tween_property(self, "position:y", thuis, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func weg() -> void:
 	if not visible: return
 	regel = ""
 	zin = ""
 	if Hoofd.rust: return hide()
+	if _gaat != null: _gaat.kill()
 	var t := create_tween()
+	_gaat = t
 	t.tween_property(self, "position:y", -size.y - 20.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_callback(func() -> void: if zin == "": hide())
 
@@ -157,6 +164,7 @@ func _draw() -> void:
 		draw_rect(Rect2(q, Vector2(2, 2)), _kleur.lerp(Color.WHITE, 0.7))
 	var nieuw := {}
 	for id: String in _zin.ids(): if not gelezen.has(id) and Regels.alles()["woorden"].has(id): nieuw[id] = true
+	if verder and fmod(_t, 0.9) < 0.55: draw_colored_polygon(PackedVector2Array([size + Vector2(-32, -22), size + Vector2(-18, -22), size + Vector2(-25, -12)]), Color("c05a2a"))
 	_zin.teken(self, RUIMTE, Stijl.INKT, licht, nieuw, _t)
 	var y := RUIMTE.y + _zin.hoog
 	if extra != "": Zetsel.zet([[extra, true]], breed - RUIMTE.x * 2.0, _zin.maat - 1).teken(self, Vector2(RUIMTE.x, y + 2.0), Stijl.INKT, {}, {}, 0.0, _strook)

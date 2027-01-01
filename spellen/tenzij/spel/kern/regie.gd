@@ -39,6 +39,7 @@ var _verder := false
 var bij_tik := Callable()               ## f(wat): een tik op iets van de plek, voor de kleine dingen om te vinden
 var _uitgang := ""
 var _script: RefCounted
+var fluistert := false                 ## op de kade fluistert men
 
 func speel(hoofdstuk: int) -> void:
 	nummer = hoofdstuk
@@ -52,7 +53,7 @@ func stop() -> void:
 	Geluid.zwijg()
 	get_tree().create_timer(4.0).timeout.connect(queue_free)      # wie nog op een tel wacht ziet dan dat het klaar is
 
-func stand() -> Dictionary: return {"hoofdstuk": nummer, "stap": _stap, "wacht": _wacht, "zegt": gesprek.tekst if gesprek != null and is_instance_valid(gesprek) and gesprek.visible else "", "t": figuur.t if figuur != null and is_instance_valid(figuur) else {}}
+func stand() -> Dictionary: return {"kind": _script.kind() if _script != null and _script.has_method("kind") and op_plek() else [], "hoofdstuk": nummer, "stap": _stap, "wacht": _wacht, "zegt": gesprek.tekst if gesprek != null and is_instance_valid(gesprek) and gesprek.visible else "", "t": figuur.t if figuur != null and is_instance_valid(figuur) else {}}
 
 func vlakken() -> Dictionary:
 	var uit := {}
@@ -65,9 +66,14 @@ func vlakken() -> Dictionary:
 	if bord.visible: for id: String in Regels.alles()["woorden"]: if bord.woord_vlak(id).has_area(): uit["woord:" + id] = bord.woord_vlak(id)
 	for n: String in handen.doelen: uit["doel:" + n] = handen.doelen[n].call()
 	for id: String in handen.los: uit["los:" + id] = handen._vlak_los(id)
+	if figuur != null and is_instance_valid(figuur): for p: String in Regels.PLEKKEN: if figuur.t[p] != "": uit[p] = handen._scherm(figuur.ding_vlak(p))
 	if blad.visible: uit["blad"] = blad.get_global_rect()
 	if blad.visible and blad.vlak("vlek").has_area(): uit["vlek"] = blad.vlak("vlek")
 	if _wacht["soort"] == "tik": uit["doel"] = _vlak_van(_wacht["wat"])
+	for id: String in handen.vind: if handen._vlak_los(id).has_area(): uit["ding:" + id] = handen._vlak_los(id)
+	for id: String in wereld.dieren(): if id != "speler" and wereld.dier(id).visible: uit["dier:" + id] = handen._scherm(wereld.dier(id).vlak())
+	if handen.overal: uit["blad"] = Rect2(wereld.size.x * 0.5 - 20.0, tas.position.y - 60.0, 40, 40)
+	if _script != null and _script.has_method("vlakken"): uit.merge(_script.vlakken(), true)
 	return uit
 
 func _vlak_van(w: String) -> Rect2:
@@ -168,7 +174,8 @@ func _leg() -> void:
 	wereld.zet_vrij(tas.position.y)
 	bord.breed = minf(maat.x - 16.0, 480.0)
 	bord.leg()
-	bord.position = Vector2(roundf((maat.x - bord.breed) * 0.5), r[1] + 8.0)
+	bord.thuis = r[1] + 8.0
+	bord.position = Vector2(roundf((maat.x - bord.breed) * 0.5), bord.thuis if bord.visible and bord.zin == "" or not bord.visible or bord._gaat == null or not bord._gaat.is_running() else bord.position.y)
 	blad.breed = minf(maat.x - 28.0, 440.0)
 	blad.leg()
 	blad.position = Vector2(roundf((maat.x - blad.breed) * 0.5), maxf(r[1] + 8.0, tas.position.y - blad.size.y - 12.0) if not blad.bovenaan else r[1] + 8.0)      # onderaan: dan blijf je jezelf en het loket zien
@@ -176,13 +183,14 @@ func _leg() -> void:
 func hoor(naam: String, db := 0.0) -> void: if not gestopt: Geluid.speel(naam, db)
 func loop(id: String, waar: Variant) -> void: if op_plek(): await wereld.loop(id, waar)
 func doe(id: String, wat: String, ms := 900) -> void: if op_plek() and wereld.dier(id) != null: wereld.dier(id).doe(wat, ms)
+func dier_kijkt(id: String, kant: int) -> void: if op_plek() and wereld.dier(id) != null: wereld.dier(id).draai(kant)      # 0 rechts, 3 links, 1 en 2 op de rug gezien
 func deeltjes(soort: String, waar: Vector2, n := 8, breed := 12.0) -> void: if op_plek(): wereld.deeltjes().strooi(soort, waar, n, breed)
 
 ## Zet iets neer dat niet bij de plek hoort: een ding uit beeld/spul. `waar` in kunstpixels.
 func zet_ding(id: String, plaat: String, waar: Vector2, hoog := 0.0, diep := 0.0) -> void:
 	if not op_plek(): return
 	var v := Platen.van_plek(wereld.plek, waar)
-	wereld._maak_ding({"id": id, "atlas": "spul", "plaat": plaat, "beeld": [plaat], "x": v.x, "z": v.y, "y": hoog, "d": diep})
+	wereld._maak_ding({"id": id, "atlas": "spul" if Platen._atlas("res://beeld/spul").has(plaat) else "spul2", "plaat": plaat, "beeld": [plaat], "x": v.x, "z": v.y, "y": hoog, "d": diep})
 	wereld._beeld_nu(wereld.ding(id), true)
 
 func vul_tas(l: Array) -> void:
@@ -235,6 +243,7 @@ func _zeg_een(id: String) -> void:
 	var b := _beurt
 	var z: Dictionary = _los[id] if _los.has(id) else Zinnen.van(id)
 	_verder = false
+	gesprek.fluister = fluistert and z["wie"] != "otter"               # Otter las het bordje niet
 	gesprek.zeg(z["wie"], str(z.get("gevoel", "neutraal")), z["tekst"])
 	var d := wie_is(z["wie"])
 	if d != null and d.visible: d.doe("praat", 260 * str(z["tekst"]).split(" ").size())
@@ -270,6 +279,7 @@ func _op_tik(w: String) -> void:
 			if not gesprek.klaar(): gesprek.alles()
 			else: _verder = true
 		"terug": Hoofd.nu.naar_titel()
+		"overal": _getikt = "blad"
 		"blad":
 			var w2 := blad.tik(handen.laatste - blad.global_position)
 			_getikt = "blad" if w2 == "" else "woord:" + w2               # een woord aantikken klapt iets open; het papier blijft
@@ -309,6 +319,27 @@ func tik(wat: String, hints: Array = []) -> void:
 	wereld.gegevens["tikbaar"] = []
 	_wacht = {"soort": "", "wat": ""}
 	hoor("kies")
+
+## Een regel die ergens hangt, om te lezen: hij komt groot voor je neus, en een tik doet hem weer weg. Een woord met een stippellijn klapt open.
+func lees_regel(id: String, hints: Array = []) -> void:
+	if gestopt: return
+	bord.toon(id)
+	_leg()
+	await lees_bord(hints)
+
+func lees_bord(hints: Array = []) -> void:
+	bord.verder = true
+	_wacht = {"soort": "lees", "wat": "blad"}
+	_getikt = ""
+	await pauze(0.9)                                                  # een tik die nog van het bordje zelf was telt niet
+	if gestopt: return
+	_getikt = ""
+	handen.overal = true
+	await wacht_op(func() -> bool: return _getikt in ["blad", "bord"], hints if not hints.is_empty() else [func() -> void: handen.wijs_tik(Vector2(wereld.size.x * 0.5, tas.position.y - 40.0))])
+	handen.overal = false
+	bord.verder = false
+	_wacht = {"soort": "", "wat": ""}
+	bord.weg()
 
 ## De weg naar buiten is open: wacht tot het kind erheen loopt.
 func weg_door(uitgang: String, hints: Array = []) -> void:
