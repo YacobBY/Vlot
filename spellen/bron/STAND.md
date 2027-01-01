@@ -46,7 +46,8 @@ Bijgewerkt op 1 januari 2027, 14:00. De spelletjes staan in `STAND-spelletjes.md
 - Wat je kunt pakken gloeit en wipt meteen, een hand wijst het aan, en blijft het stil, dan staat het in de balk ("Tik op het gastenboek."). Het raakvlak is nergens kleiner dan 60 bij 60.
 - Een krant met maar een woord en geen foto: de eerste keer trekken laat zien wat er nog bij kan, de tweede keer drukt hij gewoon.
 - Ballonnen blijven altijd in beeld: een lange zin krijgt kleinere letters.
-- Nog open uit dat verslag: de brieven van het stadhuis zijn lang en moeilijk (dat is aan de schrijver), en dat een brief op een tweede blad doorgaat mag duidelijker.
+- Op de lege krant staat in elk vak wat er hoort (*hier komt de kop*, *de foto*, *het bericht*), tot er iets ligt. En *verder op het volgende blad »* staat er groter en donkerder.
+- Nog open uit dat verslag: de brieven van het stadhuis zijn lang en moeilijk (dat is aan de schrijver).
 
 ## Wat nog niet goed is
 - Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Een tik op de ballon gaat verder.

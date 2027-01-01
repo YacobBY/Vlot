@@ -61,7 +61,7 @@
 - **Niet geprobeerd op een echte telefoon of tablet**, alleen in een browser zonder scherm en in een onzichtbaar venster (360 x 640, 360 x 780, 768 x 1024, 1024 x 768). Slepen met een echte vinger moet iemand dus nog voelen.
 - **Of een kind het nu snapt is niet opnieuw bekeken.** Het hele verhaal (hoofdstukje 1 tot en met 5) is om 03:09 achter elkaar in de browser gespeeld, zonder fouten; maar door een nagedaan kind dat weet wat het moet doen. Laat nog een keer een proefspeler los, vooral op het magazijn en de brief.
 - `test.sh` slaat de vinger over en zag de val met de sleutel dus niet. Na een verandering aan slepen of tikken: ook `speel.mjs` of `foto.sh` (opdracht `naar:sleutel:150:250` laat iets op een punt los).
-- In het register van hoofdstukje 5 valt het stempel AFGEHAALD over je naam heen.
+- In het register van hoofdstukje 5 valt het stempel AFGEHAALD bij een lange naam over de regel heen; het is dan dun gedrukt, zodat je de naam eronder leest.
 - **Het geluid is niet beluisterd.** Alles wat het spel vraagt bestaat, maar of het te hard, te zacht of te veel is moet met oren bepaald worden.
 - Wat de regelmachine zelf schrijft (*Een kussen heeft geen rand; ik heb gevoeld*, en de regels die Reiger over jou maakt) kan niet vooraf ingesproken worden; dat blijft tekst, of moet straks uit losse stukjes.
 - Wat van Los was en hier niet gebruikt wordt (letters vangen, schrijven, het oor) staat in `tmp/van-los/`; het mag weg.

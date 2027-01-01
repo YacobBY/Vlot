@@ -129,7 +129,7 @@ func _draw() -> void:
 			while x < size.x - 20.0:
 				draw_rect(Rect2(x, y, 2.5, 2.5), Color("8a7a6a"))
 				x += 7.0
-			if stempels.has(d["vul"]): _teken_stempel(Vector2(minf(_vul_x(q) + 4.0, size.x - 138.0), op.y + _vul_y(q) + z.rij * 0.5), stempels[d["vul"]])
+			if stempels.has(d["vul"]): _teken_stempel(Vector2(minf(_vul_x(q) + 4.0, size.x - 138.0), op.y + _vul_y(q) + z.rij * 0.5), stempels[d["vul"]], _vul_x(q) + 4.0 > size.x - 138.0)      # past hij niet achter de regel, dan valt hij eroverheen: dun, zodat je de naam eronder nog leest
 		if d.get("vlek", false): _teken_vlek(Vector2(_vul_x(q) + 42.0, op.y + _vul_y(q) + z.rij * 0.5 + 1.0))
 		if d.has("hok"):
 			var r := Rect2(18, op.y + 2.0, 20, 20)
@@ -145,11 +145,11 @@ func _teken_verder() -> void:
 	var c := size - Vector2(20, 16)
 	draw_colored_polygon(PackedVector2Array([c + Vector2(-7, -5), c + Vector2(7, -5), c + Vector2(0, 5)]), Color("c05a2a"))
 
-func _teken_stempel(p: Vector2, tekst: String) -> void:
+func _teken_stempel(p: Vector2, tekst: String, dun := false) -> void:
 	var b := Stijl.KNOP.get_string_size(tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 	draw_set_transform(p, -0.05, Vector2.ONE * (1.0 + _bonk * 0.35))
-	draw_rect(Rect2(-2, -15, b + 12, 30), Color("b8322a", 0.9), false, 3.0)
-	draw_string(Stijl.KNOP, Vector2(4, 7), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("b8322a"))
+	draw_rect(Rect2(-2, -15, b + 12, 30), Color("b8322a", 0.5 if dun else 0.9), false, 3.0)
+	draw_string(Stijl.KNOP, Vector2(4, 7), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("b8322a", 0.42 if dun else 1.0))
 	draw_set_transform(Vector2.ZERO)
 
 ## Een dikke inktvlek, met spetters.
