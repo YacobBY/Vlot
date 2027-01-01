@@ -144,7 +144,8 @@ func _verbind(a: String, b: String) -> void:
 		Geluid.speel("draad")
 		_enzo.even("luistert", 1.2)
 		verbonden.emit(p)
-		if _g.get("nodig", "") == "" or gevonden.any(func(q: Dictionary) -> bool: return q["vraag"] == _g["nodig"]): _verder.show()
+		var nodig: Array = _g["nodig"] if _g.get("nodig") is Array else [_g["nodig"]] if str(_g.get("nodig", "")) != "" else []
+		if nodig.is_empty() or gevonden.any(func(q: Dictionary) -> bool: return q["vraag"] in nodig): _verder.show()
 		return
 	_laat_vallen(_punt(a), _punt(b))
 	los.emit(a, b)
@@ -193,7 +194,8 @@ func _teken() -> void:
 	for p: Dictionary in gevonden:                               # de vraag hangt in het midden
 		var m := _punt(p["a"]).lerp(_punt(p["b"]), 0.5)
 		var fs := 19
-		var w: float = Papier.KOP.get_string_size(p["vraag"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 24.0
+		while fs > 12 and Papier.KOP.get_string_size(p["vraag"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 36.0 > size.x: fs -= 1
+		var w: float = maxf(74.0, Papier.KOP.get_string_size(p["vraag"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 24.0)      # er mag ook niets op staan: dan is de vraag aan jou
 		var r := Rect2(Vector2(clampf(m.x - w * 0.5, 6.0, size.x - w - 6.0), m.y + 8.0), Vector2(w, 36.0))
 		var vrij := r                                             # het kaartje zakt tot het niet meer over een zin heen hangt: die wil je kunnen teruglezen
 		while vrij.end.y < veilig().end.y - 70.0 and _kaarten.values().any(func(q: Kaart) -> bool: return Rect2(q.position, q.size).grow(-3.0).intersects(vrij)): vrij.position.y += 6.0
@@ -247,7 +249,10 @@ class Kaart extends Control:
 		var soort: String = gegevens["soort"]
 		var s := Papier.van(soort)
 		Papier.leg(self, _rand, s["papier"], 3.0)
-		draw_string(Stijl.KNOP, Vector2(10, 28), str(gegevens.get("van", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(s["inkt"], 0.72))
+		var van := str(gegevens.get("van", ""))
+		var vs := 13
+		while vs > 8 and Stijl.KNOP.get_string_size(van, HORIZONTAL_ALIGNMENT_LEFT, -1, vs).x > size.x - 18.0: vs -= 1
+		draw_string(Stijl.KNOP, Vector2(10, 28), van, HORIZONTAL_ALIGNMENT_LEFT, -1, vs, Color(s["inkt"], 0.72))
 		var y := 30.0 + _fs
 		for r: String in _regels:
 			Papier.schrijf(self, soort, r, Vector2(10, y), _fs)

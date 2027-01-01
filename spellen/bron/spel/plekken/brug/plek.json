@@ -1,0 +1,151 @@
+{
+ "id": "brug",
+ "naam": "De brug",
+ "gebied": "monding",
+ "binnen": false,
+ "maat": [
+  270,
+  360
+ ],
+ "oorsprong": [
+  135,
+  110
+ ],
+ "geluid": "water",
+ "vloer": [
+  [
+   115,
+   115
+  ],
+  [
+   245,
+   115
+  ],
+  [
+   245,
+   135
+  ],
+  [
+   115,
+   135
+  ]
+ ],
+ "staan": {
+  "bezoek": [
+   150,
+   110,
+   3
+  ]
+ },
+ "uitgangen": [],
+ "blok": [],
+ "dingen": [
+  {
+   "id": "raam_links",
+   "plaat": "links#donker",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "links#donker"
+   ],
+   "ms": 0,
+   "lus": false,
+   "avond": "links#donker@avond"
+  },
+  {
+   "id": "raam_rechts",
+   "plaat": "rechts#donker",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "rechts#donker"
+   ],
+   "ms": 0,
+   "lus": false,
+   "avond": "rechts#donker@avond"
+  },
+  {
+   "id": "lantaarn",
+   "plaat": "lantaarn#uit",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "lantaarn#uit"
+   ],
+   "ms": 0,
+   "lus": false,
+   "avond": "lantaarn#uit@avond"
+  },
+  {
+   "id": "boot",
+   "plaat": "boot#0",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 1,
+   "ver": true,
+   "beeld": [
+    "boot#0",
+    "boot#1"
+   ],
+   "ms": 620,
+   "lus": true,
+   "avond": "boot#0@avond"
+  },
+  {
+   "id": "map",
+   "plaat": "map",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 40,
+   "ver": false,
+   "beeld": [
+    "map"
+   ],
+   "ms": 0,
+   "lus": false,
+   "avond": "map@avond"
+  },
+  {
+   "id": "lijst",
+   "plaat": "lijst",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 200,
+   "ver": false,
+   "beeld": [
+    "lijst"
+   ],
+   "ms": 0,
+   "lus": false,
+   "avond": "lijst@avond"
+  }
+ ],
+ "grapjes": [],
+ "verstop": [],
+ "avond": {
+  "tint": [
+   0.62,
+   0.64,
+   0.86
+  ],
+  "lichtjes": [
+   [
+    135,
+    148,
+    40
+   ]
+  ]
+ }
+}

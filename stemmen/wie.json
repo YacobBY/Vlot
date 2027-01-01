@@ -513,5 +513,53 @@
   "beschrijving": "A relaxed girl of about eighteen with a light, airy, lazy, slightly nasal voice, playing a sheep in a cartoon for very young children. Drawling, drowsy, perfectly content.",
   "in_het_kort": "jong en loom, ze vindt alles best",
   "spel": "hup"
+ },
+ "huib-1": {
+  "voorbeeld": "ankers/huib-1.flac",
+  "cfg": 1.6,
+  "wie": "A stubborn old man of about seventy-five with a deep, slow, dry, gravelly voice, playing an old tortoise in an audio drama for children. Blunt, exact, very short sentences laid down like stones, secretly hurt. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A stubborn old man of about seventy-five with a deep, slow, dry, gravelly voice, playing an old tortoise in an audio drama for children. Blunt, exact, very short sentences laid down like stones, secretly hurt.",
+  "in_het_kort": "diep en knorrig, elk woord is een steen",
+  "spel": "bron"
+ },
+ "huib-2": {
+  "voorbeeld": "ankers/huib-2.flac",
+  "cfg": 1.9,
+  "wie": "A thin, wiry old man of about eighty with a rather high, hoarse, creaking voice, playing an old tortoise who counts everything, in an audio play for children. Slow, suspicious, precise, grumbling under his breath. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A thin, wiry old man of about eighty with a rather high, hoarse, creaking voice, playing an old tortoise who counts everything, in an audio play for children. Slow, suspicious, precise, grumbling under his breath.",
+  "in_het_kort": "een schor, hoog mannetje dat alles natelt",
+  "spel": "bron"
+ },
+ "huib-3": {
+  "voorbeeld": "ankers/huib-3.flac",
+  "cfg": 1.6,
+  "wie": "A broad, heavy old boatman of about seventy with a rough, warm, rumbling bass voice, playing an old tortoise in a comic audio play for children. Slow, stubborn, few words, a big heart that he hides. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A broad, heavy old boatman of about seventy with a rough, warm, rumbling bass voice, playing an old tortoise in a comic audio play for children. Slow, stubborn, few words, a big heart that he hides.",
+  "in_het_kort": "breed en brommend, een oude schipper",
+  "spel": "bron"
+ },
+ "siem-1": {
+  "voorbeeld": "ankers/siem-1.flac",
+  "cfg": 1.9,
+  "wie": "A gentle, refined old man of about seventy-five with a soft, light, slightly trembling tenor voice, playing an old tortoise in an audio drama for children. Formal, careful diction, shy, a little sad, very polite. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A gentle, refined old man of about seventy-five with a soft, light, slightly trembling tenor voice, playing an old tortoise in an audio drama for children. Formal, careful diction, shy, a little sad, very polite.",
+  "in_het_kort": "zacht, deftig en voorzichtig",
+  "spel": "bron"
+ },
+ "siem-2": {
+  "voorbeeld": "ankers/siem-2.flac",
+  "cfg": 1.9,
+  "wie": "A dreamy old poet of about seventy with a warm, airy, melodious baritone voice, playing an old tortoise in an audio play for children. Long soft vowels, courteous, wistful, never raises his voice. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A dreamy old poet of about seventy with a warm, airy, melodious baritone voice, playing an old tortoise in an audio play for children. Long soft vowels, courteous, wistful, never raises his voice.",
+  "in_het_kort": "een dromerige oude dichter",
+  "spel": "bron"
+ },
+ "siem-3": {
+  "voorbeeld": "ankers/siem-3.flac",
+  "cfg": 1.9,
+  "wie": "A very polite, thin old gentleman of about eighty with a high, nasal, fluting voice, playing an old tortoise in a comic audio play for children. Prim, exact, easily hurt, hides behind good manners. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A very polite, thin old gentleman of about eighty with a high, nasal, fluting voice, playing an old tortoise in a comic audio play for children. Prim, exact, easily hurt, hides behind good manners.",
+  "in_het_kort": "dun en door zijn neus, heel netjes",
+  "spel": "bron"
  }
 }

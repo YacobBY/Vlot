@@ -34,6 +34,7 @@ var _script: RefCounted
 
 func speel(hoofdstuk: int) -> void:
 	nummer = hoofdstuk
+	Stad.verhaal = 2 if hoofdstuk > 5 else 1
 	_script = (load(Hoofd.hoofdstuk(hoofdstuk)) as GDScript).new()
 	await _script.speel(self)
 
@@ -48,6 +49,7 @@ func stand() -> Dictionary: return {"hoofdstuk": nummer, "stap": _stap, "wacht":
 func vlakken() -> Dictionary:
 	var uit := {}
 	if op_plek() and _wacht["soort"] == "tik": uit["doel"] = Rect2(wereld.op_scherm(_raak[_wacht["wat"]].position), _raak[_wacht["wat"]].size * wereld.maat()) if _raak.has(_wacht["wat"]) else _vlak_van(_wacht["wat"])
+	for id: String in _keuzes: if op_plek() and _raak.has(id): uit["keus:" + id] = Rect2(wereld.op_scherm(_raak[id].position), _raak[id].size * wereld.maat())
 	if op_plek() and _wacht["soort"] == "kijk":
 		for id: String in _vrij:
 			if _raak.has(id): uit["kijk:" + id] = Rect2(wereld.op_scherm(_raak[id].position), _raak[id].size * wereld.maat())
@@ -282,6 +284,7 @@ func _leg_raak() -> void:
 
 ## Er ligt iets om te pakken: een plaatje in de plek (of alleen een vlak). Wacht tot het kind het pakt; blijft het stil, dan beweegt het, en dan komen de hints.
 const HEET := {"gastenboek": "het gastenboek", "folder": "het foldertje", "vel": "het vel van Reiger", "havenboek": "het havenboek", "kaartje": "het kaartje", "brieven": "de brieven", "brood": "de doek over het brood", "foto": "de foto", "raampje": "het raampje van de boot",
+	"vraagkaart": "het kaartje met de vraag", "schrift": "het schrift van moeder", "knipsel": "het knipsel", "boek": "het havenboek", "zak": "de linkerzak van de jas", "briefje": "het briefje", "trommel": "het trommeltje", "post": "de post", "krant": "de krant op de mat", "map": "de map", "tekening": "de tekening", "papiertje": "het papiertje", "leuning": "de leuning van de brug",
 	"nat": "het natte vel", "touw0": "het touw", "touw1": "het touw, nog een keer", "touw2": "het touw, en nog een keer"}
 func pak(id: String, vlak: Rect2, hints: Array = [], plaatje: Node2D = null) -> void:
 	if not op_plek(): return
@@ -310,14 +313,83 @@ func pak(id: String, vlak: Rect2, hints: Array = [], plaatje: Node2D = null) -> 
 		if nr > 0 and nr - 1 < hints.size(): await zeg(hints[nr - 1])
 		nr += 1
 	_wacht = {"soort": "", "wat": ""}
-	_vrij.erase(id)
-	_raak.erase(id)
+	haal_raak(id)
 	if is_instance_valid(gloed): gloed.queue_free()
 	if op_plek(): paneel.opdracht("")
-	if op_plek(): for k: Node in _boven.get_children(): if k.name == "raak_" + id: k.queue_free()
+
+## Blijft het stil, dan staat in de balk wat er te doen is.
+var _opdracht := ""
+func opdracht_straks(tekst: String, na := 2.4) -> void:
+	_opdracht = tekst
+	await pauze(na)
+	if _opdracht == tekst and op_plek() and _spreekt == "": paneel.opdracht(tekst)
+func opdracht_weg() -> void:
+	_opdracht = ""
+	if op_plek(): paneel.opdracht("")
 
 ## Iets dat ernaast loopt: het verhaal wacht er niet op.
 func _dan(f: Callable) -> void: await f.call()
+
+## Er zijn er twee (of meer), en het kind kiest: {"rood": [Rect2, plaatje of null], "blauw": [...]}. Geeft welke. Blijft het stil, dan eerst de gebaren en zinnen uit `hints`, een voor een.
+var _keuzes: Array = []
+func kies(opties: Dictionary, hints: Array = []) -> String:
+	if not op_plek(): return ""
+	_keuzes = opties.keys()
+	var gekozen := [""]
+	var gloed: Array = []
+	for id: String in opties:
+		var g := Gloed.new()
+		g.r = self
+		g.px = (opties[id][0] as Rect2).get_center()
+		g.ding = opties[id][1]
+		g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_boven.add_child(g)
+		gloed.append(g)
+		raakvlak(id, opties[id][0], func() -> void: if gekozen[0] == "": gekozen[0] = id)
+	_wacht = {"soort": "tik", "wat": opties.keys()[0]}
+	var nr := 0
+	while not gestopt and op_plek() and gekozen[0] == "":
+		if await tot(func() -> bool: return gekozen[0] != "", 6.0 if nr == 0 else HINT_S): break
+		if gestopt or not op_plek(): return ""
+		if nr < hints.size():
+			if hints[nr] is Callable: hints[nr].call()
+			else: await zeg(hints[nr])
+		for id: String in opties: if gekozen[0] == "": tik_voor(id)
+		nr += 1
+	_wacht = {"soort": "", "wat": ""}
+	for g: Variant in gloed: if is_instance_valid(g): g.queue_free()
+	for id: String in opties: haal_raak(id)
+	_keuzes = []
+	return gekozen[0]
+
+## Dit tikvlak is er niet meer.
+func haal_raak(id: String) -> void:
+	_vrij.erase(id)
+	_raak.erase(id)
+	if op_plek(): for k: Node in _boven.get_children(): if k.name == "raak_" + id: k.queue_free()
+
+## Iemand loopt naar een plek, in zijn eigen tempo: `s` tellen. In kunstpixels van de plek.
+func loop(wie: String, px: Vector2, s := 2.0, kijkt := -1) -> void:
+	if not op_plek() or wereld.dier(wie) == null: return
+	var n: Node2D = wereld.dier(wie)
+	var van: Vector2 = n.position
+	var k := Platen.richting(px.x - van.x + (px.y - van.y) * 2.0, (px.y - van.y) * 2.0 - (px.x - van.x))
+	n.kijkt = k
+	if not Hoofd.rust:
+		var t := n.create_tween()
+		var stap_ := [0]
+		t.tween_method(func(g: float) -> void:
+			n.position = van.lerp(px, g).round()
+			n.toon(["loopA", "loopM", "loopB", "loopM"][int(g * s * 4.0) % 4])
+			n.z_index = wereld.laag(n.position)
+			if int(g * s * 2.0) > stap_[0]:
+				stap_[0] = int(g * s * 2.0)
+				hoor("stap_hout" if Staat.plek == "redactie" else "stap_steen", -16.0), 0.0, 1.0, s if not Hoofd.vlug else minf(s, 0.35))
+		await t.finished
+	if not op_plek() or not is_instance_valid(n): return
+	n.zet_neer(Platen.van_plek(wereld.plek, px))
+	if kijkt >= 0: n.kijkt = kijkt
+	n.doe("rust", 50)
 
 ## Een gloed om wat je kunt pakken; het ding zelf wipt om de paar tellen op.
 class Gloed extends Control:
@@ -343,7 +415,7 @@ class Gloed extends Control:
 
 ## Een tekening uit beeld/bron_spul of beeld/bron_straat ("kroonluchter#0", "mand#dicht"), met zijn voetpunt op `px`; of een eigen plaatje (beeld/krant/<naam>.png), met `px` midden onderaan.
 static func plaat_van(naam: String) -> Platen.Plaat:
-	for vel: String in ["bron_spul", "bron_straat"]: if Platen.heeft(vel, naam): return Platen.plaat(vel, naam)
+	for vel: String in ["bron_spul", "bron_straat", "bron_broers", "bron_papier", "klein"]: if Platen.heeft(vel, naam): return Platen.plaat(vel, naam)
 	return null
 func spul(naam: String, px: Vector2, voor := 0.0) -> Sprite2D:
 	if not op_plek(): return null
@@ -414,11 +486,11 @@ func lees(id: String, stuk := {}) -> void:
 	_wacht = was
 
 ## De eerste letters van een stuk: langs de kantlijn vegen (schermen/kantlijn/kantlijn.gd).
-func kantlijn(id: String, zin: String, zegt := "") -> void:
+func kantlijn(id: String, zin: String, zegt := "", stil := false) -> void:
 	if gestopt: return
 	_wacht = {"soort": "lees", "wat": id}
 	hoor("papier")
-	await Hoofd.nu.vraag("kantlijn", {"id": id, "zin": zin, "zegt": zegt})
+	await Hoofd.nu.vraag("kantlijn", {"id": id, "zin": zin, "zegt": zegt, "stil": stil})
 	Staat.heeft_gelezen(id)
 	_wacht = {"soort": "", "wat": ""}
 
@@ -475,6 +547,7 @@ func gebeurt(wat: Array, hints: Array = [], klopt := Callable()) -> Variant:
 func druk(bij: String, hints: Array = []) -> Dictionary:
 	var k: Variant = await gebeurt(["gedrukt"], hints)
 	if gestopt or k == null: return {}
+	if int(k["uitslag"].get("verhaal", 1)) == 2 and k["uitslag"]["soort2"] == "vraag" and ["knoop", "knopen", "losgeslagen", "schuld"].any(func(w: String) -> bool: return w in k["uitslag"]["woorden"]): Staat.onthoud("knoop_gevraagd", true)
 	Staat.druk(k, bij)
 	return k
 
@@ -483,6 +556,9 @@ func druk(bij: String, hints: Array = []) -> Dictionary:
 ## De krant valt op de mat, en daar is de stad: zoals jouw kop hem maakte. Het kind kijkt rond tot het verder wil.
 func ochtend(krant: Dictionary, knop := "verder") -> void:
 	if gestopt: return
+	if int(krant["uitslag"].get("verhaal", 1)) == 2:             # de broers: uit het raam, over de brug
+		await BrugOchtend.speel(self, krant, knop)
+		return
 	var t := Tafereel.van(krant, nummer)
 	await begin(t.plek(), t.gegevens(), func() -> void: t.zet_klaar(self))
 	stap("ochtend_" + str(krant["uitslag"]["tafereel"]))

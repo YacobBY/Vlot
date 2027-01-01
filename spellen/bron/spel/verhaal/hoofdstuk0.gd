@@ -6,6 +6,7 @@ const DAGEN: Array[String] = ["maandag", "dinsdag", "woensdag", "donderdag", "vr
 
 func speel(r: Regie) -> void:
 	var dag := 3
+	Stad.verhaal = 0 if Staat.gegevens["stukken"].has("huib_blad") else 1      # kent het kind de broers al, dan gaat een kop over hen ook echt over hen
 	while not r.gestopt:
 		r.stap("los_%d" % dag)
 		var nieuw: Array = Staat.gegevens["stukken"].filter(func(s: String) -> bool: return not s in EERST and Vel.stukken().has(s))

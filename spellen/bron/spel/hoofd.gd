@@ -10,7 +10,7 @@ signal gewisseld(naam: String)
 signal randen_veranderd()
 
 const OVERGANG := 0.16
-const LAATSTE := 5                      ## zoveel hoofdstukjes krijgt verhaal 1
+const LAATSTE := 10                     ## zoveel hoofdstukjes zijn er: 1 tot en met 5 is verhaal 1 (het beest in de gracht), 6 tot en met 10 verhaal 2 (twaalf uur op de brug)
 
 static var nu: Hoofd
 static var randen: Array[float] = [0.0, 0.0, 0.0, 0.0]      ## links, boven, rechts, onder: cameragat en veegbalk, in eenheden

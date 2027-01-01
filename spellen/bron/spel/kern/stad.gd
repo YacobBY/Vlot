@@ -28,7 +28,7 @@ static func lijst() -> Dictionary:
 	return _lijst
 
 ## Het woord zonder leestekens en hoofdletters, en dan zoals het in de lijst staat: "Beesten," -> "beest".
-static func kaal(w: String) -> String: return w.to_lower().replace("’", "'").lstrip(".,:;!?\"'„“”()-«»… ").rstrip(".,:;!?\"'„“”()-«»… ")
+static func kaal(w: String) -> String: return w.to_lower().replace("’", "'") if w.to_lower().replace("’", "'") in ["'s", "'t", "'n"] else w.to_lower().replace("’", "'").lstrip(".,:;!?\"'„“”()-«»… ").rstrip(".,:;!?\"'„“”()-«»… ")
 static func stam(w: String) -> String:
 	var k := kaal(w)
 	return str(lijst().get(k, {}).get("is", k))
@@ -88,11 +88,15 @@ const SPECIAAL := {
 
 ## Wat er die dag in de stad gebeurt, in woorden: dat van de schrijver als hij deze kop bedacht (verhaal/gevolgen.json), anders wat er bij dit tafereel hoort.
 static var _gevolgen := {}
-static func sleutel(kop: String) -> String: return kop.replace("„", "\"").replace("“", "\"").replace("”", "\"").replace(",", "").replace(".", "").to_lower().strip_edges()
+static func gevolgen() -> Dictionary:
+	if _gevolgen.is_empty(): _gevolgen = JSON.parse_string(FileAccess.get_file_as_string("res://verhaal/gevolgen.json"))["gevolgen"]
+	return _gevolgen
+static func sleutel(kop: String) -> String: return kop.replace("„", "\"").replace("“", "\"").replace("”", "\"").replace(",", "").replace(".", "").replace(":", "").to_lower().strip_edges()
 static var sjabloon := ""                ## welk bericht het laatst gekozen is, zonder de woorden van het kind erin: daaraan zie je of het er al eens stond
 static func gevolg(u: Dictionary, hoofdstuk := 0, eerder: Array = []) -> String:
 	sjabloon = ""
-	if _gevolgen.is_empty(): _gevolgen = JSON.parse_string(FileAccess.get_file_as_string("res://verhaal/gevolgen.json"))["gevolgen"]
+	if int(u.get("verhaal", 1)) == 2: return Stad2.gevolg(u, hoofdstuk, eerder)
+	gevolgen()
 	var k := sleutel(str(u["kop"]))
 	var eerst := [str(hoofdstuk)] if _gevolgen.has(str(hoofdstuk)) else []
 	if k != "": for h: String in eerst + _gevolgen.keys(): if _gevolgen[h].has(k): return _gevolgen[h][k]
@@ -246,14 +250,17 @@ static func _heeft(d: Dictionary, w: String) -> bool: return w in d["woorden"]
 # ------------------------------------------------------------------ wat de stad ervan vindt
 
 ## `rest`: {"zin": de zinnen eronder (tekst), "foto": "bult" | "heel" | "", "naam": staat Meeuw erbij}. De kop telt het zwaarst; een foto maakt dat je het eerder gelooft.
-static func lees(kop: Array, rest := {}) -> Dictionary:
+static var verhaal := 1                  ## 1 = het beest in de gracht; 2 = de twee broers op de brug (kern/stad2.gd); 0 = allebei door elkaar (zomaar een krant)
+static func lees(kop: Array, rest := {}) -> Dictionary: return Stad2.lees(kop, rest) if verhaal == 2 or verhaal == 0 and Stad2.gaat_erover(kop) else lees1(kop, rest)
+
+static func lees1(kop: Array, rest := {}) -> Dictionary:
 	var d := ontleed(kop)
 	var u := {"kop": schrijf(kop), "over": "", "soort": "", "bang": 0.0, "nieuws": 0.0, "boos": 0.0, "wie_boos": "", "waarom": "", "dicht": [], "op": [], "verkocht": 11, "roep": 1, "eerlijk": false, "grap": "", "tafereel": "rustig", "geloof": 1.0, "stil": false, "recht": str(rest.get("recht", "")), "woorden": d["woorden"]}
 	var namen := _namen(d)
 	if d["woorden"].is_empty():
 		var zin := str(rest.get("zin", ""))
 		if kop.is_empty() and zin != "":                       # geen kop, wel kleine letters: de stad komt er wel achter, maar later en zachter
-			var v := lees(los(zin), {"foto": rest.get("foto", "")})
+			var v := lees1(los(zin), {"foto": rest.get("foto", "")})
 			v["tafereel"] = {"bang": "half", "handel": "half", "half": "kijken", "beledigd": "kijken"}.get(v["tafereel"], v["tafereel"])
 			v.merge({"kop": "", "zin": zin, "grap": "zonder_kop", "roep": 1, "verkocht": mini(int(v["verkocht"]), 90), "op": [], "eerlijk": true, "kade": ""}, true)
 			v["dicht"] = ["gracht", "bootjes"] if v["tafereel"] == "half" else []

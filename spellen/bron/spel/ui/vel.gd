@@ -17,6 +17,9 @@ var gloei := ""                         ## dit woord licht op: een hint
 var punten := false                     ## de punten lichten op: daar knip je een hele zin
 var fs := 18.0
 var hoogst := 20.0                     ## zo groot mogen de letters worden als er plaats is
+var laagst := 16.4                     ## en zo klein, voor het op een tweede blad verdergaat
+var merk := -1                         ## deze alinea is aangestreept
+var merk_op := 1.0                     ## zo fel
 var zwart := {}                         ## stiftgedicht: deze woorden zijn zwart gemaakt
 var _paginas := 1
 var _regelhoog := 24.0
@@ -26,7 +29,10 @@ var _kop_op := 0.0
 var eerste := []                        ## van een advertentie: de eerste letter van elke regel, [letter, Rect2]
 var letters_aan := 0                    ## zoveel daarvan lichten op
 
-static func stukken() -> Dictionary: return JSON.parse_string(FileAccess.get_file_as_string("res://verhaal/stukken.json"))["stukken"]
+static func stukken() -> Dictionary:
+	var uit: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://verhaal/stukken.json"))["stukken"]
+	uit.merge(Staat.weet("eigen_stukken", {}))                    # wat het kind zelf schreef: zijn verklaring (verhaal 2, hoofdstuk 7)
+	return uit
 static func los() -> Dictionary: return JSON.parse_string(FileAccess.get_file_as_string("res://verhaal/stukken.json"))["los"]
 static func open(id_: String, stuk_ := {}) -> Vel:
 	var v := Vel.new()
@@ -41,24 +47,31 @@ static func open(id_: String, stuk_ := {}) -> Vel:
 		al += 1
 	return v
 
+## Wiens letter is dit? Een stuk kan door twee mensen geschreven zijn, om en om (`handen`: per alinea een soort papier).
+func soort_van(i: int) -> String:
+	var h: Array = stuk.get("handen", [])
+	return h[woorden[i]["al"]] if int(woorden[i]["al"]) < h.size() else soort
+
 func paginas() -> int: return _paginas
 func voorkant() -> bool: return stuk.has("foto") and pagina == 0      ## de foto zelf; omgedraaid staat er tekst
 
-const KOP_HOOG := {"brief": 66.0, "stadhuis": 50.0, "boek": 44.0, "menu": 46.0, "advertentie": 10.0, "krat": 14.0, "foto": 10.0, "briefje": 8.0, "plank": 44.0, "blok": 40.0, "nat": 46.0, "behang": 12.0, "schrift": 10.0, "bon": 22.0, "krant": 46.0}
+const KOP_HOOG := {"brief": 66.0, "stadhuis": 50.0, "boek": 44.0, "menu": 46.0, "advertentie": 10.0, "krat": 14.0, "foto": 10.0, "briefje": 8.0, "plank": 44.0, "blok": 40.0, "nat": 46.0, "behang": 12.0, "schrift": 10.0, "bon": 22.0, "krant": 46.0,
+	"huib": 12.0, "siem": 12.0, "siemnat": 10.0, "moeder": 12.0, "kaartje": 46.0, "stempel": 20.0, "knipsel": 46.0, "verklaring": 44.0, "gevraagd": 10.0}
 
 func leg(maat: Vector2) -> void:
 	size = maat
 	_rand = Papier.rand(maat, hash(id) % 1000 + 3, 2 if soort == "krat" else 1, 34.0)
 	var g := clampf(maat.x / 336.0, 1.0, 1.35)
 	_kop_op = float(KOP_HOOG.get(soort, 10.0)) * g
+	if soort == "moeder" and stuk.has("kop"): _kop_op = 44.0 * g
 	var goed := false
 	var q := (hoogst if soort != "stadhuis" else hoogst - 1.5) * g
-	while q >= 16.4 * g:                                     # eerst proberen of het op een blad past
+	while q >= laagst * g:                                   # eerst proberen of het op een blad past
 		if _zet(q) == 1:
 			goed = true
 			break
 		q -= 0.5
-	if not goed: _zet(17.0 * g)
+	if not goed: _zet(maxf(laagst, minf(17.0, hoogst)) * g)
 	if soort == "advertentie":                               # elke regel blijft een regel: om de eerste letters gaat het
 		q = fs
 		while q > 11.0 and range(woorden.size()).any(func(i: int) -> bool: return i > 0 and woorden[i]["regel"] != woorden[i - 1]["regel"] and woorden[i]["al"] == woorden[i - 1]["al"]):
@@ -67,14 +80,17 @@ func leg(maat: Vector2) -> void:
 	pagina = mini(pagina, aantal() - 1)
 	queue_redraw()
 
+## Zo hoog is het vel als er geen wit onder de laatste regel blijft. Na leg().
+func hoog_nodig() -> float: return (woorden[-1]["r"] as Rect2).end.y + 34.0 if not woorden.is_empty() else size.y
+
 ## De voorkant van een foto is een afdruk, geen heel vel: zo groot als de foto met een rand.
 func _foto_hoog() -> float: return minf(size.y, (size.x - 28.0) * 0.7 + 62.0)
 func aantal() -> int: return _paginas + (1 if stuk.has("foto") else 0)
 
 func _zet(q: float) -> int:
 	fs = q
-	_regelhoog = roundf(q * (1.34 if soort != "advertentie" else 1.9))
-	var zij := 20.0 if soort != "boek" else 30.0
+	_regelhoog = roundf(q * (1.34 if not soort in ["advertentie", "gevraagd"] else 1.9 if soort == "advertentie" else 1.36))
+	var zij := 30.0 if soort in ["boek", "moeder"] else 20.0
 	var breed := size.x - zij - (18.0 if soort != "advertentie" else 12.0)
 	var x := 0.0
 	var y := _kop_op + _regelhoog * 0.9
@@ -86,9 +102,10 @@ func _zet(q: float) -> int:
 	eerste = []
 	for i in woorden.size():
 		var w: Dictionary = woorden[i]
-		var b := Papier.breed(soort, w["t"], q)
-		if w["al"] != al or x > 0.0 and x + b > breed:
-			y += _regelhoog * (1.0 if w["al"] == al or soort == "advertentie" else 1.34)
+		var b := Papier.breed(soort_van(i), w["t"], q)
+		var erna := sp + Papier.breed(soort_van(i), woorden[i + 1]["t"], q) if str(w["t"]).to_lower() == "'s" and i + 1 < woorden.size() else 0.0      # 's nachts blijft op een regel
+		if w["al"] != al or x > 0.0 and x + b + erna > breed:
+			y += _regelhoog * (1.0 if w["al"] == al or soort == "advertentie" else 1.34 if soort != "gevraagd" else 1.5)
 			x = 0.0
 			nr += 1
 			al = w["al"]
@@ -98,7 +115,10 @@ func _zet(q: float) -> int:
 		w["r"] = Rect2(zij + x, y - q * 0.98, b, q * 1.28)
 		w["p"] = p
 		w["regel"] = nr
-		if soort == "advertentie" and x == 0.0: eerste.append([str(w["t"])[0], Rect2(zij - 2.0, y - q * 0.98, Papier.breed(soort, str(w["t"])[0], q) + 4.0, q * 1.2)])
+		if soort in ["advertentie", "gevraagd"] and soort_van(i) != "gevraagd" and (i == 0 or woorden[i - 1]["al"] != w["al"]):      # de eerste letter van elke regel (een haakje ervoor telt niet)
+			var haak := 1 if str(w["t"])[0] == "(" else 0
+			var voor := Papier.breed(soort_van(i), "(", q) if haak == 1 else 0.0
+			eerste.append([str(w["t"])[haak], Rect2(zij + voor - 2.0, y - q * 0.98, Papier.breed(soort_van(i), str(w["t"])[haak], q) + 4.0, q * 1.2), soort_van(i)])
 		x += b + sp
 	_paginas = p + 1
 	return _paginas
@@ -172,7 +192,7 @@ func knip() -> Strook:
 			if i == tot: t = t.rstrip(".,:;!?\"”")
 			if i == van: t = t.lstrip("„\"“(")
 		w.append({"t": t if t != "" else str(woorden[i]["t"]), "nr": i})
-	var s := Strook.knip(id, soort, w, heel)
+	var s := Strook.knip(id, soort_van(van), w, heel)
 	for i in range(van, tot + 1): woorden[i]["weg"] = s
 	van = -1
 	tot = -1
@@ -223,6 +243,9 @@ func _draw() -> void:
 		return
 	Papier.leg(self, _rand, s["papier"], 3.0)
 	_versier()
+	if merk >= 0:
+		var al := range(woorden.size()).filter(func(n: int) -> bool: return int(woorden[n]["al"]) == merk)
+		if not al.is_empty(): for r in vlakken_van(al[0], al[-1]): draw_rect(r.grow_individual(4.0, 1.0, 4.0, 2.0), Color(1.0, 0.85, 0.25, 0.62 * merk_op))
 	var i := 0
 	while i < woorden.size():                                # de gaten: daar zie je het bureau door het papier
 		var w: Dictionary = woorden[i]
@@ -246,7 +269,7 @@ func _draw() -> void:
 			draw_rect(Rect2(r.position.x - 3.0, r.position.y + 1.0, r.size.x + 6.0, r.size.y - 1.0), Color("1b1920"))
 			continue
 		if gloei != "" and Papier and Stad.kaal(w["t"]) == gloei: draw_rect(r.grow(3.0), Color(1.0, 0.86, 0.3, 0.45 + 0.25 * sin(_t * 5.0)))
-		Papier.schrijf(self, soort, w["t"], Vector2(r.position.x, r.position.y + fs * 0.98), fs)
+		Papier.schrijf(self, soort_van(n), w["t"], Vector2(r.position.x, r.position.y + fs * 0.98), fs)
 		if punten and _einde(n):
 			var q := Vector2(r.end.x - 2.0, r.end.y - r.size.y * 0.27)
 			draw_arc(q, 7.0 + sin(_t * 4.0) * 1.2, 0.0, TAU, 20, Color("c4362f", 0.85), 1.6)
@@ -254,7 +277,7 @@ func _draw() -> void:
 	for n in mini(letters_aan, eerste.size()):
 		var r: Rect2 = eerste[n][1]
 		draw_rect(r.grow(2.0), Color("c4362f"))
-		Papier.schrijf(self, soort, eerste[n][0], Vector2(r.position.x + 2.0, r.position.y + fs * 0.98), fs, Color("fff6df"))
+		Papier.schrijf(self, eerste[n][2], eerste[n][0], Vector2(r.position.x + 2.0, r.position.y + fs * 0.98), fs, Color("fff6df"))
 	if aantal() > 1: _hoek(size.y)
 
 func _stippel(r: Rect2) -> void:
@@ -278,6 +301,9 @@ func _hoek(y: float) -> void:
 	var k: Color = Papier.van(soort)["papier"]
 	draw_colored_polygon(PackedVector2Array([p - Vector2(z, 0), p - Vector2(0, z), p - Vector2(z - 2.0, z - 2.0)]), k.darkened(0.2) if soort != "menu" else k.lightened(0.25))
 	draw_polyline(PackedVector2Array([p - Vector2(z, 0), p - Vector2(0, z), p - Vector2(z - 2.0, z - 2.0), p - Vector2(z, 0)]), k.darkened(0.45), 1.0)
+	var tekst := "draai om" if voorkant() else "verder op het volgende blad" if _blad() < _paginas - 1 else "terug naar het begin"      # een proefspeler zag niet dat er meer was
+	var fs_ := 13
+	draw_string(Stijl.KNOP, Vector2(p.x - z - 8.0 - Stijl.KNOP.get_string_size(tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_).x, p.y - 8.0), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_, Color("8a6a5a") if voorkant() else Color(Papier.van(soort)["inkt"], 0.62))
 func hoek_vlak() -> Rect2: return Rect2(size.x - 58.0, (_foto_hoog() if voorkant() else size.y) - 58.0, 62.0, 62.0) if aantal() > 1 else Rect2()
 
 # ------------------------------------------------------------------ wat er nog meer op het papier staat
@@ -335,6 +361,43 @@ func _versier() -> void:
 				_midden(str(stuk.get("kop", "")), 32.0 * g, 21.0 * g, inkt)
 				draw_rect(Rect2(20, 42.0 * g, size.x - 40, 2), inkt)
 		"advertentie": draw_rect(Rect2(8, 8, size.x - 16, size.y - 16), inkt, false, 2.0)
+		"huib":                                              # ruitjes: hij telt alles, ook de regels
+			var z := 11.0 * g
+			for i in int(size.x / z) + 1: draw_rect(Rect2(i * z, 3, 1, size.y - 6), Color("a9b9c9", 0.32))
+			for i in int(size.y / z) + 1: draw_rect(Rect2(3, i * z, size.x - 6, 1), Color("a9b9c9", 0.32))
+			if stuk.has("dagboek"): draw_string(Papier.TYP, Vector2(size.x - 40.0 * g, size.y - 14.0), "41", HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(15.0 * g), Color(inkt, 0.6))
+		"siem":
+			for i in range(0, int((size.y - _kop_op - 8.0) / _regelhoog - 0.22) + 1): draw_rect(Rect2(10, _kop_op + _regelhoog * (i + 0.22), size.x - 20, 1), Color("9fb6c4", 0.4))
+			if stuk.has("dagboek"):                          # het lint dat de bladzijde aanwijst
+				draw_rect(Rect2(size.x - 30.0 * g, 0, 9.0 * g, 46.0 * g), Color("2f5f9a"))
+				draw_rect(Rect2(size.x - 30.0 * g, 0, 2.0 * g, 46.0 * g), Color("6f9bcc"))
+				draw_colored_polygon(PackedVector2Array([Vector2(size.x - 30.0 * g, 46.0 * g), Vector2(size.x - 21.0 * g, 46.0 * g), Vector2(size.x - 21.0 * g, 53.0 * g), Vector2(size.x - 25.5 * g, 48.0 * g), Vector2(size.x - 30.0 * g, 53.0 * g)]), Color("2f5f9a"))
+		"siemnat":                                           # het briefje zat in een natte jas: vier keer gevouwen, en de inkt liep uit
+			for q: Vector3 in [Vector3(0.16, 0.66, 46), Vector3(0.86, 0.2, 38), Vector3(0.62, 0.9, 60), Vector3(0.4, 0.1, 26)]: draw_circle(Vector2(size.x * q.x, size.y * q.y), q.z, Color("a5b3b8", 0.35))
+			for i in 2:
+				draw_rect(Rect2(size.x * (0.34 + 0.33 * i), 4, 1.5, size.y - 8), Color("93a2a8", 0.6))
+				draw_rect(Rect2(4, size.y * (0.34 + 0.33 * i), size.x - 8, 1.5), Color("93a2a8", 0.6))
+		"moeder":
+			for i in range(0, int((size.y - _kop_op - 8.0) / _regelhoog - 0.22) + 1): draw_rect(Rect2(8, _kop_op + _regelhoog * (i + 0.22), size.x - 16, 1), Color("c09a78", 0.4))
+			draw_rect(Rect2(24, 8, 1.5, size.y - 16), Color("b5614a", 0.5))
+			if bovenaan and stuk.has("kop"): _midden(str(stuk["kop"]), 28.0 * g, 19.0 * g, inkt)
+		"kaartje":
+			for i in int(size.x / 12.0): draw_circle(Vector2(8 + i * 12, 3), 3.0, Color("4a3330"))
+			draw_rect(Rect2(8, 9, size.x - 16, size.y - 18), Color("b23a34"), false, 2.0)
+			if bovenaan: _midden(str(stuk.get("kop", "")), 32.0 * g, 15.0 * g, Color("b23a34"))
+			_vlek(Vector2(size.x - 70.0, size.y - 46.0))
+		"stempel":
+			draw_rect(Rect2(8, 8, size.x - 16, size.y - 16), Color("b23a34", 0.5), false, 2.0)
+		"knipsel":
+			for q: Vector3 in [Vector3(0.1, 0.12, 50), Vector3(0.94, 0.7, 64)]: draw_circle(Vector2(size.x * q.x, size.y * q.y), q.z, Color("c9ae6d", 0.28))
+			if bovenaan:
+				_midden(str(stuk.get("kop", "")), 31.0 * g, 23.0 * g, inkt)
+				draw_rect(Rect2(18, 40.0 * g, size.x - 36, 2), inkt)
+				draw_rect(Rect2(18, 43.5 * g, size.x - 36, 1), inkt)
+		"verklaring":
+			for i in int(size.x / 22.0): draw_circle(Vector2(14 + i * 22, 9), 4.0, Color("4a3330"))
+			if bovenaan: _midden(str(stuk.get("kop", "")), 37.0 * g, 19.0 * g, inkt)
+		"gevraagd": draw_rect(Rect2(8, 8, size.x - 16, size.y - 16), inkt, false, 2.0)
 
 func _midden(t: String, y: float, maat: float, kleur: Color) -> void:
 	while maat > 10.0 and Papier.breed(soort, t, maat) > size.x - 44.0: maat -= 0.5
@@ -353,6 +416,10 @@ func _luifel(m: Vector2, g: float) -> void:
 	var fs_ := roundi(19.0 * g)
 	while fs_ > 10 and Papier.KOP.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_).x > size.x - 44.0: fs_ -= 1
 	draw_string(Papier.KOP, Vector2(m.x - Papier.KOP.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_).x * 0.5, m.y + 36.0 * g), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_, Color("7c5a22"))
+
+## Het verbleekte stempel op het tramkaartje: een paar vlekken, tot je het tegen het licht houdt.
+func _vlek(m: Vector2) -> void:
+	for q: Vector3 in [Vector3(-26, 2, 7), Vector3(-12, -3, 9), Vector3(4, 3, 8), Vector3(20, -2, 9), Vector3(33, 4, 6)]: draw_circle(m + Vector2(q.x, q.y), q.z, Color("b23a34", 0.13))
 
 func _stempel(m: Vector2, g: float) -> void:
 	var k := Color("3a5f9a", 0.55)

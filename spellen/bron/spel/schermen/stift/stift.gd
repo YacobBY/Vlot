@@ -9,6 +9,14 @@ const WIE := {
 	"meeuw": [["hij", "zelf", "boomstam", "bang", "en", "nu", "niet", "meer"], "Meeuw hangt het op de plek waar lek 3 zat."]}
 const ENZO := "Enzo hangt het ondersteboven, en voor hem hangt het dan goed."
 const KIND := "De zoon van kamer 7 plakt het op de ruit, met plakband, te laag voor grote mensen."
+## verhaal 2: uit het knipsel van vijftig jaar geleden
+const WIE2 := {
+	"brug": [["twee", "broers", "geven", "elkaar", "boot", "hij", "is", "nog", "heel"], "Het hangt aan de lantaarn op de brug, precies in het midden, met twee punaises: een rode en een blauwe. Het stond er vijftig jaar geleden al, tussen de andere woorden."],
+	"ramen": [["ander", "is", "nog", "heel"], "Het hangt achter twee ramen, aan elk eind van de brug één. Ze weten het niet van elkaar."],
+	"haven": [["schuld", "is", "bij", "pont", "teruggevonden"], "Het hangt achter een raam aan de haven, waar je niemand kent. Er woont iemand van tweeënzestig."],
+	"eigen": [["wij", "drukken", "deze", "krant", "niet"], "Het hangt achter je eigen raam. Enzo zegt dat hij het niet was."]}
+const ENZO2 := "Dit hangt Enzo op. Hij heeft er nu twee."
+const KIND2 := "Een meisje van de overkant hangt het boven haar bed, naast haar ster."
 var _vel: Vel
 var _veegt := false
 var _aan := true                        ## zwart maken, of juist weer schoon
@@ -20,9 +28,16 @@ var _uit := {}
 var _t := 0.0
 var _laag := Control.new()
 var _sluit := false
+var _wie: Dictionary = WIE
+var _proef: Array = WIE["otter"][0]      ## wat de proefspeler laat staan
+var _twee := false
 
 func begin(g: Dictionary) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	_twee = int(g.get("verhaal", 1)) == 2
+	if _twee:
+		_wie = WIE2
+		_proef = WIE2["brug"][0]
 	var hout := TextureRect.new()
 	hout.texture = load("res://beeld/krant/bureau.png")
 	hout.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -97,20 +112,24 @@ func gedicht() -> Array:
 		if _vel.zwart.has(i):
 			if not regel.is_empty(): uit.append(" ".join(PackedStringArray(regel)))
 			regel = []
-		else: regel.append(str(_vel.woorden[i]["t"]).lstrip("„-–").rstrip(",.\"”“"))
+		else:
+			regel.append(str(_vel.woorden[i]["t"]).lstrip("„-–").rstrip(",.\"”“"))
+			if str(_vel.woorden[i]["t"])[-1] in [".", ",", "?", "!", ":"] or i + 1 < _vel.woorden.size() and _vel.woorden[i + 1]["al"] != _vel.woorden[i]["al"]:      # ook wat bleef staan heeft ademhaling
+				uit.append(" ".join(PackedStringArray(regel)))
+				regel = []
 	if not regel.is_empty(): uit.append(" ".join(PackedStringArray(regel)))
 	return uit.map(func(r: String) -> String: return r.strip_edges()).filter(func(r: String) -> bool: return r != "")
 
-static func bij_wie(regels: Array) -> String:
+static func bij_wie(regels: Array, lijst: Dictionary = WIE) -> String:
 	if regels.is_empty(): return "enzo"
 	var w := {}
 	for r: String in regels: for q in r.split(" ", false): w[Stad.kaal(q)] = true
 	var best := "kind"
 	var hoogst := 0.0
-	for wie: String in WIE:
+	for wie: String in lijst:
 		var raak := 0.0
-		for q: String in WIE[wie][0]: if w.has(q): raak += 1.0
-		var deel := raak / (WIE[wie][0] as Array).size() - 0.02 * maxf(0.0, w.size() - 14)      # laat je alles staan, dan is het geen gedicht voor iemand
+		for q: String in lijst[wie][0]: if w.has(q): raak += 1.0
+		var deel := raak / (lijst[wie][0] as Array).size() - 0.02 * maxf(0.0, w.size() - 14)      # laat je alles staan, dan is het geen gedicht voor iemand
 		if raak >= 2.0 and deel > hoogst and deel > 0.25:
 			hoogst = deel
 			best = wie
@@ -119,8 +138,8 @@ static func bij_wie(regels: Array) -> String:
 func _hang_op() -> void:
 	if _af: return _weg()
 	var r := gedicht()
-	var wie := bij_wie(r)
-	_uit = {"regels": r, "wie": wie, "waar": ENZO if wie == "enzo" else KIND if wie == "kind" else WIE[wie][1]}
+	var wie := bij_wie(r, _wie)
+	_uit = {"regels": r, "wie": wie, "waar": (ENZO2 if _twee else ENZO) if wie == "enzo" else (KIND2 if _twee else KIND) if wie == "kind" else _wie[wie][1]}
 	_af = true
 	_vel.visible = false
 	_opnieuw.hide()
@@ -178,7 +197,7 @@ func _weg() -> void:
 	klaar.emit(_uit)
 func _leg_weg() -> void:                                          ## voor de proefspeler
 	if not _af:
-		for i in _vel.woorden.size(): if not Stad.kaal(_vel.woorden[i]["t"]) in WIE["otter"][0]: _vel.zwart[i] = true
+		for i in _vel.woorden.size(): if not Stad.kaal(_vel.woorden[i]["t"]) in _proef: _vel.zwart[i] = true
 		_hang_op()
 	else: _weg()
 func terug() -> bool:

@@ -9,7 +9,9 @@ var _toneel := Node2D.new()
 var _lijn := Control.new()
 var _enzo: Node2D
 var _speel := Button.new()
-var _rij := HBoxContainer.new()
+const VERHAAL := ["Het beest in de gracht", "Twaalf uur op de brug"]
+var _rijen: Array[HBoxContainer] = []    ## een per verhaal
+var _namen: Array[Label] = []
 var _los := Button.new()
 var _spel := Button.new()
 var _ouder := Button.new()
@@ -35,19 +37,32 @@ func begin(_g: Dictionary) -> void:
 		_kranten.append(v)
 	_maak_knop(_speel, "speel", "", 27, "Button")
 	_speel.pressed.connect(func() -> void: Hoofd.nu.speel(_waar()))
-	_rij.add_theme_constant_override("separation", 7)
-	_rij.alignment = BoxContainer.ALIGNMENT_CENTER
+	for i in VERHAAL.size():
+		var rij := HBoxContainer.new()
+		rij.add_theme_constant_override("separation", 7)
+		rij.alignment = BoxContainer.ALIGNMENT_CENTER
+		_rijen.append(rij)
+		add_child(rij)
+		var l := Label.new()
+		l.text = VERHAAL[i]
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.add_theme_font_override("font", Papier.KOP)
+		l.add_theme_font_size_override("font_size", 17)
+		l.add_theme_color_override("font_color", Color("fbf0d4"))
+		l.add_theme_color_override("font_outline_color", Color("241a26"))
+		l.add_theme_constant_override("outline_size", 8)
+		_namen.append(l)
+		add_child(l)
 	for nr in range(1, Hoofd.LAATSTE + 1):
 		var b := Button.new()
 		b.name = "hoofdstuk%d" % nr
 		b.text = str(nr)
 		b.focus_mode = Control.FOCUS_NONE
 		b.theme_type_variation = "Gekozen" if Staat.is_uit(nr) else "Zacht"
-		b.custom_minimum_size = Vector2(48, 48)
+		b.custom_minimum_size = Vector2(48, 44)
 		b.disabled = not Hoofd.is_er(nr)
 		b.pressed.connect(func() -> void: Hoofd.nu.speel(nr))
-		_rij.add_child(b)
-	add_child(_rij)
+		_rijen[(nr - 1) / 5].add_child(b)
 	_maak_knop(_los, "los", "zomaar een krant", 18, "Zacht")
 	_los.pressed.connect(func() -> void: Hoofd.nu.speel(0))
 	_maak_knop(_spel, "spelletjes", "spelletjes", 18, "Zacht")
@@ -121,11 +136,16 @@ func _leg() -> void:
 	else:
 		_los.size = Vector2(b, 50)
 		_los.position = Vector2((size.x - b) * 0.5, y)
-	_rij.reset_size()
-	_rij.position = Vector2((size.x - _rij.size.x) * 0.5, y - 58.0)
+	var ry := y - 52.0
+	for i in range(_rijen.size() - 1, -1, -1):
+		_rijen[i].reset_size()
+		_rijen[i].position = Vector2((size.x - _rijen[i].size.x) * 0.5, ry)
+		_namen[i].reset_size()
+		_namen[i].position = Vector2((size.x - _namen[i].size.x) * 0.5, ry - 27.0)
+		ry -= 74.0
 	_speel.text = "begin" if Staat.gegevens["uit"].is_empty() else "verder"
-	_speel.size = Vector2(b, 64)
-	_speel.position = Vector2((size.x - b) * 0.5, y - 130.0)
+	_speel.size = Vector2(b, 58)
+	_speel.position = Vector2((size.x - b) * 0.5, ry - 18.0)
 	_leg_lijn()
 	_lijn.queue_redraw()
 

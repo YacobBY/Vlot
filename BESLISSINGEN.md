@@ -12,8 +12,10 @@
 ## Nieuw om te vragen
 - **Los, hoofdstukje 11:** Kip zit op een hoop *mest* (nest wordt mest). Mag dat, of valt dat ook onder "geen poep"? Het staat nog niet online.
 - **Hup:** in de denkballon van Krul komen na een verkeerde volgorde de gekleurde mondjes in de goede volgorde te staan. Goed zo, of moet een kind het langer zelf uitzoeken?
-- **Stemmen:** alles praat nu met voorlopige stemmen (`stemmen/keuze.json`). Kiezen kan nog steeds met de menu's. Nieuw in het menu van Hup: Haan, Koe en Schaap. De slak in Los heeft voorlopig de stem van Krul.
+- **Stemmen:** alles praat nu met voorlopige stemmen (`stemmen/keuze.json`). Kiezen kan nog steeds met de menu's. Nieuw in het menu van Hup: Haan, Koe en Schaap; in dat van Bron: Huib en Siem. De slak in Los heeft voorlopig de stem van Krul.
 - **Muziek:** voor elk spel ligt er een titeldeuntje klaar (`kast/geluid/luister.html`). Wil je dat op het beginscherm, of blijft het daar stil zoals in Leesspel en Baab?
+- **Bron, verhaal 2:** het kind leest veel (twee dagboeken, een huishoudboek, een havenboek, drie pogingen van een briefje). Voor groep 8 lijkt dat goed; klopt dat?
+- **Bron, verhaal 2, hoofdstuk 7:** het kind kijkt acht tellen uit het raam, schrijft op wat het zag, en ziet dan zijn versie naast de echte. Er komt geen cijfer. Goed zo?
 - **Tenzij, verhaal 2, hoofdstukje 5** is lang. Wie halverwege ophoudt begint de volgende keer bij Bever of bij Raaf. Goed zo, of liever echt in tweeen?
 
 ## Hup
@@ -24,7 +26,7 @@
 
 ## Bron
 - Verhaal 4 "Komkommertijd" (`verhalen/later/bron.md`): mag de slak die een tegel per dag het plein oversteekt Krul uit Hup zijn, die na zes jaar bij de zee aankomt? (Zonder dat werkt het ook.) De schrijver zou dit verhaal het eerst maken.
-- Nieuwe stemmen nodig: Huib, Siem, Aanhaal, de krantenjongen (roept alleen «De Bron!») en een neutrale stem voor de vraagkaartjes.
+- Nieuwe stem nodig voor verhaal 3: Aanhaal. (Huib en Siem hebben er een, voorlopig; de vraagkaartjes klinken als de leesstem uit Los.)
 - Onder de valse krant staat "jouw naam": vraagt het spel een naam, of staat er "de redactie"?
 - Het woord in de fles als Los niet op het toestel staat: de schrijver koos *HOI*. De zin terug moet passen bij het briefje dat de reiger in Los in zijn snavel heeft (in Los staat die tekst nog niet).
 - Het slot van Aanhaal is open (een eigen hoek, een open raam, of niets). Mag dat zo blijven?

@@ -1004,8 +1004,7 @@
 "geloof": 0.85
 },
 "gezegd": {
-"s": "bron",
-"geloof": 0.75
+"s": "doe"
 },
 "volgens": {
 "s": "bron",
@@ -1939,7 +1938,7 @@
 "is": "lek"
 },
 "kijken": {
-"is": "kijkt"
+"s": "doe"
 },
 "kijk": {
 "is": "kijkt"
@@ -2179,6 +2178,360 @@
 },
 "samen": {
 "s": "hoe"
+},
+"huib": {
+"s": "wie",
+"nieuw": 0.8,
+"eigen": 1
+},
+"siem": {
+"s": "wie",
+"nieuw": 0.8,
+"eigen": 1
+},
+"men": {
+"s": "wie",
+"nieuw": 0.5
+},
+"broer": {
+"s": "wie",
+"nieuw": 0.5
+},
+"broers": {
+"s": "wie",
+"nieuw": 0.5,
+"veel": 1
+},
+"zonen": {
+"s": "wie",
+"nieuw": 0.5,
+"veel": 1
+},
+"eigenaars": {
+"s": "wie",
+"nieuw": 0.5,
+"veel": 1
+},
+"handen": {
+"s": "wie",
+"nieuw": 0.5,
+"veel": 1
+},
+"kachel": {
+"s": "plek",
+"nieuw": 0.2
+},
+"muur": {
+"s": "plek",
+"nieuw": 0.2
+},
+"tafel": {
+"s": "plek",
+"nieuw": 0.2
+},
+"roeiboot": {
+"s": "ding",
+"nieuw": 0.5
+},
+"knoop": {
+"s": "ding",
+"nieuw": 0.5
+},
+"ruzie": {
+"s": "ding",
+"nieuw": 0.5
+},
+"schuld": {
+"s": "ding",
+"nieuw": 0.5
+},
+"dagboek": {
+"s": "ding",
+"nieuw": 0.5
+},
+"bladzijde": {
+"s": "ding",
+"nieuw": 0.5
+},
+"lint": {
+"s": "ding",
+"nieuw": 0.5
+},
+"briefje": {
+"s": "ding",
+"nieuw": 0.5
+},
+"briefjes": {
+"s": "ding",
+"nieuw": 0.5
+},
+"brieven": {
+"s": "ding",
+"nieuw": 0.5
+},
+"regel": {
+"s": "ding",
+"nieuw": 0.5
+},
+"kwestie": {
+"s": "ding",
+"nieuw": 0.5
+},
+"schild": {
+"s": "ding",
+"nieuw": 0.5
+},
+"lampolie": {
+"s": "ding",
+"nieuw": 0.5
+},
+"melk": {
+"s": "ding",
+"nieuw": 0.5
+},
+"ontbijt": {
+"s": "ding",
+"nieuw": 0.5
+},
+"kolen": {
+"s": "ding",
+"nieuw": 0.5
+},
+"gesprekken": {
+"s": "ding",
+"nieuw": 0.5
+},
+"tram": {
+"s": "ding",
+"nieuw": 0.5
+},
+"rit": {
+"s": "ding",
+"nieuw": 0.5
+},
+"reis": {
+"s": "ding",
+"nieuw": 0.5
+},
+"terugreis": {
+"s": "ding",
+"nieuw": 0.5
+},
+"kaartje": {
+"s": "ding",
+"nieuw": 0.5
+},
+"sterren": {
+"s": "ding",
+"nieuw": 0.5
+},
+"regen": {
+"s": "ding",
+"nieuw": 0.5
+},
+"poging": {
+"s": "ding",
+"nieuw": 0.5
+},
+"boeken": {
+"s": "ding",
+"nieuw": 0.5
+},
+"drift": {
+"s": "ding",
+"nieuw": 0.5
+},
+"tellen": {
+"s": "ding",
+"nieuw": 0.5
+},
+"schrikkeldagen": {
+"s": "ding",
+"nieuw": 0.5
+},
+"verhalen": {
+"s": "ding",
+"nieuw": 0.5
+},
+"knopen": {
+"is": "knoop"
+},
+"roeiboten": {
+"is": "roeiboot"
+},
+"dinsdagnacht": {
+"s": "tijd"
+},
+"zondagavond": {
+"s": "tijd"
+},
+"maandagavond": {
+"s": "tijd"
+},
+"nachten": {
+"s": "tijd"
+},
+"jaar": {
+"s": "tijd"
+},
+"keer": {
+"s": "tijd"
+},
+"vroeger": {
+"s": "tijd"
+},
+"ooit": {
+"s": "tijd"
+},
+"21": {
+"s": "getal"
+},
+"600": {
+"s": "getal"
+},
+"50": {
+"s": "getal"
+},
+"18": {
+"s": "getal"
+},
+"262": {
+"s": "getal"
+},
+"41": {
+"s": "getal"
+},
+"23.50": {
+"s": "getal"
+},
+"vijftig": {
+"s": "getal"
+},
+"eerste": {
+"s": "getal"
+},
+"tweede": {
+"s": "getal"
+},
+"derde": {
+"s": "getal"
+},
+"vierde": {
+"s": "getal"
+},
+"laatste": {
+"s": "getal"
+},
+"nul": {
+"s": "getal"
+},
+"kletsnat": {
+"s": "hoe"
+},
+"helder": {
+"s": "hoe"
+},
+"klam": {
+"s": "hoe"
+},
+"koppig": {
+"s": "hoe"
+},
+"kort": {
+"s": "hoe"
+},
+"trots": {
+"s": "hoe"
+},
+"droog": {
+"s": "hoe"
+},
+"stevig": {
+"s": "hoe"
+},
+"heel": {
+"s": "hoe"
+},
+"genoeg": {
+"s": "hoe"
+},
+"zeldzaam": {
+"s": "hoe"
+},
+"allebei": {
+"s": "hoe"
+},
+"stevige": {
+"is": "stevig"
+},
+"korte": {
+"is": "kort"
+},
+"gewacht": {
+"s": "doe"
+},
+"gestaan": {
+"s": "doe"
+},
+"vastgelegd": {
+"s": "doe"
+},
+"geschreven": {
+"s": "doe"
+},
+"gedrukt": {
+"s": "doe"
+},
+"gebeurd": {
+"s": "doe"
+},
+"wijzen": {
+"s": "doe"
+},
+"begint": {
+"s": "doe"
+},
+"ruikt": {
+"s": "doe"
+},
+"druipt": {
+"s": "doe"
+},
+"gekomen": {
+"s": "doe"
+},
+"bewaar": {
+"s": "doe"
+},
+"losgeslagen": {
+"s": "doe"
+},
+"gedreven": {
+"s": "doe"
+},
+"teruggevonden": {
+"s": "doe"
+},
+"gelegd": {
+"s": "doe"
+},
+"stoort": {
+"s": "doe"
+},
+"goedmaken": {
+"s": "doe"
+},
+"losgemaakt": {
+"s": "doe"
+},
+"legt": {
+"s": "doe"
+},
+"uitgestapt": {
+"s": "doe"
+},
+"gewed": {
+"s": "doe"
 }
 }
 }

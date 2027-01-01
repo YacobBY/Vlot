@@ -27,6 +27,16 @@ const SOORT := {
 	"bon": {"papier": Color("fdfdf8"), "inkt": Color("3d5a3a"), "letter": "potlood", "fs": 0.96, "sx": 1.0},
 	"oud": {"papier": Color("dccb9d"), "inkt": Color("3a322e"), "letter": "kop", "fs": 0.95, "sx": 1.0},
 	"krant": {"papier": Color("ece3cd"), "inkt": Color("25222b"), "letter": "krant", "fs": 0.95, "sx": 1.0},
+	# verhaal 2: Huib schrijft in blokletters op ruitjespapier, Siem lang en hellend, en hun moeder in het huishoudboek
+	"huib": {"papier": Color("f7f1e1"), "inkt": Color("8c2f2a"), "letter": "potlood", "fs": 0.95, "sx": 0.97},
+	"siem": {"papier": Color("eaf0f2"), "inkt": Color("2b4673"), "letter": "hand", "fs": 1.0, "sx": 0.97, "schuin": 0.2},
+	"siemnat": {"papier": Color("d3dbdc"), "inkt": Color("4c5b7c"), "letter": "hand", "fs": 1.06, "sx": 1.0, "schuin": 0.2},
+	"moeder": {"papier": Color("f5e4cf"), "inkt": Color("5d3a2c"), "letter": "hand", "fs": 1.0, "sx": 1.0},
+	"kaartje": {"papier": Color("f3e9cd"), "inkt": Color("37333c"), "letter": "krantvet", "fs": 0.95, "sx": 1.0},
+	"stempel": {"papier": Color("f3e9cd"), "inkt": Color("b23a34"), "letter": "typ", "fs": 1.1, "sx": 0.9},
+	"knipsel": {"papier": Color("e2cd97"), "inkt": Color("3d332c"), "letter": "krant", "fs": 0.95, "sx": 1.0},
+	"verklaring": {"papier": Color("fdfbf3"), "inkt": Color("3a4f8f"), "letter": "hand", "fs": 1.0, "sx": 1.0},
+	"gevraagd": {"papier": Color("f5d76e"), "inkt": Color("33261f"), "letter": "krantvet", "fs": 0.95, "sx": 1.0},
 	"teken": {"papier": Color("fffdf4"), "inkt": Color("1c1a22"), "letter": "kop", "fs": 1.12, "sx": 1.0},
 }
 
@@ -46,7 +56,7 @@ static func spatie(soort: String, fs: float) -> float: return maxf(fs * 0.24, br
 ## `waar` = links op de regel waar de letters op staan.
 static func schrijf(op: CanvasItem, soort: String, tekst: String, waar: Vector2, fs: float, kleur := Color.TRANSPARENT) -> void:
 	var s := van(soort)
-	op.draw_set_transform(waar, 0.0, Vector2(float(s["sx"]), 1.0))
+	op.draw_set_transform_matrix(Transform2D(Vector2(float(s["sx"]), 0.0), Vector2(-float(s.get("schuin", 0.0)), 1.0), waar))
 	op.draw_string(letter(soort), Vector2.ZERO, tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, maat(soort, fs), s["inkt"] if kleur.a == 0.0 else kleur)
 	op.draw_set_transform(Vector2.ZERO)
 

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
 ## Een stuk lezen, over de plek heen: het papier komt naar je toe, je slaat het om, en je legt het weer weg.   await Hoofd.nu.vraag("lees", {"id": "gastenboek"})
+const KLEIN := ["huib", "siem", "siemnat", "moeder", "kaartje", "stempel", "bon", "krant", "briefje"]
 var _vel: Vel
 var _doek := ColorRect.new()
 var _weg := Button.new()
@@ -14,7 +15,7 @@ func begin(g: Dictionary) -> void:
 	add_child(_doek)
 	_doek.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_vel = Vel.open(str(g["id"]), g.get("stuk", {}))
-	_vel.hoogst = 23.0                                           # hier hoef je niet te knippen: korte stukken mogen groter
+	_vel.hoogst = 23.0 if not _vel.soort in KLEIN else 24.0      # hier hoef je niet te knippen: korte stukken mogen groter
 	add_child(_vel)
 	_weg.name = "weg"
 	_weg.text = "leg weg"
@@ -39,7 +40,11 @@ func _leg() -> void:
 	_weg.size = Vector2(150, 50)
 	_weg.position = Vector2((size.x - 150.0) * 0.5, v.end.y - 62.0)
 	_vel.position = Vector2((size.x - b) * 0.5, v.position.y + 14.0)
-	_vel.leg(Vector2(b, _weg.position.y - 12.0 - _vel.position.y))
+	var hoog := _weg.position.y - 12.0 - _vel.position.y
+	_vel.leg(Vector2(b, hoog))
+	if (_vel.soort in KLEIN or int(_vel.stuk.get("hoofdstuk", 0)) > 5) and _vel.aantal() == 1 and _vel.hoog_nodig() < hoog * 0.72:      # een briefje van twee regels is geen heel vel
+		_vel.leg(Vector2(b, maxf(_vel.hoog_nodig(), 130.0)))
+		_vel.position.y += (hoog - _vel.size.y) * 0.38
 
 func _gui_input(e: InputEvent) -> void:
 	if e.device == InputEvent.DEVICE_ID_EMULATION: return

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """De rolverdeling: per figuur wie hij is, wat hij zegt (uit zijn eigen verhaal) en drie stemmen die ver uit elkaar liggen. Geen stem lijkt op een bestaand mens: het programma bedenkt ze uit de beschrijving.
 stukken: [regie in het Engels, woorden, keer zo lang (mag weg)], of een getal = stilte. f0 = tussen welke toonhoogtes (Hz) de stem hoort te liggen. proef = de tekst waarmee de stem bedacht wordt (zo min mogelijk r na een klinker)."""
-SPELLEN = {"hup": ["krul", "haas", "geit", "eend", "mier", "haan", "koe", "schaap"], "klopt": ["haak", "reiger", "bever", "luiaard", "nachtegaal"], "tenzij": ["puntkomma", "otter", "raaf", "uil"], "bron": ["enzo", "meeuw", "aanhaal", "zeehond"]}
+SPELLEN = {"hup": ["krul", "haas", "geit", "eend", "mier", "haan", "koe", "schaap"], "klopt": ["haak", "reiger", "bever", "luiaard", "nachtegaal"], "tenzij": ["puntkomma", "otter", "raaf", "uil"], "bron": ["enzo", "meeuw", "aanhaal", "zeehond", "huib", "siem"]}
 R = {}
 def rol(id, naam, hij, wie, uitleg, proef, gewoon, grappig, gevoel, *stemmen): R[id] = dict(naam=naam, hij=hij, wie=wie, uitleg=uitleg, proef=proef, zinnen=dict(gewoon=gewoon, grappig=grappig, gevoel=gevoel), stemmen=[dict(wat=w, stem=s, f0=f, **(o[0] if o else {})) for w, s, f, *o in stemmen])
 
@@ -182,6 +182,23 @@ rol("zeehond", "Zeehond", "He", "de gastheer van het hotel, altijd beleefd", "He
     ("rond, warm en vol buigingen", "A plump, courteous man of about fifty-five with a round, moist, cushioned baritone voice, playing a seal who runs a hotel in an audio play for children. Bowing with every word, glowing with hospitality, barely holding in his joy.", (85, 155)),
     ("hoog en zenuwachtig, maar altijd beleefd", "A fussy, flustered man of about forty with a high, light, fluttery voice, playing a seal who is a hotel porter in a comic audio play for children. Impeccably polite, always slightly in panic, many small apologies.", (150, 270)),
     ("een fluisterzachte oude butler", "A discreet old butler of about seventy-five with a very soft, low, velvety, almost whispering voice, playing a seal who works in a hotel in an audio drama for children. Calm, dignified, patient, never raises his voice.", (70, 125)))
+# verhaal 2: de twee broers op de brug
+rol("huib", "Huib", "He", "een oude schildpad die alles telt", "Hij hangt een jas van vijftig jaar geleden aan de lamp, als bewijs. Aan het eind zegt hij tegen zijn broer wat hij al die tijd had moeten zeggen.",
+    [["slow, blunt, certain", "Ik. Zes dagen. Dit is de jas."], .4, ["precise, grumbling", "Ik heb het geteld. Alle dagen. Ook de halve."], .3, ["old, stubborn, final", "Die blijft hangen. Als bewijs."], .4, ["dry, offended", "Mijn thee staat nog op tafel."], .3, ["very slow, lower", "Hij begint maar."]],
+    [["an old man, slow and blunt, three facts laid down like stones", "Ik. Zes uur. Dit is de jas.", 1.25]],
+    [["still indignant after fifty years, dry, quieter at the end", "Zestig minuten. Ik heb mijn thee laten staan.", 1.15]],
+    [["after a very long silence, low, gruff, no anger left", "Je had kunnen vragen welke nacht.", 1.3]],
+    ("diep en knorrig, elk woord is een steen", "A stubborn old man of about seventy-five with a deep, slow, dry, gravelly voice, playing an old tortoise in an audio drama for children. Blunt, exact, very short sentences laid down like stones, secretly hurt.", (70, 135)),
+    ("een schor, hoog mannetje dat alles natelt", "A thin, wiry old man of about eighty with a rather high, hoarse, creaking voice, playing an old tortoise who counts everything, in an audio play for children. Slow, suspicious, precise, grumbling under his breath.", (130, 225)),
+    ("breed en brommend, een oude schipper", "A broad, heavy old boatman of about seventy with a rough, warm, rumbling bass voice, playing an old tortoise in a comic audio play for children. Slow, stubborn, few words, a big heart that he hides.", (60, 115)))
+rol("siem", "Siem", "He", "zijn broer, die nooit ik zegt maar men", "Hij bewaart alles, ook zijn kladjes. Hij zegt het een keer wel: mij.",
+    [["soft, formal, very polite", "Men was op de stoep. Men kan dat ook laten zien."], .4, ["careful, a little sad", "Men gooit nooit iets weg."], .3, ["gentle, honestly puzzled", "Wat is niet duidelijk aan een dinsdag?"], .4, ["soft, almost a smile", "Jij ook."], .3, ["polite, hesitant", "Dat vindt men zelf ook niet leuk."]],
+    [["an old man, soft and careful, formal, hiding behind the word 'men'", "Men was er. Men kan dat aantonen, want men gooit nooit iets weg.", 1.1]],
+    [["honestly not understanding, a little hurt, careful diction", "Dinsdag is voorbij, en dan is het twaalf uur. Wat is daar onduidelijk aan?", 1.1]],
+    [["starts formal", "Dat is van men.", 1.2], 1.0, ["small and bare, the only time he says it", "Van mij.", 1.4]],
+    ("zacht, deftig en voorzichtig", "A gentle, refined old man of about seventy-five with a soft, light, slightly trembling tenor voice, playing an old tortoise in an audio drama for children. Formal, careful diction, shy, a little sad, very polite.", (110, 195)),
+    ("een dromerige oude dichter", "A dreamy old poet of about seventy with a warm, airy, melodious baritone voice, playing an old tortoise in an audio play for children. Long soft vowels, courteous, wistful, never raises his voice.", (80, 150)),
+    ("dun en door zijn neus, heel netjes", "A very polite, thin old gentleman of about eighty with a high, nasal, fluting voice, playing an old tortoise in a comic audio play for children. Prim, exact, easily hurt, hides behind good manners.", (150, 265)))
 
 # Het programma luistert meer naar het gevoel dan naar de beschrijving (een schorre man die haast heeft werd een piepstem). Daarom staat dit label voor elk stukje regie.
 TOON = {
@@ -205,7 +222,9 @@ TOON = {
     "enzo": ["light, quick young man's voice, confidential", "high, squeaky, fluttering little voice", "low, hoarse, sleepy man's voice"],
     "meeuw": ["rough, raspy, loud man's voice", "nasal, brassy, high young man's voice", "low, gravelly, weary old man's voice"],
     "aanhaal": ["smooth, glossy, warm male newsreader's voice", "raspy, squawking, throaty parrot voice", "clear, bright, high child's voice"],
-    "zeehond": ["round, plump, warm man's voice", "high, light, fluttery man's voice", "very soft, low, velvety old man's voice"]}
+    "zeehond": ["round, plump, warm man's voice", "high, light, fluttery man's voice", "very soft, low, velvety old man's voice"],
+    "huib": ["deep, slow, gravelly old man's voice", "high, hoarse, creaky old man's voice", "very deep, broad, rumbling old man's voice"],
+    "siem": ["soft, light, trembling old man's voice, refined", "warm, airy, melodious old man's voice", "high, thin, nasal old gentleman's voice"]}
 for k, T in TOON.items():
     for s, t in zip(R[k]["stemmen"], T): s["toon"] = t
 R["krul"]["stemmen"][1]["stem"] = "A five-year-old child with a high, light, soft, airy little voice, playing a small snail in an audio drama for very young children. Slow, sleepy and gentle, full of quiet wonder, always a tiny smile."

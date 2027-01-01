@@ -273,6 +273,197 @@
     "Schrijf iets waar ik wat aan heb.",
     "Het kraampje"
    ]
+  },
+  "huib_brief": {
+   "soort": "huib",
+   "tab": "Huib",
+   "hoofdstuk": 6,
+   "tekst": [
+    "Aan De Bron.",
+    "U heeft in vijf dagen een boomstam gevonden. Dan kunt u dit ook.",
+    "Ik wacht 50 jaar. Dat zijn 18 262 dagen. De schrikkeldagen zitten erbij.",
+    "Bijgaand mijn dagboek. Bladzijde 41. Daar staat het.",
+    "Zet in de krant wie er was, en wie niet. Eén keer is genoeg.",
+    "Dan is het afgelopen.",
+    "Huib Schildpad, de brug, het huis aan de kant van de haven"
+   ]
+  },
+  "huib_blad": {
+   "soort": "huib",
+   "tab": "Huib 41",
+   "hoofdstuk": 6,
+   "dagboek": 1,
+   "tekst": [
+    "Ruzie met Siem om de roeiboot. Hij zegt dat ik hem niet heb vastgelegd. Ik heb hem vastgelegd. Twee knopen.",
+    "Briefje van hem onder de deur. Eén regel. Goed. Ik kom.",
+    "Dinsdagnacht tot de ochtend op de brug gewacht. Hij is niet gekomen.",
+    "Zes uur gestaan. 21 600 tellen. Ik zeg niets meer. Hij begint maar."
+   ]
+  },
+  "siem_brief": {
+   "soort": "siem",
+   "tab": "Siem",
+   "hoofdstuk": 6,
+   "tekst": [
+    "Geachte krant,",
+    "Men leest u sinds kort met meer aandacht dan vroeger. Men heeft gezien dat u de dingen uitzoekt, en ze dan ook opschrijft. Dat is zeldzaam.",
+    "Er is een oude kwestie waar men liever niet over praat, en waar men dus ook vijftig jaar niet over gepraat heeft.",
+    "Men stuurt u een dagboek. De bladzijde met het lint.",
+    "Als het in de krant staat, hoeft men het niet meer te zeggen. Dat zou veel schelen.",
+    "Of u er iets mee kunt, weet men niet.",
+    "Siem Schildpad, de brug, het huis aan de kant van de stad"
+   ]
+  },
+  "siem_blad": {
+   "soort": "siem",
+   "tab": "Siem, lint",
+   "hoofdstuk": 6,
+   "dagboek": 1,
+   "tekst": [
+    "Men heeft ruzie gehad, en men was daar niet trots op. Het ging om een boot, al ging het natuurlijk niet om een boot.",
+    "Men heeft een briefje geschreven. Kort, want met lange briefjes maakt men het erger.",
+    "Dinsdagnacht tot de ochtend op de brug gewacht. Hij is niet gekomen.",
+    "Men had het kunnen weten. Men gaat hem dit niet vragen. Hij weet heel goed waar men woont."
+   ]
+  },
+  "huishoudboek": {
+   "soort": "moeder",
+   "tab": "moeder",
+   "hoofdstuk": 7,
+   "kop": "HUISHOUDBOEK",
+   "tekst": [
+    "Brood 2. Melk 1. Lampolie.",
+    "Huib kwam bij het licht worden thuis. Kletsnat, tot onder zijn schild. Zei niets.",
+    "Zijn wollen jas hangt bij de kachel. Eerste dag: hij druipt.",
+    "Tweede dag: nat. Siem kwam pas bij het ontbijt binnen. Zei ook niets. Maar die was tenminste droog.",
+    "Derde dag: klam. Vierde dag: droog. Hij ruikt naar gracht, en dat gaat er niet meer uit.",
+    "Ik heb twee zonen en nul gesprekken. Koppig zijn ze allebei. Dat hebben ze niet van mij.",
+    "Kolen bijbesteld."
+   ]
+  },
+  "tram_voor": {
+   "soort": "kaartje",
+   "tab": "tram",
+   "hoofdstuk": 7,
+   "kop": "MONDINGSE TRAM - lijn 2 - naar: De Brug",
+   "tekst": [
+    "LAATSTE RIT",
+    "Enkele reis. Er is geen terugreis: dit is de laatste tram.",
+    "Bewaar dit kaartje."
+   ]
+  },
+  "tram_achter": {
+   "soort": "siem",
+   "tab": "achterop",
+   "hoofdstuk": 7,
+   "tekst": [
+    "Uitgestapt bij de brug. Helder. Men kon de sterren tellen, en dat heeft men ook gedaan, tot ze op waren."
+   ]
+  },
+  "havenboek31": {
+   "soort": "boek",
+   "tab": "deel 31",
+   "hoofdstuk": 8,
+   "kop": "HAVENBOEK VAN MONDING, deel 31",
+   "tekst": [
+    "Bijgehouden door de pontbaas. Afblijven met natte handen.",
+    "zondag. Droog. Wind oost. Bij de brug een roeiboot losgeslagen. Twee broers wijzen naar elkaar.",
+    "maandag. Droog tot de avond. Vanaf elf uur regen. De hele nacht door.",
+    "dinsdag. Regen tot zes uur in de ochtend. Daarna droog. 's Nachts helder. Sterren."
+   ]
+  },
+  "knipsel": {
+   "soort": "knipsel",
+   "tab": "toen",
+   "hoofdstuk": 8,
+   "kop": "DE BRON",
+   "tekst": [
+    "ROEIBOOT OP DRIFT",
+    "Naar wij vernemen is zondagavond bij de brug een roeiboot losgeslagen en de haven in gedreven. De eigenaars, twee broers, geven elkaar de schuld. Ieder zegt dat de ander de knoop heeft gelegd.",
+    "De boot is maandag bij de pont teruggevonden. Hij is nog heel.",
+    "Of dat ook voor de broers geldt, was bij het drukken van deze krant niet bekend."
+   ]
+  },
+  "stempel": {
+   "soort": "stempel",
+   "tab": "stempel",
+   "hoofdstuk": 8,
+   "tekst": [
+    "DINSDAG 23.50 uur"
+   ]
+  },
+  "havenboek32": {
+   "soort": "boek",
+   "tab": "deel 31",
+   "hoofdstuk": 8,
+   "kop": "HAVENBOEK, onder de duim",
+   "tekst": [
+    "woensdag. Droog. Twee nachten achter elkaar stond er een schildpad op de brug. Eerst de een, dan de ander. Gaat mij niet aan."
+   ]
+  },
+  "briefje": {
+   "soort": "siemnat",
+   "tab": "briefje",
+   "hoofdstuk": 9,
+   "tekst": [
+    "Dinsdag, twaalf uur 's nachts, op de brug.",
+    "S."
+   ]
+  },
+  "pogingen": {
+   "soort": "siem",
+   "tab": "pogingen",
+   "hoofdstuk": 9,
+   "tekst": [
+    "Eerste poging.",
+    "Huib, ik wil het goedmaken. Kom je in de nacht van dinsdag op woensdag, om twaalf uur, naar de brug? Dan is de laatste tram net weg en stoort niemand ons. Siem",
+    "Tweede poging. Te lang. Hij leest niet graag.",
+    "Kom dinsdag, als de laatste tram weg is, om twaalf uur 's nachts, naar de brug. S.",
+    "Derde poging. Zo is het mooi.",
+    "Dinsdag, twaalf uur 's nachts, op de brug. S."
+   ]
+  },
+  "moeder2": {
+   "soort": "moeder",
+   "tab": "moeder",
+   "hoofdstuk": 10,
+   "tekst": [
+    "Ze eten aan dezelfde tafel en kijken elk naar een andere muur.",
+    "Ik zou kunnen vragen wat er gebeurd is. Maar dan krijg ik twee verhalen, en moet ik kiezen.",
+    "Ik vraag het morgen."
+   ]
+  },
+  "zonder_naam": {
+   "soort": "bon",
+   "tab": "???",
+   "hoofdstuk": 10,
+   "tekst": [
+    "Aan de krant. Niet met mijn naam erbij.",
+    "Die roeiboot van vijftig jaar terug heb ik losgemaakt. Ik was twaalf en ik wilde naar de overkant. Ik kwam tot de pont.",
+    "Ik heb het nooit gezegd. Er was al ruzie, en dan wil je er niet tussen.",
+    "Hij lag goed vast. Twee knopen. Ik heb er lang over gedaan."
+   ]
+  },
+  "gevraagd": {
+   "soort": "gevraagd",
+   "tab": "gevraagd",
+   "hoofdstuk": 10,
+   "handen": [
+    "gevraagd",
+    "siem",
+    "huib",
+    "siem",
+    "huib",
+    "siem"
+   ],
+   "tekst": [
+    "GEVRAAGD:",
+    "Stevige roeiboot. Voor twee.",
+    "(Als hij voor één is: dan om de beurt. H.)",
+    "Men legt hem zelf vast.",
+    "En met twee knopen. En men kijkt het na. H.",
+    "Niet bellen. Brieven naar de brug. Het maakt niet uit welk huis."
+   ]
   }
  },
  "los": {
@@ -315,6 +506,18 @@
     "roept": "De portier is een beest in het water.",
     "stad": "Het is even stil op de kade. Dan kijkt iedereen naar Zeehond. Hij hangt zijn pet aan de bel, duikt van de kade, maakt één rondje om de bult, en staat weer achter de balie voor iemand kan klappen. Droog is hij niet."
    }
-  }
+  },
+  "samen": "SAMEN",
+  "verklaring": [
+   "IK WAS ERBIJ",
+   "Het eerst stapte [de bakker / Zeehond / een kind] af.",
+   "Zeehond had [één koffer / twee koffers / drie koffers].",
+   "Er kwamen [twee / drie / vier] kinderen mee.",
+   "De vlag op de snackbar was [groen / geel / rood].",
+   "Meeuw landde op [de paal / de bank / het dak].",
+   "Otter gooide het touw met [links / rechts].",
+   "Achter de vuurtoren zag ik [niets / een hoed / een mast].",
+   "Dit is wat ik gezien heb, en ik weet het zeker."
+  ]
  }
 }

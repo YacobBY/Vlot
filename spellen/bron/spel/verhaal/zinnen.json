@@ -381,6 +381,228 @@
    "tekst": "Die twee staan daar elke avond, en ze zeggen al vijftig jaar geen... enzo.",
    "kijk": "brug"
   },
+  "twee_op_de_trap": {
+   "wie": "enzo",
+   "tekst": "Die twee kwamen vanochtend elk apart de trap op. Dat duurde een uur, en halverwege werd het heel... enzo.",
+   "kijk": "pakjes",
+   "regie": "Gossipy and quick, enjoying the story, cuts off just before the last word."
+  },
+  "dezelfde_zin": {
+   "wie": "enzo",
+   "tekst": "Die zin heb ik net ook al gelezen, in het andere... enzo.",
+   "kijk": "",
+   "regie": "Slow, puzzled, looking from one book to the other."
+  },
+  "allebei_beneden": {
+   "wie": "enzo",
+   "tekst": "Ze staan allebei beneden, en ze willen niet samen op de... enzo.",
+   "kijk": "deur",
+   "regie": "Whispered, amused, one ear towards the door."
+  },
+  "een_tegelijk": {
+   "wie": "enzo",
+   "tekst": "Ze passen ook niet samen door de... enzo.",
+   "kijk": "deur",
+   "regie": "Dry aside, a little giggle in it."
+  },
+  "ik_stond_er": {
+   "wie": "huib",
+   "tekst": "Ik. Zes uur. Dit is de jas.",
+   "kijk": "jas",
+   "regie": "An old man, slow and blunt, three facts laid down like stones."
+  },
+  "nooit_meer_zacht": {
+   "wie": "huib",
+   "tekst": "Hij is nooit meer zacht geworden. Vijftig jaar. Ik draag sindsdien regenjassen.",
+   "kijk": "jas",
+   "regie": "Grumbling, precise, the last sentence as plain logic."
+  },
+  "van_moeder": {
+   "wie": "huib",
+   "tekst": "Van moeder. Die schreef alles op. Ook wat het kostte.",
+   "kijk": "schrift",
+   "regie": "Gruff but a shade softer on 'moeder'."
+  },
+  "jas_blijft": {
+   "wie": "huib",
+   "tekst": "Die blijft hier. Als bewijs.",
+   "kijk": "jas",
+   "regie": "Final, over his shoulder, very slow."
+  },
+  "men_was_er": {
+   "wie": "siem",
+   "tekst": "Men was er. Men kan dat aantonen, want men gooit nooit iets weg.",
+   "kijk": "trommel",
+   "regie": "An old man, soft and careful, formal, hiding behind the word 'men'."
+  },
+  "men_gaat_weer": {
+   "wie": "siem",
+   "tekst": "Meer heeft men er niet over te zeggen. Dat vindt men zelf ook jammer.",
+   "kijk": "kaartje",
+   "regie": "Gentle and a little sad, very polite."
+  },
+  "allebei_waar": {
+   "wie": "enzo",
+   "tekst": "Een jas en een kaartje. En toch zag geen van tweeën een... enzo.",
+   "kijk": "jas",
+   "regie": "Thinking out loud, slower than usual, genuinely stuck."
+  },
+  "jij_was_erbij": {
+   "wie": "enzo",
+   "tekst": "Jij was er net zelf bij. Dan weet jij vast nog precies hoeveel... enzo.",
+   "kijk": "raam",
+   "regie": "Bright and teasing, a challenge dressed up as a compliment."
+  },
+  "en_toch": {
+   "wie": "enzo",
+   "tekst": "Jij was erbij, en het is nog geen minuut geleden, en toch... enzo.",
+   "kijk": "",
+   "regie": "Soft and surprised, no teasing, lets it hang."
+  },
+  "elk_half_uur": {
+   "wie": "otter",
+   "tekst": "Ja. Elk half uur. Al jaren.",
+   "kijk": "",
+   "regie": "Flat, patient, for the twentieth time."
+  },
+  "het_oude_boek": {
+   "wie": "enzo",
+   "tekst": "Otter heeft een kist vol boeken onder zijn bank, van zijn vader, en van zijn opa, en die schreven ook elke dag... enzo.",
+   "kijk": "",
+   "regie": "Quick, pleased to know it, trailing off as if the rest is obvious."
+  },
+  "zeg_het_maar": {
+   "wie": "otter",
+   "tekst": "Zeg het maar.",
+   "kijk": "vraagkaart",
+   "regie": "Short, not unfriendly."
+  },
+  "regende_het": {
+   "wie": "krant",
+   "tekst": "Regende het, of niet?",
+   "kijk": "vraagkaart",
+   "regie": "Neutral and clear, a plain question."
+  },
+  "staat_in_het_boek": {
+   "wie": "otter",
+   "tekst": "Dat staat in het boek. Het oude. Van opa. Die schreef alles op. Ook niks.",
+   "kijk": "kist",
+   "regie": "Matter-of-fact, short sentences, a flicker of pride."
+  },
+  "deel_31": {
+   "wie": "otter",
+   "tekst": "Vijftig jaar terug. Dat is de eenendertigste van links.",
+   "kijk": "kist",
+   "regie": "Counting under his breath, then certain."
+  },
+  "lees_jij_2": {
+   "wie": "otter",
+   "tekst": "Lees jij. Ik hou de kist vast.",
+   "kijk": "boek",
+   "regie": "Curt, a thin excuse said with a straight face."
+  },
+  "tegen_het_licht": {
+   "wie": "enzo",
+   "tekst": "Dat stempel is niet weg, het is alleen te licht om... enzo.",
+   "kijk": "kaartje",
+   "regie": "Helpful, squinting, a small discovery."
+  },
+  "dinsdagnacht_twee": {
+   "wie": "enzo",
+   "tekst": "Dinsdagnacht. En dinsdagnacht. Dat zijn er...",
+   "kijk": "",
+   "regie": "Very quiet, slow, stops and does not add anything, almost holding his breath."
+  },
+  "staat_ook_nog": {
+   "wie": "otter",
+   "tekst": "O. Hier staat ook nog wat.",
+   "kijk": "boek",
+   "regie": "Mild surprise, lifting his thumb."
+  },
+  "opa": {
+   "wie": "otter",
+   "tekst": "Zo was opa.",
+   "kijk": "boek",
+   "regie": "Dry, fond, a shrug."
+  },
+  "gaat_mij_wel_aan": {
+   "wie": "otter",
+   "tekst": "Opa schreef het tenminste nog op.",
+   "kijk": "",
+   "regie": "Grumbling while working, not angry."
+  },
+  "kraakt": {
+   "wie": "enzo",
+   "tekst": "Hoor je dat? Er kraakt papier in die jas, in de linker... enzo.",
+   "kijk": "jas",
+   "regie": "Whispering, one ear huge, thrilled."
+  },
+  "past_twee_keer": {
+   "wie": "enzo",
+   "tekst": "Hij past twee keer, en allebei de keren is het dinsdag en twaalf uur en... enzo.",
+   "kijk": "",
+   "regie": "Baffled, counting it off, running out of words."
+  },
+  "dat_is_van_mij": {
+   "wie": "siem",
+   "tekst": "Dat is van men. Van mij.",
+   "kijk": "briefje",
+   "regie": "Starts formal, a long pause, then 'van mij' small and bare, the only time he says it."
+  },
+  "wat_is_onduidelijk": {
+   "wie": "siem",
+   "tekst": "Dinsdag, twaalf uur 's nachts. Dinsdag is voorbij, en dan is het twaalf uur. Wat is daar onduidelijk aan?",
+   "kijk": "briefje",
+   "regie": "Honestly not understanding, a little hurt, careful diction."
+  },
+  "lag_om_elf_uur": {
+   "wie": "huib",
+   "tekst": "Dat lag maandagavond onder de deur. Om elf uur. Dinsdag, twaalf uur 's nachts. Dat is over een uur, dacht ik. Om twaalf uur begint dinsdag.",
+   "kijk": "briefje",
+   "regie": "Blunt and certain, reading the note aloud in the middle as evidence."
+  },
+  "zestig_minuten": {
+   "wie": "huib",
+   "tekst": "Zestig minuten. Ik heb mijn thee laten staan.",
+   "kijk": "briefje",
+   "regie": "Still indignant after fifty years, quieter."
+  },
+  "van_wie": {
+   "wie": "enzo",
+   "tekst": "Nu weet jij het, en zij weten het niet. Of ze weten het half. Is dit nu van de krant, of van... enzo.",
+   "kijk": "prikbord",
+   "regie": "Serious for once, slow, really asking."
+  },
+  "map_of_pers": {
+   "wie": "enzo",
+   "tekst": "De pers is warm, en de map ligt er ook, en je kunt maar één van de twee het eerst... enzo.",
+   "kijk": "map",
+   "regie": "Quiet, even-handed, no pushing either way."
+  },
+  "je_had_kunnen_vragen": {
+   "wie": "huib",
+   "tekst": "Je had kunnen vragen welke nacht.",
+   "kijk": "",
+   "regie": "After a very long silence, low, gruff, not looking at his brother, no anger left."
+  },
+  "jij_ook": {
+   "wie": "siem",
+   "tekst": "Jij ook.",
+   "kijk": "",
+   "regie": "Soft, immediate, almost a smile, without 'men'."
+  },
+  "gat_in_de_kop": {
+   "wie": "enzo",
+   "tekst": "Je had kunnen vragen... en dan ontbreekt er precies één... enzo.",
+   "kijk": "",
+   "regie": "Quiet, looking at the gap, respectful rather than funny."
+  },
+  "al_een_krant": {
+   "wie": "enzo",
+   "tekst": "Er ligt al een krant op de mat, en jij bent er nog niet eens aan... enzo.",
+   "kijk": "krant",
+   "regie": "Sleepy, then puzzled, waking up halfway through the sentence."
+  },
   "knip_veeg": {
    "wie": "enzo",
    "tekst": "Veeg over een paar woorden, of tik op de punt, dan heb je de hele... enzo.",
@@ -565,6 +787,144 @@
   "iets_nieuws": {
    "wie": "enzo",
    "tekst": "Kijk gerust rond. Iedereen heeft hem gelezen, behalve... enzo."
+  },
+  "brug_ze_kijken": {
+   "wie": "enzo",
+   "tekst": "Vanaf hier zie je ze allebei, en zij zien alleen elkaars... enzo.",
+   "regie": "Quiet and a little sad for once, trailing off."
+  },
+  "brug_gordijnen": {
+   "wie": "enzo",
+   "tekst": "Bij die ene ging het gordijn net opzij, en bij die andere ook, alleen een tel later, alsof ze... enzo.",
+   "regie": "Whispered, amused, looking from one side to the other."
+  },
+  "zet_ze_neer": {
+   "wie": "enzo",
+   "tekst": "Zet ze allebei maar eens in een nacht. Wie daar niet hoort, daar valt iets van het... enzo.",
+   "kijk": "strook",
+   "regie": "Helpful and curious, like the start of a game."
+  },
+  "droog_dus_niet": {
+   "wie": "enzo",
+   "tekst": "Kletsnat, stond er. En hier regent het niet eens, dus dan kan hij hier nooit... enzo.",
+   "kijk": "huib",
+   "regie": "Puzzling it out, pleased to have spotted it."
+  },
+  "sterren_in_regen": {
+   "wie": "enzo",
+   "tekst": "Sterren tellen als het regent, dan kom je niet verder dan... enzo.",
+   "kijk": "siem",
+   "regie": "Dry, a little giggle in it."
+  },
+  "samen_in_een_nacht": {
+   "wie": "enzo",
+   "tekst": "Nu staan ze naast elkaar, en alles valt van het bord. Dit is de enige tekening die nooit echt... enzo.",
+   "regie": "Soft, a little regretful, looking at the drawing."
+  },
+  "geen_dinsdag": {
+   "wie": "enzo",
+   "tekst": "Zondag is geen dinsdag, hoe je het ook... enzo.",
+   "regie": "Dry and quick, a shrug."
+  },
+  "prik_hem_in": {
+   "wie": "enzo",
+   "tekst": "Prik hem maar in dinsdag. Hij wil alleen niet in het... enzo.",
+   "kijk": "speld",
+   "regie": "Light, teasing, he already knows what will happen."
+  },
+  "nog_een_rand": {
+   "wie": "enzo",
+   "tekst": "Hier past hij. Maar dinsdag heeft nog een andere... enzo.",
+   "kijk": "speld",
+   "regie": "Suspicious, slow, leaning towards the other side."
+  },
+  "trommel_vergeten": {
+   "wie": "enzo",
+   "tekst": "Siem is zijn trommel vergeten. Hij rammelt, en ook van iets dat geen knoop is, maar eerder... enzo.",
+   "kijk": "trommel",
+   "regie": "Whispered, nosy, shaking a little tin."
+  },
+  "map_in": {
+   "wie": "enzo",
+   "tekst": "Alles kan erin. De draden gaan vanzelf mee, of ze willen of... enzo.",
+   "kijk": "map",
+   "regie": "Calm, practical, a small smile."
+  },
+  "midden_op_de_brug": {
+   "wie": "enzo",
+   "tekst": "Precies in het midden. Dan hoeft er niemand het eerst te... enzo.",
+   "kijk": "leuning",
+   "regie": "Almost whispering, careful."
+  },
+  "meeuw_twee_ramen": {
+   "wie": "meeuw",
+   "tekst": "Twee ramen, twee keer dezelfde krant. Ik heb er een foto van. Hij is bijna scherp.",
+   "regie": "Proud of himself, a quick salesman, the last sentence a little smaller."
+  },
+  "meeuw_gordijnen": {
+   "wie": "meeuw",
+   "tekst": "Twee gordijnen, allebei dicht. Zoiets verkoopt niet. Nou ja, aan wie ook een gordijn heeft.",
+   "regie": "Disappointed salesman, then an idea."
+  },
+  "meeuw_een_raam": {
+   "wie": "meeuw",
+   "tekst": "Bij de een hangt hij, en bij de ander niet. Zo zie je meteen wie er blij mee is.",
+   "regie": "Knowing, gossipy, quick."
+  },
+  "meeuw_brug_vol": {
+   "wie": "meeuw",
+   "tekst": "De brug staat vol, en dat komt door jou. Ik verkoop ze een foto van een volle brug.",
+   "regie": "Delighted, businesslike, a wink in his voice."
+  },
+  "meeuw_mooi_niets": {
+   "wie": "meeuw",
+   "tekst": "Ik zit hier al een uur, en er gebeurt niets. Het is wel mooi niets.",
+   "regie": "Bored at first, then quietly content."
+  },
+  "meeuw_dak": {
+   "wie": "meeuw",
+   "tekst": "Het was de bank. Ik zat er zelf op. Ik heb er een foto van. Het kan ook een dak zijn.",
+   "regie": "Indignant and certain, then less and less certain."
+  },
+  "meeuw_avond": {
+   "wie": "meeuw",
+   "tekst": "Zonder flits zie je vannacht meer dan met. Dat zeg ik maar een keer.",
+   "regie": "Hushed, reluctantly impressed by the stars."
+  },
+  "reiger_brug": {
+   "wie": "reiger",
+   "tekst": "Het stadhuis gaat niet over ruzie. Het stadhuis gaat wel over de brug, en die staat er nog.",
+   "regie": "Stately, official, entirely serious."
+  },
+  "reiger_broer": {
+   "wie": "reiger",
+   "tekst": "Voor alle duidelijkheid: het stadhuis heeft geen broer.",
+   "regie": "Stately, a formal denial nobody asked for."
+  },
+  "reiger_s": {
+   "wie": "reiger",
+   "tekst": "Het stadhuis begint ook met een s. Het stadhuis schrijft geen briefjes. Het stadhuis schrijft verklaringen.",
+   "regie": "Offended dignity, each sentence slower."
+  },
+  "reiger_korter": {
+   "wie": "reiger",
+   "tekst": "Wij hebben onze verklaring korter gemaakt. Hij is nu een bladzijde langer.",
+   "regie": "Proud, stately, sees nothing wrong with it."
+  },
+  "reiger_ruikt": {
+   "wie": "reiger",
+   "tekst": "De burgemeester ruikt niet. En nergens naar.",
+   "regie": "Stately, curt, offended on behalf of the mayor."
+  },
+  "eend_brug": {
+   "wie": "eend",
+   "tekst": "Wij wonen onder die brug. Vijftig jaar stil boven ons hoofd. Heerlijk.",
+   "regie": "Bright, cheerful, thoroughly content."
+  },
+  "eend_strik": {
+   "wie": "eend",
+   "tekst": "Daar ligt een boot met een strik, en niemand gaat erin. Wij wel.",
+   "regie": "Cheerful, practical, already on her way."
   }
  }
 }

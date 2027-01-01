@@ -13,11 +13,13 @@ var _schuif := 0.0
 var _gezegd := false
 var _zegt := ""
 var _klaar := false
+var _stilletjes := false                 ## verhaal 2: er wordt niets over gezegd en er licht niets op; je kunt het stuk gewoon weer wegleggen
 
 func begin(g: Dictionary) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_zin = str(g["zin"])
 	_zegt = str(g.get("zegt", ""))
+	_stilletjes = bool(g.get("stil", false))
 	var doek := ColorRect.new()
 	doek.color = Color(0.1, 0.07, 0.14, 0.72)
 	doek.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -33,7 +35,8 @@ func begin(g: Dictionary) -> void:
 	_weg.text = "verder"
 	_weg.focus_mode = Control.FOCUS_NONE
 	_weg.pressed.connect(_leg_weg)
-	_weg.hide()
+	_weg.visible = _stilletjes
+	if _stilletjes: _weg.text = "leg weg"
 	add_child(_weg)
 	resized.connect(_leg)
 	_leg()
@@ -79,6 +82,7 @@ func _process(delta: float) -> void:
 func _teken() -> void:
 	var v := veilig()
 	if not _af:
+		if _stilletjes: return
 		if _stil > 6.0 and not _vel.eerste.is_empty():              # een vinger doet het voor
 			var g := fmod(_stil, 2.4) / 1.8
 			if g < 1.0:

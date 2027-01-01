@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind dat echt veegt, sleept en tikt, en maakt foto's.
+//   --kies blauw,pers       wat het kiest als het twee dingen kan doen (anders het eerste)
 //   node gereedschap/spel/speel.mjs [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
 // Elke nieuwe stap geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
@@ -20,9 +21,10 @@ const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)
 const midden = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2], tik = async (v) => { await p.mouse.click(...midden(v)); };
 const sleep = async (van, naar, foto_ = '') => { await p.mouse.move(...van); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(van[0] + (naar[0] - van[0]) * i / 8, van[1] + (naar[1] - van[1]) * i / 8); await slaap(22); } if (foto_) { await slaap(160); await maakFoto(foto_); } await p.mouse.up(); await slaap(320); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
-let nr = 0, was = '', uit = false, speelt = false, geknipt = false, geplakt = false;
+let nachtNr = 0, nr = 0, was = '', uit = false, speelt = false, geknipt = false, geplakt = false;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
-const knip = opt('knip', 'foto:beest,foto:in,foto:gracht').split(',').filter(Boolean).map((q) => q.split(':'));
+const hoofdstuk = opt('hoofdstuk', '1'), gewoon = { 6: ['huib_blad:hij,huib_blad:is,huib_blad:niet,huib_blad:gekomen', ''], 7: ['huishoudboek:kletsnat', '!'], 8: ['havenboek32:twee,havenboek32:nachten,havenboek32:op,havenboek32:de,havenboek32:brug', ''], 9: ['pogingen:kom,pogingen:je,pogingen:naar,pogingen:de,pogingen:brug', '?'], 10: ['gevraagd:gevraagd,gevraagd:roeiboot,gevraagd:voor,gevraagd:twee', ''] }[hoofdstuk] ?? ['foto:beest,foto:in,foto:gracht', '!'];
+let knip = opt('knip', gewoon[0]).split(',').filter(Boolean).map((q) => q.split(':')), bureau = '';
 const zoek = (k, w) => Object.entries(k).find(([n]) => n.startsWith('woord:') && n.endsWith(':' + w))?.[1];
 async function knippen() {
   for (const [stuk, w] of knip) {
@@ -45,7 +47,7 @@ async function plakken() {
     if (i === 0) await sleep(midden(s.knoppen['strook:' + n]), midden(s.knoppen['vak:kop']), 'sleept'); else { await tik(s.knoppen['strook:' + n]); await slaap(330); }
   }
   s = await stand();
-  for (const t of opt('teken', '!').split('').filter(Boolean)) { if (t === '"') await sleep(midden(s.knoppen['lood:„”']), [midden(s.knoppen['kop:0'])[0], midden(s.knoppen['kop:0'])[1] + 30], 'aanhalen'); else { await tik(s.knoppen['lood:' + t]); await slaap(350); } }
+  for (const t of opt('teken', gewoon[1]).split('').filter(Boolean)) { if (t === '"') await sleep(midden(s.knoppen['lood:„”']), [midden(s.knoppen['kop:0'])[0], midden(s.knoppen['kop:0'])[1] + 30], 'aanhalen'); else { await tik(s.knoppen['lood:' + t]); await slaap(350); } }
   await maakFoto('geplakt'); s = await stand(); console.log('KOP', s.krant?.kop, '->', s.krant?.tafereel);
   await sleep(midden(s.knoppen.hendel), [midden(s.knoppen.hendel)[0], midden(s.knoppen.hendel)[1] + 60]); await slaap(520); await maakFoto('pers'); await slaap(900); await maakFoto('stapel');
 }
@@ -76,15 +78,36 @@ while (Date.now() - begin < max) {
     if (k.opnieuw && !s.stift) { for (const y of [110, 145, 215]) await sleep([30, y], [b - 60, y]); await maakFoto('stift'); }
     await tik(k.klaar); await slaap(900); await maakFoto('gedicht'); await tik((await stand()).knoppen?.klaar ?? k.klaar); await slaap(800); continue;
   }
+  if (s.naast !== undefined) {                       // verhaal 2: dezelfde zin, in twee dagboeken
+    if (s.naast < 2) { for (const i of [0, 1]) { await tik(k['zin:' + i]); await slaap(350); } await maakFoto('naast'); } else if (k.weg) { await tik(k.weg); await slaap(500); } else await slaap(300);
+    continue;
+  }
+  if (s.tegenlicht !== undefined) {                  // het kaartje tegen de lantaarn houden
+    if (!s.af) { const a1 = midden(k.kaartje), b1 = midden(k.lamp); await p.mouse.move(...a1); await p.mouse.down(); for (let i = 1; i <= 10; i++) { await p.mouse.move(a1[0] + (b1[0] - a1[0]) * i / 10, a1[1] + (b1[1] + 20 - a1[1]) * i / 10); await slaap(40); if (i === 5) await maakFoto('halverwege'); } await slaap(900); await p.mouse.up(); await maakFoto('tegenlicht'); } else { await slaap(600); await maakFoto('gelezen'); if (k.weg) await tik(k.weg); await slaap(600); }
+    continue;
+  }
+  if (s.erbij !== undefined) {                       // acht tellen kijken, zeven gaten vullen, en dan twee films
+    const kaart = Object.keys(k).filter((n) => n.startsWith('kaart_'));
+    if (s.erbij === 'vel' && kaart.length) { await tik(k[kaart[s.nu % kaart.length]]); await slaap(330); if (s.nu === 1 || s.nu === 5) await maakFoto('vel'); } else if (k.klaar) { await maakFoto('erbij_' + s.erbij); await tik(k.klaar); await slaap(700); } else { if (['film', 'twee'].includes(s.erbij) && Math.random() < 0.3) await maakFoto('film'); await slaap(250); }
+    continue;
+  }
+  if (s.nachten !== undefined) {                     // de poppetjes in hun nacht (eerst verkeerd), of de speld op allebei de randen van dinsdag
+    if (k.weg) { await maakFoto('nachten_af'); await tik(k.weg); await slaap(900); continue; }
+    if (s.bezig) { await slaap(300); continue; }
+    if (s.nachten === 'speld') { const kant = s.spelden.length ? (s.spelden.includes('links') ? 'rechts' : 'links') : 'links'; await sleep(midden(k.speld), midden(k['dinsdag:' + kant]), 'speld_' + kant); await slaap(500); await maakFoto('speld_zit'); continue; }
+    const plan = [['huib', 2], ['siem', 1], ['huib', 1], ['siem', 2]][nachtNr++ % 4]; await sleep(midden(k['pop:' + plan[0]]), midden(k['nacht:' + plan[1]]), 'pop'); await slaap(900); await maakFoto('nacht_' + plan.join('_')); await slaap(300); continue;
+  }
   if (s.lees) { await slaap(300); if (k.weg) await tik(k.weg); await slaap(400); continue; }
   if (s.krant) {
     if (s.krant.bezig) { await slaap(200); continue; }
+    if (r?.stap?.startsWith('bureau') && r.stap !== bureau) { bureau = r.stap; geknipt = geplakt = false; if (hoofdstuk === '10' && bureau === 'bureau' && !opt('knip', '')) knip = [['moeder2', 'twee'], ['moeder2', 'verhalen']]; else if (hoofdstuk === '10') knip = opt('knip', gewoon[0]).split(',').map((q) => q.split(':')); }
     if (s.krant.dicht?.length) { await tik(k['map:' + s.krant.dicht[0]] ?? k['map:la']); await slaap(600); await maakFoto('open_' + s.krant.dicht[0]); continue; }
     if (k.voorkant) { await tik(k.voorkant); await slaap(600); await maakFoto('achterkant'); continue; }
     if (!geknipt && (['knip', 'plak', 'druk'].includes(r?.stap) || r?.hoofdstuk !== 1)) { await knippen(); geknipt = true; continue; }
     if (geknipt && !geplakt && (['plak', 'druk'].includes(r?.stap) || r?.hoofdstuk !== 1)) { await plakken(); geplakt = true; continue; }
     if (s.krant.praat && k.ballon) await tik(k.ballon);
-  } else if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
+  } else if (w.soort === 'tik' && Object.keys(k).some((n) => n.startsWith('keus:'))) { const wil = opt('kies', '').split(',').map((q) => k['keus:' + q]).find(Boolean) ?? Object.entries(k).find(([n]) => n.startsWith('keus:'))[1]; await tik(wil); await slaap(500); }
+  else if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
   else if (w.soort === 'tik' && k['raak_' + w.wat]) { await tik(k['raak_' + w.wat]); await slaap(300); }
   else if (w.soort === 'kijk') { const e = Object.entries(k).filter(([n]) => n.startsWith('kijk:')); if (k.verder) { await tik(k.verder); await slaap(300); } else if (e.length) { await tik(e[Math.floor(Math.random() * e.length)][1]); await slaap(700); await maakFoto('kijkt'); } }
   await slaap(140);

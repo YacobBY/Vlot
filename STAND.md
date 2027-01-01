@@ -9,7 +9,7 @@
 | **Los** (3) | hoofdstukje 1 tot en met 20 (vier verhalen) en vier spelletjes, overal stemmen | online staan 1 tot en met 5 en de spelletjes |
 | **Klopt** (6) | zaak 1 helemaal, vier spelletjes, overal stemmen | zaak 2 en 3 (de tekst is er; van zaak 2 moeten de versies van de getuigen nog getekend worden: de oven, het orgel, de naaimachine, de schuurmachine en de tram) |
 | **Tenzij** (7) | verhaal 1 en 2 helemaal, een vrije straat, vier spelletjes, overal stemmen | verhaal 3 (tekst en tekeningen zijn er) |
-| **Bron** (8) | verhaal 1 helemaal, vier spelletjes, overal stemmen | verhaal 2 en 3 (tekst en tekeningen zijn er) |
+| **Bron** (8) | verhaal 1 en 2 helemaal (tien hoofdstukken), vier spelletjes, overal stemmen | verhaal 3 (tekst en tekeningen zijn er) |
 
 - **De stemmen zijn voorlopig**, gekozen op metingen en niet met oren (`stemmen/keuze.json`). Alleen Punt, Vos en Das in Los koos de eigenaar zelf. Die van Klopt, Tenzij en Bron werden op 1 januari ingesproken.
 - **Verhalen:** van Hup, Los, Klopt, Tenzij en Bron zijn drie verhalen helemaal uitgeschreven (`verhalen/uitgeschreven/`, met `redactie-*.md`), en er liggen er vijftien voor later (`verhalen/later/`: drie per spel, ook voor Leesspel).
@@ -26,6 +26,6 @@
 - **Tenzij:** op straat klopt er een ring om de borden die je nog niet las, Puntkomma en de duif wijzen er een aan, en iets net naast Otter loslaten telt ook.
 
 ## Het eerste voor de volgende keer
-- Alles wat nieuw is laten proefspelen: Hup verhaal 2 en 3, Tenzij verhaal 2, Los hoofdstukje 16 tot en met 20, en de andere spellen met stemmen.
+- Alles wat nieuw is laten proefspelen: Hup verhaal 2 en 3, Tenzij verhaal 2, Bron verhaal 2, Los hoofdstukje 16 tot en met 20, en de andere spellen met stemmen.
 - Klopt: de lange lijsten met zinnen slaat een kind over (`spellen/klopt/PROEFVERSLAG-zaak1-tweede.md`).
 - Bron: het eerste hoofdstukje legt veel tegelijk uit, en de brieven zijn lang (`spellen/bron/PROEFVERSLAG-tweede.md`).
