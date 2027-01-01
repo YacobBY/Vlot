@@ -8,7 +8,7 @@ const ZON := Vector2(207, 99)                ## het midden van de zon als hij he
 const STAL := Vector2(22, 250)
 const PAAL := Vector2(141, 252)
 const PAALHOOG := 30                          ## in voxels; hierop staat de haan
-const MEST := Vector2(224, 268)
+const NEST := Vector2(224, 268)
 const BAK := Vector2(50, 326)
 
 static func v(px: float, py: float) -> Array:

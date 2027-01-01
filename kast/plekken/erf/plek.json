@@ -19,7 +19,7 @@
   {"id":"luik","plaat":"luik#0","x":49.0,"z":105.0,"y":0,"d":1,"ver":false,"beeld":["luik#0"],"ms":120,"lus":false},
   {"id":"strooi","plaat":"strooi#0","x":107.0,"z":99.0,"y":0,"d":0,"ver":true,"beeld":["strooi#0"],"ms":120,"lus":false},
   {"id":"paal","plaat":"paal#0","x":80.0,"z":77.0,"y":0,"d":-70,"ver":false,"beeld":["paal#0"],"ms":120,"lus":false},
-  {"id":"mest","plaat":"mest#0","x":108.0,"z":64.0,"y":0,"d":0,"ver":false,"beeld":["mest#0","mest#1","mest#2","mest#3"],"ms":200,"lus":true},
+  {"id":"vest","plaat":"vest#0","x":108.0,"z":64.0,"y":0,"d":0,"ver":false,"beeld":["vest#0"],"ms":120,"lus":false},
   {"id":"nest","plaat":"nest#0","x":108.0,"z":64.0,"y":0,"d":0,"ver":false,"beeld":["nest#0"],"ms":120,"lus":false},
   {"id":"drinkbak","plaat":"drinkbak#0","x":94.0,"z":136.0,"y":0,"d":0,"ver":false,"beeld":["drinkbak#0"],"ms":120,"lus":false},
   {"id":"emmer","plaat":"emmer#0","x":116.0,"z":130.0,"y":0,"d":0,"ver":false,"beeld":["emmer#0"],"ms":120,"lus":false},
@@ -38,12 +38,12 @@
   {"id":"luik","ding":"luik","vlak":[48,162,38,36],"geluid":"blaadjes","doet":[{"beeld":"luik#1","ms":700},{"beeld":"luik#0","ms":300},{"beeld":"luik#1","ms":300},{"beeld":"luik#2","ms":1400},{"beeld":"luik#1","ms":200},{"beeld":"luik#0","ms":100}]},
   {"id":"drinkbak","ding":"drinkbak","geluid":"plons","doet":[{"schud":2},{"deeltjes":"druppel"}]},
   {"id":"emmer","ding":"emmer","vlak":[88,318,36,36],"geluid":"plof","doet":[{"hop":10},{"hop":5}]},
-  {"id":"mest","ding":"mest","geluid":"poef","doet":[{"schud":2},{"deeltjes":"stof"}]}
+  {"id":"vest","ding":"vest","geluid":"poef","doet":[{"schud":2},{"deeltjes":"stof"}]}
  ],
  "verstop":[
   {"id":"achter_bak","x":99,"z":125,"y":0,"achter":"drinkbak"},
   {"id":"achter_paal","x":79,"z":71,"y":0,"achter":"paal"},
-  {"id":"bij_mest","x":104,"z":76,"y":0,"achter":"mest"},
+  {"id":"bij_nest","x":104,"z":76,"y":0,"achter":"vest"},
   {"id":"op_het_erf","x":131,"z":109,"y":0,"achter":""}
  ],
  "eigen_zit":["haan","haan_erf","bij_stal"],

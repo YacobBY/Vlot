@@ -71,8 +71,8 @@ De drie zaken staan op het beginscherm; een tik op het oor van een map haalt die
 ## Wat nog niet goed is
 - Zaak 3 heeft stemmen sinds 1 januari 2027, 16:15 (acht zinnen een tweede keer ingesproken). Op echt tempo duren de hoofdstukken 115, 173, 109, 117 en 239 tellen.
 - Zaak 2 en 3 zijn alleen door een nagedaan kind gespeeld (in de browser, met echte vingers en met de stemmen op hun eigen tempo), nog niet door een proefspeler of een kind.
-- De hik (*ge, hik, gebeurd*) zegt de stem als een woord. Of dat grappig is of raar, moet iemand horen.
-- Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Ze staan in `spel/stem/nl/<id>.ogg`.
+- De hik (*ge, hik, gebeurd*) is een echt hikje: de stem zwijgt even, en `stemmen/hik.py` zet het hikje erin (voor iedereen hetzelfde, zoals in het verhaal). De eigenaar vroeg erom; gehoord heeft hij het nog niet.
+- Alles is ingesproken (1 januari 2027). Bakker (Hamster 1), Wolf (Wolf 3) en Specht (Specht 2) koos de eigenaar met zijn oren; de andere stemmen zijn voorlopig, gekozen op metingen. Ze staan in `spel/stem/nl/<id>.ogg`.
 - De microfoon bij het hardop lezen van een strook is alleen met een nagedaan oor geprobeerd, niet met een echt kind.
 - Het is gespeeld zonder videokaart en op een overvolle computer. Of het schuiven van het vel op een echte telefoon zo soepel voelt als bedoeld, moet iemand met een vinger proberen.
 - Niet gebouwd uit de tekst: het snijden van de taart (Bever zegt het, je ziet het niet).

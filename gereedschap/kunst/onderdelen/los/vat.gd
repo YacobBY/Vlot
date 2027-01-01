@@ -24,7 +24,7 @@ const STOF := {
 	"panrood": ["#D9665C", GLANS], "email": ["#FBF7EF", GLANS], "greep": ["#5E586E", GLANS], "penblauw": ["#4F78C4", GLANS], "pengoud": ["#F2C04E", METAAL], "inkt": ["#3E63B4", GLANS],
 	"soep": ["#F2A850", MAT], "wortel": ["#EE7F3B", MAT], "prei": ["#9CCB7C", MAT], "lepelhout": ["#D8A262", MAT], "plank": ["#F1D6AA", MAT], "touw": ["#8D6752", MAT],
 	"kaart": ["#FFF6E4", MAT], "zegel": ["#E0685E", MAT], "sneeuw": ["#F4F7FD", MAT], "vest": ["#CF5048", MAT], "vest_d": ["#A93C40", MAT], "knoop": ["#F3D9A0", GLANS], "stro": ["#E9C46E", MAT], "vacht": ["#8FA6CC", MAT],
-	"glasblauw": ["#CFE8F3", GLANS], "punt": ["#8C7464", MAT], "mest": ["#8A6248", MAT], "doek": ["#8FBDE6", MAT], "room2": ["#FFF4DF", MAT], "huid": ["#F5B3AC", MAT], "adder": ["#74AD8C", MAT],
+	"glasblauw": ["#CFE8F3", GLANS], "punt": ["#8C7464", MAT], "zand": ["#E8CB96", MAT], "doek": ["#8FBDE6", MAT], "room2": ["#FFF4DF", MAT], "huid": ["#F5B3AC", MAT], "adder": ["#74AD8C", MAT],
 }
 
 class Stof extends RefCounted:

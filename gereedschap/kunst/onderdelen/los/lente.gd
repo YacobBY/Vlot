@@ -30,16 +30,16 @@ static func nest(ei := false) -> Art.Plaat:
 	v.bol(Vector3(0, 2.6, 0), Vector3(2.5, 3.3, 2.5), "room", "ei", {"kl": func(q: Vector3, _n: Vector3) -> Variant: return ["deeg", 3] if Ruis.punt(floori(q.x * 1.3 + 20), floori(q.y * 1.3 + 20), 6) > 0.86 else 0})
 	return stapel([[leeg, 0, 0], [tot(v.klaar(), -1), -4, -23]])
 
-## Een kleine mesthoop om naast het nest te leggen. Met `spoor`: er loopt een rijtje heel kleine pootjes op, dat halverwege ophoudt.
-static func mesthoopje(spoor: bool) -> Art.Plaat:
+## Een hoopje zand om naast het nest te leggen. Met `spoor`: er loopt een rijtje heel kleine pootjes op, dat halverwege ophoudt.
+static func zandhoopje(spoor: bool) -> Art.Plaat:
 	var v := V.Vat.new()
 	var kl := func(q: Vector3, _n: Vector3) -> Variant:
 		var n := Ruis.punt(floori(q.x * 1.1 + 40), floori(q.y * 1.6 + 40), 5)
 		if Ruis.punt(floori((q.x - q.z) * 0.9 + 40), floori(q.y * 1.3 + 30), 9) > 0.87: return ["stro", 3]
 		return 1 if n < 0.26 else (-1 if n > 0.80 else 0)
-	v.bol(Vector3(0, 1.0, 0), Vector3(10.6, 6.0, 9.6), "mest", "hoop", {"vloei": 3.0, "kl": kl})
-	v.bol(Vector3(-1.4, 7.0, -1.4), Vector3(6.6, 6.4, 6.4), "mest", "hoop", {"vloei": 3.0, "kl": kl})
-	v.bol(Vector3(-1.0, 12.0, -1.0), Vector3(3.4, 3.4, 3.4), "mest", "hoop", {"vloei": 2.0, "kl": kl})
+	v.bol(Vector3(0, 1.0, 0), Vector3(10.6, 6.0, 9.6), "zand", "hoop", {"vloei": 3.0, "kl": kl})
+	v.bol(Vector3(-1.4, 7.0, -1.4), Vector3(6.6, 6.4, 6.4), "zand", "hoop", {"vloei": 3.0, "kl": kl})
+	v.bol(Vector3(-1.0, 12.0, -1.0), Vector3(3.4, 3.4, 3.4), "zand", "hoop", {"vloei": 2.0, "kl": kl})
 	for q: Array in [[9, 2, 4, 13, 1, 6], [2, 3, 9, 1, 1, 13], [-3, 12, 3, -6, 15, 4], [5, 8, 1, 9, 10, -1]]: v.staf(Vector3(q[0], q[1], q[2]), Vector3(q[3], q[4], q[5]), 0.34, 0.24, "stro", "halm%d" % q[0])
 	var p := v.klaar()
 	if spoor:
@@ -181,7 +181,7 @@ static func vos_loco(k: int) -> Art.Plaat:
 	return stapel([[van_beeld(t.klaar(), -25, -11), 21, -68], [kop, 33, -62], [van_beeld(r.klaar(), -25, -11), 21, -68]])
 
 static func dingen() -> Dictionary:
-	var d := {"nest_leeg": nest, "nest_ei": nest.bind(true), "mesthoopje": mesthoopje.bind(false), "mesthoopje_spoor": mesthoopje.bind(true), "hoed_punt": hoed_punt, "hoed_punt_diep": hoed_diep, "bloesem_punt": bloesem}
+	var d := {"nest_leeg": nest, "nest_ei": nest.bind(true), "zandhoopje": zandhoopje.bind(false), "zandhoopje_spoor": zandhoopje.bind(true), "hoed_punt": hoed_punt, "hoed_punt_diep": hoed_diep, "bloesem_punt": bloesem}
 	for n in 2: d["vlieg#%d" % n] = vlieg.bind(n)
 	for n in 2: d["bak_voor#%d" % n] = bak_voor.bind(n)
 	for n in 2: d["spetters#%d" % n] = spetters.bind(n)

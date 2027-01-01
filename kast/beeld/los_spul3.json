@@ -1,5 +1,5 @@
 {
- "plek":{"nest_leeg":["erf",223,268,"in plaats van het ding nest"],"nest_ei":["erf",223,268,"in plaats van het ding nest"],"mesthoopje":["erf",214,330,"naast het nest"],"mesthoopje_spoor":["erf",214,330,"in plaats van mesthoopje"],"vlieg":["erf",236,212,"zoemt boven de mest"],"bak_voor":["erf",51,326,"over Kip, als ze in de drinkbak zit"],"spetters":["erf",43,308,"als Kip erin glijdt"],"hoed":["lentewei",150,200,"vliegt van Vos omhoog en landt op Punt"],"hoed_punt":["",0,0,"op het voetpunt van Punt (houding rust, kijkt rechtsonder)"],"hoed_punt_diep":["",0,0,"in plaats van Punt"],"bloesem_punt":["",0,0,"op het anker rug van egel@punt"],"gieter":["lentewei",70,300,"op de grond; gieten: 30 px links van Punt"],"madelief":["",0,0,"op het anker rug van egel@punt"],"klodder_geel":["",0,0,"op het anker rug van egel@punt"],"klodder_groen":["",0,0,"op het anker rug van egel@punt"],"neusdruppel_geel":["",2,-2,"op het anker bek van Das"],"neusdruppel_groen":["",2,-2,"op het anker bek van Das"],"vos_loco":["spoorlijn",105,239,"over het ding trein"]},
+ "plek":{"nest_leeg":["erf",223,268,"in plaats van het ding nest"],"nest_ei":["erf",223,268,"in plaats van het ding nest"],"zandhoopje":["erf",214,330,"naast het nest"],"zandhoopje_spoor":["erf",214,330,"in plaats van zandhoopje"],"vlieg":["erf",236,212,"zoemt boven de mest"],"bak_voor":["erf",51,326,"over Kip, als ze in de drinkbak zit"],"spetters":["erf",43,308,"als Kip erin glijdt"],"hoed":["lentewei",150,200,"vliegt van Vos omhoog en landt op Punt"],"hoed_punt":["",0,0,"op het voetpunt van Punt (houding rust, kijkt rechtsonder)"],"hoed_punt_diep":["",0,0,"in plaats van Punt"],"bloesem_punt":["",0,0,"op het anker rug van egel@punt"],"gieter":["lentewei",70,300,"op de grond; gieten: 30 px links van Punt"],"madelief":["",0,0,"op het anker rug van egel@punt"],"klodder_geel":["",0,0,"op het anker rug van egel@punt"],"klodder_groen":["",0,0,"op het anker rug van egel@punt"],"neusdruppel_geel":["",2,-2,"op het anker bek van Das"],"neusdruppel_groen":["",2,-2,"op het anker bek van Das"],"vos_loco":["spoorlijn",105,239,"over het ding trein"]},
  "platen":{
   "bak_voor#0":{"x":244,"y":73,"b":78,"h":58,"dx":-39,"dy":-37},
   "bak_voor#1":{"x":323,"y":73,"b":78,"h":58,"dx":-39,"dy":-37},
@@ -18,8 +18,6 @@
   "klodder_groen":{"x":31,"y":189,"b":30,"h":26,"dx":-15,"dy":-10},
   "madelief#0":{"x":62,"y":189,"b":18,"h":24,"dx":-9,"dy":-20},
   "madelief#1":{"x":81,"y":189,"b":18,"h":24,"dx":-9,"dy":-20},
-  "mesthoopje":{"x":0,"y":134,"b":60,"h":54,"dx":-30,"dy":-35},
-  "mesthoopje_spoor":{"x":61,"y":134,"b":60,"h":54,"dx":-30,"dy":-35},
   "nest_ei":{"x":0,"y":0,"b":100,"h":72,"dx":-50,"dy":-50},
   "nest_leeg":{"x":101,"y":0,"b":100,"h":72,"dx":-50,"dy":-50},
   "neusdruppel_blauw":{"x":100,"y":189,"b":12,"h":14,"dx":-6,"dy":-7},
@@ -29,8 +27,10 @@
   "spetters#1":{"x":319,"y":134,"b":56,"h":40,"dx":-28,"dy":-34},
   "vlieg#0":{"x":139,"y":189,"b":11,"h":7,"dx":-5,"dy":-5},
   "vlieg#1":{"x":151,"y":189,"b":11,"h":7,"dx":-5,"dy":-5},
-  "vos_loco#0":{"x":122,"y":134,"b":69,"h":54,"dx":-4,"dy":-107},
+  "vos_loco#0":{"x":0,"y":134,"b":69,"h":54,"dx":-4,"dy":-107},
   "vos_loco#1":{"x":402,"y":73,"b":66,"h":57,"dx":-4,"dy":-110},
-  "vos_loco#2":{"x":192,"y":134,"b":69,"h":54,"dx":-4,"dy":-107}
+  "vos_loco#2":{"x":70,"y":134,"b":69,"h":54,"dx":-4,"dy":-107},
+  "zandhoopje":{"x":140,"y":134,"b":60,"h":54,"dx":-30,"dy":-35},
+  "zandhoopje_spoor":{"x":201,"y":134,"b":60,"h":54,"dx":-30,"dy":-35}
  }
 }

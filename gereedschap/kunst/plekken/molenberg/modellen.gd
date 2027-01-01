@@ -519,7 +519,7 @@ static func meel(_p := {}) -> Art.Plaat:
 			img.set_pixel(x, y, Color("#FFFFFF") if w > 0.46 else (Color("#F6F2F4") if d < 0.86 else Color("#E8E1E8")))
 	return Art.Plaat.new(img, -37, -19)
 
-## De pootafdrukjes van het vosje in het meel: een rijtje dat midden in het wit zomaar ophoudt, net als op de mesthoop van Kip.
+## De pootafdrukjes van het vosje in het meel: een rijtje dat midden in het wit zomaar ophoudt, net als op de zandhoop naast het nest van Kip.
 static func meelpootjes(_p := {}) -> Art.Plaat:
 	var img := Lente.leeg(52, 30)
 	var punten := [[44, 2], [36, 6], [28, 8], [20, 13], [12, 15]]

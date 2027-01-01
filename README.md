@@ -1,17 +1,17 @@
 # Vlot
 
-Zes gratis leesspellen in het Nederlands, een per groep van de basisschool. Ze liggen samen aan een rivier: van het weggetje langs de beek (groep 2) tot de stad aan zee (groep 8). *Vlot*, omdat je zo leert lezen, en omdat je op een rivier een vlot nodig hebt.
+Zes gratis leesspellen in het Nederlands, een per groep van de basisschool. **Spelen: https://yacobby.github.io/Vlot/** Ze liggen samen aan een rivier: van het weggetje langs de beek (groep 2) tot de stad aan zee (groep 8). *Vlot*, omdat je zo leert lezen, en omdat je op een rivier een vlot nodig hebt.
 
 ![Het startblad: de rivier met het huisje van Hup, en verderop het dorp van Los](productie/overzicht/startblad.jpg)
 
 | groep | spel | wat een kind doet | stand (1 januari 2027) |
 |---|---|---|---|
-| 2 | **Hup** (`spellen/hup`) | losse klanken tegen elkaar schuiven tot het een woord is: s, oe, p wordt soep. Er staat nergens een letter | drie verhalen (vijftien hoofdstukjes) en vijf spelletjes te spelen, met stemmen; nog niet online |
-| 3 | **[Los](https://yacobby.github.io/Los/)** ([eigen map](https://github.com/YacobBY/Los)) | een letter verandert het ding: van boom maak je boot. Lezen, vangen en schrijven | hoofdstukje 1 tot en met 5 en vier spelletjes staan online |
+| 2 | **[Hup](https://yacobby.github.io/Vlot/hup/)** (`spellen/hup`) | losse klanken tegen elkaar schuiven tot het een woord is: s, oe, p wordt soep. Er staat nergens een letter | drie verhalen (vijftien hoofdstukjes) en vijf spelletjes te spelen, met stemmen; online |
+| 3 | **[Los](https://yacobby.github.io/Vlot/los/)** ([eigen map](https://github.com/YacobBY/Los)) | een letter verandert het ding: van boom maak je boot. Lezen, vangen en schrijven | vier verhalen (twintig hoofdstukjes) en vier spelletjes, met stemmen; online |
 | 4 en 5 | **[Leesspel](https://yacobby.github.io/Leesspel/spel/)** ([eigen map](https://github.com/YacobBY/Leesspel)) | hardop voorlezen: de zin die je kiest en voorleest, gebeurt | af, zes verhalen, online |
-| 6 | **Klopt** (`spellen/klopt`) | begrijpen wat er staat: je loopt rond in wat iemand vertelt, en merkt wat er niet klopt | zaak 1, 2 en 3 (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; nog niet online |
-| 7 | **Tenzij** (`spellen/tenzij`) | precies lezen: elke regel doet wat er staat, ook het kleine woordje *tenzij* | drie verhalen (vijftien hoofdstukjes), een vrije straat en vier spelletjes te spelen, met stemmen; nog niet online |
-| 8 | **Bron** (`spellen/bron`) | een krant plakken uit echte berichten, en zien wat een kop met een stad doet | drie verhalen (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; nog niet online |
+| 6 | **[Klopt](https://yacobby.github.io/Vlot/klopt/)** (`spellen/klopt`) | begrijpen wat er staat: je loopt rond in wat iemand vertelt, en merkt wat er niet klopt | zaak 1, 2 en 3 (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; online |
+| 7 | **[Tenzij](https://yacobby.github.io/Vlot/tenzij/)** (`spellen/tenzij`) | precies lezen: elke regel doet wat er staat, ook het kleine woordje *tenzij* | drie verhalen (vijftien hoofdstukjes), een vrije straat en vier spelletjes te spelen, met stemmen; online |
+| 8 | **[Bron](https://yacobby.github.io/Vlot/bron/)** (`spellen/bron`) | een krant plakken uit echte berichten, en zien wat een kop met een stad doet | drie verhalen (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; online |
 
 Elk spel is een probeerversie. Er heeft nog geen kind mee gespeeld. Waar een spel meeluistert, gebeurt dat op het toestel zelf: de stem van een kind gaat nergens heen. Er is geen klok, geen toets en geen reclame, en niemand doet iets fout.
 

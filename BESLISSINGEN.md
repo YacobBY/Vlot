@@ -9,8 +9,16 @@
 - **Leesspel** blijft staan zoals het is, op GitHub en online. Kopiëren mag.
 - De andere vragen beantwoordt hij na het proefspelen.
 
+## Beslist op de avond van 1 januari 2027 (tweede menu)
+- **Online: alles erbij**, op een eigen pagina met een eigen naam, niet onder Leesspel: https://yacobby.github.io/Vlot/ (`gereedschap/zet-online.sh`). Leesspel blijft op zijn eigen adres; het startblad wijst ernaar.
+- **Klopt, stemmen:** Bakker = Hamster 1, Wolf = Wolf 3, Specht = Specht 2 (met zijn oren gekozen).
+- **Klopt, de hik:** een echt hikje, geen woord (`stemmen/hik.py`).
+- **Klopt, Regelrecht aan de telefoon:** goed zo, met de stem van Puntkomma.
+- **Los, hoofdstukje 11:** geen mest. Het nest wordt nu een *vest* (het rode uit de winter), en het hoopje ernaast is zand.
+- **De andere computer** is herstart; de videokaart doet het weer.
+- Hij speelt eerst zelf. Tot dan: verder met wat openstaat en met verfijnen, zonder nieuwe vragen.
+
 ## Nieuw om te vragen
-- **Los, hoofdstukje 11:** Kip zit op een hoop *mest* (nest wordt mest). Mag dat, of valt dat ook onder "geen poep"? Het staat nog niet online.
 - **Hup:** in de denkballon van Krul komen na een verkeerde volgorde de gekleurde mondjes in de goede volgorde te staan. Goed zo, of moet een kind het langer zelf uitzoeken?
 - **Stemmen:** alles praat nu met voorlopige stemmen (`stemmen/keuze.json`). Kiezen kan nog steeds met de menu's. Nieuw in het menu van Hup: Haan, Koe en Schaap; in dat van Bron: Huib en Siem. De slak in Los heeft voorlopig de stem van Krul.
 - **Muziek:** voor elk spel ligt er een titeldeuntje klaar (`kast/geluid/luister.html`). Wil je dat op het beginscherm, of blijft het daar stil zoals in Leesspel en Baab?
