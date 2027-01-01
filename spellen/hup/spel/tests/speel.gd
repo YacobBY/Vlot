@@ -60,7 +60,13 @@ func _kind(r: Node) -> void:
 			_raak(r, w["wat"])
 			r._op_tik(w["wat"])
 		"hou": r._hou_s = 0.8
+		"houvast": r._hou_s += 0.6
+		"los": if not r.harm.bezig: r.harm.los()
 		"sleep": r._ver += 20.0
+		"breng":
+			_raak(r, w["wat"])
+			_raak(r, w["naar"])
+			r._gebracht = true
 		"trek":
 			var h: Control = r.harm
 			if h.visible and h.balg and not h.bezig and not h._groepen.is_empty(): h._balg_open(h._groepen[0])
@@ -75,7 +81,7 @@ func _kind(r: Node) -> void:
 ## Is wat het kind moet aantikken ook echt te raken? Een ding zonder vlak kan niemand aantikken, ook al ging de proef anders gewoon door.
 func _raak(r: Node, wat: String) -> void:
 	if r.dier(wat) != null or r.wereld == null or not is_instance_valid(r.wereld) or not r.wereld.is_inside_tree(): return
-	if r.wereld.vlak_van(wat).size.x < 8.0: mist[wat] = true
+	if r.px_vlak(wat).size.x < 8.0: mist[wat] = true
 var mist := {}
 
 ## Welke volgorde dit kind nu plakt: het goede, of eerst alle andere, een voor een.
@@ -105,7 +111,7 @@ func _hang(h: Control, doel: Array) -> void:
 	var over: Array = h.bollen.duplicate()
 	for i in doel.size():
 		for b in over: if b.klank == doel[i]:
-			b.p = Vector2(135 + (i - (doel.size() - 1) * 0.5) * h.straal * 1.5, h._vak.get_center().y)
+			b.p = Vector2(135 + (i - (doel.size() - 1) * 0.5) * h.straal * h.naast, h._vak.get_center().y)
 			b.v = Vector2.ZERO
 			b.net_los = null
 			over.erase(b)

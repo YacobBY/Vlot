@@ -1,5 +1,7 @@
 {"plekken":{
  "beekweg":{"naam":"Het weggetje langs de beek","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":["dashuis"],"avond":true,"voor":true,"dingen":true},
  "dashal":{"naam":"De voordeur van Das","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":["beekweg"],"avond":true,"voor":true,"dingen":true},
- "dashuis":{"naam":"Het huis van Das","gebied":"dorp","binnen":true,"maat":[270,360],"uitgangen":["dorpstuin"],"avond":true,"voor":false,"dingen":true}
+ "dashuis":{"naam":"Het huis van Das","gebied":"dorp","binnen":true,"maat":[270,360],"uitgangen":["dorpstuin"],"avond":true,"voor":false,"dingen":true},
+ "erf":{"naam":"Het erf","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":["beekweg"],"avond":true,"voor":true,"dingen":true},
+ "wegboven":{"naam":"Het weggetje, van boven","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":["erf"],"avond":false,"voor":false,"dingen":true}
 }}

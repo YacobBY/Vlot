@@ -1,0 +1,35 @@
+{
+ "id":"wegboven",
+ "naam":"Het weggetje, van boven",
+ "gebied":"dorp",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"beek",
+ "vloer":[[-15,49],[3,11],[63,31],[85,33],[126,78],[71,83],[27,91]],
+ "staan":{"speler":[55,49,1],"maatje":[31,63,0],"ver":[95,59,3]},
+ "uitgangen":[
+  {"id":"terug","naar":"erf","vlak":[180,0,88,60],"loop":[31,23],"richting":"achter"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"krultje","plaat":"krultje#0","x":5.0,"z":29.0,"y":0,"d":0,"ver":true,"beeld":["krultje#0"],"ms":120,"lus":false},
+  {"id":"otje","plaat":"otje#0","x":8.0,"z":52.0,"y":0,"d":0,"ver":true,"beeld":["otje#0","otje#1","otje#2","otje#3"],"ms":140,"lus":true},
+  {"id":"rook","plaat":"rook#0","x":89.0,"z":146.0,"y":0,"d":0,"ver":true,"beeld":["rook#0","rook#1","rook#2","rook#3"],"ms":420,"lus":true},
+  {"id":"dwarrel","plaat":"dwarrel#0","x":22.0,"z":88.0,"y":0,"d":0,"ver":true,"beeld":["dwarrel#0","dwarrel#1","dwarrel#2","dwarrel#3"],"ms":360,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"krultje","ding":"krultje","vlak":[66,104,44,40],"geluid":"slijm","doet":[{"beeld":"krultje#1","ms":300},{"beeld":"krultje#0","ms":200}]},
+  {"id":"waslijn","vlak":[182,54,66,44],"geluid":"wapper","doet":[{"deeltjes":"blad"},{"wacht":200}]},
+  {"id":"koeien","vlak":[164,156,62,42],"geluid":"praat_koe_1","doet":[{"deeltjes":"stof"},{"wacht":300}]},
+  {"id":"toren","vlak":[60,226,44,70],"geluid":"ting","doet":[{"deeltjes":"ster"},{"wacht":300}]},
+  {"id":"vijver","vlak":[134,306,72,46],"geluid":"plons","doet":[{"deeltjes":"druppel"},{"wacht":300}]},
+  {"id":"stenen","vlak":[120,72,54,32],"geluid":"noot_1","doet":[{"deeltjes":"druppel"},{"wacht":200}]}
+ ],
+ "verstop":[
+  {"id":"bij_bloesem","x":36,"z":54,"y":0,"achter":""},
+  {"id":"bij_koeien","x":51,"z":39,"y":0,"achter":""},
+  {"id":"onder_boom","x":81,"z":73,"y":0,"achter":""},
+  {"id":"op_pad","x":8,"z":46,"y":0,"achter":""}
+ ]
+}

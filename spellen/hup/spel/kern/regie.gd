@@ -9,6 +9,8 @@ extends Node
 ##   var w := await r.tot_geplakt(["soep"], hints, anders)      het kind plakt ze; `anders` zegt wat er gebeurt als het iets anders werd. Dat is nooit fout
 ##   await r.haas_zegt("haas_ik_ga_naar_das", [...])            Haas rent langs; wat hij zei blijft hangen als een dichte harmonica, en het kind trekt hem open
 ##   await r.hup()                                              Krul een duim verder, met een zilveren spoor achter zich
+##   await r.brokken(["ku_koe", "ke_eend", ...], waar_vandaan)  hele stukken van een lied, elk met een eigen mond en een eigen stem; r.leg_lied() wacht tot ze goed liggen
+##   r.erbij("sok", plaatje)                                    een los ding dat je kunt aantikken, en met r.breng("sok", "geit", hints) naar iemand toe sleept
 ## Hints komen vanzelf na HINT_S tellen stilte. Nooit zegt iemand dat iets fout was. Elke stap houdt meteen op als het verhaal gestopt is (`gestopt`).
 ## Zolang er geen opname is van een zin (stem/nl/<id>.ogg) mompelt het dier hem: een toontje per lettergreep, in zijn eigen tempo. Krul heel traag, Haas razendsnel.
 
@@ -17,12 +19,12 @@ signal _nooit()                         ## komt nooit: wie hierop wacht staat st
 const HINT_S := 5.0
 const ADEM_S := 0.28
 const LETTER_S := 0.06                  ## een zin zonder opname duurt minstens zo lang per letter
-const TEMPO := {"krul": 0.36, "eend": 0.15, "haas": 0.07, "das": 0.17, "geit": 0.30, "mier": 0.14}      ## s per lettergreep
+const TEMPO := {"krul": 0.36, "eend": 0.15, "haas": 0.07, "das": 0.17, "geit": 0.30, "mier": 0.14, "haan": 0.2, "koe": 0.3, "schaap": 0.26}      ## s per lettergreep
 const KLINKER := "aeiouy"
 const VAK := Rect2(0, 112, 270, 100)    ## hier hangen de bollen, in kunstpixels van de plek: boven het weggetje, onder het huis van Das
 const WIL := {"soep": "soep", "pen": "pen", "pan": "pan", "pet": "pet", "boot": "papierboot", "weg": "hup", "maan": "volle_maan", "das": "das"}      ## wat er in de denkballon staat als dit woord gemaakt moet worden
 ## Vanaf verhaal 2 staat het er niet meteen: eerst luisteren. Werd het iets anders, dan laat de ballon het toch zien.
-const HELPT := {"mat": "mat", "maan": "volle_maan", "zwaar": "krul", "lamp": "lamp", "mier": "mier", "zee": "water", "bus": "bus", "toet": "muziek", "tuis": "huis"}
+const HELPT := {"mat": "mat", "maan": "volle_maan", "zwaar": "krul", "lamp": "lamp", "mier": "mier", "zee": "water", "bus": "bus", "toet": "muziek", "tuis": "huis", "kom": "kom", "nuu": "haan", "meer": "zon", "blau": "ster", "dag": "zwaai"}
 const PLAAT := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes", "muis": "hup_muis"}
 
 var gestopt := false
@@ -74,15 +76,24 @@ func _harm_er() -> bool: return harm != null and is_instance_valid(harm) and har
 func vlakken() -> Dictionary:
 	var uit := {}
 	if not op_plek(): return uit
-	if _wacht["soort"] in ["tik", "hou", "sleep"]: uit["doel"] = _vlak_van(_wacht["wat"])
+	if _wacht["soort"] in ["tik", "hou", "houvast", "sleep", "breng"]: uit["doel"] = _vlak_van(_wacht["wat"])
+	if _wacht["soort"] == "breng": uit["naar"] = _vlak_van(_wacht["naar"])
 	if _wacht["soort"] == "sleep": uit["naar"] = Rect2(uit["doel"].position + Vector2(-60, 24) * wereld.maat(), uit["doel"].size)
 	if harm != null: uit.merge(harm.vlakken())
 	return uit
 
 func _vlak_van(w: String) -> Rect2:
-	var d: Node2D = wereld.dier(w)
-	if d != null: return Rect2(wereld.global_position + wereld.op_scherm(d.vlak().position), d.vlak().size * wereld.maat())
-	return Rect2(wereld.global_position + wereld.ding_vlak(w).position, wereld.ding_vlak(w).size)
+	var px := px_vlak(w)
+	return Rect2(wereld.global_position + wereld.op_scherm(px.position), px.size * wereld.maat())
+
+## Waar dit dier, dit losse ding of dit stuk van de plek is, in kunstpixels van de plek. Leeg = het is er niet.
+func px_vlak(w: String) -> Rect2:
+	if not op_plek(): return Rect2()
+	if dier(w) != null: return dier(w).vlak()
+	if spul.has(w):
+		if not is_instance_valid(spul[w]) or not spul[w].is_inside_tree() or not spul[w].is_visible_in_tree(): return Rect2()
+		return wereld.toneel().get_global_transform().affine_inverse() * spul[w].get_global_transform() * spul[w].get_rect()
+	return wereld.vlak_van(w)
 
 func op_plek() -> bool: return not gestopt and wereld != null and is_instance_valid(wereld) and wereld.is_inside_tree()
 
@@ -323,9 +334,12 @@ func bek(id: String) -> Vector2:
 	var a := Platen.anker("dieren", d.atlas() + "/rust", "bek", d.kijkt)
 	return op_laag(d.voet() + (a if a != Vector2.INF else Vector2(8, -18)) - Vector2(0, 5))
 
+## Wie praat terwijl hij maar half te zien is: waar zijn kop is, in kunstpixels (Koe steekt alleen haar neus uit de stal).
+var mond_van := {}
+var praat_zo := {}                      ## en wie met een andere houding praat
 func _kop(id: String) -> Vector2:
 	var d := dier(id)
-	if d == null: return Vector2.INF
+	if d == null: return wereld.op_scherm(mond_van[id]) if mond_van.has(id) and op_plek() else Vector2.INF
 	var v: Rect2 = d.vlak()
 	return wereld.op_scherm(Vector2(v.get_center().x + (v.size.x * 0.22 if d.kijkt in [0, 1] else -v.size.x * 0.22), v.position.y + 2.0 + d.lijf().position.y))
 
@@ -357,9 +371,9 @@ func _zeg_een(id: String) -> void:
 	var er := ResourceLoader.exists("res://stem/nl/%s.ogg" % id)
 	var s := _duur_van(wie, z["tekst"])
 	denk.visible = wie != _wil_wie                            # wat hij zegt gaat even voor wat hij denkt
-	if dier(wie) != null:
+	if dier(wie) != null or mond_van.has(wie):
 		ballon.zeg(func() -> Vector2: return _kop(wie), z.get("plaatjes", ["stipjes"]), s)
-		dier(wie).doe("praat", int(s * 1000.0))
+		if dier(wie) != null: dier(wie).doe(praat_zo.get(wie, "praat"), int(s * 1000.0))
 	_zet_onderschrift(z["tekst"], wie)
 	if str(z.get("kijk", "")) != "": wijs(z["kijk"])
 	if Hoofd.vlug or Hoofd.rust: await pauze(0.5)
@@ -435,9 +449,10 @@ func _galm(id: String) -> void:
 		get_tree().create_timer(q[0]).timeout.connect(func() -> void: if not gestopt: echo(id, 0.0, q[1]))
 
 ## Een zin die nog eens klinkt, lager en zachter: van heel diep, of van heel ver.
-func echo(id: String, halve := -3.0, db := -8.0) -> void:
+func echo(id: String, halve := -3.0, db := -8.0) -> void: await echo_pad("nl/" + id, halve, db)
+func echo_pad(wat: String, halve := -3.0, db := -8.0) -> void:
 	if gestopt or Hoofd.rust or Hoofd.vlug: return
-	var pad := "res://stem/nl/%s.ogg" % id
+	var pad := "res://stem/%s.ogg" % wat
 	if not ResourceLoader.exists(pad): return
 	var p := AudioStreamPlayer.new()
 	p.stream = load(pad)
@@ -457,14 +472,13 @@ func wijs(wat: String) -> void:
 		"dashuis": waar = Vector2(207, 95)
 		"damp": waar = Vector2(192, 52)
 		"beek", "plas": waar = Vector2(160, 226)
-		"bollen", "harmonica": waar = vak.get_center()
+		"bollen", "harmonica", "brokken": waar = vak.get_center()
 		"spoor": waar = spoor.plek(maxf(0.0, spoor.ver - 16.0)) if spoor != null else Vector2.INF
-		_:
-			if wereld.dier(wat) != null: waar = wereld.dier(wat).vlak().get_center()
-			elif wereld.vlak_van(wat).size.x > 0.0: waar = wereld.vlak_van(wat).get_center()
+		_: if px_vlak(wat).size.x > 0.0: waar = px_vlak(wat).get_center()
 	if waar == Vector2.INF: return
-	if not wat in ["bollen", "harmonica"] and not (wereld.dier(wat) != null and wat == str(Zinnen.van(_spreekt).get("wie", "")) if _spreekt != "" else false): KijkRing.op(wereld, waar, straal)
-	for id: String in wereld.dieren(): if id != wat and id != "krul" and not wereld.dier(id).loopt(): wereld.dier(id).kijk_naar(waar)
+	if not wat in ["bollen", "harmonica", "brokken"] and not (wereld.dier(wat) != null and wat == str(Zinnen.van(_spreekt).get("wie", "")) if _spreekt != "" else false): KijkRing.op(wereld, waar, straal)
+	for id: String in wereld.dieren(): if id != wat and id != "krul" and not id in kijkt_niet and not wereld.dier(id).loopt(): wereld.dier(id).kijk_naar(waar)
+var kijkt_niet: Array[String] = []      ## wie zich niet omdraait als iemand iets aanwijst: Koe, zolang ze op de paal staat
 
 # ------------------------------------------------------------------ tikken
 
@@ -479,7 +493,7 @@ func tik(wat: String, hints: Array = [], vlug := HINT_S) -> void:
 	if gestopt: return
 	_wacht = {"soort": "tik", "wat": wat}
 	_getikt = ""
-	if dier(wat) == null:
+	if dier(wat) == null and not spul.has(wat):
 		wereld.gegevens["tikbaar"] = [wat]
 		wereld.maak_tikbaar()
 	_klop_ring([wat])
@@ -501,8 +515,7 @@ func _vang(wie: Array) -> Control:
 	for w: String in wie:
 		var v := Control.new()
 		alles.add_child(v)
-		var d := dier(w)
-		var px: Rect2 = d.vlak() if d != null else wereld.vlak_van(w)
+		var px := px_vlak(w)
 		if px.size.x <= 0.0: continue
 		var k := Rect2(wereld.op_scherm(px.position), px.size * wereld.maat()).grow(5.0 * wereld.maat())
 		v.position = k.position
@@ -520,12 +533,12 @@ func _klop_ring(wie: Array, soort := "tik") -> void:
 	_klop_nr = nr
 	var i := 0
 	await pauze(0.5)
-	while nr == _klop_nr and op_plek() and _wacht["soort"] in [soort, "hou"] and not Hoofd.rust:
+	while nr == _klop_nr and op_plek() and _wacht["soort"] in [soort, "hou", "houvast"] and not Hoofd.rust:
 		var w: String = wie[i % wie.size()]
 		i += 1
 		var d := dier(w)
 		if d != null and not _hupt: KijkRing.op(wereld, d.vlak().get_center(), maxf(20.0, d.vlak().size.x * 0.5))
-		elif d == null and wereld.vlak_van(w).size.x > 0.0: KijkRing.op(wereld, wereld.vlak_van(w).get_center(), 24.0)
+		elif d == null and px_vlak(w).size.x > 0.0: KijkRing.op(wereld, px_vlak(w).get_center(), 24.0)
 		await get_tree().create_timer(1.3 if wie.size() == 1 else 0.9).timeout
 var _klop_nr := 0
 
@@ -599,7 +612,7 @@ func sleep(wat: String, ver: float, mee: Callable, hints: Array, vlug := HINT_S)
 		if e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 			v.accept_event()
 			if e.pressed:
-				var k: Rect2 = wereld.ding_vlak(wat).grow(18.0)
+				var k: Rect2 = Rect2(_vlak_van(wat).position - wereld.global_position, _vlak_van(wat).size).grow(18.0)
 				vast[0] = k.has_point(e.position)                   # niet `vast = [...]`: een lambda houdt dan zijn eigen kopie
 				vast[1] = e.position
 				vast[2] = 0.0
@@ -624,6 +637,168 @@ func sleep(wat: String, ver: float, mee: Callable, hints: Array, vlug := HINT_S)
 	if is_instance_valid(v): v.queue_free()
 	_wacht = {"soort": "", "wat": ""}
 var _ver := 0.0
+
+# ------------------------------------------------------------------ losse dingen
+
+## Iets wat niet bij de plek hoort maar wel aan te tikken is: een brok, een sok, een ster. Het vlak loopt mee met het plaatje. r.eraf("sok") = je kunt er niet meer op tikken.
+var spul := {}
+class Vangvlak extends Control:
+	var r: Regie
+	var id := ""
+	var ruim := 6.0
+	func _has_point(p: Vector2) -> bool:
+		var v := r.px_vlak(id)
+		return v.size.x > 0.0 and Rect2(r.wereld.op_scherm(v.position), v.size * r.wereld.maat()).grow(ruim * r.wereld.maat()).has_point(p)
+	func _gui_input(e: InputEvent) -> void:
+		if not Scherm.is_tik(e): return
+		accept_event()
+		r.hoor("tik", -6.0)
+		r._op_tik(id)
+
+## Alleen waar het ding nu is; eenmaal vast gaan alle bewegingen van die vinger hierheen.
+class Sleepvlak extends Control:
+	var waar := Callable()
+	func _has_point(p: Vector2) -> bool: return waar.is_valid() and (waar.call() as Rect2).has_point(p)
+
+func erbij(id: String, s: Sprite2D, ruim := 6.0) -> void:
+	eraf(id)
+	spul[id] = s
+	var v := Vangvlak.new()
+	v.name = "vang_" + id
+	v.r = self
+	v.id = id
+	v.ruim = ruim
+	_laag.add_child(v)
+	_laag.move_child(v, 0)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func eraf(id: String) -> void:
+	spul.erase(id)
+	var v := _laag.get_node_or_null("vang_" + id)
+	if v != null:
+		_laag.remove_child(v)
+		v.queue_free()
+
+## Sleep een los ding naar iemand toe. Het loopt mee met je vinger; kom je in de buurt, dan is het er. Wie alleen tikt komt er ook: bij elke tik hupst het een eind die kant op.
+func breng(wat: String, naar: String, hints: Array, vlug := HINT_S) -> void:
+	if gestopt: return
+	_wacht = {"soort": "breng", "wat": wat, "naar": naar}
+	_gebracht = false
+	var v := Sleepvlak.new()
+	v.name = "breng"
+	v.waar = func() -> Rect2: return Rect2(_vlak_van(wat).position - wereld.global_position, _vlak_van(wat).size).grow(14.0 * wereld.maat()) if op_plek() else Rect2()
+	_laag.add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var vast := [false, Vector2.ZERO, 0.0]
+	var er := func() -> bool: return px_vlak(wat).grow(3.0).intersects(px_vlak(naar).grow(-5.0))
+	v.gui_input.connect(func(e: InputEvent) -> void:
+		if e.device == InputEvent.DEVICE_ID_EMULATION or not spul.has(wat): return
+		var s: Sprite2D = spul[wat]
+		if e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			_stil = 0.0
+			if e.pressed:
+				vast[0] = true
+				vast[1] = e.position
+				vast[2] = 0.0
+				if vast[0]: hoor("tik", -6.0)
+			elif vast[0]:
+				vast[0] = false
+				if vast[2] < 8.0:
+					var weg: Vector2 = px_vlak(naar).get_center() - px_vlak(wat).get_center()
+					var van := s.position
+					var doel: Vector2 = van + weg.normalized() * minf(weg.length(), maxf(34.0, weg.length() * 0.4))
+					hoor("boing", -10.0)
+					var t := s.create_tween()
+					t.tween_method(func(g: float) -> void: s.position = van.lerp(doel, g) - Vector2(0, sin(g * PI) * 14.0), 0.0, 1.0, 0.3)
+					t.tween_callback(func() -> void: if er.call(): _gebracht = true)
+				elif er.call(): _gebracht = true
+		elif (e is InputEventScreenDrag or e is InputEventMouseMotion) and vast[0]:
+			var d: Vector2 = e.position - vast[1]
+			vast[1] = e.position
+			vast[2] += d.length()
+			s.position = (s.position + d / wereld.maat()).clamp(Vector2(12, 60), Vector2(258, 352))
+			s.z_index = 3900
+			_stil = 0.0
+			if er.call(): _gebracht = true)
+	_klop_ring([wat], "breng")
+	await met_hints(func() -> bool: return _gebracht, hints, vlug)
+	if is_instance_valid(v): v.queue_free()
+	_wacht = {"soort": "", "wat": ""}
+var _gebracht := false
+
+## Een handje dat een los ding een eind meeneemt naar iemand toe, en het weer terugzet.
+func wijs_breng(wat: String, naar: String) -> void:
+	if Hoofd.rust or not op_plek() or px_vlak(wat).size.x <= 0.0 or px_vlak(naar).size.x <= 0.0: return
+	var k: float = wereld.maat()
+	var h := _handje()
+	var s: Sprite2D = spul[wat]
+	var van := s.position
+	var naar_px: Vector2 = van.lerp(van + px_vlak(naar).get_center() - px_vlak(wat).get_center(), 0.62)
+	var op := func(p: Vector2) -> Vector2: return wereld.op_scherm(p + px_vlak(wat).get_center() - s.position) - Vector2(8, 2) * k
+	h.position = op.call(van) + Vector2(40, 70) * k
+	var t := h.create_tween()
+	t.tween_property(h, "position", op.call(van), 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_callback(hoor.bind("tik", -6.0))
+	t.tween_method(func(g: float) -> void:
+		if not is_instance_valid(s) or _gebracht: return
+		s.position = van.lerp(naar_px, g)
+		h.position = op.call(s.position), 0.0, 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+	t.tween_interval(0.25)
+	t.tween_method(func(g: float) -> void:
+		if not is_instance_valid(s) or _gebracht: return
+		s.position = naar_px.lerp(van, g)
+		h.position = op.call(s.position), 0.0, 1.0, 0.6).set_trans(Tween.TRANS_SINE)
+	t.tween_property(h, "modulate:a", 0.0, 0.25)
+	await t.finished
+	if is_instance_valid(h): h.queue_free()
+
+func _handje() -> TextureRect:
+	var h := TextureRect.new()
+	h.texture = Harmonica.hand()
+	h.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	h.size = h.texture.get_size() * wereld.maat()
+	_laag.add_child(h)
+	return h
+
+## Leg je vinger op dit dier. Zolang hij daar ligt gebeurt het; laat je los, dan wacht het, en de volgende keer gaat het verder. Klaar na `tot_s` tellen samen; een tikje telt voor een kwart tel.
+##   aan(), uit() = je vinger komt erop, gaat eraf        mee(0 tot 1) = zo ver is het
+func hou_vast(wat: String, tot_s: float, aan: Callable, uit: Callable, mee: Callable, hints: Array, vlug := HINT_S) -> void:
+	if gestopt: return
+	_wacht = {"soort": "houvast", "wat": wat}
+	_hou_s = 0.0
+	var v := Control.new()
+	v.name = "hou"
+	_laag.add_child(v)
+	var k: Rect2 = Rect2(wereld.op_scherm(px_vlak(wat).position), px_vlak(wat).size * wereld.maat()).grow(16.0 * wereld.maat())
+	v.position = k.position
+	v.size = k.size
+	var sinds := [false, 0.0]
+	v.gui_input.connect(func(e: InputEvent) -> void:
+		if e.device == InputEvent.DEVICE_ID_EMULATION or not (e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT): return
+		v.accept_event()
+		_stil = 0.0
+		if e.pressed and not sinds[0]:
+			sinds[0] = true
+			sinds[1] = _hou_s
+			aan.call()
+		elif not e.pressed and sinds[0]:
+			sinds[0] = false
+			_hou_s = maxf(_hou_s, sinds[1] + 0.25)
+			uit.call())
+	_klop_ring([wat])
+	var was := [Time.get_ticks_usec()]
+	await met_hints(func() -> bool:
+		var nu := Time.get_ticks_usec()
+		if sinds[0]:
+			_stil = 0.0
+			_hou_s += minf((nu - was[0]) / 1000000.0, 0.1)
+		was[0] = nu
+		mee.call(minf(1.0, _hou_s / tot_s))
+		return _hou_s >= tot_s, hints, vlug)
+	if is_instance_valid(v): v.queue_free()
+	_wacht = {"soort": "", "wat": ""}
 
 ## Een handje dat ergens op gaat liggen, en blijft liggen.
 func wijs_hou(wat: String) -> void:
@@ -659,7 +834,7 @@ func wijs_tik(wat: String) -> void:
 	h.size = h.texture.get_size() * k
 	_laag.add_child(h)
 	var d := dier(wat)
-	var px: Vector2 = d.vlak().get_center() if d != null else wereld.vlak_van(wat).get_center()
+	var px: Vector2 = px_vlak(wat).get_center()
 	var naar: Vector2 = wereld.op_scherm(px) - Vector2(8, 2) * k
 	h.position = naar + Vector2(40, 70) * k
 	var t := h.create_tween()
@@ -781,13 +956,101 @@ func wordt(naam: String, naar := Vector2.INF, groot := 1.0) -> void:
 	if not _harm_er(): return
 	await harm.wordt(Plaatje.tex(naam), op_laag(naar) if naar != Vector2.INF else Vector2.INF, groot)
 
+# ------------------------------------------------------------------ de brokken van een lied
+
+const BROK := {"ku_koe": "brok_ku_koe", "ke_eend": "brok_ke", "le_schaap": "brok_le", "ku_geit": "brok_ku_geit"}      ## brok -> zijn tekening. Het geluid is stem/woord/<brok>.ogg
+## De stukken van een lied hangen op een rij. Wie ze zingt beweegt zijn snavel mee. rood = ze zijn weer van hem: dezelfde vier, in de kleur van zijn kam en met zijn eigen stem ("ku_haan").
+func brokken(l: Array, van: Callable, wie := "haan", rood := false) -> void:
+	if not op_plek(): return
+	harm.hoogte = 1.0
+	harm.traag = 1.0
+	harm.kleeft = true
+	harm.show()
+	if harm.klinkt.is_connected(_krul_mee): harm.klinkt.disconnect(_krul_mee)
+	_zeg_niets()
+	await harm.komt_uit(l.map(func(b: String) -> String: return "#%s|%s" % [b.get_slice("_", 0) + "_haan", BROK[b] + "_rood"] if rood else "#%s|%s" % [b, BROK[b]]), van)
+	_zanger = wie
+	if not harm.klinkt.is_connected(_zanger_mee): harm.klinkt.connect(_zanger_mee)
+var _zanger := "haan"
+func _zanger_mee(k: String) -> void:
+	if not k.begins_with("#"):
+		harm.klinkt.disconnect(_zanger_mee)
+		return
+	var d := dier(_zanger)
+	if d != null and _spreekt == "" and harm.vol(): d.doe("kraait" if d.heeft("kraaitA") else "praat", 320)      # alleen als het een lied is: een los brok zingt zelf
+
+static func lied_van(l: Array) -> String: return "".join(PackedStringArray(l.map(func(k: String) -> String: return k.trim_prefix("#").get_slice("_", 0))))
+
+## Het lied zit aan elkaar. Wacht tot het kind er een brok af trekt; na een paar hints doet het handje het voor, en dan is het ook goed.
+func tot_los(hints: Array, vlug := HINT_S) -> void:
+	if gestopt or not _harm_er(): return
+	_wacht = {"soort": "los", "wat": "brokken"}
+	await met_hints(func() -> bool: return not _harm_er() or not harm.vol(), hints, vlug)
+	_wacht = {"soort": "", "wat": ""}
+
+## Het kind legt ze op een rij en plakt ze. Wat er ligt klinkt, en `doet(lied)` zegt wat dat doet ("lekukeku"). Daarna trekt het er een af, of ze laten vanzelf los, en `los()` maakt het weer stil. Tot `goed` er ligt.
+## Fout is het nooit. Lukt het een paar keer niet, dan hangen ze steeds een stap dichter bij het goede: wie alleen maar plakt komt er ook.
+func leg_lied(goed: Array, doet: Callable, los: Callable, hints: Array, vlug := HINT_S) -> void:
+	if gestopt or not op_plek(): return
+	var doel := goed.map(func(b: String) -> String: return "#" + b)
+	var wat := [[]]
+	var op := func(l: Array) -> void: wat[0] = l
+	harm.geplakt.connect(op)
+	_mis = 0
+	while not gestopt:
+		_wacht = {"soort": "plak", "wat": "".join(PackedStringArray(doel))}
+		await met_hints(func() -> bool: return not wat[0].is_empty(), hints, vlug)
+		if gestopt or not is_instance_valid(harm): break
+		var l: Array = wat[0]
+		wat[0] = []
+		geplakt.append(lied_van(l))
+		if lied_van(l) == lied_van(doel): break
+		_mis += 1
+		harm.slot = false
+		await doet.call(lied_van(l))
+		if not _harm_er(): break
+		await tot(func() -> bool: return not harm.vol(), 2.6)       # even kijken. Trekt het kind er zelf een af, dan gaat het meteen verder
+		if harm.vol(): harm.los(l if _mis < 3 else _stap_dichterbij(l, doel))
+		wat[0] = []
+		await los.call()
+	if is_instance_valid(harm) and harm.geplakt.is_connected(op): harm.geplakt.disconnect(op)
+	_wacht = {"soort": "", "wat": ""}
+
+## Een brok op zijn goede plaats, de rest blijft. Twee brokken die hetzelfde zeggen mogen van plaats ruilen.
+func _stap_dichterbij(l: Array, doel: Array) -> Array:
+	var uit := l.duplicate()
+	for i in doel.size():
+		if lied_van([uit[i]]) == lied_van([doel[i]]): continue
+		for j in range(i + 1, uit.size()): if lied_van([uit[j]]) == lied_van([doel[i]]):
+			var k: String = uit[j]
+			uit.remove_at(j)
+			uit.insert(i, k)
+			return uit
+	return uit
+
+## De brokken lichten een voor een op, in de volgorde van zijn lied: Haan knikt ernaar.
+func knik(goed: Array, wie := "haan") -> void:
+	if not _harm_er() or harm.bezig or harm.vol(): return
+	var over: Array = harm.volgorde()
+	for b: String in goed:
+		for q: Harmonica.Bol in over: if lied_van([q.klank]) == lied_van(["#" + b]):
+			doe(wie, "kijk", 420)
+			harm._klink(q, 0.5)
+			q.veer = 0.8
+			q.veer_t = 0.0
+			over.erase(q)
+			break
+		await pauze(0.55)
+		if not _harm_er(): return
+
 func doe_voor() -> void: if _harm_er() and not harm.bezig: await harm.doe_voor()
 func hint_klanken() -> void: if _harm_er() and not harm.bezig: await harm.zeg()
 ## Het handje doet voor wat er nu te doen is: tegen elkaar schuiven, een klont omdraaien, of eerst een bol op zijn goede plek hangen.
 func hint_handje() -> void:
 	if not _harm_er() or harm.bezig: return
-	var goed: Array = Array(Klanken.van(_wacht["wat"])) if _wacht["soort"] == "plak" else []
+	var goed: Array = [] if _wacht["soort"] != "plak" else Array(Klanken.van(_wacht["wat"])) if not harm.brokken else Array(str(_wacht["wat"]).split("#", false)).map(func(b: String) -> String: return "#" + b)
 	var nu: Array = harm.klanken()
+	if harm.brokken and lied_van(nu) == lied_van(goed): goed = nu      # de twee die hetzelfde zeggen mogen andersom hangen
 	var om := nu.duplicate()
 	om.reverse()
 	if goed.size() != nu.size() or nu == goed or harm.balg or harm.vol() and om == goed: await harm.wijs()

@@ -28,9 +28,23 @@ while (Date.now() - begin < max) {
   if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } const v = nr_h === '0' ? k.bollen : nr_h === '1' ? k.speel : k['hoofdstuk' + nr_h]; if (v) await tik(v); else if (k.verder) await tik(k.verder); await slaap(900); continue; }
   if (r) speelt = true;
   if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(350); }
-  if (w.soort === 'hou' && k.doel) { await p.mouse.move(...mid(k.doel)); await p.mouse.down(); await slaap(900); await maakFoto('houdt'); await p.mouse.up(); await slaap(400); }
+  if ((w.soort === 'hou' || w.soort === 'houvast') && k.doel) { await p.mouse.move(...mid(k.doel)); await p.mouse.down(); await slaap(900); await maakFoto('houdt'); await p.mouse.up(); await slaap(400); }
+  if (w.soort === 'breng' && k.doel && k.naar) { await sleep(recht(mid(k.doel), mid(k.naar)), 900, 'brengt'); await slaap(500); }
   if (w.soort === 'sleep' && k.doel && k.naar) { await sleep(recht(mid(k.doel), mid(k.naar)), 900); await slaap(400); }
   const l = Object.entries(k).filter(([n]) => n.startsWith('bol:')).sort(([x], [y]) => +x.split(':')[1] - +y.split(':')[1]).map(([n, v]) => [n.split(':')[2], mid(v), v[2]]);
+  if (w.soort === 'los' && l.length && !r.bezig && !r.zin) { const q = l[0][1]; await sleep(recht(q, [q[0] - 10, q[1] - 60 * b / 270]), 500, 'trekt-eraf'); await slaap(400); continue; }
+  if (w.soort === 'plak' && w.wat.startsWith('#') && l.length && !r.bezig) {            // de brokken van een lied: trek het eerste dat verkeerd hangt eraf, en zet het waar het hoort; hangen ze goed, dan schuift hij ze een voor een aan
+    const kaal = (b) => b.replace('#', '').split('_')[0], goed = w.wat.split('#').filter(Boolean).map(kaal), nu = l.map((q) => kaal(q[0])), i = goed.findIndex((g, n) => g !== nu[n]), f = b / 270;
+    if (vlag('anders') && (r.geplakt.length < +opt('anders', 2)) && r.vast) { await slaap(2500); continue; }
+    if (i >= 0 && !(vlag('anders') && r.geplakt.length < +opt('anders', 2))) {
+      const j = nu.indexOf(goed[i], i + 1), q = l[j][1]; await sleep([...recht(q, [q[0], q[1] - 62 * f]), ...recht([q[0], q[1] - 62 * f], [l[i][1][0] - 26 * f, q[1] - 62 * f])], 1100, 'tilt-' + j + '-' + i); await slaap(250);
+      const n2 = Object.entries((await stand()).knoppen ?? {}).filter(([n]) => n.startsWith('bol:')).length; if (n2 < 4) await slaap(400);
+    } else if (!r.vast) for (let n = 1; n < l.length; n++) {
+      const q = Object.entries((await stand()).knoppen ?? {}).filter(([x]) => x.startsWith('bol:')).sort(([x], [y]) => +x.split(':')[1] - +y.split(':')[1]).map(([, v]) => mid(v)); if (q.length < l.length) break;
+      await sleep(recht(q[n], [q[n - 1][0] + 42 * f, q[n - 1][1]]), 500, n === 2 ? 'schuift' : ''); await slaap(200);
+    }
+    await slaap(400); continue;
+  }
   if (w.soort === 'plak' && l.length && !r.bezig && !r.zin) {
     if (r.vast && r.bollen.join('') !== w.wat) {                                  // omdraaien: aan het linkereind pakken en over de top naar rechts
       const m = l[Math.floor(l.length / 2)][1], R = Math.abs(l[0][1][0] - m[0]); await sleep(Array.from({ length: 26 }, (_, i) => [m[0] + Math.cos(Math.PI + i / 25 * Math.PI) * R, m[1] + Math.sin(Math.PI + i / 25 * Math.PI) * R]), 900, 'draait');

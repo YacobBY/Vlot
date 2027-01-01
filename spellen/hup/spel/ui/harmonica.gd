@@ -13,6 +13,7 @@ extends Control
 ##   await h.wordt(plaatje, naar)                    het woord wordt het ding, en dat vliegt ergens heen
 ##   h.zet_dicht(["s", "o", "k"], mond)              van Haas: dichtgeknepen en veel te vlug. Trek aan twee kanten (of aan een); dan komt `open`
 ##   await h.wijs()                                  een handje doet het voor
+##   h.komt_uit(["#ku_koe|brok_ku_koe", ...], waar)  brokken: hele stukken van een lied, groter dan een klank, met een eigen mond. Ze plakken net zo, en elk brok trek je er weer af
 ## Alles hierbinnen rekent in kunstpixels (270 op de breedte), en wordt ook zo getekend: in een klein vel dat vergroot op het scherm komt.
 
 signal geplakt(klanken: Array)
@@ -29,6 +30,9 @@ const NAAST := 1.50                     ## en zo zitten ze tegen elkaar aan als 
 const REK := 30.0                       ## kunstpixels die een geplakte bol meerekt voor hij losschiet
 const VAART := 92.0                     ## kunstpixels per tel: zo vlug loopt het vonkje van de ene bol naar de andere. Dat is de hele truc: afstand is tijd
 const TREK_AAN := 0.62                  ## x de straal: los je hem zo dichtbij, dan zoekt hij de ander zelf op
+const BROK_VEL := "hup_spul3"           ## de brokken van de tekenaar: #0 stil, #1 zingt. Het nopje rechts past in het gaatje links van de volgende
+const BROK_BREED := 41.0                ## kunstpixels van het ene brok naar het andere als ze vastzitten
+const BROK_KLEUR := {"brok_ku_koe": "f6f1e8", "brok_ke": "f4d060", "brok_le": "efe8dc", "brok_ku_geit": "b3abc8"}
 const KORT := {"s": 0.15, "z": 0.12, "f": 0.13, "m": 0.12, "n": 0.12, "l": 0.10, "r": 0.10, "v": 0.11, "w": 0.09, "h": 0.08, "j": 0.09, "p": 0.10, "t": 0.10, "k": 0.10, "b": 0.10, "d": 0.11,
 	"aa": 0.21, "oo": 0.19, "ee": 0.19, "ij": 0.20, "ei": 0.20, "ui": 0.20, "ou": 0.20, "au": 0.20, "eu": 0.19}      ## s dat een klank duurt in een woord dat je gewoon zegt; de rest is GEWOON
 const GEWOON := 0.14
@@ -42,6 +46,7 @@ class Bol:
 	var mondje := ""                    ## de mond die erop staat; leeg bij een plaatje
 	var plaatje: Texture2D              ## of een plaatje: bij een heel woord van Haas
 	var tint := Color.WHITE             ## een schim: dat is er niet ("geen:huis")
+	var brok := ""                      ## of een brok van een lied: de plaat die erbij hoort, zonder #0 of #1
 	var p := Vector2.ZERO               ## waar hij is
 	var v := Vector2.ZERO
 	var groei := 1.0                    ## 0 = nog niet geblazen
@@ -66,6 +71,9 @@ class Groep:
 var straal := 27.0
 var bollen: Array[Bol] = []
 var kleeft := true                      ## losse woorden van Haas plakken niet: die tik je alleen aan
+var brokken := false                    ## er hangen brokken en geen bollen
+var naast := NAAST
+var raak := RAAK
 var hoogte := 1.0                       ## van de stem: Haas klinkt hoger
 var bezig := false                      ## hij laat zelf iets zien: het kind mag even niet trekken
 var slot := false                       ## een ander is ermee bezig (Eend)
@@ -186,6 +194,10 @@ func _leeg() -> void:
 func _maak(klanken: Array) -> void:
 	_leeg()
 	straal = _straal_voor(klanken.size())
+	brokken = klanken.any(func(k: String) -> bool: return k.contains("|brok_"))
+	if brokken: straal = 22.0
+	naast = BROK_BREED / straal if brokken else NAAST
+	raak = naast + 0.19 if brokken else RAAK
 	for i in klanken.size():
 		var b := Bol.new()
 		b.klank = klanken[i]
@@ -194,10 +206,12 @@ func _maak(klanken: Array) -> void:
 		if b.klank.begins_with("#"):                            # "#das|das": een heel woord, en wat erop staat
 			b.klank = b.klank.get_slice("|", 0)
 			var op: String = str(klanken[i]).get_slice("|", 1)
+			b.brok = op if op.begins_with("brok_") else ""
 			b.mondje = op if Mondje.VORM.has(op) else ""
-			b.plaatje = Plaatje.tex(op) if b.mondje == "" else null
+			b.plaatje = Plaatje.tex(op) if b.mondje == "" and b.brok == "" else null
 			if op.begins_with("geen:"): b.tint = Color(0.5, 0.45, 0.62, 0.45)
 			b.kleur = Color(WOORDKLEUR[i % WOORDKLEUR.size()])
+			if b.brok != "": b.kleur = Color("e8584c") if b.brok.ends_with("_rood") else Color(BROK_KLEUR.get(b.brok, "f0a0b0"))
 		b.fase = i * 1.9
 		b.p = plek_van(i, klanken.size())
 		bollen.append(b)
@@ -275,11 +289,11 @@ func _maak_groep(l: Array) -> Groep:
 	_groepen.append(g)
 	return g
 
-func _stap_breed() -> float: return straal * NAAST
+func _stap_breed() -> float: return straal * naast
 func _plek_in(g: Groep, k: int) -> Vector2: return g.m + Vector2.from_angle(g.hoek) * (k - (g.l.size() - 1) * 0.5) * _stap_breed()
 func vol() -> bool: return _groepen.size() == 1 and _groepen[0].l.size() == bollen.size() and bollen.size() > 1
 
-func _klem(p: Vector2) -> Vector2: return Vector2(clampf(p.x, straal + 2.0, BREED - straal - 2.0), clampf(p.y, _vak.position.y + straal * 0.6, maxf(_vak.end.y, _vak.position.y + straal * 1.2) - straal * 0.4))
+func _klem(p: Vector2) -> Vector2: return Vector2(clampf(p.x, straal + 2.0, BREED - straal - (2.0 if not brokken else 6.0)), clampf(p.y, _vak.position.y + straal * 0.6, maxf(_vak.end.y, _vak.position.y + straal * 1.2) - straal * 0.4))
 func _klem_groep(g: Groep, m: Vector2) -> Vector2:
 	var half := (g.l.size() - 1) * 0.5 * _stap_breed() * absf(cos(g.hoek)) + straal + 2.0
 	return Vector2(clampf(m.x, minf(half, BREED * 0.5), maxf(BREED - half, BREED * 0.5)), _klem(m).y)
@@ -351,7 +365,7 @@ func _laat_los(b: Bol) -> void:
 
 ## Alles weer uit elkaar, naar waar het hing. Met `goed` in de volgorde waarin Krul het zei: dan is het de volgende keer alleen maar tegen elkaar schuiven.
 var _hangt_om := 0.0                     ## tot dan drijven ze naar hun nieuwe plek: onderweg komen ze langs elkaar, en dan mag er niets plakken
-func los(goed: Array = []) -> void:
+func los(goed: Array = [], houdt: Bol = null) -> void:      # houdt = die heeft het kind (of het handje) nog vast: hij blijft waar hij is
 	_hangt_om = _t + 0.56 if not Hoofd.rust else 0.0
 	for g: Groep in _groepen.duplicate(): for b: Bol in g.l: b.bij = null
 	_groepen.clear()
@@ -371,6 +385,7 @@ func los(goed: Array = []) -> void:
 	for i in l.size():
 		var naar := plek_van(i, l.size())
 		l[i].net_los = null
+		if l[i] == houdt: continue
 		if Hoofd.rust: l[i].p = naar
 		else:
 			var b := l[i]
@@ -443,7 +458,12 @@ func _groep_beweegt(g: Groep, dt: float) -> void:
 		var k := g.l.find(d)
 		var af := (k - (n - 1) * 0.5) * _stap_breed()
 		var was := g.m
-		if vol() and absf(af) > 1.0 and vast.size() == 1:          # het hele woord: pak je een eind, dan draait het als een stokje
+		if brokken and vol():                                      # een lied: aan elk brok kun je trekken, welke kant je ook op gaat. Het geeft een beetje mee, en dan schiet alles los
+			var trek := d.p - _plek_in(g, k)
+			g.m += trek * (1.0 - exp(-1.6 * dt))
+			_rekt(trek.length() / REK)
+			if trek.length() > REK: return los([], d)
+		elif vol() and absf(af) > 1.0 and vast.size() == 1:        # het hele woord: pak je een eind, dan draait het als een stokje
 			var w := d.p - g.m
 			if w.length() > 3.0: g.hoek = lerp_angle(g.hoek, (w * signf(af)).angle(), 1.0 - exp(-15.0 * dt))
 			var trek := w - w.normalized() * absf(af)
@@ -541,9 +561,9 @@ func _raken(dt: float) -> void:
 			if a.bij != null and a.bij == b.bij or a.groei < 1.0 or b.groei < 1.0: continue
 			var af := a.p.distance_to(b.p)
 			for q: Array in [[a, b], [b, a]]:
-				if q[0].net_los != null and af > straal * RAAK * 1.12 and bollen.all(func(c: Bol) -> bool: return c == q[0] or c.p.distance_to(q[0].p) > straal * RAAK * 1.08): q[0].net_los = null
+				if q[0].net_los != null and af > straal * raak * 1.12 and bollen.all(func(c: Bol) -> bool: return c == q[0] or c.p.distance_to(q[0].p) > straal * raak * 1.08): q[0].net_los = null
 			var vinger := _vast(a) or _vast(b) or a.bij != null and a.bij.l.any(_vast) or b.bij != null and b.bij.l.any(_vast)
-			if af < straal * RAAK:
+			if af < straal * raak:
 				var langzaam := maxf(a.v.length() if _vast(a) else 0.0, b.v.length() if _vast(b) else 0.0) < 105.0
 				if (a.net_los != null or b.net_los != null) and vinger: continue
 				var w := a if _vast(a) else b
@@ -552,7 +572,7 @@ func _raken(dt: float) -> void:
 					if w.raakt < 0.05: continue
 				_plak(a, b)
 				return
-			elif not vinger and af < straal * (RAAK + TREK_AAN) and a.net_los == null and b.net_los == null:      # bijna: dan zoeken ze elkaar zelf op
+			elif not vinger and af < straal * (raak + (TREK_AAN if not brokken else 0.3)) and a.net_los == null and b.net_los == null:      # bijna: dan zoeken ze elkaar zelf op
 				var kant := (b.p - a.p) / maxf(1.0, af)
 				if a.bij == null: a.v += kant * 420.0 * dt
 				else: a.bij.v += kant * 300.0 * dt
@@ -959,7 +979,13 @@ func wijs() -> void:
 	_begin_woord()
 	var m := _groepen[0].m if vol() else Vector2.ZERO
 	t = create_tween()
-	if vol() and not balg:
+	if brokken and vol():                                        # een lied: het handje trekt er een brok af, en laat het erboven hangen
+		var eraf := b.p + Vector2(0, -46)
+		los([], b)
+		t.tween_method(func(q: float) -> void:
+			b.p = van.lerp(eraf, q)
+			_hand = b.p, 0.0, 1.0, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	elif vol() and not balg:
 		var g := _groepen[0]
 		t.tween_method(func(q: float) -> void:
 			g.hoek = sin(q * PI) * -0.75
@@ -1046,7 +1072,7 @@ func doe_voor(tot := 2) -> void:
 	var l := volgorde()
 	var b := l[0]
 	var van := b.p
-	var naar := l[1].p - (l[1].p - van).normalized() * straal * 1.56
+	var naar := l[1].p - (l[1].p - van).normalized() * straal * (raak - 0.14)
 	_hand = van + Vector2(44, 74)
 	var t := create_tween()
 	t.tween_property(self, "_hand", van, 0.5).set_trans(Tween.TRANS_SINE)
@@ -1074,7 +1100,7 @@ func doe_voor(tot := 2) -> void:
 		if not is_inside_tree(): await _nooit
 		if b.bij == null: break
 		_hand_neer = true
-		var eind: Vector2 = _plek_in(b.bij, b.bij.l.size() - 1) + Vector2.from_angle(b.bij.hoek) * straal * 1.56
+		var eind: Vector2 = _plek_in(b.bij, b.bij.l.size() - 1) + Vector2.from_angle(b.bij.hoek) * straal * (raak - 0.14)
 		t = create_tween()
 		t.tween_method(func(q: float) -> void:
 			c.p = was.lerp(eind, q)
@@ -1217,7 +1243,7 @@ func _hups(b: Bol) -> void:
 	b.v = Vector2.ZERO
 	if c == null or not kleeft or Hoofd.rust: return
 	var kant := (c.p - b.p).normalized()
-	var ver := minf(20.0, maxf(0.0, b.p.distance_to(c.p) - straal * 1.55))
+	var ver := minf(20.0, maxf(0.0, b.p.distance_to(c.p) - straal * (raak - 0.15)))
 	Geluid.speel("boing", -14.0)
 	if b.bij != null:
 		b.bij.v += kant * ver * 5.2
@@ -1267,7 +1293,7 @@ func _toon(dt: float) -> void:
 		if balg and b.bij != null and not bollen.any(_vast):       # dichtgeknepen
 			kant = Vector2.RIGHT
 			s = -0.24 + sin(_t * 50.0 + i) * 0.03
-		waar.append(Vector4(p.x, p.y, r, b.licht))
+		waar.append(Vector4(p.x, p.y, r if b.brok == "" else 0.0, b.licht))      # een brok is geen zeepbel: die is getekend (_teken_boven)
 		var k := b.kleur
 		kleuren.append(Vector4(k.r, k.g, k.b, 1.0))
 		plet.append(Vector4(kant.x, kant.y, s, clampf(b.groei * 1.6, 0.0, 1.0)))
@@ -1315,6 +1341,15 @@ func _teken_onder() -> void:
 			_onder.draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), Color(Stijl.RAND, 0.35))
 			_onder.draw_rect(Rect2(p - Vector2(1, 1), Vector2(2, 2)), Color(1, 1, 1, 0.92))
 
+## Een brok: het blijft recht op zijn naad, en zingt met zijn eigen mond.
+func _teken_brok(b: Bol) -> void:
+	var q := Platen.plaat(BROK_VEL, "%s#%d" % [b.brok, int(b.mond > 0.4)])
+	if q == null: return
+	var tril := b.veer * exp(-5.5 * b.veer_t) * sin(b.veer_t * 31.0)
+	var k := Vector2(1.0 + tril * 0.1, 1.0 - tril * 0.14) * minf(1.0, b.groei) * (1.0 + 0.07 * b.licht + (0.04 if _vast(b) else 0.0))
+	var p := _zweef(b) + Vector2(0, -2.0 * b.licht)
+	_boven.draw_texture_rect(q.tex, Rect2((p + (q.schuif + Vector2(0, 8)) * k).round(), (q.maat() * k).round()), false)
+
 func _boog(a: Bol, b: Bol) -> Array:
 	var p := _zweef(a)
 	var q := _zweef(b)
@@ -1327,8 +1362,12 @@ func _op_boog(n: Array, g: float) -> Vector2: return (n[0] as Vector2).lerp(n[1]
 func _teken_boven() -> void:
 	var alle: Array[Bol] = bollen.duplicate()
 	for q: Array in _drijvers: alle.append(q[0])
+	if brokken: alle.sort_custom(func(a: Bol, b: Bol) -> bool: return a.p.x > b.p.x)      # van rechts naar links: het nopje ligt over de volgende heen
 	for b in alle:
 		if b.groei < 0.25: continue
+		if b.brok != "":
+			_teken_brok(b)
+			continue
 		var stap := clampi(roundi(b.mond * (Mondje.STAPPEN - 1)), 0, Mondje.STAPPEN - 1)
 		var t := Mondje.plaat(b.mondje, stap) if b.plaatje == null else b.plaatje
 		var p := _zweef(b) + Vector2(0, straal * 0.1)

@@ -4,7 +4,7 @@ extends RefCounted
 ## Een klein plaatje bij een woord, want een kind in groep 2 leest niet: voor in een ballon, en voor het ding dat uit de bollen komt.   Plaatje.tex("soep")
 ## Het komt uit het vel van de tekenaar (beeld/woorden1), anders uit een dier, en anders tekent dit bestand het zelf: simpele vormen met een randje, in dezelfde kunstpixels.
 const VELLEN: Array[String] = ["hup_woord", "hup_woord2", "hup_woord3", "woorden1", "woorden1b"]
-const DIER := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes", "mier": "mier", "muis": "hup_muis", "pissebed": "pissebed", "rups": "rups"}
+const DIER := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes", "mier": "mier", "muis": "hup_muis", "pissebed": "pissebed", "rups": "rups", "haan": "haan", "koe": "koe", "schaap": "schaap", "geit": "geit"}
 const RAND := Color("4f3a4c")
 static var _kas := {}
 
@@ -16,6 +16,8 @@ static func tex(naam: String) -> Texture2D:
 		if t == null: t = _uit_vel(naam)
 		if t == null and naam.begins_with("geen:"): t = tex(naam.trim_prefix("geen:"))      # wat er niet is tekent de ballon als een schim (Ballonnetje)
 		if t == null and naam.begins_with("bol:"): t = _bol(naam.trim_prefix("bol:"))
+		if naam.begins_with("brok:"): t = Platen.plaat("hup_spul3", "brok_%s#1" % naam.trim_prefix("brok:")).tex      # een stuk van het lied van Haan
+		if naam == "staldeur": t = Platen.ding("erf", "staldeur#0").tex
 		if naam == "tikhand": t = Harmonica.hand()
 		if naam == "zwaai": t = _uit_vel("hand")
 		if t == null: t = _zelf(naam)

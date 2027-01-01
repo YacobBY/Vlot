@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """De rolverdeling: per figuur wie hij is, wat hij zegt (uit zijn eigen verhaal) en drie stemmen die ver uit elkaar liggen. Geen stem lijkt op een bestaand mens: het programma bedenkt ze uit de beschrijving.
 stukken: [regie in het Engels, woorden, keer zo lang (mag weg)], of een getal = stilte. f0 = tussen welke toonhoogtes (Hz) de stem hoort te liggen. proef = de tekst waarmee de stem bedacht wordt (zo min mogelijk r na een klinker)."""
-SPELLEN = {"hup": ["krul", "haas", "geit", "eend", "mier"], "klopt": ["haak", "reiger", "bever", "luiaard", "nachtegaal"], "tenzij": ["puntkomma", "otter", "raaf", "uil"], "bron": ["enzo", "meeuw", "aanhaal", "zeehond"]}
+SPELLEN = {"hup": ["krul", "haas", "geit", "eend", "mier", "haan", "koe", "schaap"], "klopt": ["haak", "reiger", "bever", "luiaard", "nachtegaal"], "tenzij": ["puntkomma", "otter", "raaf", "uil"], "bron": ["enzo", "meeuw", "aanhaal", "zeehond"]}
 R = {}
 def rol(id, naam, hij, wie, uitleg, proef, gewoon, grappig, gevoel, *stemmen): R[id] = dict(naam=naam, hij=hij, wie=wie, uitleg=uitleg, proef=proef, zinnen=dict(gewoon=gewoon, grappig=grappig, gevoel=gevoel), stemmen=[dict(wat=w, stem=s, f0=f, **(o[0] if o else {})) for w, s, f, *o in stemmen])
 
@@ -46,6 +46,32 @@ rol("mier", "Mier", "She", "een mier: heel klein, en de baas", "Ze zit in het hu
     ("een heel hoog, scherp stemmetje met een grote mond", "A tiny girl with a very high, thin, sharp little voice, playing an ant in a cartoon for very young children. Bossy, brisk, hands on her hips, enormous confidence in a very small body.", (270, 460)),
     ("een streng oud dametje, als een conductrice", "A strict little old lady of about seventy with a crisp, clipped, reedy voice, like a ticket inspector, playing an ant in an audio drama for young children. Precise, impatient, always in charge.", (170, 260)),
     ("verrassend laag en schor, als een sergeant", "A gruff woman of about forty-five with a surprisingly low, hoarse, gravelly voice, like a drill sergeant, playing a very small ant in a comic audio play for young children. Short orders, no nonsense, a soft heart.", (110, 185)))
+
+# verhaal 3: het erf
+rol("haan", "Haan", "He", "een deftige haan, en zijn lied zit vast", "Hij is hees: er komt geen kukeleku uit. Aan het eind kraait hij weer.",
+    [["calm and dignified, announcing", "Dat is mijn lied."], .3, ["stately, a little offended", "Ik sta hier al de hele nacht."], .3, ["dignified, patient, close by", "Heel zacht. Stuk voor stuk."], .3, ["slow and proud", "Dat ben ik."], .2, ["solemn", "Nu echt."]],
+    [["hoarse stage whisper, dignified, a little ashamed", "Dat was ik.", 1.1], .4, ["hoarse stage whisper, grave, as if announcing bad news about a relative", "Mijn lied zit vast.", 1.1]],
+    [["hoarse stage whisper, listening carefully, surprised", "Het klopt.", 1.1], .3, ["hoarse stage whisper, offended, precise", "Maar het klinkt als een koe.", 1.1]],
+    [["no longer whispering: clear, strong, solemn", "Nu echt.", 1.1], .3, ["clear and strong, a real invitation", "Kraai je mee?", 1.1], .3, ["a full, glorious rooster crow, loud and long", "Kukeleku!", 1.5]],
+    ("een oude zanger die zijn stem kwijt is", "A proud, dignified man of about sixty with a warm, husky, slightly hoarse tenor voice, like an old opera singer who has lost his voice, playing a rooster in an audio drama for very young children. Formal, careful with every word, a little vain, secretly kind.", (105, 200)),
+    ("jong en ijdel, met een scherp randje", "A vain young man of about twenty-eight with a bright, ringing, slightly sharp, nasal tenor voice, playing a rooster in a cartoon for very young children. Chest out, formal, very precise, easily offended.", (150, 270)),
+    ("een krakend oud heertje, heel precies", "A stiff little old gentleman of about eighty with a thin, scratchy, creaking, rather high voice, playing a rooster in an audio play for young children. Old-fashioned manners, every syllable exact, deeply serious.", (140, 250)))
+rol("koe", "Koe", "She", "een koe die graag wil helpen", "Ze vindt een stuk van het lied van Haan, en het zegt bijna haar naam.",
+    [["low and slow, kind", "Goeiemiddag."], .3, ["slow, touched", "Het zegt bijna mijn naam."], .3, ["slow, pleased to be of use", "Ik heb iets gevonden."], .3, ["slow and brave", "Ik doe het wel."], .3, ["slow, half yawning", "Ik slaap nog niet."]],
+    [["low, slow and kind, pleased to be of use", "Goeiemorgen.", 1.25], .3, ["low, slow, proud of it", "Ik heb iets gevonden.", 1.15]],
+    [["low, slow, pleased, counting", "Kuku.", 1.3], .3, ["low, slow, sincerely flattered", "Dat ben ik twee keer.", 1.15]],
+    [["low, slow, hopeful, a little shy", "Mag ik het ook eens doen?", 1.2]],
+    ("laag, rond en heel vriendelijk", "A large, kind woman of about fifty with a low, round, warm, slow alto voice, playing a cow in an audio drama for very young children. Unhurried, helpful, a little sleepy, every vowel long and soft.", (125, 205)),
+    ("jong en dromerig, met een brede glimlach", "A gentle young woman of about twenty-five with a full, dreamy, slightly dopey, mid-range voice, playing a cow in a cartoon for very young children. Slow, trusting, always pleased, a wide smile.", (165, 260)),
+    ("heel diep, ze loeit bijna", "A very big woman of about sixty with an exceptionally deep, broad, husky contralto voice, almost a moo, playing a cow in a comic audio play for young children. Heavy, slow, good-natured, unbothered by anything.", (95, 165)))
+rol("schaap", "Schaap", "She", "een schaap dat alles goed vindt", "Er zit een stuk van het lied in haar wol. Ze rekt elke e uit.",
+    [["soft and content", "Ik vind hem mooi."], .3, ["soft, mildly surprised", "Ben ik dat?"], .3, ["soft, pleased", "Hij begint met mij."], .3, ["content, knitting while she talks", "Mij is alles goed."], .3, ["soft, relieved", "Dat kietelde al."]],
+    [["soft and woolly, mildly surprised, the e stretched into a bleat", "Bèèèn ik dat?", 1.5], .3, ["soft, content, relieved", "Dat kriebelde al.", 1.1]],
+    [["soft, the first e stretched into a bleat, satisfied", "Mèèèt mij vooraan.", 1.4], .3, ["soft, satisfied", "Mooi.", 1.2]],
+    [["soft and woolly, looking up at the sun", "Ik vind hem mooi.", 1.2], .3, ["soft, quietly proud", "Hij begint met mij.", 1.15]],
+    ("zacht en wollig, met een trilling", "A soft-spoken woman of about forty-five with a woolly, gentle, quavering, slightly bleating voice, playing a sheep in an audio drama for very young children. Content with everything, slow, cosy, knitting while she talks.", (175, 285)),
+    ("een beverig omaatje", "A tiny old grandmother of about eighty with a high, shaky, bleating, tremulous voice, playing a sheep in an audio play for young children. Sweet, slow, pleased with everything and everyone.", (190, 320)),
+    ("jong en loom, ze vindt alles best", "A relaxed girl of about eighteen with a light, airy, lazy, slightly nasal voice, playing a sheep in a cartoon for very young children. Drawling, drowsy, perfectly content.", (195, 320)))
 
 # ---------- Klopt ----------
 rol("haak", "Haak", "He", "een ekster die alles tussen haakjes zegt: zachtjes, opzij, wantrouwig", "Hij stelt zich voor, ziet Geit het bewijs opeten, en probeert een getuige wakker te houden.",
@@ -164,6 +190,9 @@ TOON = {
     "geit": ["low, flat, dry woman's voice", "high, nasal, bleating young woman's voice", "thin, cracked old woman's voice"],
     "eend": ["bright, nasal, quacky woman's voice", "wobbly, fluting old lady's voice", "deep, husky, low woman's voice, never high"],
     "mier": ["tiny, very high, sharp little girl's voice", "crisp, dry old lady's voice", "low, hoarse, gruff woman's voice"],
+    "haan": ["husky, dignified older man's tenor voice", "bright, ringing, nasal young man's voice", "thin, scratchy, precise old gentleman's voice"],
+    "koe": ["low, round, warm, slow woman's voice, never high", "full, dreamy, slow young woman's voice", "very deep, broad, husky woman's voice, never high"],
+    "schaap": ["soft, quavering, gentle woman's voice", "high, shaky, trembling old lady's voice", "light, airy, lazy young girl's voice"],
     "haak": ["low, dry, gravelly man's voice, under his breath", "light, sharp, quick young man's voice, hushed", "thin, croaky old man's voice, hushed"],
     "reiger": ["deep, resonant, stately man's voice", "high, reedy, nasal old man's voice, upper class", "smooth, light, polished man's voice"],
     "bever": ["clear, firm woman's voice", "low, husky, smoky older woman's voice", "high, bright, quick young woman's voice"],
