@@ -483,10 +483,36 @@ func tik(wat: String, hints: Array = [], vlug := HINT_S) -> void:
 		wereld.gegevens["tikbaar"] = [wat]
 		wereld.maak_tikbaar()
 	_klop_ring([wat])
+	var raak := _vang([wat])
 	await met_hints(func() -> bool: return _getikt == wat, hints, vlug)
+	if is_instance_valid(raak): raak.queue_free()
 	if gestopt: return
 	wereld.gegevens["tikbaar"] = []
 	_wacht = {"soort": "", "wat": ""}
+
+## Wat je mag aantikken is altijd te raken, ook als er iemand half voor staat: over elk ligt zolang een onzichtbaar vlak, iets groter dan hijzelf.
+func _vang(wie: Array) -> Control:
+	var alles := Control.new()
+	alles.name = "raak"
+	alles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_laag.add_child(alles)
+	alles.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if wereld == null or not is_instance_valid(wereld): return alles
+	for w: String in wie:
+		var v := Control.new()
+		alles.add_child(v)
+		var d := dier(w)
+		var px: Rect2 = d.vlak() if d != null else wereld.vlak_van(w)
+		if px.size.x <= 0.0: continue
+		var k := Rect2(wereld.op_scherm(px.position), px.size * wereld.maat()).grow(5.0 * wereld.maat())
+		v.position = k.position
+		v.size = k.size
+		v.gui_input.connect(func(e: InputEvent) -> void:
+			if not Scherm.is_tik(e): return
+			v.accept_event()
+			hoor("tik", -6.0)
+			_op_tik(w))
+	return alles
 
 ## Zolang het spel op een tik wacht klopt er een ring om wat je mag aantikken. Zijn het er meer, dan om de beurt.
 func _klop_ring(wie: Array, soort := "tik") -> void:
@@ -509,7 +535,9 @@ func tik_een(wie: Array, hints: Array = [], voor_de_proef := 0) -> String:
 	_wacht = {"soort": "tik", "wat": wie[voor_de_proef % wie.size()]}
 	_getikt = ""
 	_klop_ring(wie)
+	var raak := _vang(wie)
 	await met_hints(func() -> bool: return _getikt in wie, hints)
+	if is_instance_valid(raak): raak.queue_free()
 	_wacht = {"soort": "", "wat": ""}
 	return _getikt
 
@@ -731,18 +759,20 @@ func _hang_goed(woord: String, na: float) -> void:
 	harm.laat_alles()
 	await pauze(na)
 	if _harm_er(): harm.los(Array(Klanken.van(woord)))
-	await pauze(0.6)
-	if is_instance_valid(harm): harm.slot = false
+	await pauze(0.62)                                         # het slot gaat er pas af als de hulp geweest is (_help_mee)
 
 ## Het werd iets anders. Eerst laat de denkballon de volgorde zien, in gekleurde mondjes. Daarna schuift het handje mee, en nog later plakt het de eerste twee: de laatste is altijd voor het kind.
 func _help_mee(woord: String) -> void:
 	_mis += 1
-	if gestopt or nummer == 0 or Hoofd.rust: return
+	if gestopt or nummer == 0 or Hoofd.rust:
+		if is_instance_valid(harm): harm.slot = false
+		return
 	if _wil == "" and HELPT.has(woord) and dier(wil_van) != null: wil(HELPT[woord], wil_van)
 	toon_volgorde(woord)
-	if not _harm_er() or harm.bezig: return
-	if _mis == 2: await harm.wijs()
-	elif _mis > 2: await harm.doe_voor(clampi(_mis - 1, 2, harm.bollen.size() - 1))
+	if _harm_er() and not harm.bezig:
+		if _mis == 2: await harm.wijs()
+		elif _mis > 2: await harm.doe_voor(clampi(_mis - 1, 2, harm.bollen.size() - 1))
+	if is_instance_valid(harm): harm.slot = false
 var _mis := 0                           ## zo vaak werd het dit keer iets anders
 func toon_volgorde(woord: String) -> void: if is_instance_valid(denk): denk.volgorde(Array(Klanken.van(woord)) if woord != "" else [])
 

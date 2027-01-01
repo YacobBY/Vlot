@@ -31,9 +31,9 @@ const VORM := {
 	"ij": [8.0, 3.0, 9.5, 4.4, 1.7, 1, 1, "laag"], "ei": [8.0, 3.0, 9.5, 4.4, 1.7, 1, 1, "laag"], "ui": [5.5, 3.0, 6.5, 4.6, 2.4, 0, 0, "laag"], "ou": [5.0, 3.2, 5.6, 5.0, 2.8, 0, 0, "laag"], "au": [5.0, 3.2, 5.6, 5.0, 2.8, 0, 0, "laag"],
 }
 ## Zacht en goed uit elkaar te houden, zeker binnen een woord.
-const KLEUR := {
+const KLEUR := {                        ## binnen een woord moeten ze uit elkaar te houden zijn: de r is donkerbruin, want naast de aa (zwaar) leek hij er sprekend op
 	"s": "7cc9f2", "oe": "b08df0", "p": "ffab5c", "e": "ffdc5e", "t": "6fd9b4", "n": "8fa8ff", "a": "ff88a2", "oo": "ff9ed8", "b": "e0ab7c", "m": "86d67f", "aa": "ff8a6b", "d": "58bfc9", "k": "d9bf58", "o": "ee94e0",
-	"l": "b5e070", "i": "fff08a", "r": "f0825e", "z": "96e6ee", "v": "c3aefc", "w": "a2d49a", "h": "e4e6fb", "j": "ffc894", "ee": "ffc53d", "ie": "ffe27a", "u": "d79cc4", "uu": "c9a0e6", "eu": "e8a0b8", "ij": "f5bd8e", "ei": "f5bd8e",
+	"l": "b5e070", "i": "fff08a", "r": "a8744f", "z": "96e6ee", "v": "c3aefc", "w": "a2d49a", "h": "e4e6fb", "j": "ffc894", "ee": "ffc53d", "ie": "ffe27a", "u": "d79cc4", "uu": "c9a0e6", "eu": "e8a0b8", "ij": "f5bd8e", "ei": "f5bd8e",
 	"f": "a9c6e8", "g": "c8b27e", "ch": "c8b27e", "ng": "a7b6f2", "ui": "dcb37a", "ou": "e39ab6", "au": "e39ab6",
 }
 static var _kas := {}

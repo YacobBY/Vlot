@@ -306,7 +306,7 @@ func _naar_zee(er_al: bool) -> void:
 		if r.dier("krul") != null: r.dier("krul").draai(3)
 		_raam("vol")
 		r.zet("eend", Vector2(84, 332), 0)
-		r.zet("poes", Vector2(238, 352) if er_al else Vector2(262, 352), 3)
+		r.zet("poes", Vector2(238, 352) if er_al else Vector2(298, 350), 3)
 		Geluid.sfeer("water"))
 
 # ------------------------------------------------------------------ 7 en 8. de zee

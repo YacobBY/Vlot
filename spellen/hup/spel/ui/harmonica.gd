@@ -350,7 +350,9 @@ func _laat_los(b: Bol) -> void:
 	verteld = ""
 
 ## Alles weer uit elkaar, naar waar het hing. Met `goed` in de volgorde waarin Krul het zei: dan is het de volgende keer alleen maar tegen elkaar schuiven.
+var _hangt_om := 0.0                     ## tot dan drijven ze naar hun nieuwe plek: onderweg komen ze langs elkaar, en dan mag er niets plakken
 func los(goed: Array = []) -> void:
+	_hangt_om = _t + 0.56 if not Hoofd.rust else 0.0
 	for g: Groep in _groepen.duplicate(): for b: Bol in g.l: b.bij = null
 	_groepen.clear()
 	balg = false
@@ -531,7 +533,7 @@ func _na_open() -> void:
 
 ## Wie raakt wie? Glijd je vlug langs elkaar, dan gebeurt er niets; blijf je even hangen, of laat je los, dan kleven ze.
 func _raken(dt: float) -> void:
-	if balg or bezig or not kleeft: return
+	if balg or bezig or not kleeft or _t < _hangt_om: return
 	for i in bollen.size():
 		for j in range(i + 1, bollen.size()):
 			var a := bollen[i]

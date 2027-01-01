@@ -13,6 +13,10 @@ sys.dont_write_bytecode = True; HIER = os.path.dirname(os.path.abspath(__file__)
 from rollen import R
 OVER = [i for i in os.environ.get("OVER", "").split(",") if i]      # OVER=hup,nat stemmen/neem.sh hup "": die zinnen nog eens, vier keer zo vaak; de beste wint, ook van de vorige keer
 lees = lambda p, anders=None: json.load(open(p)) if os.path.exists(p) else anders
+# staat er bij een zin geen regie, dan speelt dit dier hem zoals het altijd doet
+GEWOON = dict(enzo="light, quick and confidential, trailing off towards the end as if the rest is obvious", meeuw="eager and boastful, selling his story, a bit too late as always", zeehond="extremely polite and hospitable, slightly nervous",
+    krantenjongen="shouting a headline in the street, proud and clear", reiger="stately and dignified, easily offended", otter="sunny, casual, always on his way", bever="precise and quick, counting the steps", haas="quick and casual, out of breath",
+    geit="dry and flat, chewing", das="warm, calm and sleepy", eend="bright, loud and cheerful, sure of herself", bakker="warm, hearty, a little worried")
 def zinnen(spel):
     """id -> zin, alleen van figuren met een gekozen stem"""
     K = lees(HIER + "/keuze.json", {}); return {i: z for p in sorted(glob.glob(f"{SPEL}/{spel}/spel/*/zinnen.json")) for i, z in lees(p).get("zinnen", {}).items() if isinstance(z, dict) and z.get("wie") in K and z.get("tekst") and not z.get("van") and not z.get("brok")}
@@ -20,7 +24,7 @@ def plan(spel, uit):
     from plan import regel, spellingen, cfg, wie; K, W, P = lees(HIER + "/keuze.json", {}), lees(HIER + "/wie.json"), []
     for i, z in zinnen(spel).items():
         if OVER and i not in OVER or not OVER and os.path.exists(f"{SPEL}/{spel}/spel/stem/nl/{i}.ogg"): continue
-        n = K[z["wie"]]; k, nr = n.split("-"); s = R[k]["stemmen"][int(nr) - 1]; regie = z.get("regie") or "friendly, natural"; F = sorted(x[2] if len(x) > 2 else 1.0 for d in R[k]["zinnen"].values() for x in d if isinstance(x, list)); keer = z.get("keer") or (1.0 if "normal pace" in regie else F[len(F) // 2])
+        n = K[z["wie"]]; k, nr = n.split("-"); s = R[k]["stemmen"][int(nr) - 1]; regie = z.get("regie") or GEWOON.get(z["wie"], "friendly, natural"); F = sorted(x[2] if len(x) > 2 else 1.0 for d in R[k]["zinnen"].values() for x in d if isinstance(x, list)); keer = z.get("keer") or (1.0 if "normal pace" in regie else F[len(F) // 2])
         t = re.sub(r"[()«»„”\"]", "", z["tekst"]).strip(); S = spellingen(regel(i, 0, W[n]["wie"], [[f"{s['toon']}; {regie.rstrip('.').replace('(', '').replace(')', '')}", t, keer]], W[n]["cfg"], f"{HIER}/{W[n]['voorbeeld']}", 1.0)); aantal = (2 if len(S) > 1 else 6) * (4 if OVER else 1); eerst = 50 if OVER else 0
         P += [v | {"zaad": 100 * j + q} for j, v in enumerate(S) for q in range(eerst + 1, eerst + aantal + 1)]
     json.dump(P, open(uit, "w"), ensure_ascii=False, indent=1); print(len({q["naam"] for q in P}), "zinnen,", len(P), "opnamen")
