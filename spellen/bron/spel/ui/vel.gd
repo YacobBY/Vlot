@@ -302,8 +302,12 @@ func _hoek(y: float) -> void:
 	draw_colored_polygon(PackedVector2Array([p - Vector2(z, 0), p - Vector2(0, z), p - Vector2(z - 2.0, z - 2.0)]), k.darkened(0.2) if soort != "menu" else k.lightened(0.25))
 	draw_polyline(PackedVector2Array([p - Vector2(z, 0), p - Vector2(0, z), p - Vector2(z - 2.0, z - 2.0), p - Vector2(z, 0)]), k.darkened(0.45), 1.0)
 	var tekst := "draai om" if voorkant() else "verder op het volgende blad" if _blad() < _paginas - 1 else "terug naar het begin"      # een proefspeler zag niet dat er meer was
-	var fs_ := 13
-	draw_string(Stijl.KNOP, Vector2(p.x - z - 8.0 - Stijl.KNOP.get_string_size(tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_).x, p.y - 8.0), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_, Color("8a6a5a") if voorkant() else Color(Papier.van(soort)["inkt"], 0.62))
+	var meer := not voorkant() and _blad() < _paginas - 1      # er komt nog een blad: dat mag je niet missen, dus groter, donkerder, en met een pijl
+	var fs_ := 15 if meer else 13
+	if meer: tekst += " »"
+	var b := Stijl.KNOP.get_string_size(tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_).x
+	if meer: draw_rect(Rect2(p.x - z - 14.0 - b, p.y - 24.0, b + 12.0, 21.0), Color(Papier.van(soort)["papier"], 0.92))
+	draw_string(Stijl.KNOP, Vector2(p.x - z - 8.0 - b, p.y - 8.0), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_, Color("8a6a5a") if voorkant() else Color(Papier.van(soort)["inkt"], 0.95 if meer else 0.62))
 func hoek_vlak() -> Rect2: return Rect2(size.x - 58.0, (_foto_hoog() if voorkant() else size.y) - 58.0, 62.0, 62.0) if aantal() > 1 else Rect2()
 
 # ------------------------------------------------------------------ wat er nog meer op het papier staat

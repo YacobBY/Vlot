@@ -1062,6 +1062,10 @@ func doe_voor(wat: String) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	var v := _vel()                                              # Enzo hangt aan de rand van wat er bovenop ligt: een foto is korter dan een vel
+	var vol := {"kop": not kop.is_empty(), "kader": kader != null, "tekst": not tekst.is_empty()}      # op een leeg vak staat wat er hoort: een proefspeler snapte niet dat hij een krant moest vullen
+	if vol != _plak.vol:
+		_plak.vol = vol
+		_plak.queue_redraw()
 	var rand := (_blad.position.y + v._foto_hoog() if v != null and v.voorkant() else _blad.end.y) - 1.0
 	if absf(_enzo.position.y - rand) > 0.5: _enzo.position.y = lerpf(_enzo.position.y, rand, 1.0 - exp(-delta * 12.0))
 	if _boven_map != "" and _boven_map != "la" and _sleep != null and _boven_map != nu and not dicht.has(_boven_map) and _t - _boven_s > 0.35: toon(_boven_map)      # een map gaat open als je er even boven hangt
@@ -1203,6 +1207,7 @@ class PlakBlad extends Control:
 	var dag := ""
 	var recht := false
 	var wijs := ""
+	var vol := {}                                             ## welke vakken al gevuld zijn: {"kop": true}
 	var _rand := PackedVector2Array()
 	var _t := 0.0
 	func leg(m: Vector2) -> void:
@@ -1231,6 +1236,13 @@ class PlakBlad extends Control:
 				draw_line(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), Color(blauw, 0.4), 1.2)
 			if n == "tekst": for i in int(r.size.y / 19.0): draw_rect(Rect2(r.position.x + 7, r.position.y + 13 + i * 19, r.size.x - (14 if i % 4 != 3 else r.size.x * 0.45), 2.0), Color(blauw, 0.4))
 			if n == "kop" and not recht: for i in 2: draw_rect(Rect2(r.position.x + 16 + i * 26, r.position.y + r.size.y * (0.3 + 0.32 * i), r.size.x - 32 - i * 52, 9.0), Color(blauw, 0.26))
+			var wat: String = {"kop": "hier komt de kop", "kader": "de foto", "tekst": "het bericht"}.get(n, "")      # in potlood, zoals een drukker het op een proefvel schrijft
+			if wat != "" and not vol.get(n, false) and not (recht and n == "kop"):
+				var fs := 15 if n == "kop" else 13
+				var m := Stijl.LEES.get_string_size(wat, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+				var c := r.get_center() + Vector2(-m.x * 0.5, m.y * 0.3)
+				draw_rect(Rect2(c.x - 5.0, c.y - m.y * 0.78, m.x + 10.0, m.y + 3.0), Color("f3ecd9"))
+				draw_string(Stijl.LEES, c, wat, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("4f7d9b"))
 	func _stippel(r: Rect2, k: Color, dik: float) -> void:
 		var om := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
 		for i in 4:
