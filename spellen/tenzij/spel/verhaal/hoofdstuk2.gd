@@ -30,12 +30,39 @@ func _zet_klaar() -> void:
 	r.tas.weg["formulier"] = true
 	r.figuur.zet("hand", "formulier")
 	r.figuur.t["naam"] = "niemand"
-	r.bij_tik = func(wat: String) -> void: if TEKST.has(Rechtstraat.bord_van(wat)): _wil = Rechtstraat.bord_van(wat)
+	r.bij_tik = func(wat: String) -> void:
+		if TEKST.has(Rechtstraat.bord_van(wat)): _wil = Rechtstraat.bord_van(wat)
+		elif wat in ["maatje", "duif"] and r.stand()["wacht"]["soort"] == "borden": _wijst(wat)
+
+## Tik je op Puntkomma of op de duif, dan laten ze zien waar nog iets te lezen is. (Een proefspeler tikte ze allebei aan en er gebeurde niets.)
+func _wijst(wie: String) -> void:
+	var b := _volgende()
+	if wie == "duif": r.wereld.speel_grapje("duif")
+	else: r.doe("maatje", "praat", 900)
+	if b != "" and not r.handen.sleept: r.handen.wijs_tik(r.wereld.ding_vlak(b).get_center())
+
+## Het eerste bord dat meetelt en dat je nog niet las.
+func _volgende() -> String:
+	for b: String in ["bord2", "bord1", "bord3", "bord6"]: if not _klaar.has(b): return b
+	return ""
+
+## Zolang er borden te lezen zijn klopt er om de beurt een ring om eentje die je nog niet had: ook als je intussen met de friet en de brief bezig bent zie je waar het verdergaat.
+func _ringen() -> void:
+	var i := 0
+	while not r.gestopt and _klaar.size() < 3:
+		await r.pauze(1.5)
+		if r.gestopt or not r.op_plek() or r.stand()["wacht"]["soort"] != "borden": continue
+		var over := ["bord2", "bord1", "bord3", "bord6"].filter(func(b: String) -> bool: return not _klaar.has(b))
+		if over.is_empty(): return
+		var v: Rect2 = r.wereld.vlak_van(over[i % over.size()])
+		i += 1
+		KijkRing.op(r.wereld, v.get_center(), maxf(18.0, v.size.x * 0.5))
 
 # ------------------------------------------------------------------ vier borden
 
 func _borden() -> void:
 	r._wacht = {"soort": "borden", "wat": ""}
+	r.dan(_ringen)
 	while not r.gestopt and _klaar.size() < 3:
 		_wil = ""
 		var h := ["ik_geloof_de_uwe", ["tik_op_een_bord", func() -> void:

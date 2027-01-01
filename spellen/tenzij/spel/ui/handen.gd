@@ -187,6 +187,10 @@ func _zoek(p: Vector2) -> void:
 	for n: String in doelen:
 		var r: Rect2 = doelen[n].call()
 		if r.has_area() and (r.grow(14.0).has_point(p) or r.has_point(p - Vector2(0, TIL))): _bij = n
+	if _bij == "" and doelen.size() == 1:                     # er is maar een die het kan krijgen: dan is ernaast ook raak. (Een proefspeler liet de friet net naast Otter los, en er gebeurde niets.)
+		var n: String = doelen.keys()[0]
+		var r: Rect2 = doelen[n].call()
+		if r.has_area() and r.grow(46.0).has_point(p): _bij = n
 	if _bij != "" or figuur == null or not figuur.visible: return
 	for slot: String in Regels.PLEKKEN: if p.distance_to(_kring(slot)) < 30.0: _bij = slot      # je vinger op een kring is altijd die kring
 	if _bij == "": _bij = _slot_op(p - Vector2(0, TIL if sleept != "" else 0.0))
