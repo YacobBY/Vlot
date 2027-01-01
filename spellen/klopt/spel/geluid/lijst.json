@@ -323,6 +323,66 @@
   "muis": [
    "ding",
    2
+  ],
+  "bel": [
+   "ding",
+   1
+  ],
+  "bonk": [
+   "grap",
+   1
+  ],
+  "bubbel": [
+   "grap",
+   1
+  ],
+  "giechel": [
+   "dier",
+   2
+  ],
+  "hendel": [
+   "ding",
+   1
+  ],
+  "klapper": [
+   "grap",
+   1
+  ],
+  "klok": [
+   "ding",
+   1
+  ],
+  "klonk": [
+   "ding",
+   1
+  ],
+  "klop": [
+   "ding",
+   1
+  ],
+  "knars": [
+   "ding",
+   1
+  ],
+  "meeuw": [
+   "ver",
+   2
+  ],
+  "ratel": [
+   "grap",
+   1
+  ],
+  "rommel": [
+   "natuur",
+   1
+  ],
+  "stap": [
+   "stap",
+   2
+  ],
+  "tjilp": [
+   "dier",
+   2
   ]
  },
  "sfeer": {
@@ -331,7 +391,10 @@
   "wind": 13.0,
   "vuur": 15.0,
   "sneeuw": 9.0,
-  "binnen": 11.0
+  "binnen": 11.0,
+  "markt": 17.0,
+  "regen": 9.0,
+  "straat": 17.0
  },
  "sfeer_db": -13.0
 }

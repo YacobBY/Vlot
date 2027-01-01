@@ -34,7 +34,7 @@ Bijgewerkt op 1 januari 2027, 03:15. De spelletjes staan in `STAND-spelletjes.md
 - Nog open uit dat verslag: de brieven van het stadhuis zijn lang en moeilijk (dat is aan de schrijver), en dat een brief op een tweede blad doorgaat mag duidelijker.
 
 ## Wat nog niet goed is
-- Er zijn nog geen stemmen: elke zin blijft zo lang staan als je erover leest (60 ms per letter), een tik op de ballon gaat verder.
+- Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Een tik op de ballon gaat verder.
 - Uit hoofdstuk 5 ontbreekt het schrappen met Reiger (dat is ook een spelletje). De plek `stadhuis`, de ruiten van dichtbij en het raampje van Meeuw zijn getekend maar nog niet gebruikt.
 - De balans van het rekenwerk is op het oog gedaan. De stad kent ongeveer 600 woorden; een woord dat hij niet kent telt niet mee.
 - Alle vijf de hoofdstukken zijn in de echte browser van begin tot eind uitgespeeld (360 x 640, met een nagedaan kind), zonder fouten. Op een echte telefoon is nog niets geprobeerd, en het geluid heb ik niet kunnen horen.

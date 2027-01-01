@@ -307,6 +307,62 @@
   "krijs": [
    "ding",
    1
+  ],
+  "bel": [
+   "ding",
+   1
+  ],
+  "blaat": [
+   "dier",
+   1
+  ],
+  "bonk": [
+   "grap",
+   1
+  ],
+  "giechel": [
+   "dier",
+   2
+  ],
+  "hout": [
+   "ding",
+   1
+  ],
+  "klap": [
+   "ding",
+   1
+  ],
+  "klop": [
+   "ding",
+   1
+  ],
+  "klots": [
+   "natuur",
+   2
+  ],
+  "knip": [
+   "ding",
+   1
+  ],
+  "misthoorn": [
+   "ding",
+   1
+  ],
+  "toet": [
+   "ding",
+   1
+  ],
+  "touw": [
+   "ding",
+   1
+  ],
+  "tring": [
+   "grap",
+   1
+  ],
+  "hoeven": [
+   "dier",
+   1
   ]
  },
  "sfeer": {

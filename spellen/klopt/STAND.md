@@ -44,7 +44,7 @@ Zaak 1, alle vijf de hoofdstukken, van begin tot eind, met de tekst uit `verhale
 - Na deze laatste wijzigingen heeft geen proefspeler het nog gespeeld.
 
 ## Wat nog niet goed is
-- Er zijn nog geen stemmen. Elke zin staat 1,2 tel plus 72 ms per letter in beeld (iets langer dan afgesproken: het kind moet hem nu zelf lezen); een tik op het praatvak gaat sneller. Komt er een opname in `spel/stem/nl/<id>.ogg`, dan klinkt die vanzelf.
+- Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Ze staan in `spel/stem/nl/<id>.ogg`.
 - De microfoon bij het hardop lezen van een strook is alleen met een nagedaan oor geprobeerd, niet met een echt kind.
 - Het is gespeeld zonder videokaart en op een overvolle computer. Of het schuiven van het vel op een echte telefoon zo soepel voelt als bedoeld, moet iemand met een vinger proberen.
 - Niet gebouwd uit de tekst: het snijden van de taart (Bever zegt het, je ziet het niet).
