@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "egel@grijs1/blij/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/blij/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/blij/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/blij/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/boos/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/boos/1":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/boos/2":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/boos/dicht":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/denkt/0":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/denkt/1":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/denkt/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/denkt/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/lacht/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/lacht/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/lacht/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/lacht/dicht":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/neutraal/0":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/neutraal/1":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/neutraal/2":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/neutraal/dicht":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/schrik/0":{"x":0,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/schrik/1":{"x":89,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/schrik/2":{"x":178,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/schrik/dicht":{"x":267,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/sip/0":{"x":356,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/sip/1":{"x":0,"y":490,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/sip/2":{"x":89,"y":490,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@grijs1/sip/dicht":{"x":178,"y":490,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

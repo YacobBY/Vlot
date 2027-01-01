@@ -1,0 +1,10 @@
+{
+ "titel": "Een nieuwe strook",
+ "zinnen": [
+  {
+   "t": "Hij vloog weg door de boog.",
+   "klopt_niet": true
+  }
+ ],
+ "actie": "Speel hem af"
+}

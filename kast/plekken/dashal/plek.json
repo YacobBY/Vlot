@@ -1,0 +1,46 @@
+{
+ "id":"dashal",
+ "naam":"De voordeur van Das",
+ "gebied":"dorp",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"nacht",
+ "vloer":[[58,122],[63,105],[70,94],[82,84],[98,68],[90,46],[95,37],[114,50],[158,94],[94,158]],
+ "staan":{"speler":[113,125,1],"maatje":[121,105,2],"das":[74,97,0],"krul":[94,94,2],"bij_bel":[71,103,2],"pad":[108,66,3],"links":[79,125,0],"rechts":[133,87,3]},
+ "uitgangen":[
+  {"id":"weg","naar":"beekweg","vlak":[206,196,58,54],"loop":[100,48],"richting":"achter"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"spoor","plaat":"spoor#1","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["spoor#1"],"ms":120,"lus":false,"avond":"spoor#1"},
+  {"id":"deur","plaat":"deur#0","x":64.0,"z":87.0,"y":0,"d":0,"ver":true,"beeld":["deur#0"],"ms":120,"lus":false},
+  {"id":"lamp","plaat":"lamp#0","x":47.0,"z":53.0,"y":0,"d":0,"ver":true,"beeld":["lamp#0"],"ms":120,"lus":false},
+  {"id":"bel","plaat":"bel#0","x":26.0,"z":68.0,"y":0,"d":0,"ver":true,"beeld":["bel#0"],"ms":120,"lus":false},
+  {"id":"damp","plaat":"damp#0","x":-12.0,"z":-13.0,"y":0,"d":0,"ver":true,"beeld":["damp#0","damp#1","damp#2","damp#3"],"ms":460,"lus":true},
+  {"id":"ster","plaat":"niets","x":-13.0,"z":-49.0,"y":0,"d":0,"ver":true,"beeld":["niets"],"ms":120,"lus":false},
+  {"id":"uil","plaat":"uil#0","x":15.0,"z":-1.0,"y":0,"d":0,"ver":true,"beeld":["uil#0"],"ms":120,"lus":false},
+  {"id":"laarzen","plaat":"laarzen#0","x":56.0,"z":110.0,"y":0,"d":0,"ver":false,"beeld":["laarzen#0"],"ms":120,"lus":false},
+  {"id":"plant","plaat":"plant#0","x":80.0,"z":80.0,"y":0,"d":0,"ver":false,"beeld":["plant#0"],"ms":120,"lus":false},
+  {"id":"vuurvlieg1","plaat":"vuurvlieg1#0","x":88.0,"z":62.0,"y":8,"d":30,"ver":false,"beeld":["vuurvlieg1#0","vuurvlieg1#1","vuurvlieg1#2","vuurvlieg1#3"],"ms":420,"lus":true},
+  {"id":"vuurvlieg2","plaat":"vuurvlieg2#0","x":77.0,"z":133.0,"y":11,"d":30,"ver":false,"beeld":["vuurvlieg2#0","vuurvlieg2#1","vuurvlieg2#2","vuurvlieg2#3"],"ms":480,"lus":true},
+  {"id":"vuurvlieg3","plaat":"vuurvlieg3#0","x":124.0,"z":66.0,"y":14,"d":30,"ver":false,"beeld":["vuurvlieg3#0","vuurvlieg3#1","vuurvlieg3#2","vuurvlieg3#3"],"ms":540,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"bel","ding":"bel","vlak":[28,176,36,56],"geluid":"belletje","doet":[{"beeld":"bel#1","ms":130},{"beeld":"bel#0","ms":110},{"beeld":"bel#1","ms":130},{"beeld":"bel#0","ms":110},{"beeld":"bel#1","ms":130},{"beeld":"bel#0","ms":100}]},
+  {"id":"lamp","ding":"lamp","vlak":[116,182,36,42],"geluid":"klik","doet":[{"beeld":"lamp#1","ms":1500,"lampje":52},{"beeld":"lamp#0","ms":140,"lampje":0},{"beeld":"lamp#1","ms":260,"lampje":52},{"beeld":"lamp#0","ms":100,"lampje":0}]},
+  {"id":"uil","ding":"uil","vlak":[150,76,36,38],"geluid":"uil","doet":[{"beeld":"uil#1","ms":180},{"beeld":"uil#0","ms":260},{"beeld":"uil#2","ms":600},{"beeld":"uil#3","ms":500},{"beeld":"uil#0","ms":200},{"beeld":"uil#3","ms":500},{"beeld":"uil#1","ms":200},{"beeld":"uil#0","ms":100}]},
+  {"id":"laarzen","ding":"laarzen","vlak":[4,238,44,36],"geluid":"piep","doet":[{"beeld":"laarzen#1","ms":300},{"beeld":"laarzen#2","ms":1200},{"beeld":"laarzen#1","ms":220},{"beeld":"laarzen#0","ms":100}]},
+  {"id":"rook","ding":"damp","vlak":[138,10,50,60],"geluid":"poef","doet":[{"schud":1},{"deeltjes":"stof"},{"wacht":300},{"schud":1}],"derde":[{"beeld":"rookkrul#0","ms":1700},{"beeld":"rookkrul#1","ms":420}]},
+  {"id":"maan","ding":"ster","vlak":[194,20,56,52],"altijd":true,"geluid":"glinster","doet":[{"beeld":"ster#0","ms":90},{"beeld":"ster#1","ms":90},{"beeld":"ster#2","ms":110},{"beeld":"ster#3","ms":130},{"beeld":"niets","ms":100}]},
+  {"id":"plant","ding":"plant","vlak":[116,228,36,36],"geluid":"blaadjes","doet":[{"schud":2},{"deeltjes":"blad"}]}
+ ],
+ "verstop":[
+  {"id":"bij_de_laarzen","x":66,"z":114,"y":0,"achter":""},
+  {"id":"bij_de_plant","x":90,"z":82,"y":0,"achter":""},
+  {"id":"op_het_pad","x":110,"z":82,"y":0,"achter":""},
+  {"id":"in_het_gras","x":140,"z":94,"y":0,"achter":""}
+ ],
+ "eigen_zit":["krul","pad","das","bij_bel"],
+ "avond":{"tint":[0.44,0.51,0.76],"lichtjes":[[92,140,30],[114,160,17]]}
+}

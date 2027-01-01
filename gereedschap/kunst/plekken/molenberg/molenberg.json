@@ -1,0 +1,6 @@
+{
+ "uitleg": "Punten voor hoofdstukje 13 en 15 in Los, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. schuil = midden op de bovenrand van de dingen waar een letter zich achter verstopt: de verfpot, de kast, de omloop boven de deur, de ladder, de bloemen links vooraan. weg = wat er bij het begin nog niet staat. bord_wagon hoort bij het ding bordwagon.",
+ "weg": ["kwast"],
+ "bord_kast": [196, 262], "bord_wagon": [235, 141],
+ "schuil": [[238, 268], [184, 180], [126, 214], [50, 200], [20, 336]]
+}

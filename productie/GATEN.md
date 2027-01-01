@@ -1,0 +1,8 @@
+# Gaten vullen: wat een spel nog mist (1 januari 2027)
+De plekken en dieren van de eerste lijsten zijn bijna klaar, en de verhalen zijn uitgeschreven (`verhalen/uitgeschreven/`). Nu blijkt wat er nog niet getekend is. Jij krijgt een spel.
+
+1. Lees `productie/OPDRACHT.md` (de afspraken gelden ook voor jou), de uitgeschreven verhalen van jouw spel, en `spellen/<spel>/` voor zover de bouwers er al iets hebben staan (`STAND*.md`, `spel/verhaal/`, `spel/spelletjes/`).
+2. Maak een lijst van alles wat in het verhaal te zien moet zijn: plekken, dieren met hun houdingen, dingen die verwisselen, kleine dingen om te vinden. Kijk per regel of het er al is: in `kast/plekken/<id>/dingen.json`, `kast/beeld/dieren/`, `kast/beeld/*.json` (losse vellen), of op een lijst van iemand die nu nog bezig is (`productie/*.md`; de anderen stoppen om 03:35). Schrijf de lijst in `productie/gaten-<spel>.md`, met bij elk ding: er al (waar), komt eraan (wie), of **mist**.
+3. Teken wat mist, het belangrijkste voor verhaal 1 eerst: een extra ding voor een bestaande plek komt in een **eigen vel** (`gereedschap/kunst/onderdelen/<spel>_spul.gd` met `static func bak(uit)`, zie LEESMIJ.md "Nog een vel"), zodat je niet aan de plek van een ander zit; schrijf er in `productie/gaten-<spel>.md` bij op welke plek en op welk punt (kunstpixels) het hoort. Een nieuw dier of een nieuwe plek doe je zoals altijd. Een extra houding of dracht van een dier is een nieuwe variant (`krul@nacht.gd`) die van het gewone dier erft.
+4. Controleer door het op de plek te leggen en ernaar te kijken, op telefoonmaat.
+Stop om 03:25 (`date`). Je laatste bericht, hoogstens twaalf regels: wat er miste en nu getekend is, wat nog mist, en twee paden van foto's.

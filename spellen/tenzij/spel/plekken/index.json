@@ -1,0 +1,5 @@
+{"plekken":{
+ "gevonden":{"naam":"Gevonden voorwerpen","gebied":"regelrecht","binnen":true,"maat":[270,360],"uitgangen":["loketten"],"avond":false,"voor":false,"dingen":true},
+ "loketten":{"naam":"De loketten","gebied":"regelrecht","binnen":true,"maat":[270,360],"uitgangen":["rechtstraat"],"avond":false,"voor":false,"dingen":true},
+ "rechtstraat":{"naam":"De Rechtstraat","gebied":"regelrecht","binnen":false,"maat":[270,360],"uitgangen":["loketten","sluiskade"],"avond":true,"voor":false,"dingen":true}
+}}

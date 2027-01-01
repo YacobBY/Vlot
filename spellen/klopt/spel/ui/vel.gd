@@ -1,0 +1,209 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+class_name Vel
+extends Control
+## Een vel papier om te lezen: een verklaring met genummerde zinnen, een brief, of een wet op een bord. Het kind leest in zijn eigen tempo, en doet dan zelf de volgende stap.
+##   var v := Vel.maak({"titel": "De verklaring van Geit", "wie": "geit", "zinnen": [{"t": "..."}], "knop": "Stap in haar verhaal"})
+##   boven.add_child(v)     await v.gelezen     v.weg("links")
+## Velden: titel, kop (rechts boven, zoals bij een brief), zinnen (elk {"t", "inkt"}), regels (zonder nummer), slot, knop, wie, soort ("vel" of "bord").
+signal gelezen()
+
+const INKT := {"": "3d3245", "blauw": "2b62a3", "groen": "2f7a49", "rood": "a8433a", "bruin": "6b4630"}
+const PX := PixelVak.PX
+var gegevens := {}
+var _papier := Control.new()
+var _rol := ScrollContainer.new()
+var _kolom := VBoxContainer.new()
+var _knop := Button.new()
+var _foto := PratendPortret.new()
+var _rand: PackedFloat32Array = []
+var _maat := 18
+
+static func maak(g: Dictionary) -> Vel:
+	var v := Vel.new()
+	v.gegevens = g
+	return v
+
+func _ready() -> void:
+	name = "vel"
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var toeval := RandomNumberGenerator.new()
+	toeval.seed = hash(str(gegevens.get("titel", "")))
+	for i in 900: _rand.append(toeval.randf())
+	_papier.draw.connect(_teken)
+	_papier.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_papier)
+	_rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_rol.scroll_deadzone = 6
+	_papier.add_child(_rol)
+	_kolom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_kolom.add_theme_constant_override("separation", 7)
+	_rol.add_child(_kolom)
+	_knop.name = "verder"
+	_knop.text = str(gegevens.get("knop", "In het dossier"))
+	_knop.focus_mode = Control.FOCUS_NONE
+	_knop.pressed.connect(func() -> void:
+		Geluid.speel("blad")
+		gelezen.emit())
+	_papier.add_child(_knop)
+	if gegevens.has("wie"):
+		_foto.zet(str(gegevens["wie"]), str(gegevens.get("gevoel", "neutraal")))
+		_papier.add_child(_foto)
+	_pas()
+	resized.connect(_pas)
+	_kom()
+
+## De grootste letter waarbij alles op het vel past; past het ook klein niet, dan schuif je.
+func _pas() -> void:
+	for m in range(24 if size.x > 460.0 else 21, 15, -1):
+		_maat = m
+		_bouw()
+		if _leg(): break
+
+func _bord() -> bool: return gegevens.get("soort", "") == "bord"
+
+func _bouw() -> void:
+	for k in _kolom.get_children(): _kolom.remove_child(k); k.free()
+	if gegevens.has("titel"): _regel(str(gegevens["titel"]), _maat + 4, true, "")
+	if gegevens.has("kop"):
+		var l := _regel(str(gegevens["kop"]), _maat, false, "bruin")
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	for r: Variant in gegevens.get("regels", []): _regel(str(r), _maat, false, "" if gegevens.get("soort", "") != "gedicht" else "blauw")
+	var nr := 0
+	for z: Dictionary in gegevens.get("zinnen", []):
+		nr += 1
+		var rij := HBoxContainer.new()
+		rij.add_theme_constant_override("separation", 6)
+		var n := Label.new()
+		n.text = ("Stap %d" if gegevens.get("stappen", false) else "%d.") % nr
+		n.custom_minimum_size.x = _nummer()
+		n.add_theme_font_size_override("font_size", _maat)
+		n.add_theme_color_override("font_color", Color("a5845c"))
+		n.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		rij.add_child(n)
+		var l := _label(str(z["t"]), _maat, false, str(z.get("inkt", "")))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rij.add_child(l)
+		_kolom.add_child(rij)
+	if gegevens.has("slot"): _regel(str(gegevens["slot"]), _maat, false, "bruin")
+	if gegevens.has("ps"): _regel(str(gegevens["ps"]), _maat, false, "blauw")
+
+## Zo breed is de kolom met "1." of "Stap 1".
+func _nummer() -> float: return _maat * (3.1 if gegevens.get("stappen", false) else 1.1)
+
+func _label(t: String, maat: int, vet: bool, inkt: String) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", maat)
+	if vet: l.add_theme_font_override("font", Stijl.LEES_VET)
+	l.add_theme_color_override("font_color", Color(INKT.get(inkt, INKT[""])) if not _bord() else Color("4a2418"))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+func _regel(t: String, maat: int, vet: bool, inkt: String) -> Label:
+	var l := _label(t, maat, vet, inkt)
+	if _bord(): l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_kolom.add_child(l)
+	return l
+
+func _leg() -> bool:
+	var r := Hoofd.randen
+	var b := minf(size.x - 28.0, 460.0)
+	var binnen := b - 48.0
+	var hoog := 0.0                                          # een Label weet zijn hoogte pas een beeld later: dus zelf uitrekenen
+	for k: Control in _kolom.get_children():
+		var l: Label = k if k is Label else k.get_child(1)
+		var br := binnen - (0.0 if k is Label else _nummer() + 6.0)
+		if gegevens.has("wie") and k.get_index() == 0: br -= 66.0
+		l.custom_minimum_size = Vector2(br + 3.0, 0)             # een haartje ruimer meten: een zin die precies past telde anders voor twee regels
+		l.size = Vector2(br + 3.0, 0)
+		var h := l.get_line_count() * (l.get_line_height() + l.get_theme_constant("line_spacing")) as float
+		if gegevens.has("wie") and k.get_index() == 0: h = maxf(h, 66.0)
+		l.custom_minimum_size = Vector2(br + 3.0, h)
+		if gegevens.has("wie") and k.get_index() == 0:
+			l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		hoog += h + 7.0
+	var meest := size.y - r[1] - r[3] - 24.0
+	var h := minf(hoog + 44.0 + 74.0, meest)
+	_papier.size = Vector2(b, h)
+	_papier.position = Vector2((size.x - b) * 0.5, r[1] + 12.0 + (meest - h) * 0.42)
+	_papier.pivot_offset = _papier.size * 0.5
+	_rol.position = Vector2(24, 22)
+	_rol.size = Vector2(binnen + 4.0, h - 22.0 - 78.0)
+	_knop.reset_size()
+	_knop.size = Vector2(maxf(_knop.size.x, 190.0), 50)
+	_knop.position = Vector2((b - _knop.size.x) * 0.5, h - 68.0)
+	_foto.position = Vector2(b - 24.0 - 66.0, 14)
+	_foto.scale = Vector2(0.74, 0.74)
+	_foto.size = Vector2(PratendPortret.BREED, PratendPortret.HOOG)
+	_papier.queue_redraw()
+	queue_redraw()
+	return hoog + 44.0 + 74.0 <= meest
+
+func _kom() -> void:
+	Geluid.speel("papier")
+	if Hoofd.rust: return
+	modulate.a = 0.0
+	var naar := _papier.position
+	_papier.position = naar + Vector2(0, size.y * 0.7)
+	_papier.rotation = 0.07
+	var t := create_tween().set_parallel()
+	t.tween_property(self, "modulate:a", 1.0, 0.18)
+	t.tween_property(_papier, "position", naar, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(_papier, "rotation", 0.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+## Weg met het vel: "links" = over de plek heen (daar schuift zo zijn versie in beeld), "map" = in het dossier, linksboven.
+func weg(hoe := "map") -> void:
+	_knop.disabled = true
+	if not Hoofd.rust and is_inside_tree():
+		var t := create_tween().set_parallel()
+		if hoe == "links":
+			t.tween_property(_papier, "position:x", -_papier.size.x - 40.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+			t.tween_property(_papier, "rotation", -0.1, 0.42)
+		else:
+			t.tween_property(_papier, "position", Vector2(34, 34 + Hoofd.randen[1]) - _papier.size * 0.5, 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+			t.tween_property(_papier, "scale", Vector2(0.06, 0.06), 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		t.tween_property(self, "_dof", 0.0, 0.3)
+		await t.finished
+	queue_free()
+
+var _dof := 0.5:
+	set(w):
+		_dof = w
+		queue_redraw()
+func _draw() -> void: draw_rect(Rect2(Vector2.ZERO, size), Color(0.10, 0.09, 0.2, _dof))
+
+## Het papier zelf: rafels aan alle kanten, een vouw, een theekring, en een paperclip bij de foto.
+func _teken() -> void:
+	var m := _papier.size
+	var papier := Color("fbefd2") if not _bord() else Color("d9965a")
+	var rand := Color("8a6a48") if not _bord() else Color("7a3f26")
+	_papier.draw_rect(Rect2(Vector2(6, 8), m), Color(0.1, 0.06, 0.1, 0.30))
+	var n := int(m.y / PX)
+	for i in n:
+		var l := 0.0
+		var r := 0.0
+		if not _bord():
+			l = floorf(lerpf(_rand[(i / 7) % 900], _rand[(i / 7 + 1) % 900], (i % 7) / 7.0) * 4.0 + _rand[i % 900]) * PX
+			r = floorf(lerpf(_rand[(i / 9 + 300) % 900], _rand[(i / 9 + 301) % 900], (i % 9) / 9.0) * 4.0 + _rand[(i + 450) % 900]) * PX
+		elif i < 4 or i >= n - 4: l = (4 - mini(i, n - 1 - i)) * PX; r = l
+		_papier.draw_rect(Rect2(l, i * PX, m.x - l - r, PX + 0.4), rand)
+		if i > 0 and i < n - 1: _papier.draw_rect(Rect2(l + PX, i * PX, m.x - l - r - 2.0 * PX, PX + 0.4), Color("fffaf0") if i == 1 else papier)
+	if _bord():
+		for q: Vector2 in [Vector2(12, 12), Vector2(m.x - 16, 12), Vector2(12, m.y - 16), Vector2(m.x - 16, m.y - 16)]:
+			_papier.draw_rect(Rect2(q, Vector2(6, 6)), Color("7a3f26"))
+			_papier.draw_rect(Rect2(q, Vector2(3, 3)), Color("ffd9a0"))
+		_papier.draw_rect(Rect2(9, 9, m.x - 18, m.y - 18), Color("b87443"), false, PX)
+		return
+	_papier.draw_rect(Rect2(6, m.y * 0.5, m.x - 12, PX), Color("e6d2a4"))
+	_papier.draw_rect(Rect2(6, m.y * 0.5 + PX, m.x - 12, PX), Color("fffaee"))
+	_papier.draw_arc(Vector2(m.x * 0.80, m.y * 0.80), 30.0, 0.3, 5.6, 30, Color("d9b882", 0.45), 3.0)
+	if gegevens.has("wie"):
+		var f := Rect2(_foto.position - Vector2(3, 3), Vector2(PratendPortret.BREED, PratendPortret.HOOG) * 0.74 + Vector2(6, 2))
+		_papier.draw_rect(Rect2(f.position + Vector2(2, 3), f.size), Color(0.2, 0.1, 0.1, 0.22))
+		_papier.draw_rect(f, Color("fffdf6"))
+		_papier.draw_rect(f.grow(-4.0), Color("bcd6dd"))
+		_papier.draw_arc(f.position + Vector2(12, 1), 5.0, PI, TAU, 8, Color("7d8699"), 2.0)
+		_papier.draw_line(f.position + Vector2(7, 1), f.position + Vector2(7, 15), Color("7d8699"), 2.0)
+		_papier.draw_line(f.position + Vector2(17, 1), f.position + Vector2(17, 11), Color("7d8699"), 2.0)

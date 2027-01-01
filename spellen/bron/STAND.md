@@ -1,0 +1,45 @@
+# Bron: de stand (het kunstje en verhaal 1)
+
+Bijgewerkt op 1 januari 2027, 03:15. De spelletjes staan in `STAND-spelletjes.md` (andere bouwer).
+
+## Starten
+- Bouwen: `gereedschap/spel/bouw.sh` (ongeveer een halve minuut), het resultaat staat in `tmp/uit`.
+- Spelen: `node gereedschap/spel/serveer.js` en dan het adres openen dat hij noemt. Meteen naar het bureau: `?vanaf=2`. Meteen naar de stad met een eigen kop: `?vanaf=3&kop=Beest in gracht?`.
+- Nakijken zonder beeld: `gereedschap/spel/test.sh` (elk script laadt, het rekenwerk, en elk hoofdstuk van begin tot eind).
+
+## Wat er is
+- **De krant** (`spel/schermen/krant/krant.gd`): mappen met stukken (en een la met alles wat je eerder las), knippen door te vegen, te tikken, of op de punt te tikken voor een hele zin; er blijft een gat in het papier. Strookjes houden de letter en het papier van waar ze vandaan komen. Plakken door te slepen of te tikken, alles kan weer los. Leestekens uit een bakje met loodletters. Een woord te veel glijdt eraf. De hendel, de inktrol, en dan de gedrukte krant. Enzo hangt aan het blad; aan zijn oren zie je al een beetje wat de stad ervan gaat vinden.
+- **De stad gelooft het** (`spel/kern/stad.gd`, woordenlijst in `spel/verhaal/woorden.json`): leest de kop (woorden, volgorde, leestekens, geen, niet, bijna, misschien, wie doet wat met wie) en rekent uit hoe bang, hoe nieuwsgierig, wie beledigd is, wat dicht en wat op is.
+- **De volgende ochtend** (`spel/kern/tafereel.gd`): de gracht in twaalf soorten: dicht, kraampje, rij met broodjes, iemand beledigd, eenden, fietsen, de hoed achter de brug, stil luisteren, gewoon, schouders ophalen, half, vrije dag. Vanaf hoofdstuk 3 ook de pontkade: een berg brood, een deken voor Otter, een rij voor een pont die niet vaart. Op het bord "vandaag" staat in woorden wat er die dag gebeurt: dat van de schrijver als hij deze kop bedacht (ruim 80 koppen), anders iets met de woorden van het kind erin.
+- **Verhaal 1, hoofdstuk 1 tot en met 5**, met de tekst van de schrijver woord voor woord (`gereedschap/tekst/uit_verhaal.py` haalt hem uit `verhalen/uitgeschreven/bron-1.md`; verbetert de schrijver iets, draai dat dan opnieuw). Met de draad op het prikbord, de advertentie waarvan de eerste letters iets zeggen, de uitsnede van de grote foto, het touw, en de pont die weer vaart.
+- **Rechtzetten**: drukte je eerder iets dat niet klopte, dan ligt die kop in hoofdstuk 5 (en bij "zomaar een krant" de dag erna) nog op je bureau. Leg je hem op het blad, dan komt hij er met een rode streep door te staan, met je nieuwe kop eronder in hetzelfde kader. De volgende dag hangt die krant achter de ramen.
+- **Het stiftgedicht** (`spel/schermen/stift/stift.gd`): woorden zwart vegen; welke er blijven staan bepaalt voor wiens raam het hangt.
+- **Zomaar een krant**: geen verhaal, alleen knippen, drukken en kijken, zo vaak je wilt. Hier voel je het kunstje het snelst.
+- **Het beginscherm**: de redactie bij avond, met je laatste kranten aan een lijn (tik erop en je ziet hem groot). Alle kranten blijven bewaard op het toestel.
+
+## Proeven
+`gereedschap/spel/test.sh`: elk script laadt; `tests/stad.gd` rekent de koppen van de schrijver na en 6000 willekeurige; `tests/koppen.gd` laat zien of je elke kop van de schrijver echt kunt knippen (ja, op een na, en die krijg je als strookje), en wat de stad ermee doet; `tests/vinger.gd` knipt, sleept, plakt en drukt met echte vingerbewegingen; `gereedschap/spel/tik.sh` tikt door het hele venster heen op een onzichtbaar scherm; `tests/speel.gd` speelt elk hoofdstuk vier keer uit (een enge kop, een eerlijke, een lege krant, een kind dat bijna niets doet), en nog een keer met alle beweging. `gereedschap/spel/foto.sh` maakt snel foto's zonder browser, `gereedschap/spel/speel.mjs` speelt in de echte browser.
+
+## Na het proefverslag van het kind van twaalf (`PROEFVERSLAG-kind.md`)
+- De stad zegt niet meer twee keer hetzelfde: meer berichten, en hij onthoudt de laatste. Een krant zonder kop, met alleen een foto, of met een onaffe kop ("Monster mag!") heeft nu eigen gevolgen.
+- Waar Enzo stilvalt doet een hand het voor: omdraaien, vegen, slepen, aan de hendel trekken (`spel/ui/voordoen.gd`). Wie op de lege balk tikt ziet meteen waar hij wel moet zijn.
+- Een tik haalt niets meer uit de krant: het knipsel wiebelt en krijgt even een rood kruisje, en dat kruisje haalt het los. Een leesteken blijft achter het woord waar je het neerlegt. Een lang eerste knipsel mag gewoon in de kop (tot acht woorden; dan haken er lezers af). Wie een woord te ver veegt, krijgt toch alleen de zin.
+- Spelletjes: de ballon van Enzo ligt niet meer over de foto of over de laatste zin, een lange kop valt niet over de foto, en de titels heten nu zoals in het menuutje. De terugknop van de telefoon gaat eerst naar het menuutje.
+- De tekeningen uit `productie/gaten-bron.md` staan erin waar eerst een tijdelijk plaatje stond, en hoofdstuk 2 heeft nu het gerucht met de zes mussen (`spel/schermen/mussen/`).
+
+### En na de tweede proefspeler (`PROEFVERSLAG-tweede.md`)
+- Wat je kunt pakken gloeit en wipt meteen, een hand wijst het aan, en blijft het stil, dan staat het in de balk ("Tik op het gastenboek."). Het raakvlak is nergens kleiner dan 60 bij 60.
+- Een krant met maar een woord en geen foto: de eerste keer trekken laat zien wat er nog bij kan, de tweede keer drukt hij gewoon.
+- Ballonnen blijven altijd in beeld: een lange zin krijgt kleinere letters.
+- Nog open uit dat verslag: de brieven van het stadhuis zijn lang en moeilijk (dat is aan de schrijver), en dat een brief op een tweede blad doorgaat mag duidelijker.
+
+## Wat nog niet goed is
+- Er zijn nog geen stemmen: elke zin blijft zo lang staan als je erover leest (60 ms per letter), een tik op de ballon gaat verder.
+- Uit hoofdstuk 5 ontbreekt het schrappen met Reiger (dat is ook een spelletje). De plek `stadhuis`, de ruiten van dichtbij en het raampje van Meeuw zijn getekend maar nog niet gebruikt.
+- De balans van het rekenwerk is op het oog gedaan. De stad kent ongeveer 600 woorden; een woord dat hij niet kent telt niet mee.
+- Alle vijf de hoofdstukken zijn in de echte browser van begin tot eind uitgespeeld (360 x 640, met een nagedaan kind), zonder fouten. Op een echte telefoon is nog niets geprobeerd, en het geluid heb ik niet kunnen horen.
+
+## Wat de eigenaar moet beslissen
+1. **Enzo, Meeuw, Zeehond, Reiger en Otter hebben een stem nodig.** Enzo valt steeds stil en zegt dan "enzo".
+2. Mag er onder een krant staan hoeveel er verkocht zijn? Het is grappig en het hoort bij het verhaal, maar het lijkt een beetje op punten. Nu staat het alleen bij de oude kranten, zoals de schrijver het bedacht.
+3. Ik heb 44 eigen zinnen toegevoegd voor wie er op de kade staat (`gereedschap/tekst/zinnen_bouwer.json`). En zo'n 60 korte berichten voor op het bord (`EIGEN` en `GEWOON` in `spel/kern/stad.gd`). Die moet de schrijver nog nalezen.

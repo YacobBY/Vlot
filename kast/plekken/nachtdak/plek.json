@@ -1,0 +1,46 @@
+{
+ "id":"nachtdak",
+ "naam":"Het dak",
+ "gebied":"dorp",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"nacht",
+ "vloer":[[79.25,105.75],[124.75,60.25],[130.75,66.25],[85.25,111.75]],
+ "staan":{"speler":[87.75,103.25,1],"maatje":[102.5,89.5,2],"vos":[122.5,68.5,3],"ladder":[112.75,77.25,2]},
+ "uitgangen":[
+  {"id":"omlaag","naar":"dorpstuin","vlak":[187,296,40,62],"loop":[113.25,77.75],"richting":"voor"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"twinkel24","plaat":"twinkel#0","x":-65.75,"z":-10.25,"y":0,"d":0.0,"ver":true,"beeld":["twinkel#0","twinkel#1","twinkel#2"],"ms":592,"lus":true},
+  {"id":"twinkel108","plaat":"twinkel#0","x":-33.75,"z":-20.25,"y":0,"d":0.0,"ver":true,"beeld":["twinkel#0","twinkel#1","twinkel#2"],"ms":844,"lus":true},
+  {"id":"twinkel64","plaat":"twinkel#0","x":-30.75,"z":4.75,"y":0,"d":0.0,"ver":true,"beeld":["twinkel#0","twinkel#1","twinkel#2"],"ms":712,"lus":true},
+  {"id":"ster","plaat":"ster#0","x":-51.25,"z":-0.75,"y":0,"d":0.0,"ver":true,"beeld":["ster#0"],"ms":120,"lus":false},
+  {"id":"maan","plaat":"maan#0","x":10.25,"z":-14.25,"y":0,"d":0.0,"ver":true,"beeld":["maan#0"],"ms":120,"lus":false},
+  {"id":"haan","plaat":"haan#0","x":10.25,"z":-14.25,"y":0,"d":0.0,"ver":true,"beeld":["haan#0","haan#1","haan#2"],"ms":520,"lus":true},
+  {"id":"letters","plaat":"letters#0","x":48.25,"z":31.75,"y":0,"d":0.0,"ver":true,"beeld":["letters#0","letters#1","letters#2","letters#3"],"ms":360,"lus":true},
+  {"id":"raam","plaat":"raam#0","x":111.25,"z":60.75,"y":0,"d":0.0,"ver":true,"beeld":["raam#0"],"ms":120,"lus":false},
+  {"id":"rook","plaat":"rook#0","x":9.75,"z":46.25,"y":0,"d":110.0,"ver":false,"beeld":["rook#0","rook#1","rook#2","rook#3"],"ms":340,"lus":true},
+  {"id":"uil","plaat":"uil#0","x":3.75,"z":51.25,"y":0,"d":112.0,"ver":false,"beeld":["uil#0"],"ms":120,"lus":false},
+  {"id":"ladder","plaat":"ladder#0","x":101.75,"z":66.25,"y":0,"d":19.0,"ver":false,"beeld":["ladder#0"],"ms":120,"lus":false},
+  {"id":"adder","plaat":"adder#0","x":101.75,"z":66.25,"y":0,"d":19.0,"ver":false,"beeld":["adder#0"],"ms":120,"lus":false},
+  {"id":"dakpan","plaat":"dakpan#0","x":119.0,"z":128.0,"y":0,"d":0.0,"ver":false,"beeld":["dakpan#0"],"ms":120,"lus":false},
+  {"id":"sneeuw","plaat":"sneeuw#0","x":-81.75,"z":-14.25,"y":0,"d":900.0,"ver":false,"beeld":["sneeuw#0","sneeuw#1","sneeuw#2","sneeuw#3"],"ms":300,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"uil","ding":"uil","vlak":[22,126,36,40],"geluid":"oehoe","doet":[{"beeld":"uil#1","ms":500},{"beeld":"uil#2","ms":600},{"beeld":"uil#3","ms":1200},{"beeld":"uil#2","ms":300},{"beeld":"uil#0","ms":100}]},
+  {"id":"raam","ding":"raam","geluid":"klop","doet":[{"beeld":"raam#1","ms":600},{"beeld":"raam#3","ms":500},{"beeld":"raam#1","ms":260},{"beeld":"raam#2","ms":1300},{"beeld":"raam#0","ms":100}]},
+  {"id":"ster","ding":"ster","vlak":[20,30,78,52],"geluid":"glinster","doet":[{"beeld":"ster#1","ms":90},{"beeld":"ster#2","ms":90},{"beeld":"ster#3","ms":100},{"beeld":"ster#4","ms":120},{"beeld":"ster#5","ms":900},{"beeld":"ster#0","ms":100}]},
+  {"id":"dakpan","ding":"dakpan","vlak":[96,312,44,44],"geluid":"klik","doet":[{"beeld":"dakpan#1","ms":700},{"beeld":"dakpan#2","ms":600},{"beeld":"dakpan#3","ms":300},{"beeld":"dakpan#2","ms":220},{"beeld":"dakpan#3","ms":300},{"beeld":"dakpan#1","ms":300},{"beeld":"dakpan#0","ms":100}]},
+  {"id":"rook","ding":"rook","vlak":[63,88,38,62],"geluid":"poef","doet":[{"beeld":"rook#kring","ms":900},{"beeld":"rook#0","ms":100},{"deeltjes":"stof"}]}
+ ],
+ "verstop":[
+  {"id":"bij_schoorsteen","x":81.75,"z":106.25,"y":0,"achter":""},
+  {"id":"midden","x":98.25,"z":95.75,"y":0,"achter":""},
+  {"id":"bij_ladder","x":109.75,"z":78.25,"y":0,"achter":""},
+  {"id":"rechts","x":126.75,"z":67.25,"y":0,"achter":""}
+ ],
+ "grond":"hout",
+ "eigen_zit":["ladder"]
+}

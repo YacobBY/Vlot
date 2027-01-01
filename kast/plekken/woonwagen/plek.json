@@ -1,0 +1,46 @@
+{
+ "id":"woonwagen",
+ "naam":"De woonwagen",
+ "gebied":"onderweg",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,110],
+ "geluid":"bos",
+ "vloer":[[87.5,145.0],[148.0,84.5],[106.0,42.5],[87.5,57.0],[73.5,53.0],[71.5,69.0],[68.0,86.5],[87.0,111.5],[78.5,136.0]],
+ "staan":{"speler":[98.0,98.5,2],"maatje":[97.5,121.0,0],"vuur":[126.0,100.5,1],"deur":[80.0,72.5,2],"paard":[106.5,52.0,2]},
+ "uitgangen":[
+  {"id":"wei","naar":"","vlak":[234,246,36,44],"loop":[109.0,49.5],"richting":"rechts"},
+  {"id":"pad","naar":"","vlak":[106,322,60,38],"loop":[114.5,112.0],"richting":"voor"}
+ ],
+ "blok":[[105,67,128,89],[131,73,141,82],[68,131,88,148]],
+ "dingen":[
+  {"id":"luik","plaat":"luik#0","x":51.5,"z":77.0,"y":0,"d":-6,"ver":false,"beeld":["luik#0"],"ms":120,"lus":false},
+  {"id":"rook","plaat":"rook#0","x":33.5,"z":41.0,"y":57,"d":20,"ver":false,"beeld":["rook#0","rook#1","rook#2","rook#3"],"ms":420,"lus":true},
+  {"id":"wiel","plaat":"wiel#0","x":38.5,"z":82.0,"y":0,"d":2,"ver":false,"beeld":["wiel#0"],"ms":120,"lus":false},
+  {"id":"was","plaat":"was#0","x":54.5,"z":27.0,"y":35,"d":40,"ver":false,"beeld":["was#0","was#1","was#2"],"ms":460,"lus":true},
+  {"id":"huisje","plaat":"huisje#0","x":-15.0,"z":43.0,"y":0,"d":120,"ver":false,"beeld":["huisje#0"],"ms":120,"lus":false},
+  {"id":"paard","plaat":"paard#1","x":77.5,"z":31.0,"y":0,"d":0,"ver":false,"beeld":["paard#1","paard#1","paard#0"],"ms":900,"lus":true},
+  {"id":"vuur","plaat":"vuur#0","x":115.5,"z":77.0,"y":0,"d":0,"ver":false,"beeld":["vuur#0","vuur#1","vuur#2","vuur#3"],"ms":170,"lus":true},
+  {"id":"muziekdoos","plaat":"muziekdoos#0","x":69.5,"z":115.0,"y":0,"d":0,"ver":false,"beeld":["muziekdoos#0","muziekdoos#1"],"ms":420,"lus":true},
+  {"id":"vast_9","plaat":"stoeltje","x":135.5,"z":77.0,"y":0,"d":0,"ver":false,"beeld":["stoeltje"],"ms":0,"lus":false,"avond":"stoeltje@avond_9"},
+  {"id":"vast_10","plaat":"bladerhoop~10","x":43.0,"z":103.5,"y":0,"d":0,"ver":false,"beeld":["bladerhoop~10"],"ms":0,"lus":false},
+  {"id":"vast_11","plaat":"paddengroep~11","x":75.5,"z":137.0,"y":0,"d":0,"ver":false,"beeld":["paddengroep~11"],"ms":0,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"luik","ding":"luik","vlak":[86,152,42,46],"geluid":"luikje_open","doet":[{"beeld":"luik#1","ms":1100},{"geluid":"luikje_dicht"},{"beeld":"luik#0","ms":100}],"derde":[{"beeld":"luik#1","ms":500},{"beeld":"luik#2","ms":1300},{"beeld":"luik#1","ms":300},{"beeld":"luik#0","ms":100}]},
+  {"id":"muziekdoos","ding":"muziekdoos","geluid":"orgel","doet":[{"schud":1},{"deeltjes":"noot"},{"hop":5},{"deeltjes":"noot"}]},
+  {"id":"paard","ding":"paard","geluid":"hinnik","doet":[{"beeld":"paard#1","ms":300},{"beeld":"paard#0","ms":200},{"beeld":"paard#1","ms":400},{"deeltjes":"blad"},{"beeld":"paard#0","ms":100}]},
+  {"id":"vuur","ding":"vuur","geluid":"vuur","doet":[{"schud":1},{"deeltjes":"ster"}]},
+  {"id":"was","ding":"was","geluid":"wind","doet":[{"schud":2},{"deeltjes":"druppel"}]},
+  {"id":"wiel","ding":"wiel","geluid":"klop","doet":[{"beeld":"wiel#1","ms":160},{"beeld":"wiel#0","ms":160},{"beeld":"wiel#1","ms":120},{"beeld":"wiel#0","ms":100}]},
+  {"id":"huisje","ding":"huisje","vlak":[0,104,36,40],"geluid":"piep","doet":[{"schud":1},{"beeld":"huisje#1","ms":1300},{"beeld":"huisje#0","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"bij_het_trapje","x":76.0,"z":60.5,"y":0,"achter":""},
+  {"id":"links_vooraan","x":87.5,"z":135.0,"y":0,"achter":""},
+  {"id":"bij_het_vuur","x":118.0,"z":90.5,"y":0,"achter":"vuur"},
+  {"id":"rechts_vooraan","x":141.0,"z":83.5,"y":0,"achter":""}
+ ],
+ "eigen_zit":["paard"],
+ "avond":{"tint":[0.5,0.59,0.86],"lichtjes":[[212,287,108,"#ffc27a"],[144,165,46],[172,151,34],[112,169,40,"#ffebaa"],[60,165,30]]}
+}

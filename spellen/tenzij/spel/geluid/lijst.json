@@ -1,0 +1,935 @@
+{
+"geluiden": {
+"badkuip": [
+"ding",
+1
+],
+"bel": [
+"ding",
+1
+],
+"belletje": [
+"ding",
+1
+],
+"blaadjes": [
+"natuur",
+1
+],
+"blad": [
+"knop",
+1
+],
+"boing": [
+"grap",
+1
+],
+"bord_aan": [
+"licht",
+1
+],
+"bord_neer": [
+"ding",
+1
+],
+"brom": [
+"dier",
+1
+],
+"deur": [
+"ding",
+1
+],
+"deur_kraakt": [
+"ding",
+1
+],
+"doek": [
+"ding",
+1
+],
+"druppel": [
+"natuur",
+2
+],
+"duif": [
+"dier",
+1
+],
+"een_voet": [
+"ding",
+1
+],
+"einde": [
+"deun",
+1
+],
+"gaap": [
+"dier",
+1
+],
+"gelukt": [
+"grap",
+1
+],
+"glinster": [
+"grap",
+1
+],
+"golf": [
+"natuur",
+1
+],
+"haan_kraait": [
+"dier",
+1
+],
+"hap": [
+"ding",
+1
+],
+"hout": [
+"ding",
+1
+],
+"juich": [
+"dier",
+1
+],
+"kies": [
+"grap",
+1
+],
+"klapper": [
+"grap",
+1
+],
+"klik": [
+"ding",
+1
+],
+"klok": [
+"ding",
+1
+],
+"klonk": [
+"ding",
+1
+],
+"klop": [
+"ding",
+1
+],
+"koekoek": [
+"ver",
+1
+],
+"krak": [
+"ding",
+1
+],
+"krijt": [
+"zacht",
+1
+],
+"kwak": [
+"dier",
+2
+],
+"lichtjes": [
+"grap",
+1
+],
+"luikje_dicht": [
+"ding",
+1
+],
+"luikje_open": [
+"ding",
+1
+],
+"meeuw": [
+"ver",
+2
+],
+"muis": [
+"dier",
+2
+],
+"nies": [
+"dier",
+1
+],
+"noot": [
+"ding",
+3
+],
+"papier": [
+"ding",
+1
+],
+"pen": [
+"grap",
+1
+],
+"piep": [
+"grap",
+1
+],
+"plakken": [
+"ding",
+1
+],
+"plof": [
+"grap",
+1
+],
+"plons": [
+"natuur",
+1
+],
+"plonsje": [
+"natuur",
+2
+],
+"plop": [
+"grap",
+1
+],
+"poef": [
+"grap",
+1
+],
+"regel_hangt": [
+"ding",
+1
+],
+"regel_langer": [
+"grap",
+1
+],
+"regen": [
+"natuur",
+1
+],
+"ritsel": [
+"natuur",
+2
+],
+"roeispaan": [
+"grap",
+1
+],
+"rommel": [
+"natuur",
+1
+],
+"schuif": [
+"ding",
+1
+],
+"sluisdeur": [
+"ding",
+1
+],
+"snurk": [
+"dier",
+1
+],
+"stap": [
+"stap",
+2
+],
+"stap_gras": [
+"stap",
+2
+],
+"stap_hout": [
+"stap",
+2
+],
+"stap_steen": [
+"stap",
+2
+],
+"stempel_bonk": [
+"ding",
+1
+],
+"ster": [
+"grap",
+1
+],
+"tas_in": [
+"ding",
+1
+],
+"tik": [
+"knop",
+1
+],
+"tiktak": [
+"ding",
+1
+],
+"ting": [
+"ding",
+1
+],
+"tinkel": [
+"natuur",
+1
+],
+"toeter": [
+"grap",
+1
+],
+"touw": [
+"ding",
+1
+],
+"tring": [
+"grap",
+1
+],
+"trippel": [
+"dier",
+1
+],
+"uil": [
+"ver",
+1
+],
+"veeg": [
+"ding",
+1
+],
+"vlek": [
+"grap",
+1
+],
+"vleugels": [
+"dier",
+1
+],
+"vogel": [
+"ver",
+3
+],
+"vondst": [
+"deun",
+1
+],
+"wapper": [
+"ding",
+1
+],
+"water": [
+"natuur",
+2
+],
+"wekker": [
+"ding",
+1
+],
+"wiebel": [
+"grap",
+1
+],
+"wind": [
+"natuur",
+1
+],
+"windvlaag": [
+"natuur",
+1
+],
+"woord": [
+"grap",
+1
+],
+"zucht": [
+"dier",
+1
+],
+"zwiep": [
+"grap",
+1
+]
+},
+"luidheid": {
+"knop": -30.0,
+"grap": -23.0,
+"dier": -23.0,
+"ding": -24.0,
+"natuur": -25.0,
+"stap": -31.0,
+"deun": -23.0,
+"ver": -29.0,
+"zacht": -27.0
+},
+"in_spel": {
+"sfeer": -13.0,
+"muziek": -10.0
+},
+"sfeer_db": -13.0,
+"los": [
+-39.0,
+-34.0
+],
+"eigen": -33.0,
+"sfeer": {
+"water": 15.0,
+"nacht": 14.0,
+"wind": 13.0,
+"sneeuw": 9.0,
+"binnen": 11.0,
+"hal": 17.0,
+"magazijn": 14.0,
+"markt": 17.0,
+"ochtend": 16.0,
+"regen": 9.0,
+"stad": 17.0,
+"straat": 17.0,
+"werkplaats": 16.0,
+"winter": 15.0,
+"zee": 16.0
+},
+"sfeer_lufs": {
+"beek": -24.0,
+"binnen": -29.0,
+"bos": -24.0,
+"drukkerij": -26.0,
+"hal": -25.0,
+"haven": -24.0,
+"kapper": -27.0,
+"kermis_ver": -26.0,
+"klokken": -27.0,
+"krekels": -26.0,
+"magazijn": -29.0,
+"markt": -24.0,
+"nacht": -27.0,
+"ochtend": -26.0,
+"onderwater": -26.0,
+"redactie": -27.0,
+"regen": -24.0,
+"regenbrug": -24.0,
+"stad": -24.0,
+"straat": -25.0,
+"toren": -25.5,
+"trein": -25.0,
+"water": -24.0,
+"werkplaats": -27.0,
+"wind": -25.0,
+"winter": -29.0,
+"zee": -24.0,
+"zolder": -29.0
+},
+"muziek": {
+"titel_hup": {
+"duur": 40.0,
+"delen": [
+"a"
+]
+},
+"titel_los": {
+"duur": 34.29,
+"delen": [
+"a"
+]
+},
+"titel_klopt": {
+"duur": 35.56,
+"delen": [
+"a"
+]
+},
+"titel_tenzij": {
+"duur": 38.57,
+"delen": [
+"a"
+]
+},
+"titel_bron": {
+"duur": 40.91,
+"delen": [
+"a"
+]
+}
+},
+"plekken": {
+"archief": {
+"grond": "hout",
+"sfeer": "hal",
+"los": [
+"papier"
+]
+},
+"beekweg": {
+"sfeer": "beek",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"beverwerk": {
+"grond": "hout",
+"sfeer": "werkplaats",
+"los": [
+"krak"
+]
+},
+"bibliotheek": {
+"grond": "hout",
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"burgemeester": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"daktuin": {
+"sfeer": "stad",
+"los": [
+"vleugels"
+]
+},
+"dashal": {
+"sfeer": "nacht",
+"los": [
+"uil"
+]
+},
+"dashuis": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"dorpskermis": {
+"grond": "gras",
+"sfeer": "kermis_ver",
+"los": []
+},
+"dorpsplein": {
+"sfeer": "winter",
+"los": [
+"vogel"
+]
+},
+"dorpstuin": {
+"sfeer": "krekels",
+"los": [
+"blaadjes",
+"ritsel"
+]
+},
+"drukzolder": {
+"grond": "hout",
+"sfeer": "zolder",
+"los": [
+"krak"
+]
+},
+"erf": {
+"sfeer": "ochtend",
+"los": [
+"vogel",
+"tjilp"
+]
+},
+"fonteinhof": {
+"sfeer": "beek",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"geitcafe": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"geitwei": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"gevonden": {
+"grond": "hout",
+"sfeer": "magazijn",
+"los": [
+"krak"
+]
+},
+"gracht": {
+"grond": "steen",
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"grachtenhuis": {
+"grond": "steen",
+"sfeer": "stad",
+"los": [
+"vleugels"
+]
+},
+"hotelhal": {
+"grond": "steen",
+"sfeer": "hal",
+"los": [
+"papier"
+]
+},
+"hunebed": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"ijsbaan": {
+"sfeer": "winter",
+"los": [
+"vogel"
+]
+},
+"kapper": {
+"grond": "steen",
+"sfeer": "kapper",
+"los": []
+},
+"kippenhof": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"klaslokaal": {
+"grond": "hout",
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"klokkamer": {
+"grond": "hout",
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"klokkenmaker": {
+"grond": "hout",
+"sfeer": "klokken",
+"los": []
+},
+"lentewei": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"letterpad": {
+"grond": "steen",
+"sfeer": "stad",
+"los": [
+"vleugels"
+]
+},
+"letterzetterij": {
+"grond": "steen",
+"sfeer": "drukkerij",
+"los": [
+"papier"
+]
+},
+"loketten": {
+"grond": "steen",
+"sfeer": "hal",
+"los": [
+"papier"
+]
+},
+"luchtballon": {
+"grond": "hout",
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"marktplein": {
+"sfeer": "markt",
+"los": [
+"vogel",
+"vleugels"
+]
+},
+"meeuwboot": {
+"grond": "hout",
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"mierkamer": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"moestuin": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"molenberg": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"nachtdak": {
+"grond": "hout",
+"sfeer": "nacht",
+"los": [
+"uil"
+]
+},
+"nachttrein": {
+"grond": "hout",
+"sfeer": "trein",
+"los": []
+},
+"onderwater": {
+"sfeer": "onderwater",
+"los": [
+"bubbel"
+]
+},
+"overkant": {
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"pannenkoekenboot": {
+"grond": "hout",
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"pontkade": {
+"grond": "steen",
+"sfeer": "zee",
+"los": [
+"meeuw"
+]
+},
+"poppenmaker": {
+"grond": "hout",
+"sfeer": "werkplaats",
+"los": [
+"krak"
+]
+},
+"praatplein": {
+"sfeer": "markt",
+"los": [
+"vogel",
+"vleugels"
+]
+},
+"praatstraat": {
+"sfeer": "straat",
+"los": [
+"vogel",
+"vleugels"
+]
+},
+"put": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"rechtstraat": {
+"grond": "steen",
+"sfeer": "stad",
+"los": [
+"vleugels"
+]
+},
+"redactie": {
+"grond": "hout",
+"sfeer": "redactie",
+"los": [
+"papier"
+]
+},
+"regenbrug": {
+"grond": "steen",
+"sfeer": "regen",
+"los": [
+"druppel"
+]
+},
+"remise": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"schoolplein": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"slakkenhuis": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"sluiskade": {
+"grond": "steen",
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"spoorlijn": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"stadspoort": {
+"grond": "steen",
+"sfeer": "stad",
+"los": [
+"vleugels"
+]
+},
+"stapbeek": {
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"startsteiger": {
+"grond": "hout",
+"sfeer": "water",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"telefooncel": {
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"theater": {
+"grond": "hout",
+"sfeer": "hal",
+"los": [
+"papier"
+]
+},
+"torenhal": {
+"grond": "steen",
+"sfeer": "toren",
+"los": [
+"krak",
+"vleugels"
+]
+},
+"torentrap": {
+"grond": "hout",
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"vuurtorenrots": {
+"sfeer": "zee",
+"los": [
+"meeuw"
+]
+},
+"waslijntuin": {
+"sfeer": "winter",
+"los": [
+"vogel"
+]
+},
+"weerkamer": {
+"sfeer": "regen",
+"los": [
+"druppel"
+]
+},
+"wegboven": {
+"sfeer": "beek",
+"los": [
+"vogel",
+"plonsje"
+]
+},
+"wegrestaurant": {
+"grond": "steen",
+"sfeer": "binnen",
+"los": [
+"krak"
+]
+},
+"wolkenveld": {
+"sfeer": "wind",
+"los": [
+"vogel",
+"blaadjes"
+]
+},
+"woonwagen": {
+"sfeer": "bos",
+"los": []
+},
+"zomerstoep": {
+"grond": "steen",
+"sfeer": "straat",
+"los": [
+"vogel",
+"vleugels"
+]
+}
+}
+}

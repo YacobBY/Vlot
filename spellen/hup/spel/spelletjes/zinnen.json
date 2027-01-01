@@ -1,0 +1,24 @@
+{
+ "uitleg": "Wat de dieren in de spelletjes zeggen. Zelfde vorm als verhaal/zinnen.json; een opname komt in stem/nl/<id>.ogg, net als die van het verhaal. Hoogstens acht woorden.",
+ "zinnen": {
+  "stap_over": {"wie": "krul", "tekst": "Ik wil naar de overkant.", "kijk": "de beek en de overkant", "regie": "Slow, dreamy, looking across the water."},
+  "stap_klop": {"wie": "krul", "tekst": "Klop maar op mijn huisje.", "kijk": "het huisje van Krul", "regie": "Slow, inviting, friendly."},
+  "stap_droog": {"wie": "krul", "tekst": "Ik... sta... droog!", "kijk": "Krul op de laatste steen", "regie": "Slow, triumphant in his own quiet way, a pause between the words."},
+  "stap_eend": {"wie": "eend", "tekst": "Kwaak! Ik ben geen steen!", "kijk": "Eend, met Krul op haar rug", "regie": "Bright, loud, pretending to be offended, giggling."},
+  "stap_blad": {"wie": "krul", "tekst": "O. Ik vaar.", "kijk": "Krul op het blad", "regie": "Slow, mildly surprised, completely calm about it."},
+  "stap_picknick": {"wie": "krul", "tekst": "Kom maar eten, allemaal!", "kijk": "het kleed met alles erop", "regie": "Slow, warm, inviting everybody."},
+  "was_zing": {"wie": "geit", "tekst": "Luister, mijn was kan zingen.", "kijk": "de waslijn", "regie": "Proud and mysterious, sharing a secret."},
+  "was_hang": {"wie": "geit", "tekst": "Hang er iets bij dat rijmt.", "kijk": "de mand en de waslijn", "regie": "Friendly, encouraging, explaining a game."},
+  "was_lekker": {"wie": "geit", "tekst": "Mmm. Die rijmt niet. Die smaakt.", "kijk": "Geit, die iets opeet", "regie": "Chewing with a full mouth, dry, not sorry at all."},
+  "was_vol": {"wie": "geit", "tekst": "Wat een mooi koor!", "kijk": "de volle waslijn", "regie": "Delighted, moved, proud like a conductor."},
+  "spoor_m": {"wie": "krul", "tekst": "Wat plakt er aan mijn mmm?", "kijk": "Krul en de dingen in de tuin", "regie": "Slow, curious; hum the mmm for a long time.", "brok": "spoor"},
+  "spoor_s": {"wie": "krul", "tekst": "Wat plakt er aan mijn sss?", "kijk": "Krul en de dingen in de tuin", "regie": "Slow, curious; hold the s as a long soft hiss.", "brok": "spoor"},
+  "spoor_z": {"wie": "krul", "tekst": "Wat plakt er aan mijn zzz?", "kijk": "Krul en de dingen in de tuin", "regie": "Slow, curious; hold the z as a long buzz like a bee.", "brok": "spoor"},
+  "spoor_r": {"wie": "krul", "tekst": "Wat plakt er aan mijn rrr?", "kijk": "Krul en de dingen in de tuin", "regie": "Slow, curious; roll the r for a long time.", "brok": "spoor"},
+  "spoor_v": {"wie": "krul", "tekst": "Wat plakt er aan mijn vvv?", "kijk": "Krul en de dingen in de tuin", "regie": "Slow, curious; hold the v as a long soft buzz.", "brok": "spoor"},
+  "spoor_mee": {"wie": "krul", "tekst": "Iedereen... mag... mee.", "kijk": "alles wat achter Krul aan rijdt", "regie": "Slow, generous, a pause between the words."},
+  "put_roep": {"wie": "krul", "tekst": "Roep maar iets in de put.", "kijk": "de put", "regie": "Slow, inviting, friendly."},
+  "put_langzaam": {"wie": "krul", "tekst": "Zo praat ik ook. Heel... langzaam.", "kijk": "de put, die terugroept", "regie": "Slow, pleased to recognise himself."},
+  "put_kikker": {"wie": "kikker", "tekst": "Wie roept daar zo hard?", "kijk": "de kikker in de put", "regie": "Grumpy, curious, from deep down in a well."}
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "uitleg": "Punten voor hoofdstukje 12 in Los, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. schuil = midden op de bovenrand van de dingen waar een letter zich achter verstopt: de vijver, de bloesemboom, het hek, het poortje, de tulpen vooraan. weg = wat er bij het begin nog niet staat.",
+ "weg": ["bloem"],
+ "bord_boem": [199, 238], "bord_mutsje": [226, 298],
+ "schuil": [[50, 256], [26, 98], [216, 112], [108, 162], [32, 335]]
+}

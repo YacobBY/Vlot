@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "beest@vest/blij/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/blij/1":{"x":445,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/blij/2":{"x":534,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/blij/dicht":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/boos/0":{"x":534,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/boos/1":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/boos/2":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/boos/dicht":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/denkt/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/denkt/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/denkt/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/denkt/dicht":{"x":445,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/lacht/0":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/lacht/1":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/lacht/2":{"x":445,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/lacht/dicht":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/neutraal/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/neutraal/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/neutraal/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/neutraal/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/schrik/0":{"x":445,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/schrik/1":{"x":534,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/schrik/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/schrik/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/sip/0":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/sip/1":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/sip/2":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "beest@vest/sip/dicht":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id":"theater",
+ "naam":"Het theater",
+ "gebied":"stad",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,236],
+ "geluid":"hal",
+ "vloer":[[-37.75,7.75],[7.75,-37.75],[23.25,-25.25],[37.25,-11.25],[44.25,-16.25],[73.25,12.75],[12.75,73.25],[-16.25,44.25],[28.75,-2.75],[15.75,-15.75],[-24.25,24.25]],
+ "staan":{"speler":[39.25,30.75,1],"maatje":[28.75,49.25,0],"gast":[54.75,9.25,3],"voor_doek":[5.75,-9.75,0],"toneel1":[-22.75,0.75,0],"toneel2":[0.25,-22.25,3],"zaal_links":[6.25,53.75,0]},
+ "uitgangen":[
+  {"id":"gang","naar":"","vlak":[0,192,36,70],"loop":[-5.25,49.25],"richting":"links"}
+ ],
+ "blok":[[-10.75,8.75,-6.75,12.75],[-8.0,6.0,-4.0,10.0],[-5.25,3.25,-1.25,7.25],[-2.75,0.75,1.25,4.75]],
+ "dingen":[
+  {"id":"decor1","plaat":"decor1","x":-19.0,"z":-19.0,"y":0,"d":0,"ver":true,"beeld":["decor1"],"ms":200,"lus":false},
+  {"id":"decor2","plaat":"niets","x":-19.0,"z":-19.0,"y":0,"d":0,"ver":true,"beeld":["niets"],"ms":200,"lus":false},
+  {"id":"decor3","plaat":"niets","x":-19.0,"z":-19.0,"y":0,"d":0,"ver":true,"beeld":["niets"],"ms":200,"lus":false},
+  {"id":"loge","plaat":"loge#0","x":-71.5,"z":-12.5,"y":0,"d":0,"ver":true,"beeld":["loge#0"],"ms":200,"lus":false},
+  {"id":"gordijn","plaat":"gordijn#dicht","x":-6.0,"z":-6.0,"y":0,"d":0,"ver":false,"beeld":["gordijn#dicht"],"ms":200,"lus":false},
+  {"id":"lambrekijn","plaat":"lambrekijn","x":-6.0,"z":-6.0,"y":0,"d":1,"ver":false,"beeld":["lambrekijn"],"ms":200,"lus":false},
+  {"id":"staart","plaat":"staart#0","x":12.75,"z":-17.75,"y":0,"d":-5,"ver":false,"beeld":["staart#0","staart#0","staart#1","staart#2","staart#1","staart#0","staart#0","staart#0"],"ms":320,"lus":true},
+  {"id":"voetlicht","plaat":"voetlicht#aan","x":1.0,"z":1.0,"y":0,"d":0,"ver":false,"beeld":["voetlicht#aan"],"ms":200,"lus":false},
+  {"id":"souffleur","plaat":"souffleur#0","x":-3.75,"z":7.75,"y":0,"d":0,"ver":false,"beeld":["souffleur#0","souffleur#0","souffleur#0","souffleur#0","souffleur#0","souffleur#1","souffleur#0","souffleur#0","souffleur#0"],"ms":300,"lus":true},
+  {"id":"stoelen","plaat":"stoelen","x":62.0,"z":62.0,"y":0,"d":0,"ver":false,"beeld":["stoelen"],"ms":200,"lus":false},
+  {"id":"spot","plaat":"spot#uit","x":-72.5,"z":-129.5,"y":0,"d":866,"ver":false,"beeld":["spot#uit"],"ms":200,"lus":false},
+  {"id":"stof","plaat":"stof#0","x":-151.75,"z":-84.25,"y":0,"d":901,"ver":false,"beeld":["stof#0","stof#1","stof#2","stof#3","stof#4","stof#5"],"ms":420,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"gordijn","ding":"gordijn","vlak":[60,84,110,110],"geluid":"zwiep","doet":[{"beeld":"gordijn#beweegt","ms":260},{"beeld":"gordijn#dicht","ms":200},{"beeld":"gordijn#beweegt","ms":260},{"beeld":"gordijn#dicht","ms":100}]},
+  {"id":"staart","ding":"staart","vlak":[178,190,48,46],"geluid":"zwiep","doet":[{"beeld":"staart#weg","ms":900},{"beeld":"staart#0","ms":300},{"beeld":"staart#1","ms":160},{"beeld":"staart#2","ms":260},{"beeld":"staart#0","ms":100}]},
+  {"id":"souffleur","ding":"souffleur","vlak":[91,212,42,40],"geluid":"sst","doet":[{"beeld":"souffleur#2","ms":700},{"beeld":"souffleur#1","ms":140},{"beeld":"souffleur#0","ms":300}],"derde":[{"beeld":"souffleur#2","ms":300},{"geluid":"papier"},{"beeld":"souffleur#3","ms":1600},{"beeld":"souffleur#0","ms":300}]},
+  {"id":"spot","ding":"spot","vlak":[230,10,40,42],"geluid":"klik","doet":[{"beeld":"spot#aan","ms":1700},{"geluid":"klik"},{"beeld":"spot#uit","ms":100}]},
+  {"id":"voetlicht","ding":"voetlicht","vlak":[137,226,36,36],"geluid":"klik","doet":[{"beeld":"voetlicht#uit","ms":400},{"beeld":"voetlicht#aan","ms":160},{"beeld":"voetlicht#uit","ms":160},{"beeld":"voetlicht#aan","ms":100}]},
+  {"id":"loge","ding":"loge","vlak":[0,106,36,72],"geluid":"piep","doet":[{"beeld":"loge#1","ms":500},{"beeld":"loge#2","ms":1500},{"beeld":"loge#1","ms":300},{"beeld":"loge#0","ms":100}]},
+  {"id":"stoelen","ding":"stoelen","vlak":[4,316,96,44],"geluid":"knars","doet":[{"hop":2},{"wacht":140},{"hop":2}]}
+ ],
+ "verstop":[
+  {"id":"bij_de_deur","x":-4.25,"z":42.25,"y":0,"achter":""},
+  {"id":"bij_het_trapje","x":39.25,"z":0.75,"y":0,"achter":""},
+  {"id":"links_op_toneel","x":-27.25,"z":13.25,"y":0,"achter":""},
+  {"id":"voor_rechts","x":67.25,"z":12.75,"y":0,"achter":""},
+  {"id":"midden","x":24.25,"z":27.75,"y":0,"achter":""}
+ ],
+ "grond":"hout",
+ "eigen_zit":["voor_doek","toneel1","toneel2"]
+}

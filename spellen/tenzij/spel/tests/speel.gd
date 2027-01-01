@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+extends SceneTree
+## Speelt een hoofdstukje van begin tot eind, zonder beeld en zonder wachten, met een nagedaan kind dat leest en doet.
+##   godot --headless --path spel --script res://tests/speel.gd -- 1              hoofdstukje 1 (10 = de vrije straat)
+##   ... -- 1 traag      het kind doet eerst een hele tijd niets (alle hints), en dan iets verkeerds
+## Eindigt met UIT en code 0, of met VAST en code 1.
+var nr := 1
+var traag := false
+var wachtte := 0
+var vorige := ""
+var gedaan := 0
+var rondjes := 0
+var per_bord := 0
+
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	if not a.is_empty(): nr = int(a[0])
+	traag = a.size() > 1 and a[1] == "traag"
+	root.size = Vector2i(360, 780)
+	await process_frame
+	var staat: Node = root.get_node("Staat")
+	staat.pad = "user://proef_%d_%s.json" % [nr, traag]
+	staat.begin_opnieuw()
+	load("res://hoofd.gd").set("rust", true)
+	var h: Node = load("res://hoofd.tscn").instantiate()
+	root.add_child(h)
+	current_scene = h
+	for i in 5: await process_frame
+	h.speel(nr)
+	var begin := Time.get_ticks_msec()
+	var zover := ["", begin]                              # tien tellen niets nieuws = vast
+	while Time.get_ticks_msec() - zover[1] < 10000:
+		await process_frame
+		var r: Node = h.regie
+		if r == null or not is_instance_valid(r):
+			if staat.is_uit(nr): break
+			continue
+		if staat.is_uit(nr): break
+		var nu_ := str(r.stand())
+		if nu_ != zover[0]: zover = [nu_, Time.get_ticks_msec()]
+		_speel(r)
+	var r2: Node = h.regie
+	print("STAPPEN ", r2.stappen if is_instance_valid(r2) else [])
+	print("GELEERD ", staat.gegevens["geleerd"])
+	if staat.is_uit(nr): print("UIT in %d ms" % (Time.get_ticks_msec() - begin))
+	else: print("VAST bij ", r2.stand() if is_instance_valid(r2) else "niets")
+	staat.begin_opnieuw()
+	quit(0 if staat.is_uit(nr) or not staat.gegevens.is_empty() and Time.get_ticks_msec() - zover[1] < 10000 else 1)
+
+func _speel(r: Node) -> void:
+	var w: Dictionary = r.stand()["wacht"]
+	var hier := str(w)
+	if hier != vorige:
+		vorige = hier
+		wachtte = 0
+	wachtte += 1
+	if w["soort"] == "" or wachtte < (4 if not traag else 130): return
+	var R: GDScript = load("res://kern/regels.gd")
+	match w["soort"]:
+		"tik": r._op_tik(w["wat"])
+		"lees": r._op_tik("blad")
+		"weg": r._uitgang = w["wat"]
+		"leg":
+			if traag and wachtte == 130: r.handen.gelegd.emit("vis", w["wat"])
+			elif wachtte % 5 == 0:
+				gedaan += 1
+				r.handen.gelegd.emit(w["mag"][gedaan % w["mag"].size()], w["wat"])
+		"zetgoed": if wachtte % 6 == 0:
+			if w["wat"] == "ladder": r._op_tik("ladder")
+			elif w["wat"] == "bus": r._op_tik("luikje")
+			else: r.figuur.zet("hand", "handschoen")
+		"plat": r.figuur.stand(0)
+		"worden":                                                  # hoofdstukje 3: iemand onder je, op een been
+			if wachtte % 5 == 0:
+				r.figuur.stand(1)
+				r.figuur.zet("voet", "plant" if gedaan % 2 == 0 else "puntkomma")
+				gedaan += 1
+		"woord": if wachtte % 5 == 0: r.bord.open_woord(w["wat"])
+		"borden":
+			if wachtte % 5 != 0: return
+			var l := ["bord2", "bord1", "bord3", "bord6", "bord4", "bord7", "bord8"] if nr != 10 else ["bord1", "bord2", "bord3", "bord4", "bord6", "bord7", "bord8", "boom"]
+			r._op_tik(l[gedaan % l.size()])
+			gedaan += 1
+		"otter":
+			if wachtte % 6 == 0: r._op_tik("otter")
+			elif wachtte > 14 and wachtte % 6 == 3: r.handen.gelegd.emit("friet", "otter")
+		"regel":
+			if nr == 10 and wachtte % 5 == 0:                              # de vrije straat: bij elk bord twee gaten, dan het volgende, en aan het eind naar huis
+				if per_bord >= 2:
+					per_bord = 0
+					rondjes += 1
+					if rondjes >= 8: r._uitgang = "loketten"
+					else: r._op_tik(["bord1", "bord2", "bord3", "bord4", "bord6", "bord7", "bord8", "boom"][rondjes % 8])
+					return
+				per_bord += 1
+			if wachtte % 5 != 0: return
+			r.bord.open_woord(R.regel(w["wat"])["leert"])
+			var spul: Array = r.tas.spullen.duplicate()
+			var l: Array = R.uitwegen(w["wat"], spul)
+			if l.is_empty(): return
+			var t: Dictionary = l[gedaan % l.size()][1]
+			gedaan += 1
+			r.figuur.stand(t["benen"])
+			for p: String in R.PLEKKEN:
+				var was: String = r.figuur.haal(p)
+				if was != "": r.handen.terug_naar(was)
+				if t[p] != "": r.figuur.zet(p, t[p])

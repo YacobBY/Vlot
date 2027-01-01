@@ -1,0 +1,445 @@
+{
+ "uitleg": "Kandidaten. Zo in te voegen in gereedschap/stem/wie.json van een spel: voorbeeld = de stem die het programma zelf bedacht (geen mens), cfg = hoe sterk het de regie volgt, wie = zo beschreven aan Humaneness. beschrijving = alleen de stem.",
+ "krul-1": {
+  "voorbeeld": "ankers/krul-1.flac",
+  "cfg": 1.6,
+  "wie": "An old man of about seventy with a deep, round, warm, breathy voice, playing a snail in an audio drama for very young children. Extremely slow and content, tasting every word, with long calm breaths and all the time in the world. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "An old man of about seventy with a deep, round, warm, breathy voice, playing a snail in an audio drama for very young children. Extremely slow and content, tasting every word, with long calm breaths and all the time in the world.",
+  "in_het_kort": "een oude, warme man die elk woord proeft",
+  "spel": "hup"
+ },
+ "krul-2": {
+  "voorbeeld": "ankers/krul-2.flac",
+  "cfg": 1.9,
+  "wie": "A five-year-old child with a high, light, soft, airy little voice, playing a small snail in an audio drama for very young children. Slow, sleepy and gentle, full of quiet wonder, always a tiny smile. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A five-year-old child with a high, light, soft, airy little voice, playing a small snail in an audio drama for very young children. Slow, sleepy and gentle, full of quiet wonder, always a tiny smile.",
+  "in_het_kort": "een dromerig, licht stemmetje, zacht en lief",
+  "spel": "hup"
+ },
+ "krul-3": {
+  "voorbeeld": "ankers/krul-3.flac",
+  "cfg": 1.9,
+  "wie": "A droll man of about forty with a dry, nasal, rather high, pinched voice and a lazy drawl, playing a snail in a comic audio play for young children. Slow, deadpan, never surprised by anything, secretly very kind. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A droll man of about forty with a dry, nasal, rather high, pinched voice and a lazy drawl, playing a snail in a comic audio play for young children. Slow, deadpan, never surprised by anything, secretly very kind.",
+  "in_het_kort": "droog en een beetje door zijn neus, hij kijkt nergens van op",
+  "spel": "hup"
+ },
+ "haas-1": {
+  "voorbeeld": "ankers/haas-1.flac",
+  "cfg": 1.5,
+  "wie": "A young man in his twenties with a light, bright, boyish tenor voice, playing a hare in a cartoon for very young children. Talks far too fast, breathless, bouncing with energy, always already on his way. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A young man in his twenties with a light, bright, boyish tenor voice, playing a hare in a cartoon for very young children. Talks far too fast, breathless, bouncing with energy, always already on his way.",
+  "in_het_kort": "jong, licht en buiten adem",
+  "spel": "hup"
+ },
+ "haas-2": {
+  "voorbeeld": "ankers/haas-2.flac",
+  "cfg": 1.9,
+  "wie": "A high, squeaky, excitable cartoon voice performed by a woman, playing a little hare in an animated series for very young children. Chatters at top speed, giggly and jumpy, words tumbling over each other. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A high, squeaky, excitable cartoon voice performed by a woman, playing a little hare in an animated series for very young children. Chatters at top speed, giggly and jumpy, words tumbling over each other.",
+  "in_het_kort": "een hoog piepstemmetje dat over zijn woorden struikelt",
+  "spel": "hup"
+ },
+ "haas-3": {
+  "voorbeeld": "ankers/haas-3.flac",
+  "cfg": 1.4,
+  "wie": "A hurried old man of about sixty with a low, hoarse, raspy, crackling voice, like a market seller who is late, playing a hare in a comic audio play for young children. Mutters and rattles on, panting, big-hearted. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A hurried old man of about sixty with a low, hoarse, raspy, crackling voice, like a market seller who is late, playing a hare in a comic audio play for young children. Mutters and rattles on, panting, big-hearted.",
+  "in_het_kort": "schor en gejaagd, als een koopman die te laat is",
+  "spel": "hup"
+ },
+ "geit-1": {
+  "voorbeeld": "ankers/geit-1.flac",
+  "cfg": 1.6,
+  "wie": "A stout woman of about fifty-five with a low, flat, dry, slightly bleating voice, playing a goat in a comic audio play for young children. Always chewing while she talks, deadpan, completely unashamed. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A stout woman of about fifty-five with a low, flat, dry, slightly bleating voice, playing a goat in a comic audio play for young children. Always chewing while she talks, deadpan, completely unashamed.",
+  "in_het_kort": "laag en droog, met een volle mond",
+  "spel": "hup"
+ },
+ "geit-2": {
+  "voorbeeld": "ankers/geit-2.flac",
+  "cfg": 1.9,
+  "wie": "A bright young woman with a high, nasal voice and a quavering, bleating edge, playing a greedy goat in a cartoon for young children. Chewing, brisk, cheeky, always looking for the next snack. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A bright young woman with a high, nasal voice and a quavering, bleating edge, playing a greedy goat in a cartoon for young children. Chewing, brisk, cheeky, always looking for the next snack.",
+  "in_het_kort": "jong en brutaal, met een blaatje erin",
+  "spel": "hup"
+ },
+ "geit-3": {
+  "voorbeeld": "ankers/geit-3.flac",
+  "cfg": 1.9,
+  "wie": "An old countrywoman of about eighty with a thin, cracked, creaky, quavering voice, playing a goat in an audio drama for young children. Chewing slowly, stubborn, unbothered, content. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "An old countrywoman of about eighty with a thin, cracked, creaky, quavering voice, playing a goat in an audio drama for young children. Chewing slowly, stubborn, unbothered, content.",
+  "in_het_kort": "een oud, krakend vrouwtje dat rustig doorkauwt",
+  "spel": "hup"
+ },
+ "eend-1": {
+  "voorbeeld": "ankers/eend-1.flac",
+  "cfg": 1.9,
+  "wie": "A cheerful woman of about thirty-five with a loud, bright, nasal, slightly quacking voice, playing a duck in a cartoon for very young children. Always delighted, always certain, always wrong. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A cheerful woman of about thirty-five with a loud, bright, nasal, slightly quacking voice, playing a duck in a cartoon for very young children. Always delighted, always certain, always wrong.",
+  "in_het_kort": "vrolijk en luid, met een kwaakje erin",
+  "spel": "hup"
+ },
+ "eend-2": {
+  "voorbeeld": "ankers/eend-2.flac",
+  "cfg": 1.9,
+  "wie": "A jolly old lady of about seventy-five with a wobbly, fluting, old-fashioned voice, a bit hard of hearing, playing a duck in an audio drama for very young children. Warm, chirpy, quite sure she heard it right. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A jolly old lady of about seventy-five with a wobbly, fluting, old-fashioned voice, a bit hard of hearing, playing a duck in an audio drama for very young children. Warm, chirpy, quite sure she heard it right.",
+  "in_het_kort": "een blije oude tante die slecht hoort",
+  "spel": "hup"
+ },
+ "eend-3": {
+  "voorbeeld": "ankers/eend-3.flac",
+  "cfg": 1.6,
+  "wie": "A big hearty woman of about fifty with a deep, husky, smoky, booming voice and a belly laugh, playing a duck in a comic audio play for very young children. Enthusiastic, generous, understands nothing. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A big hearty woman of about fifty with a deep, husky, smoky, booming voice and a belly laugh, playing a duck in a comic audio play for very young children. Enthusiastic, generous, understands nothing.",
+  "in_het_kort": "zwaar, hees en hartelijk",
+  "spel": "hup"
+ },
+ "mier-1": {
+  "voorbeeld": "ankers/mier-1.flac",
+  "cfg": 1.9,
+  "wie": "A tiny girl with a very high, thin, sharp little voice, playing an ant in a cartoon for very young children. Bossy, brisk, hands on her hips, enormous confidence in a very small body. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A tiny girl with a very high, thin, sharp little voice, playing an ant in a cartoon for very young children. Bossy, brisk, hands on her hips, enormous confidence in a very small body.",
+  "in_het_kort": "een heel hoog, scherp stemmetje met een grote mond",
+  "spel": "hup"
+ },
+ "mier-2": {
+  "voorbeeld": "ankers/mier-2.flac",
+  "cfg": 1.9,
+  "wie": "A strict little old lady of about seventy with a crisp, clipped, reedy voice, like a ticket inspector, playing an ant in an audio drama for young children. Precise, impatient, always in charge. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A strict little old lady of about seventy with a crisp, clipped, reedy voice, like a ticket inspector, playing an ant in an audio drama for young children. Precise, impatient, always in charge.",
+  "in_het_kort": "een streng oud dametje, als een conductrice",
+  "spel": "hup"
+ },
+ "mier-3": {
+  "voorbeeld": "ankers/mier-3.flac",
+  "cfg": 1.6,
+  "wie": "A gruff woman of about forty-five with a surprisingly low, hoarse, gravelly voice, like a drill sergeant, playing a very small ant in a comic audio play for young children. Short orders, no nonsense, a soft heart. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A gruff woman of about forty-five with a surprisingly low, hoarse, gravelly voice, like a drill sergeant, playing a very small ant in a comic audio play for young children. Short orders, no nonsense, a soft heart.",
+  "in_het_kort": "verrassend laag en schor, als een sergeant",
+  "spel": "hup"
+ },
+ "haak-1": {
+  "voorbeeld": "ankers/haak-1.flac",
+  "cfg": 1.6,
+  "wie": "A man of about fifty-five with a low, dry, gravelly voice, always speaking under his breath, playing a suspicious magpie detective in an audio play for children. Muttered asides close to the microphone, sceptical, deadpan. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A man of about fifty-five with a low, dry, gravelly voice, always speaking under his breath, playing a suspicious magpie detective in an audio play for children. Muttered asides close to the microphone, sceptical, deadpan.",
+  "in_het_kort": "laag en droog, een oude speurder die mompelt",
+  "spel": "klopt"
+ },
+ "haak-2": {
+  "voorbeeld": "ankers/haak-2.flac",
+  "cfg": 1.9,
+  "wie": "A sly young man in his twenties with a light, sharp, quick tenor voice, playing a magpie in an audio drama for children. Hushed, hurried secrets from the corner of his mouth, crisp consonants, nosy, teasing. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A sly young man in his twenties with a light, sharp, quick tenor voice, playing a magpie in an audio drama for children. Hushed, hurried secrets from the corner of his mouth, crisp consonants, nosy, teasing.",
+  "in_het_kort": "jong en scherp, hij sist je iets toe",
+  "spel": "klopt"
+ },
+ "haak-3": {
+  "voorbeeld": "ankers/haak-3.flac",
+  "cfg": 1.9,
+  "wie": "An old man of about eighty with a thin, croaky, rattling, high voice, like a creaking door, playing a magpie in a comic audio play for children. Half whispered grumbling, distrustful of everyone, secretly fond of you. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "An old man of about eighty with a thin, croaky, rattling, high voice, like a creaking door, playing a magpie in a comic audio play for children. Half whispered grumbling, distrustful of everyone, secretly fond of you.",
+  "in_het_kort": "oud en krakend, hij moppert zachtjes",
+  "spel": "klopt"
+ },
+ "reiger-1": {
+  "voorbeeld": "ankers/reiger-1.flac",
+  "cfg": 1.6,
+  "wie": "A stately gentleman of about sixty with a deep, resonant, plummy baritone voice, playing a heron who is a mayor in a comic audio play for children. Pompous, slow, full of offended dignity, every word polished. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A stately gentleman of about sixty with a deep, resonant, plummy baritone voice, playing a heron who is a mayor in a comic audio play for children. Pompous, slow, full of offended dignity, every word polished.",
+  "in_het_kort": "diep en statig, elk woord gepoetst",
+  "spel": "klopt"
+ },
+ "reiger-2": {
+  "voorbeeld": "ankers/reiger-2.flac",
+  "cfg": 1.9,
+  "wie": "A thin, elderly aristocrat of about seventy-five with a high, reedy, nasal, trembling voice, playing a heron who is a mayor in an audio drama for children. Easily insulted, stiff, upper class, full of indignation. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A thin, elderly aristocrat of about seventy-five with a high, reedy, nasal, trembling voice, playing a heron who is a mayor in an audio drama for children. Easily insulted, stiff, upper class, full of indignation.",
+  "in_het_kort": "hoog, bekakt en snel beledigd",
+  "spel": "klopt"
+ },
+ "reiger-3": {
+  "voorbeeld": "ankers/reiger-3.flac",
+  "cfg": 1.9,
+  "wie": "A smooth politician of about forty with a polished, velvety, light tenor voice, playing a heron who is a mayor in an audio play for children. Charming, too quick to deny everything, nervous underneath his good manners. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A smooth politician of about forty with a polished, velvety, light tenor voice, playing a heron who is a mayor in an audio play for children. Charming, too quick to deny everything, nervous underneath his good manners.",
+  "in_het_kort": "glad en beleefd, en net te snel met zijn antwoord",
+  "spel": "klopt"
+ },
+ "bever-1": {
+  "voorbeeld": "ankers/bever-1.flac",
+  "cfg": 1.9,
+  "wie": "A practical woman of about forty with a clear, firm, mid-range voice, playing a beaver who is an inventor in an audio play for children. Clipped and orderly, every step the same length, brisk, proud of her plan. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A practical woman of about forty with a clear, firm, mid-range voice, playing a beaver who is an inventor in an audio play for children. Clipped and orderly, every step the same length, brisk, proud of her plan.",
+  "in_het_kort": "helder en kordaat, een vrouw met een plan",
+  "spel": "klopt"
+ },
+ "bever-2": {
+  "voorbeeld": "ankers/bever-2.flac",
+  "cfg": 1.6,
+  "wie": "A hearty older woman of about sixty-five with a low, warm, husky, smoky voice, playing a beaver with a workshop in an audio drama for children. Sturdy, unhurried, counting on her fingers, a chuckle in her voice. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A hearty older woman of about sixty-five with a low, warm, husky, smoky voice, playing a beaver with a workshop in an audio drama for children. Sturdy, unhurried, counting on her fingers, a chuckle in her voice.",
+  "in_het_kort": "warm en hees, iemand met een werkplaats",
+  "spel": "klopt"
+ },
+ "bever-3": {
+  "voorbeeld": "ankers/bever-3.flac",
+  "cfg": 1.9,
+  "wie": "A girl of about twelve with a high, bright, quick, slightly nasal voice, playing a beaver who invents machines in a cartoon for children. Eager, exact, speeding up when she is proud. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A girl of about twelve with a high, bright, quick, slightly nasal voice, playing a beaver who invents machines in a cartoon for children. Eager, exact, speeding up when she is proud.",
+  "in_het_kort": "jong en precies, een slimmerik die te snel telt",
+  "spel": "klopt"
+ },
+ "luiaard-1": {
+  "voorbeeld": "ankers/luiaard-1.flac",
+  "cfg": 1.6,
+  "wie": "A very large, sleepy man with an extremely deep, soft, rumbling bass voice, playing a sloth in an audio drama for children. Endlessly slow, warm, half asleep, long pauses, completely honest. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A very large, sleepy man with an extremely deep, soft, rumbling bass voice, playing a sloth in an audio drama for children. Endlessly slow, warm, half asleep, long pauses, completely honest.",
+  "in_het_kort": "heel diep, en bijna in slaap",
+  "spel": "klopt"
+ },
+ "luiaard-2": {
+  "voorbeeld": "ankers/luiaard-2.flac",
+  "cfg": 1.9,
+  "wie": "A mellow, dreamy young man with a soft, hazy, light tenor voice, playing a sloth in a cartoon for children. Drawling, floating, stretching his vowels, a peaceful smile, no hurry ever. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A mellow, dreamy young man with a soft, hazy, light tenor voice, playing a sloth in a cartoon for children. Drawling, floating, stretching his vowels, a peaceful smile, no hurry ever.",
+  "in_het_kort": "jong en zweverig, met lange klinkers",
+  "spel": "klopt"
+ },
+ "luiaard-3": {
+  "voorbeeld": "ankers/luiaard-3.flac",
+  "cfg": 1.9,
+  "wie": "A friendly old man of about eighty with a thin, hoarse, creaky, yawning voice, playing a sloth in an audio drama for children. Very slow, polite, stops to breathe in the middle of everything. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A friendly old man of about eighty with a thin, hoarse, creaky, yawning voice, playing a sloth in an audio drama for children. Very slow, polite, stops to breathe in the middle of everything.",
+  "in_het_kort": "een vriendelijke opa die steeds moet gapen",
+  "spel": "klopt"
+ },
+ "nachtegaal-1": {
+  "voorbeeld": "ankers/nachtegaal-1.flac",
+  "cfg": 1.9,
+  "wie": "A graceful young man with a clear, silvery, musical, high tenor voice, playing a nightingale who is a poet in an audio play for children. Lilting, almost singing, light as air, polite and evasive. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A graceful young man with a clear, silvery, musical, high tenor voice, playing a nightingale who is a poet in an audio play for children. Lilting, almost singing, light as air, polite and evasive.",
+  "in_het_kort": "helder en licht, hij zingt bijna",
+  "spel": "klopt"
+ },
+ "nachtegaal-2": {
+  "voorbeeld": "ankers/nachtegaal-2.flac",
+  "cfg": 1.6,
+  "wie": "A grand old stage actor of about seventy with a rich, rolling, deep, velvety voice, playing a nightingale who is the town poet in a comic audio play for children. Reciting with relish, dramatic pauses, in love with his own verses. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A grand old stage actor of about seventy with a rich, rolling, deep, velvety voice, playing a nightingale who is the town poet in a comic audio play for children. Reciting with relish, dramatic pauses, in love with his own verses.",
+  "in_het_kort": "een oude toneelspeler die van zijn eigen verzen geniet",
+  "spel": "klopt"
+ },
+ "nachtegaal-3": {
+  "voorbeeld": "ankers/nachtegaal-3.flac",
+  "cfg": 1.6,
+  "wie": "A shy, melancholy man of about thirty with a soft, low, husky voice, playing a nightingale who writes poems at night in an audio drama for children. Tender, wistful, very close to the microphone, with a gentle singing melody. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A shy, melancholy man of about thirty with a soft, low, husky voice, playing a nightingale who writes poems at night in an audio drama for children. Tender, wistful, very close to the microphone, with a gentle singing melody.",
+  "in_het_kort": "zacht en hees, een nachtstem dicht bij je oor",
+  "spel": "klopt"
+ },
+ "puntkomma-1": {
+  "voorbeeld": "ankers/puntkomma-1.flac",
+  "cfg": 1.9,
+  "wie": "A nervous, very polite young clerk with a light, thin, careful tenor voice, playing a weasel in an audio play for children. Neat, precise, apologetic, a tiny pause in the middle of every sentence. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A nervous, very polite young clerk with a light, thin, careful tenor voice, playing a weasel in an audio play for children. Neat, precise, apologetic, a tiny pause in the middle of every sentence.",
+  "in_het_kort": "jong, dun en nerveus beleefd",
+  "spel": "tenzij"
+ },
+ "puntkomma-2": {
+  "voorbeeld": "ankers/puntkomma-2.flac",
+  "cfg": 1.6,
+  "wie": "A tidy man of about sixty-five with a soft, low, dry, slightly nasal voice, like an old-fashioned civil servant, playing a weasel in an audio drama for children. Exact, modest, every word filed in the right drawer, hidden warmth. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A tidy man of about sixty-five with a soft, low, dry, slightly nasal voice, like an old-fashioned civil servant, playing a weasel in an audio drama for children. Exact, modest, every word filed in the right drawer, hidden warmth.",
+  "in_het_kort": "een keurige oude ambtenaar, zacht en droog",
+  "spel": "tenzij"
+ },
+ "puntkomma-3": {
+  "voorbeeld": "ankers/puntkomma-3.flac",
+  "cfg": 1.9,
+  "wie": "A polite boy of about nine with a high, clear, warm, slightly trembling voice, playing a small weasel in an audio drama for children. Well-mannered, shy, hopeful, trying very hard to do it right. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A polite boy of about nine with a high, clear, warm, slightly trembling voice, playing a small weasel in an audio drama for children. Well-mannered, shy, hopeful, trying very hard to do it right.",
+  "in_het_kort": "hoog, warm en verlegen, als een jongen die het goed wil doen",
+  "spel": "tenzij"
+ },
+ "otter-1": {
+  "voorbeeld": "ankers/otter-1.flac",
+  "cfg": 1.9,
+  "wie": "A sunny young man with a loud, bouncy, open tenor voice, playing an otter who delivers parcels in a cartoon for children. Cheerful, careless, always on the move, never doubts himself. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A sunny young man with a loud, bouncy, open tenor voice, playing an otter who delivers parcels in a cartoon for children. Cheerful, careless, always on the move, never doubts himself.",
+  "in_het_kort": "zonnig, jong en altijd onderweg",
+  "spel": "tenzij"
+ },
+ "otter-2": {
+  "voorbeeld": "ankers/otter-2.flac",
+  "cfg": 1.6,
+  "wie": "A big jovial man of about fifty-five with a broad, deep, booming voice, playing an otter who is a postman in an audio play for children. Hearty, chatty, out of breath from cycling, friendly to everyone and everything. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A big jovial man of about fifty-five with a broad, deep, booming voice, playing an otter who is a postman in an audio play for children. Hearty, chatty, out of breath from cycling, friendly to everyone and everything.",
+  "in_het_kort": "zwaar en joviaal, een postbode die met iedereen praat",
+  "spel": "tenzij"
+ },
+ "otter-3": {
+  "voorbeeld": "ankers/otter-3.flac",
+  "cfg": 1.9,
+  "wie": "A lanky teenage boy with a hoarse, cracking, lazy, sleepy voice, playing an otter with a delivery job in a comic audio play for children. Scatterbrained, cheerful mumble, easily distracted. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A lanky teenage boy with a hoarse, cracking, lazy, sleepy voice, playing an otter with a delivery job in a comic audio play for children. Scatterbrained, cheerful mumble, easily distracted.",
+  "in_het_kort": "een slome puber met een krakende stem",
+  "spel": "tenzij"
+ },
+ "raaf-1": {
+  "voorbeeld": "ankers/raaf-1.flac",
+  "cfg": 1.6,
+  "wie": "A man of about fifty with a low, dark, silky, slow voice, playing a very clever raven in an audio play for children. Superior, amused, lets every word hang in the air, always one step ahead of you. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A man of about fifty with a low, dark, silky, slow voice, playing a very clever raven in an audio play for children. Superior, amused, lets every word hang in the air, always one step ahead of you.",
+  "in_het_kort": "donker, traag en zeker van zichzelf",
+  "spel": "tenzij"
+ },
+ "raaf-2": {
+  "voorbeeld": "ankers/raaf-2.flac",
+  "cfg": 1.9,
+  "wie": "A sharp young man with a quick, dry, crisp, slightly nasal tenor voice, playing a clever raven in a cartoon for children. A know-it-all with a raised eyebrow, biting consonants, bored by slow people. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A sharp young man with a quick, dry, crisp, slightly nasal tenor voice, playing a clever raven in a cartoon for children. A know-it-all with a raised eyebrow, biting consonants, bored by slow people.",
+  "in_het_kort": "jong, scherp en een beetje verwaand",
+  "spel": "tenzij"
+ },
+ "raaf-3": {
+  "voorbeeld": "ankers/raaf-3.flac",
+  "cfg": 1.9,
+  "wie": "An old scholar of about seventy-five with a hoarse, croaking, crackling voice, playing a raven in an audio drama for children. Learned, teasing, a dry chuckle behind every sentence, secretly impressed by you. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "An old scholar of about seventy-five with a hoarse, croaking, crackling voice, playing a raven in an audio drama for children. Learned, teasing, a dry chuckle behind every sentence, secretly impressed by you.",
+  "in_het_kort": "een schorre oude geleerde die om je grinnikt",
+  "spel": "tenzij"
+ },
+ "uil-1": {
+  "voorbeeld": "ankers/uil-1.flac",
+  "cfg": 1.6,
+  "wie": "A wise old woman of about eighty with a soft, hollow, hooting, low voice, playing an owl in an audio drama for children. Slow, mild, sleepy, weighing every word before she lets it go, very kind. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A wise old woman of about eighty with a soft, hollow, hooting, low voice, playing an owl in an audio drama for children. Slow, mild, sleepy, weighing every word before she lets it go, very kind.",
+  "in_het_kort": "oud, zacht en een beetje hol",
+  "spel": "tenzij"
+ },
+ "uil-2": {
+  "voorbeeld": "ankers/uil-2.flac",
+  "cfg": 1.9,
+  "wie": "A dignified lady of about sixty with a warm, full, velvety, slightly trembling voice, playing an owl in an audio play for children. Courteous, careful, a hostess who pours something warm in every sentence. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A dignified lady of about sixty with a warm, full, velvety, slightly trembling voice, playing an owl in an audio play for children. Courteous, careful, a hostess who pours something warm in every sentence.",
+  "in_het_kort": "een deftige dame met een warme, volle stem",
+  "spel": "tenzij"
+ },
+ "uil-3": {
+  "voorbeeld": "ankers/uil-3.flac",
+  "cfg": 1.9,
+  "wie": "A shy young woman with a light, breathy, hesitant, high voice, playing an owl in a comic audio play for children. Round-eyed surprise, picks her words on tiptoe, relieved when one fits. She keeps her own voice from the reference the whole time, also when she is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A shy young woman with a light, breathy, hesitant, high voice, playing an owl in a comic audio play for children. Round-eyed surprise, picks her words on tiptoe, relieved when one fits.",
+  "in_het_kort": "licht en voorzichtig, ze kiest elk woord op haar tenen",
+  "spel": "tenzij"
+ },
+ "enzo-1": {
+  "voorbeeld": "ankers/enzo-1.flac",
+  "cfg": 1.9,
+  "wie": "A quick, bright young man with a light, whispery, confidential tenor voice, playing a bat who hears everything, in an audio drama for children. Gossipy, excited, trails off as if distracted by a new sound. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A quick, bright young man with a light, whispery, confidential tenor voice, playing a bat who hears everything, in an audio drama for children. Gossipy, excited, trails off as if distracted by a new sound.",
+  "in_het_kort": "licht en fluisterend, een roddelaar",
+  "spel": "bron"
+ },
+ "enzo-2": {
+  "voorbeeld": "ankers/enzo-2.flac",
+  "cfg": 1.9,
+  "wie": "A high, squeaky, fluttering, boyish cartoon voice performed by a woman, playing a little bat in an animated series for children. Hyper, darting from one thing to the next, never finishes a thought, giggles at himself. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A high, squeaky, fluttering, boyish cartoon voice performed by a woman, playing a little bat in an animated series for children. Hyper, darting from one thing to the next, never finishes a thought, giggles at himself.",
+  "in_het_kort": "hoog en fladderig, hij schiet van hot naar her",
+  "spel": "bron"
+ },
+ "enzo-3": {
+  "voorbeeld": "ankers/enzo-3.flac",
+  "cfg": 1.6,
+  "wie": "A laid-back man of about thirty with a low, hoarse, sleepy, drawling voice, who has just woken up, playing a bat in a comic audio play for children. Cool, lazy, lets his sentences fall asleep halfway. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A laid-back man of about thirty with a low, hoarse, sleepy, drawling voice, who has just woken up, playing a bat in a comic audio play for children. Cool, lazy, lets his sentences fall asleep halfway.",
+  "in_het_kort": "laag, schor en net wakker",
+  "spel": "bron"
+ },
+ "meeuw-1": {
+  "voorbeeld": "ankers/meeuw-1.flac",
+  "cfg": 1.9,
+  "wie": "A loud market trader of about forty-five with a rough, raspy voice and a screeching edge, playing a seagull who is a press photographer in an audio play for children. Fast patter, big claims, quickly deflated. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A loud market trader of about forty-five with a rough, raspy voice and a screeching edge, playing a seagull who is a press photographer in an audio play for children. Fast patter, big claims, quickly deflated.",
+  "in_het_kort": "rauw en luid, als op de markt",
+  "spel": "bron"
+ },
+ "meeuw-2": {
+  "voorbeeld": "ankers/meeuw-2.flac",
+  "cfg": 1.9,
+  "wie": "A slick, fast-talking young man with a nasal, brassy, high tenor voice, playing a seagull who is a news photographer in a cartoon for children. Always out of breath, always selling, cheeky and vain. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A slick, fast-talking young man with a nasal, brassy, high tenor voice, playing a seagull who is a news photographer in a cartoon for children. Always out of breath, always selling, cheeky and vain.",
+  "in_het_kort": "jong en gewiekst, door zijn neus, altijd aan het verkopen",
+  "spel": "bron"
+ },
+ "meeuw-3": {
+  "voorbeeld": "ankers/meeuw-3.flac",
+  "cfg": 1.6,
+  "wie": "A weary old harbour man of about seventy with a low, salty, gravelly voice, playing a seagull who takes photographs in an audio drama for children. Gruff, tired, a big soft heart, sighs before he admits anything. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A weary old harbour man of about seventy with a low, salty, gravelly voice, playing a seagull who takes photographs in an audio drama for children. Gruff, tired, a big soft heart, sighs before he admits anything.",
+  "in_het_kort": "een vermoeide oude havenman met een zacht hart",
+  "spel": "bron"
+ },
+ "aanhaal-1": {
+  "voorbeeld": "ankers/aanhaal-1.flac",
+  "cfg": 1.9,
+  "wie": "A perfect radio newsreader of about forty with a smooth, glossy, warm baritone voice, playing a parrot who copies everyone, in an audio play for children. Flawless, a little too perfect, innocent and puzzled underneath. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A perfect radio newsreader of about forty with a smooth, glossy, warm baritone voice, playing a parrot who copies everyone, in an audio play for children. Flawless, a little too perfect, innocent and puzzled underneath.",
+  "in_het_kort": "te mooi, als iemand van de radio",
+  "spel": "bron"
+ },
+ "aanhaal-2": {
+  "voorbeeld": "ankers/aanhaal-2.flac",
+  "cfg": 1.9,
+  "wie": "A comic, raspy, squawking, throaty, high-pitched parrot voice performed by a man, playing a parrot in a cartoon for children. Repeats other people's sentences with enormous pleasure, screeching the ends. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A comic, raspy, squawking, throaty, high-pitched parrot voice performed by a man, playing a parrot in a cartoon for children. Repeats other people's sentences with enormous pleasure, screeching the ends.",
+  "in_het_kort": "schor en krassend, een echte papegaai",
+  "spel": "bron"
+ },
+ "aanhaal-3": {
+  "voorbeeld": "ankers/aanhaal-3.flac",
+  "cfg": 1.9,
+  "wie": "A clear, bright, curious child's voice performed by a young woman, playing a young parrot who has never been outside, in an audio drama for children. Repeats everything neatly like a good pupil, wide-eyed, sincere. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A clear, bright, curious child's voice performed by a young woman, playing a young parrot who has never been outside, in an audio drama for children. Repeats everything neatly like a good pupil, wide-eyed, sincere.",
+  "in_het_kort": "helder en onschuldig, een kind dat iedereen nadoet",
+  "spel": "bron"
+ },
+ "zeehond-1": {
+  "voorbeeld": "ankers/zeehond-1.flac",
+  "cfg": 1.9,
+  "wie": "A plump, courteous man of about fifty-five with a round, moist, cushioned baritone voice, playing a seal who runs a hotel in an audio play for children. Bowing with every word, glowing with hospitality, barely holding in his joy. He keeps his own voice from the reference the whole time, also when he is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A plump, courteous man of about fifty-five with a round, moist, cushioned baritone voice, playing a seal who runs a hotel in an audio play for children. Bowing with every word, glowing with hospitality, barely holding in his joy.",
+  "in_het_kort": "rond, warm en vol buigingen",
+  "spel": "bron"
+ },
+ "zeehond-2": {
+  "voorbeeld": "ankers/zeehond-2.flac",
+  "cfg": 1.9,
+  "wie": "A fussy, flustered man of about forty with a high, light, fluttery voice, playing a seal who is a hotel porter in a comic audio play for children. Impeccably polite, always slightly in panic, many small apologies. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A fussy, flustered man of about forty with a high, light, fluttery voice, playing a seal who is a hotel porter in a comic audio play for children. Impeccably polite, always slightly in panic, many small apologies.",
+  "in_het_kort": "hoog en zenuwachtig, maar altijd beleefd",
+  "spel": "bron"
+ },
+ "zeehond-3": {
+  "voorbeeld": "ankers/zeehond-3.flac",
+  "cfg": 1.6,
+  "wie": "A discreet old butler of about seventy-five with a very soft, low, velvety, almost whispering voice, playing a seal who works in a hotel in an audio drama for children. Calm, dignified, patient, never raises his voice. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music.",
+  "beschrijving": "A discreet old butler of about seventy-five with a very soft, low, velvety, almost whispering voice, playing a seal who works in a hotel in an audio drama for children. Calm, dignified, patient, never raises his voice.",
+  "in_het_kort": "een fluisterzachte oude butler",
+  "spel": "bron"
+ },
+ "das-1": {
+  "voorbeeld": "ankers/das-1.flac",
+  "cfg": 1.7,
+  "wie": "A big, slow, sleepy man with a very deep, soft, rumbling bass voice, a gentle badger in an audio drama for young children. He keeps his own voice from the reference the whole time, also when he is sad or excited; never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "lees-1": {
+  "voorbeeld": "ankers/lees-1.flac",
+  "cfg": 1.4,
+  "wie": "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ }
+}

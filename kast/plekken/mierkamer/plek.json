@@ -1,0 +1,45 @@
+{
+ "id":"mierkamer",
+ "naam":"Het middelste kamertje",
+ "gebied":"dorp",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"binnen",
+ "vloer":[[54,112],[55,93],[64,76],[79,61],[97,53],[116,56],[156,92],[93,155]],
+ "staan":{"speler":[126,106,2],"maatje":[105,121,1],"mier":[84,81,0],"links":[81,119,0],"bij_raam":[116,76,2]},
+ "uitgangen":[
+  {"id":"gang","naar":"slakkenhuis","vlak":[0,142,56,104],"loop":[60,106],"richting":"links"}
+ ],
+ "blok":[[84,85,99,95]],
+ "dingen":[
+  {"id":"plankje","plaat":"plankje#0","x":29.0,"z":31.0,"y":0,"d":0,"ver":true,"beeld":["plankje#0"],"ms":120,"lus":false},
+  {"id":"streepjes","plaat":"streepjes#0","x":40.0,"z":61.0,"y":0,"d":0,"ver":true,"beeld":["streepjes#0"],"ms":120,"lus":false},
+  {"id":"lampje","plaat":"lampje#0","x":4.0,"z":-34.0,"y":0,"d":0,"ver":true,"beeld":["lampje#0"],"ms":120,"lus":false},
+  {"id":"raampje","plaat":"raampje#0","x":4.0,"z":-34.0,"y":0,"d":0,"ver":true,"beeld":["raampje#0"],"ms":120,"lus":false},
+  {"id":"voetstapjes","plaat":"voetstapjes#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["voetstapjes#0"],"ms":120,"lus":false},
+  {"id":"glinster0","plaat":"glinster#0","x":-31.0,"z":-1.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":300,"lus":true},
+  {"id":"glinster1","plaat":"glinster#0","x":-23.0,"z":-43.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":360,"lus":true},
+  {"id":"glinster2","plaat":"glinster#0","x":49.0,"z":-7.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":420,"lus":true},
+  {"id":"glinster3","plaat":"glinster#0","x":4.0,"z":12.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":340,"lus":true},
+  {"id":"glinster4","plaat":"glinster#0","x":-18.0,"z":30.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":390,"lus":true},
+  {"id":"stofjes","plaat":"stofjes#0","x":42.0,"z":12.0,"y":0,"d":0,"ver":true,"beeld":["stofjes#0","stofjes#1","stofjes#2","stofjes#3","stofjes#4","stofjes#5","stofjes#6","stofjes#7"],"ms":380,"lus":true},
+  {"id":"stokmaan","plaat":"stokmaan#0","x":104.0,"z":52.0,"y":0,"d":0,"ver":false,"beeld":["stokmaan#0"],"ms":120,"lus":false},
+  {"id":"koffer","plaat":"koffer#0","x":91.0,"z":89.0,"y":0,"d":-20,"ver":false,"beeld":["koffer#0"],"ms":120,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"koffer","ding":"koffer","geluid":"klik","doet":[{"beeld":"koffer#1","ms":1500},{"beeld":"koffer#0","ms":100},{"deeltjes":"stof"}]},
+  {"id":"streepjes","ding":"streepjes","vlak":[70,178,46,38],"geluid":"krijt","doet":[{"beeld":"streepjes#1","ms":1300},{"beeld":"streepjes#2","ms":400},{"beeld":"streepjes#0","ms":100}]},
+  {"id":"stokmaan","ding":"stokmaan","vlak":[214,176,50,68],"geluid":"papier","doet":[{"beeld":"stokmaan#2","ms":120},{"beeld":"stokmaan#3","ms":1400},{"beeld":"stokmaan#2","ms":120},{"beeld":"stokmaan#0","ms":100}]},
+  {"id":"lampje","ding":"lampje","vlak":[192,62,40,44],"geluid":"tik","doet":[{"beeld":"lampje#0","ms":300},{"beeld":"lampje#1","ms":300},{"beeld":"lampje#0","ms":200},{"beeld":"lampje#1","ms":100}]},
+  {"id":"plankje","ding":"plankje","vlak":[104,128,56,40],"geluid":"tik","doet":[{"beeld":"plankje#1","ms":120},{"beeld":"plankje#0","ms":120},{"beeld":"plankje#1","ms":120},{"beeld":"plankje#0","ms":300},{"beeld":"plankje#2","ms":900},{"beeld":"plankje#0","ms":100}]},
+  {"id":"wand","vlak":[110,30,74,70],"geluid":"ting","doet":[{"deeltjes":"ster"},{"wacht":200}]}
+ ],
+ "verstop":[
+  {"id":"achter_koffer","x":84,"z":82,"y":0,"achter":"koffer"},
+  {"id":"bij_maan","x":106,"z":56,"y":0,"achter":"stokmaan"},
+  {"id":"op_kleedje","x":96,"z":108,"y":0,"achter":""},
+  {"id":"bij_gang","x":68,"z":110,"y":0,"achter":""}
+ ],
+ "eigen_zit":["mier","links","bij_raam"]
+}

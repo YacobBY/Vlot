@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "otter@pont/blij/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/blij/1":{"x":445,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/blij/2":{"x":534,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/blij/dicht":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/boos/0":{"x":534,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/boos/1":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/boos/2":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/boos/dicht":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/denkt/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/denkt/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/denkt/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/denkt/dicht":{"x":445,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/lacht/0":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/lacht/1":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/lacht/2":{"x":445,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/lacht/dicht":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/neutraal/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/neutraal/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/neutraal/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/neutraal/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/schrik/0":{"x":445,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/schrik/1":{"x":534,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/schrik/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/schrik/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/sip/0":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/sip/1":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/sip/2":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "otter@pont/sip/dicht":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id":"vuurtorenrots",
+ "naam":"De rots van de vuurtoren",
+ "gebied":"wild",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,104],
+ "geluid":"zee",
+ "vloer":[[74.75,93.25],[78.75,79.25],[96.25,63.75],[114.75,51.25],[152.75,89.25],[126.75,115.25],[106.25,105.75],[87.25,100.75]],
+ "staan":{"speler":[111.75,90.25,0],"maatje":[132.25,97.75,0],"gast":[82.75,95.25,0],"trap":[89.75,74.25,1],"bel":[111.75,76.25,1]},
+ "uitgangen":[
+  {"id":"toren","naar":"","vlak":[158,158,48,64],"loop":[87.75,76.25],"richting":"achter"}
+ ],
+ "blok":[[106.75,61.25,114.75,69.25]],
+ "dingen":[
+  {"id":"deur","plaat":"deur#dicht","x":54.25,"z":30.75,"y":0,"d":30,"ver":false,"beeld":["deur#dicht"],"ms":200,"lus":false},
+  {"id":"vlag","plaat":"vlag#0","x":47.25,"z":54.75,"y":0,"d":20,"ver":false,"beeld":["vlag#0","vlag#1","vlag#2","vlag#3"],"ms":130,"lus":true},
+  {"id":"bel","plaat":"bel#stil","x":110.75,"z":65.25,"y":0,"d":0,"ver":false,"beeld":["bel#stil"],"ms":200,"lus":false},
+  {"id":"krabje","plaat":"krabje#rust","x":146.25,"z":89.75,"y":0,"d":0,"ver":false,"beeld":["krabje#rust"],"ms":200,"lus":false},
+  {"id":"bliksem","plaat":"niets","x":-85.75,"z":-18.25,"y":0,"d":0,"ver":true,"beeld":["niets","niets","niets","niets","niets","niets","niets","niets","niets","niets","niets","niets","niets","bliksem#0","niets","bliksem#1"],"ms":260,"lus":true},
+  {"id":"zeehond","plaat":"niets","x":29.75,"z":80.25,"y":0,"d":0,"ver":false,"beeld":["niets"],"ms":200,"lus":false},
+  {"id":"boot","plaat":"boot#0","x":94.25,"z":133.75,"y":0,"d":-14,"ver":false,"beeld":["boot#0","boot#1"],"ms":760,"lus":true},
+  {"id":"plons","plaat":"plons#0","x":110.25,"z":121.75,"y":0,"d":-30,"ver":false,"beeld":["plons#0","plons#1","plons#2","plons#3"],"ms":230,"lus":true},
+  {"id":"plons_ver","plaat":"plons_ver#0","x":68.25,"z":95.75,"y":0,"d":-26,"ver":false,"beeld":["plons_ver#0","plons_ver#1","plons_ver#2","plons_ver#3"],"ms":260,"lus":true},
+  {"id":"licht","plaat":"niets","x":-85.75,"z":-18.25,"y":0,"d":900,"ver":false,"beeld":["niets"],"ms":200,"lus":false,"avond":"licht#1"},
+  {"id":"golven","plaat":"golven#0","x":0,"z":0,"y":0,"d":0,"ver":true,"beeld":["golven#0","golven#1","golven#2","golven#3"],"ms":420,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"deur","ding":"deur","vlak":[158,158,48,40],"geluid":"deur_kraakt","doet":[{"beeld":"deur#kier","ms":420},{"beeld":"deur#dicht","ms":160},{"beeld":"deur#kier","ms":260},{"beeld":"deur#open","ms":1300},{"beeld":"deur#kier","ms":160},{"beeld":"deur#dicht","ms":100}]},
+  {"id":"licht","ding":"licht","vlak":[162,2,56,56],"geluid":"tinkel","doet":[{"beeld":"licht#0","ms":420},{"beeld":"licht#1","ms":420},{"beeld":"licht#2","ms":420},{"beeld":"licht#3","ms":420},{"beeld":"licht#0","ms":420},{"beeld":"licht#1","ms":420},{"beeld":"licht#2","ms":420},{"beeld":"licht#3","ms":420},{"beeld":"niets","ms":100}]},
+  {"id":"boot","ding":"boot","geluid":"klots","doet":[{"hop":5},{"deeltjes":"druppel"},{"schud":1}]},
+  {"id":"bel","ding":"bel","geluid":"bel","doet":[{"beeld":"bel#links","ms":180},{"beeld":"bel#rechts","ms":220},{"beeld":"bel#links","ms":220},{"beeld":"bel#rechts","ms":220},{"beeld":"bel#links","ms":260},{"beeld":"bel#stil","ms":100},{"deeltjes":"noot"}]},
+  {"id":"krabje","ding":"krabje","geluid":"trippel","doet":[{"beeld":"krabje#knipA","ms":200},{"beeld":"krabje#knipB","ms":160},{"beeld":"krabje#knipA","ms":200},{"beeld":"krabje#knipB","ms":160},{"beeld":"krabje#rust","ms":100}],"derde":[{"beeld":"krabje#loopA","schuif":[-8,2],"ms":160},{"beeld":"krabje#loopB","schuif":[-8,2],"ms":160},{"beeld":"krabje#loopA","schuif":[-8,2],"ms":160},{"beeld":"krabje#knipA","ms":500},{"terug":true},{"beeld":"krabje#rust","ms":100}]},
+  {"id":"vlag","ding":"vlag","geluid":"wapper","doet":[{"schud":2},{"wacht":200},{"schud":1}]},
+  {"id":"zeehond","ding":"zeehond","vlak":[10,188,50,40],"geluid":"plons","doet":[{"beeld":"zeehond#duikt","ms":300},{"beeld":"zeehond#kijkt","ms":1500},{"beeld":"zeehond#duikt","ms":260},{"beeld":"niets","ms":100}]},
+  {"id":"bliksem","ding":"bliksem","vlak":[0,62,96,66],"geluid":"donder_ver","doet":[{"beeld":"bliksem#0","ms":160},{"beeld":"niets","ms":220},{"beeld":"bliksem#1","ms":200},{"beeld":"niets","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"bij_trap","x":97.25,"z":68.75,"y":0,"achter":""},
+  {"id":"bij_bel","x":115.75,"z":72.25,"y":0,"achter":""},
+  {"id":"bij_de_kant","x":94.25,"z":97.75,"y":0,"achter":""},
+  {"id":"vooraan","x":128.25,"z":105.75,"y":0,"achter":""},
+  {"id":"rechts_voor","x":130.25,"z":71.75,"y":0,"achter":""}
+ ],
+ "eigen_zit":["trap","bel"],
+ "avond":{"tint":[0.42,0.48,0.76],"lichtjes":[[190,34,60],[182,138,20],[182,190,44]]}
+}

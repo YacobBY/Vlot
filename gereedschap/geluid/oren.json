@@ -1,0 +1,288 @@
+{
+ "bol_raakt": "two soft bubbles bumping into each other",
+ "bol_kleeft": "a cartoon bubble pop",
+ "bol_los": "a rubbery stretch and snap",
+ "harmonica_open": "an accordion being pulled open",
+ "slakkenspoor": "wet slimy squelching slide",
+ "krul_hup": "a small cartoon hop and soft landing",
+ "klop_huisje": "a knock on a small hollow shell",
+ "steen_water": "a stone splashing into water",
+ "put_plons": "a deep echoing splash in a well",
+ "steentoon": "a single marimba note",
+ "versie_over": "a large sheet of paper sliding",
+ "scheur": "tearing paper",
+ "knipsel": "small scissors snipping paper quickly",
+ "boink": "a broken bell clanging",
+ "boink_sok": "a dull muffled thud",
+ "machine_goed": "a clockwork machine running with a bell",
+ "machine_fout": "a broken machine malfunctioning with a spring boing",
+ "telefoon": "an old telephone ringing",
+ "kiesschijf": "dialing a rotary telephone",
+ "hoorn_neer": "hanging up a telephone",
+ "een_voet": "footsteps on a stone staircase",
+ "hendel": "pulling a lever",
+ "stempel_bonk": "a heavy rubber stamp hitting a desk",
+ "bord_om": "a hinged wooden sign flipping over",
+ "regel_langer": "a ratchet clicking faster and higher",
+ "sluisdeur": "a heavy wooden gate creaking open with rushing water",
+ "badkuip": "a metal tub bobbing on water",
+ "regel_hangt": "a small hammer tapping a nail",
+ "schaar": "scissors cutting newspaper",
+ "plakken": "patting a piece of paper down with glue",
+ "stift": "a marker pen squeaking on paper",
+ "typ": "a single typewriter key",
+ "typemachine": "typing on an old typewriter with a bell",
+ "typ_bel": "a typewriter bell",
+ "typ_wagen": "a typewriter carriage return",
+ "drukpers": "an old printing press starting up",
+ "camera": "a camera shutter and film winding",
+ "flits": "an old flash bulb popping",
+ "krant_open": "unfolding a newspaper",
+ "fluister": "a person whispering",
+ "gerucht": "people whispering one after another",
+ "klapper": "chattering teeth",
+ "wekker": "an alarm clock ringing",
+ "toet": "a small boat horn honking",
+ "misthoorn": "a fog horn",
+ "duif": "a pigeon cooing and flapping",
+ "klap": "a book slamming shut",
+ "zoem": "a flickering electric light buzzing",
+ "oehoe": "an owl hooting",
+ "sfeer/hal": "footsteps and murmuring in a large echoing hall",
+ "sfeer/straat": "a quiet town street with people talking and sparrows",
+ "sfeer/stad": "a busy city square with many voices",
+ "sfeer/haven": "a harbour with water lapping and ropes creaking",
+ "sfeer/regenbrug": "rain on a bridge at night with dripping water",
+ "sfeer/drukkerij": "a machine running softly behind a wall",
+ "sfeer/toren": "wind howling in an old wooden tower",
+ "sfeer/beek": "a babbling brook",
+ "sfeer/kermis_ver": "a distant fairground with a barrel organ",
+ "sfeer/werkplaats": "a clockmaker workshop with ticking gears",
+ "sfeer/krekels": "crickets in the evening",
+ "sfeer/ochtend": "chickens clucking and birds on a farm in the morning",
+ "sfeer/redactie": "someone typing in the next room",
+ "muziek/titel_hup_a": "a gentle slow lullaby with a round soft melody",
+ "muziek/titel_los_a": "cheerful folk music with pan flute and marimba",
+ "muziek/titel_klopt_a": "sneaky detective music with pizzicato strings",
+ "muziek/titel_tenzij_a": "a funny marching band with fife and snare drum",
+ "muziek/titel_bron_a": "a slow melancholic accordion waltz",
+ "_ast": {
+  "typemachine": [
+   "Typewriter",
+   "Typing"
+  ],
+  "typ": [
+   "Typewriter",
+   "Typing",
+   "Computer keyboard"
+  ],
+  "typ_wagen": [
+   "Typewriter",
+   "Ratchet"
+  ],
+  "fluister": [
+   "Whispering"
+  ],
+  "gerucht": [
+   "Whispering"
+  ],
+  "schaar": [
+   "Scissors"
+  ],
+  "knipsel": [
+   "Scissors"
+  ],
+  "scheur": [
+   "Tearing"
+  ],
+  "krant_open": [
+   "Crumpling",
+   "Rustle"
+  ],
+  "versie_over": [
+   "Rustle",
+   "Crumpling",
+   "Scrape"
+  ],
+  "camera": [
+   "Camera",
+   "Single-lens reflex camera"
+  ],
+  "drukpers": [
+   "Printer",
+   "Mechanisms",
+   "Sewing machine",
+   "Engine"
+  ],
+  "kiesschijf": [
+   "Telephone dialing",
+   "Ratchet"
+  ],
+  "telefoon": [
+   "Telephone bell ringing"
+  ],
+  "wekker": [
+   "Alarm clock",
+   "Telephone bell ringing"
+  ],
+  "misthoorn": [
+   "Foghorn"
+  ],
+  "duif": [
+   "Coo",
+   "Pigeon"
+  ],
+  "oehoe": [
+   "Hoot",
+   "Owl"
+  ],
+  "boink": [
+   "Bell",
+   "Clang",
+   "Boing"
+  ],
+  "sluisdeur": [
+   "Creak",
+   "Waterfall",
+   "Door"
+  ],
+  "steen_water": [
+   "Splash",
+   "Plop"
+  ],
+  "badkuip": [
+   "Slosh",
+   "Splash"
+  ],
+  "een_voet": [
+   "Walk"
+  ],
+  "stift": [
+   "Writing",
+   "Squeak"
+  ],
+  "klap": [
+   "Slam",
+   "Thump"
+  ],
+  "klapper": [
+   "Clatter",
+   "Chatter",
+   "Clicking"
+  ],
+  "bord_om": [
+   "Clatter",
+   "Door",
+   "Tap"
+  ],
+  "zoem": [
+   "Buzz",
+   "Hum"
+  ],
+  "stempel_bonk": [
+   "Thump"
+  ],
+  "plakken": [
+   "Rustle",
+   "Pat"
+  ],
+  "hendel": [
+   "Clatter",
+   "Mechanisms"
+  ],
+  "sfeer/hal": [
+   "Hubbub",
+   "Walk",
+   "Inside",
+   "Chatter"
+  ],
+  "sfeer/straat": [
+   "Hubbub",
+   "Chatter",
+   "Speech",
+   "Outside"
+  ],
+  "sfeer/stad": [
+   "Hubbub",
+   "Chatter",
+   "Crowd",
+   "Outside"
+  ],
+  "sfeer/haven": [
+   "Slosh",
+   "Waves",
+   "Creak",
+   "Water"
+  ],
+  "sfeer/regenbrug": [
+   "Rain",
+   "Rain on surface",
+   "Drip"
+  ],
+  "sfeer/drukkerij": [
+   "Mechanisms",
+   "Printer",
+   "Sewing machine",
+   "Engine"
+  ],
+  "sfeer/toren": [
+   "Wind",
+   "Howl",
+   "Creak"
+  ],
+  "sfeer/beek": [
+   "Stream",
+   "Gurgling",
+   "Trickle"
+  ],
+  "sfeer/kermis_ver": [
+   "Music",
+   "Organ",
+   "Hubbub"
+  ],
+  "sfeer/werkplaats": [
+   "Tick-tock",
+   "Mechanisms",
+   "Ratchet",
+   "Clock"
+  ],
+  "sfeer/krekels": [
+   "Cricket",
+   "Insect"
+  ],
+  "sfeer/ochtend": [
+   "Cluck",
+   "Chicken",
+   "Bird",
+   "Fowl"
+  ],
+  "sfeer/redactie": [
+   "Typing",
+   "Typewriter"
+  ],
+  "muziek/titel_hup_a": [
+   "Lullaby",
+   "Tender music",
+   "Theremin"
+  ],
+  "muziek/titel_los_a": [
+   "Flute",
+   "Marimba",
+   "Pan flute"
+  ],
+  "muziek/titel_klopt_a": [
+   "Pizzicato",
+   "Double bass",
+   "Plucked string instrument"
+  ],
+  "muziek/titel_tenzij_a": [
+   "Snare drum",
+   "Flute",
+   "Drum roll",
+   "Brass instrument"
+  ],
+  "muziek/titel_bron_a": [
+   "Accordion"
+  ]
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "uitleg": "Gemaakt door gereedschap/tekst/uit_verhaal.py: niet met de hand veranderen. Wat het kind leest en waar het uit knipt. soort = hoe het papier eruitziet (ui/papier.gd en ui/vel.gd); tab = wat er op de map staat; elke regel in tekst is een alinea.",
+ "stukken": {
+  "foto": {
+   "soort": "foto",
+   "tab": "foto",
+   "hoofdstuk": 1,
+   "foto": "bult",
+   "tekst": [
+    "GROOT NIEUWS. Foto: Meeuw.",
+    "Dinsdagavond, kwart over negen, in de gracht voor het hotel.",
+    "Iets donkers. Iets groots. Het bewoog, of het water bewoog, dat kon ik zo snel niet zien.",
+    "Ik drukte af en weg was het. Of het lag er nog, maar toen was het te donker.",
+    "Dit is geen eend. Een eend ken ik.",
+    "Volgens mij is het een beest. Een monster mag je ook schrijven, dat verkoopt beter.",
+    "Scherp is hij niet. Dat maakt hem juist eng.",
+    "Wie hem drukt, zet mijn naam erbij."
+   ]
+  },
+  "hotel": {
+   "soort": "brief",
+   "tab": "hotel",
+   "hoofdstuk": 1,
+   "kop": "Hotel De Luifel",
+   "tekst": [
+    "Geachte redactie,",
+    "Vergeeft u mij dat ik u stoor. Ik schrijf u namens Hotel De Luifel, aan de gracht.",
+    "Gisteravond hoorden enkele gasten een plons. Eén gast hoorde er twee.",
+    "Mevrouw op kamer 4 zag vanuit haar raam een bult in het water. Zij heeft daarna uitstekend geslapen, zegt zij, maar wel met het licht aan.",
+    "Ik wil niemand bang maken. Ik wil alleen graag weten of ik de bootjes voor de deur moet weghalen.",
+    "Mocht u iets weten, dan hoor ik het graag. Mocht u niets weten, dan hoor ik dat ook graag.",
+    "Met de meeste hoogachting,",
+    "Zeehond, portier"
+   ]
+  },
+  "stadhuis": {
+   "soort": "stadhuis",
+   "tab": "stadhuis",
+   "hoofdstuk": 1,
+   "kop": "VERKLARING VAN HET STADHUIS",
+   "tekst": [
+    "Namens de burgemeester deelt de woordvoerder het volgende mee.",
+    "Er is op dit moment geen reden om aan te nemen dat er iets in de gracht ligt dat er niet hoort te liggen.",
+    "Mocht er toch iets liggen, dan is het stadhuis daarvan op de hoogte, of wordt het dat zo spoedig mogelijk.",
+    "Van gevaar is geen sprake, voor zover van gevaar sprake kan zijn.",
+    "Bewoners wordt gevraagd rustig te blijven en gewoon door te gaan met waar zij mee bezig waren.",
+    "De burgemeester zelf is vandaag niet bereikbaar. Hij is wel in de buurt.",
+    "Reiger, woordvoerder"
+   ]
+  },
+  "krat": {
+   "soort": "krat",
+   "tab": "???",
+   "hoofdstuk": 1,
+   "tekst": [
+    "Aan de krant.",
+    "Ik vis al dertig jaar in die gracht. Er zit niks in. Een fiets, hooguit. En één keer een schoen.",
+    "Wie iets anders zegt, weet meer dan ik, of wil iets verkopen.",
+    "Mijn naam doet er niet toe."
+   ]
+  },
+  "gastenboek": {
+   "soort": "brief",
+   "tab": "gasten",
+   "hoofdstuk": 2,
+   "kop": "GASTENBOEK VAN HOTEL DE LUIFEL",
+   "tekst": [
+    "Kamer 2. Drie uur uit het raam gekeken. Niets gezien. Prachtig.",
+    "Kamer 4. Ik zag het als eerste. Dat wil ik hier graag vastleggen.",
+    "Kamer 7. Mijn zoon zegt dat het knipoogde. Mijn zoon is vier.",
+    "Kamer 9. Wij komen hier al twintig jaar. Nooit was er iets. Eindelijk.",
+    "Kamer 11. Het hotel was vol, dus dit is de bezemkast. Klein, maar je hoort het water."
+   ]
+  },
+  "friet": {
+   "soort": "menu",
+   "tab": "friet",
+   "hoofdstuk": 2,
+   "kop": "NIEUW! MONSTERFRIET",
+   "tekst": [
+    "Groen. Groot. Griezelig lekker.",
+    "Eén bak is genoeg voor twee mensen, of voor één beest.",
+    "Met monstersaus. (Dat is mayonaise, maar dan eng.)",
+    "Vandaag: wie durft te kijken, krijgt korting.",
+    "Snackbar Op Palen, bij de pont.",
+    "Wij maken Monding mal."
+   ]
+  },
+  "stadhuis2": {
+   "soort": "stadhuis",
+   "tab": "stadhuis",
+   "hoofdstuk": 2,
+   "kop": "TWEEDE VERKLARING VAN HET STADHUIS",
+   "tekst": [
+    "Het stadhuis heeft met belangstelling kennisgenomen van de belangstelling.",
+    "De burgemeester heeft altijd gezegd dat de gracht bijzonder is, of zou dat gezegd hebben als het hem gevraagd was.",
+    "Wat er in het water ligt, ligt daar met medeweten van het stadhuis.",
+    "Bezoekers zijn welkom. Zij worden verzocht het beest niet te voeren, voor zover er een beest is.",
+    "Over de vraag wat het is, doet het stadhuis geen uitspraken. Over de vraag of het blijft, ook niet.",
+    "Reiger, woordvoerder"
+   ]
+  },
+  "havenboek": {
+   "soort": "boek",
+   "tab": "haven",
+   "hoofdstuk": 2,
+   "kop": "HAVENBOEK VAN MONDING",
+   "tekst": [
+    "Bijgehouden door de pontbaas. Afblijven met natte handen.",
+    "maandag. Wind west. Pont 14 keer over. Niks.",
+    "dinsdag. Wind west, hard. Bij de houtkade is een boomstam losgeraakt. Dreef de gracht in. Niet meer gezien. Pont 12 keer over.",
+    "dinsdagavond. Meeuw op de kade met camera. Kwam te laat voor de laatste pont. Zoals altijd. Achter de brug een hoed. Zal wel.",
+    "woensdag. Stil water. Pont 14 keer over. Niks."
+   ]
+  },
+  "havenboek2": {
+   "soort": "boek",
+   "tab": "haven",
+   "hoofdstuk": 3,
+   "kop": "HAVENBOEK VAN MONDING",
+   "tekst": [
+    "Pont niet gevaren. Twaalf mensen op de steiger. Weggestuurd.",
+    "Pont niet gevaren. De bakker zette brood neer. Staat er nog.",
+    "Touwen nagekeken. Drie keer."
+   ]
+  },
+  "wulp": {
+   "soort": "behang",
+   "tab": "Wulp",
+   "hoofdstuk": 3,
+   "tekst": [
+    "Beste pontbaas,",
+    "Het brood is op. Gisteren at ik het laatste kapje. Vanochtend de kruimels uit de trommel; het waren er negen, ik heb ze geteld.",
+    "Ik zeg niet dat u bang bent. Ik zeg alleen dat ik honger heb, en dat ik de pont vanuit mijn raam kan zien liggen.",
+    "Hij ligt er mooi bij.",
+    "Weduwe Wulp, het laatste huis aan de overkant"
+   ]
+  },
+  "school": {
+   "soort": "schrift",
+   "tab": "school",
+   "hoofdstuk": 3,
+   "tekst": [
+    "Aan de krant van de overkant (jullie kant, niet de onze),",
+    "Is het waar van het beest? Hier zegt iedereen iets anders. Wij hebben geen krant. Wij hebben alleen Enzo, en die zegt de helft.",
+    "Meester zegt dat het een golf was. Joris zegt een haai. Joris zegt altijd een haai.",
+    "Mag er morgen een krant mee? En brood. En de uitslag van wie er gelijk heeft.",
+    "De kinderen van de school (we zijn met zeven)"
+   ]
+  },
+  "bakker": {
+   "soort": "plank",
+   "tab": "bakker",
+   "hoofdstuk": 3,
+   "kop": "VOOR DE OVERKANT",
+   "tekst": [
+    "Veertig broden per dag. Ik bak ze, want wat moet ik anders.",
+    "Wit 12, bruin 20, krenten 8.",
+    "Wie ze brengt mag er één houden.",
+    "Wie ze opeet zonder ze te brengen: ik weet wie je bent, meeuwen.",
+    "De bakker"
+   ]
+  },
+  "advertentie": {
+   "soort": "advertentie",
+   "tab": "Meeuw",
+   "hoofdstuk": 3,
+   "tekst": [
+    "Hierbij bied ik aan:",
+    "een foto van het beest,",
+    "te koop voor wie het eerst komt.",
+    "Ik was er zelf bij,",
+    "stond op de kade.",
+    "Echt gezien heb ik het,",
+    "en scherp is hij bijna.",
+    "Niemand heeft een betere.",
+    "Tien munten, vraag naar Meeuw.",
+    "Alleen vandaag.",
+    "Kom snel."
+   ]
+  },
+  "gesprek": {
+   "soort": "blok",
+   "tab": "Meeuw",
+   "hoofdstuk": 4,
+   "kop": "GESPREK MET MEEUW",
+   "tekst": [
+    "opgeschreven door Enzo, op de woonboot, bij één kaars",
+    "DE BRON: Op de achterkant van uw foto staat beest. Maar de eerste letters van uw advertentie...",
+    "MEEUW: Toeval.",
+    "DE BRON: Elf regels lang is wel erg...",
+    "MEEUW: Goed. Ik had een grotere foto. Ik heb er een stuk af gehaald. Dat doet elke fotograaf. Dat heet een uitsnede.",
+    "DE BRON: En op het stuk dat u weghaalde stond...",
+    "MEEUW: Een tak. Een tak aan een stam. Ik zag het thuis pas. Ik schiet een foto en kijk daarna wat erop staat. Ik was weer te laat, zelfs bij mijn eigen foto.",
+    "DE BRON: Waarom zei u dan niet gewoon...",
+    "MEEUW: Een foto van een tak kost nul munten. Een foto van een beest kost tien. Mijn boot lekt op drie plaatsen. Reken zelf maar.",
+    "DE BRON: Dus u heeft de stad...",
+    "MEEUW: Ik heb het wél gezegd. In elf regels, op mijn eigen paal. Jullie lazen niet goed."
+   ]
+  },
+  "helling": {
+   "soort": "nat",
+   "tab": "werf",
+   "hoofdstuk": 4,
+   "kop": "SCHEEPSWERF DE HELLING",
+   "tekst": [
+    "prijsopgave voor: Meeuw, woonboot aan de gracht",
+    "Lek 1 (voor): 4 munten",
+    "Lek 2 (onder het bed): 6 munten",
+    "Lek 3 (dat u zelf gemaakt heeft, met een spijker, om lek 2 te zoeken): 2 munten",
+    "Een emmer legen is geen reparatie.",
+    "Samen: 12 munten. Vooruit betalen."
+   ]
+  },
+  "hotel2": {
+   "soort": "brief",
+   "tab": "hotel",
+   "hoofdstuk": 5,
+   "kop": "Hotel De Luifel",
+   "tekst": [
+    "Geachte redactie,",
+    "Ik zag het vanmiddag vanuit de deur, nu de pontbaas het uit de gracht haalt. Ik begrijp dat een stam een stam is.",
+    "Mag ik u toch iets vragen, met de meeste eerbied? Negen kamers zijn geboekt tot de herfst. De lift ook.",
+    "Ik vraag u niet om iets te drukken dat niet waar is. Ik vraag alleen of waar ook vriendelijk kan.",
+    "En mocht het niet kunnen: de bezemkast is weer vrij.",
+    "Zeehond, portier"
+   ]
+  },
+  "kamer7": {
+   "soort": "schrift",
+   "tab": "kamer 7",
+   "hoofdstuk": 5,
+   "tekst": [
+    "Hij wilde dat ik dit opschreef, precies zo:",
+    "Het is niet weg. Het zat eronder. Het is nu ergens anders eronder.",
+    "Ik heb gezwaaid.",
+    "(Kamer 7. Hij is vier.)"
+   ]
+  },
+  "stadhuis4": {
+   "soort": "stadhuis",
+   "tab": "stadhuis",
+   "hoofdstuk": 5,
+   "kop": "VIERDE VERKLARING VAN HET STADHUIS",
+   "tekst": [
+    "Het stadhuis steunt de boomstam, en heeft dat in zekere zin altijd gedaan.",
+    "De burgemeester was bij het ophalen aanwezig, op gepaste afstand, achter het publiek.",
+    "Hij is daarbij bijna in het water gevallen. Het stadhuis hecht aan het woord bijna.",
+    "Van een beest is het stadhuis niets bekend. Van iets anders ook niet.",
+    "Reiger, woordvoerder"
+   ]
+  },
+  "havenboek3": {
+   "soort": "boek",
+   "tab": "haven",
+   "hoofdstuk": 5,
+   "kop": "HAVENBOEK VAN MONDING",
+   "tekst": [
+    "Stam uit de gracht gehaald. Zelf.",
+    "Was bang. Nu niet meer.",
+    "Onder de stam iets gezien. Weet niet wat. Schrijf het toch op.",
+    "Morgen vaart de pont weer. Eerst het brood."
+   ]
+  },
+  "kraampje": {
+   "soort": "bon",
+   "tab": "kraam",
+   "hoofdstuk": 5,
+   "tekst": [
+    "Krant, ik heb nog 400 groene vlaggetjes en een ton monstersaus.",
+    "Wat moet ik daar morgen mee?",
+    "Voor een feest is het genoeg. Voor een boomstam niet.",
+    "Schrijf iets waar ik wat aan heb.",
+    "Het kraampje"
+   ]
+  }
+ },
+ "los": {
+  "ruiten": [
+   "... krokodil?",
+   "... walvis die verdwaald is.",
+   "... onderzeeër van het stadhuis.",
+   "... beest. Dat zeg ik al jaren.",
+   "... monster, en het heeft mij aangekeken."
+  ],
+  "oude_kranten": [
+   "Weer blijft wisselvallig",
+   "Vergadering verplaatst naar donderdag",
+   "Lantaarn op de kade gemaakt"
+  ],
+  "gerucht1": "Een gast zag een bult in het water.",
+  "gerucht2": "Een gast zag een beest in het water.",
+  "eerste_letters": "HET IS EEN TAK",
+  "strook": "Burgemeester bij ophalen van boomstam bijna in het water gevallen",
+  "pont_kop": "Pont vaart weer",
+  "pont": "MONDING - De pont naar de overkant vaart sinds vanochtend weer. Otter bleef vier dagen aan wal, want niemand wist wat er in het donkere water lag. Gisteren haalde hij zelf de boomstam uit de gracht. „Ik was bang,\" zegt hij, „en nu niet meer.\" De bakker stond al klaar met brood. Wie wil oversteken, kan dat de hele dag, tot het licht uitgaat.",
+  "gerucht_einde": {
+   "ving": {
+    "roept": "De portier ving het beest in een koffer.",
+    "stad": "De hal stroomt vol. Iedereen wil de koffer zien. Zeehond maakt ze een voor een open: sokken, een wekker, nog meer sokken."
+   },
+   "aaide": {
+    "roept": "Elke gast aait een beest in de gracht.",
+    "stad": "Een rij mensen hangt met uitgestoken arm over het hek. Eén valt erin, klimt eruit, schudt zich uit, en sluit achteraan weer aan."
+   },
+   "monster": {
+    "roept": "Twee monsters zagen een gast in het water.",
+    "stad": "Niemand zwemt meer. Bij het trapje aan de kade hangt een handdoek die niemand komt halen."
+   },
+   "eend": {
+    "roept": "Een gast zag een eend in het water.",
+    "stad": "Niets. Eén eend kijkt op, en weer weg."
+   },
+   "was": {
+    "roept": "De portier is een beest in het water.",
+    "stad": "Het is even stil op de kade. Dan kijkt iedereen naar Zeehond. Hij hangt zijn pet aan de bel, duikt van de kade, maakt één rondje om de bult, en staat weer achter de balie voor iemand kan klappen. Droog is hij niet."
+   }
+  }
+ }
+}

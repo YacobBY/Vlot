@@ -1,0 +1,50 @@
+# Wat de eigenaar moet beslissen (verzameld in de nacht van 1 januari 2027)
+
+## Hup
+- Mag het spel twee keer naar het kind luisteren (*mmm* terugzeggen, meekraaien)? Er staat steeds een manier met de vinger naast. (schrijver)
+- Het geheim met *poep*: bij de put of bij de waslijn? (schrijver)
+- Mag Hup eindigen met de enige letter in het hele spel, de *o* die naar het dorp van Los waait? (schrijver)
+- In het aftelversje staat nu «een voor Poes, want Poes is baas» in plaats van Geit met kaas.
+- Verhaal 4, 5 en 6 (`verhalen/later/hup.md`): De geeuw, Het beest met de lange naam, Das is zijn d kwijt. De schrijver zou 6 het eerst maken. Mag *tas - jas* ook hier (in Los is het een letterruil)? Mag *dik*? Mag het beest met de lange naam hetzelfde beest zijn als in Los?
+
+## Bron
+- Verhaal 4 "Komkommertijd" (`verhalen/later/bron.md`): mag de slak die een tegel per dag het plein oversteekt Krul uit Hup zijn, die na zes jaar bij de zee aankomt? (Zonder dat werkt het ook.) De schrijver zou dit verhaal het eerst maken.
+- Nieuwe stemmen nodig: Huib, Siem, Aanhaal, de krantenjongen (roept alleen «De Bron!») en een neutrale stem voor de vraagkaartjes.
+- Onder de valse krant staat "jouw naam": vraagt het spel een naam, of staat er "de redactie"?
+- Het woord in de fles als Los niet op het toestel staat: de schrijver koos *HOI*. De zin terug moet passen bij het briefje dat de reiger in Los in zijn snavel heeft (in Los staat die tekst nog niet).
+- Het slot van Aanhaal is open (een eigen hoek, een open raam, of niets). Mag dat zo blijven?
+- In verhaal 3 wordt de valse krant *waar* doordat de stad ernaar gaat doen: scherp, maar misschien te verleidelijk.
+
+## Leesspel
+- Drie nieuwe verhalen (`verhalen/later/leesspel.md`): Wie las dat? (groep 4), Dit dal is te koop (groep 5), Waar is het dal? (groep 5). De schrijver zou Dit dal is te koop het eerst maken. Bouwen hoort in het project Leesspel zelf.
+
+## Tenzij
+- Verhaal 4, 5 en 6 (`verhalen/later/tenzij.md`): Enz., Veertig tegels, De onderste laag. De schrijver zou Enz. het eerst maken. Zegt het spel daar al waar Puntkomma voor is, of pas aan het eind van het hele spel?
+- Veertig tegels (spreekwoorden als wet) schuurt tegen *Letterlijk waar* in Klopt: mag dat?
+- De oude betekenissen in De onderste laag moet iemand nakijken (vooral *raar*, *vies*, *braaf*).
+- Verhaal 3: mag het kind regel 1 van de race zelf afmaken (*tenzij ...*)? En blijft de naam die het in verhaal 1 typt op het toestel staan voor verhaal 2 en 3? (Alleen op het toestel, nooit naar buiten.)
+- "Honden aan de lijn": de uitweg met tramlijn 3 is geschrapt, want die klopt niet met de letter. (Het letterpad en `oudeuil` zijn inmiddels getekend.)
+
+## Startblad
+- Mag op de borden alleen de plaatsnaam staan (dus nergens "Los" of "Leesspel")? Is de kop "Waar wil je spelen?" goed?
+- De twaalf zinnen van Haak (`startblad/plaatsen.json`): goed zo? En op welk adres komt het te staan?
+
+## Klopt
+- Verhaal 4, 5 en 6 (`verhalen/later/klopt.md`): Ik heb de vis niet opgegeten, Er klopt iets, De getuige slaapt tot april. De schrijver zou 4 het eerst maken. Kan een kind van negen er tegen dat de goudvis even in de snavel van een reiger zit (hij komt heel terug)?
+- Spelletjes van Tenzij: zegt Puntkomma "u" tegen het kind? Mag het achtste woordje *zodat* blijven?
+- Spelletjes van Klopt: mag alles stil gelezen worden, of moet er iets hardop? Mag jij in het alibi de kat uit Los zijn (de speler heeft in Klopt nog geen gezicht)? Is een blauwe bol wol die een slapende vogel blijkt te zijn grappig genoeg als reden voor "behalve de blauwe"?
+
+## Los
+- Mag een woord op een g eindigen (*dag, weg, vlug, vlag*)? Schrijver en redacteur vinden van wel: de g klinkt daar zoals hij altijd klinkt. (De hoofdagent is het ermee eens.)
+- De kaart in de winter is nu *een beest op het plein.* en het tweede bord *een feest op het plein.* (korter, en een letter verschil). Goed?
+- Nieuwe stemmen nodig: Koe (de kok), de vent, Kip, het spook en het vosje. De slak in de zomer is Krul uit Hup.
+- Het lenterijm begint nu met *wie is de wind?* in plaats van *wie blaast er zo.* (*zo* is nog te moeilijk). Goed?
+- De bil van Das doet «pffft» als je erop tikt. Mag dat?
+- Spelletjes van Bron: mag de burgemeester een olifant zijn? Mogen "Geit eet buurman op" en "Wezel tilt een poot op"?
+- Spelletjes van Hup: drie vragen staan in `spellen/hup/STAND-spelletjes.md`.
+- Zaak 1: komt Ooievaar erbij als tweede verdachte (al getekend, geen stem nodig; staat klaar onderaan `klopt-1.md`)? De schrijver zegt ja.
+- Zaak 2: mogen Specht en Schildpad de slager en de schipper vervangen (dan zijn er stemmen nodig voor Hamster, Wolf en Specht)? Mag de machine van "Regelrecht, afdeling Uitleg" komen?
+- Na zaak 1 draagt de burgemeester voortaan een sok: akkoord? (Let op: `paard` draagt vier sokken en in zijn kamer hangen `sokken`; in zaak 1 mag verder niemand iets aan zijn voeten hebben.)
+- Bron: 41 eigen zinnen van de bouwer moet de schrijver nog nalezen (`spellen/bron/STAND.md`).
+- Tenzij: blijft de speler een wasbeer met een rode trui? Houdt "De straat" een eigen knop op het beginscherm?
+- Tenzij, redacteur: verhaal 2 hoofdstukje 5 is te lang voor een keer; knippen waar Bever begint te timmeren? Een paraplu is in het stadhuis twee verschillende dingen; Reiger maakt er nu een grap van.

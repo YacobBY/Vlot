@@ -1,0 +1,45 @@
+{
+ "id":"poppenmaker",
+ "naam":"De speelgoedmaker",
+ "gebied":"later",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,214],
+ "geluid":"werkplaats",
+ "vloer":[[35.25,96.75],[96.75,35.25],[82.75,21.25],[64.25,33.75],[46.25,15.75],[14.75,47.25],[26.75,59.25],[15.25,76.75]],
+ "staan":{"speler":[52.25,67.75,1],"maatje":[51.75,42.25,0],"speelgoedmaker":[77.25,46.75,3],"bij_de_tafel":[30.75,39.25,1]},
+ "uitgangen":[
+  {"id":"straat","naar":"","vlak":[0,304,42,56],"loop":[31.75,88.25],"richting":"links","binnen":[41.75,74.25]}
+ ],
+ "blok":[[18.25,53.75,22.25,57.75]],
+ "dingen":[
+  {"id":"pop1","plaat":"pop1#kaal","x":-70.5,"z":-19.5,"y":0,"d":0,"ver":true,"beeld":["pop1#kaal"],"ms":200,"lus":false},
+  {"id":"pop2","plaat":"pop2#kaal","x":-53.0,"z":-27.0,"y":0,"d":0,"ver":true,"beeld":["pop2#kaal"],"ms":200,"lus":false},
+  {"id":"pop3","plaat":"pop3#kaal","x":-52.5,"z":-51.5,"y":0,"d":0,"ver":true,"beeld":["pop3#kaal"],"ms":200,"lus":false},
+  {"id":"verf","plaat":"verf#rood","x":-14.25,"z":-49.75,"y":0,"d":0,"ver":true,"beeld":["verf#rood"],"ms":200,"lus":false},
+  {"id":"lijm","plaat":"lijm#0","x":-5.75,"z":-58.25,"y":0,"d":0,"ver":true,"beeld":["lijm#0"],"ms":200,"lus":false},
+  {"id":"trein","plaat":"trein#0","x":26.75,"z":21.25,"y":0,"d":0,"ver":false,"beeld":["trein#0","trein#1","trein#2","trein#3","trein#4","trein#5","trein#6","trein#7","trein#8","trein#9","trein#10","trein#11","trein#12","trein#13","trein#14","trein#15","trein#16","trein#17","trein#18","trein#19","trein#20","trein#21","trein#22","trein#23","trein#24","trein#25","trein#26","trein#27","trein#28","trein#29","trein#30","trein#31","trein#32","trein#33","trein#34","trein#35","trein#36","trein#37","trein#38","trein#39","trein#40","trein#41","trein#42","trein#43","trein#44","trein#45","trein#46","trein#47"],"ms":110,"lus":true},
+  {"id":"hobbeldier","plaat":"hobbeldier#recht","x":13.5,"z":64.5,"y":0,"d":0,"ver":false,"beeld":["hobbeldier#recht"],"ms":200,"lus":false},
+  {"id":"kist","plaat":"kist#dicht","x":73.25,"z":24.75,"y":0,"d":0,"ver":false,"beeld":["kist#dicht"],"ms":200,"lus":false},
+  {"id":"stof","plaat":"stof#0","x":45.75,"z":40.25,"y":0,"d":600,"ver":false,"beeld":["stof#0","stof#1","stof#2","stof#3","stof#4","stof#5","stof#6","stof#7"],"ms":360,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"pop1","ding":"pop1","vlak":[10,60,44,66],"geluid":"hout","doet":[{"beeld":"pop1#gezicht","ms":350},{"beeld":"pop1#dans1","ms":200},{"beeld":"pop1#dans2","ms":200},{"beeld":"pop1#dans1","ms":200},{"beeld":"pop1#dans2","ms":200},{"beeld":"pop1#gezicht","ms":900},{"geluid":"klik"},{"beeld":"pop1#kaal","ms":100}]},
+  {"id":"pop2","ding":"pop2","vlak":[62,40,36,96],"geluid":"hout","doet":[{"beeld":"pop2#gezicht","ms":350},{"beeld":"pop2#dans1","ms":200},{"beeld":"pop2#dans2","ms":200},{"beeld":"pop2#dans1","ms":200},{"beeld":"pop2#dans2","ms":200},{"beeld":"pop2#gezicht","ms":900},{"geluid":"klik"},{"beeld":"pop2#kaal","ms":100}]},
+  {"id":"pop3","ding":"pop3","vlak":[102,68,62,42],"geluid":"hout","doet":[{"beeld":"pop3#gezicht","ms":350},{"beeld":"pop3#dans1","ms":200},{"beeld":"pop3#dans2","ms":200},{"beeld":"pop3#dans1","ms":200},{"beeld":"pop3#dans2","ms":200},{"beeld":"pop3#gezicht","ms":900},{"geluid":"klik"},{"beeld":"pop3#kaal","ms":100}]},
+  {"id":"trein","ding":"trein","vlak":[52,176,190,66],"geluid":"fluitje","doet":[{"geluid":"fluitje"},{"deeltjes":"stof","aantal":4},{"wacht":400}]},
+  {"id":"verf","ding":"verf","vlak":[192,114,34,42],"geluid":"klodder","doet":[{"beeld":"verf#geel","ms":450},{"beeld":"verf#blauw","ms":450},{"deeltjes":"druppel","aantal":4},{"beeld":"verf#rood","ms":100}]},
+  {"id":"lijm","ding":"lijm","vlak":[230,116,36,42],"geluid":"plak","doet":[{"beeld":"lijm#1","ms":300},{"beeld":"lijm#2","ms":600},{"beeld":"lijm#0","ms":100}]},
+  {"id":"hobbeldier","ding":"hobbeldier","vlak":[0,228,66,66],"geluid":"piep","doet":[{"beeld":"hobbeldier#voor","ms":260},{"beeld":"hobbeldier#recht","ms":120},{"beeld":"hobbeldier#achter","ms":260},{"beeld":"hobbeldier#recht","ms":120},{"beeld":"hobbeldier#voor","ms":260},{"beeld":"hobbeldier#recht","ms":100},{"deeltjes":"kruimel","aantal":4}]},
+  {"id":"kist","ding":"kist","vlak":[200,260,64,54],"geluid":"krak","doet":[{"schud":1},{"beeld":"kist#open","ms":1700},{"geluid":"klop"},{"beeld":"kist#dicht","ms":100}],"derde":[{"beeld":"kist#open","ms":500},{"hop":5},{"hop":4},{"deeltjes":"ster"},{"geluid":"klop"},{"beeld":"kist#dicht","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"onder_de_tafel","x":26.25,"z":29.75,"y":0,"achter":""},
+  {"id":"bij_het_schaap","x":27.75,"z":58.25,"y":0,"achter":""},
+  {"id":"bij_de_kist","x":61.25,"z":30.75,"y":0,"achter":""},
+  {"id":"vooraan","x":47.75,"z":84.25,"y":0,"achter":""},
+  {"id":"vooraan_rechts","x":91.25,"z":34.75,"y":0,"achter":""}
+ ],
+ "grond":"hout",
+ "eigen_zit":["bij_de_tafel"]
+}

@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "kwal@los/blij/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/blij/1":{"x":445,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/blij/2":{"x":534,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/blij/dicht":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/boos/0":{"x":534,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/boos/1":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/boos/2":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/boos/dicht":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/denkt/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/denkt/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/denkt/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/denkt/dicht":{"x":445,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/lacht/0":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/lacht/1":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/lacht/2":{"x":445,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/lacht/dicht":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/neutraal/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/neutraal/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/neutraal/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/neutraal/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/schrik/0":{"x":445,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/schrik/1":{"x":534,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/schrik/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/schrik/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/sip/0":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/sip/1":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/sip/2":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "kwal@los/sip/dicht":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

@@ -1,0 +1,19 @@
+tmp/
+/spellen/los
+/spellen/leesspel
+/spellen/baab
+/spellen/*/tmp/
+# alleen voor deze computer: paden, wachtrijen
+lokaal/
+# het luistermodel (40 MB): gereedschap/oor/haal-modellen.sh haalt het op
+/gereedschap/oor/modellen
+# groot, en opnieuw te maken: losse foto's van wat getekend is, de keuzemenu's en de luisterpagina met het geluid erin
+/productie/foto/
+/stemmen/keuze-*.html
+/kast/geluid/luister.html
+.godot/
+*.import
+*.uid
+__pycache__/
+.claude/
+gereedschap/kunst/lijst/

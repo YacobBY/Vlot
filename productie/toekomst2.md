@@ -1,0 +1,7 @@
+# Tekenaar toekomst2: onderweg (voor later, voor alle spellen)
+Kijk eerst welke plekken er al zijn (`kast/plekken/`, `spellen/leesspel/spel/plekken/`, `spellen/baab/spel/plekken/`): de jouwe moeten iets nieuws toevoegen. Er is nog geen verhaal; teken de plek zo dat iedereen er meteen een verhaal bij bedenkt: iets vreemds om naartoe te lopen, drie dingen die iets doen, een geheim.
+
+1. **nachttrein** - Een slaapcoupe van binnen: twee bedden boven elkaar, een klaptafeltje, een raam waar de nacht voorbij schuift. Los: `uitzicht` (4, schuift: heuvels, een brug, lichtjes, de zee), `bed1`, `bed2` (leeg / iemand onder een deken), `lampje`, `koffer` (dicht / open), `thee` (2), `deur` (dicht / op een kier).
+2. **luchtballon** - In de mand van een luchtballon boven de wolken; ver beneden de rivier met alle stadjes eraan. Los: `vlam` (3), `zandzak1` tot `zandzak4`, `vogel` (2), `wolk` (groot, schuift voor het beeld), `touwladder`, `verrekijker`. Avond: ja.
+3. **woonwagen** - Een groene woonwagen aan de rand van een bos, met een trapje, een waslijn, een pannetje op een vuur. Los: `vuur` (4), `luik` (dicht / open), `paard` (graast, 2), `was`, `muziekdoos` (2), `wiel`. Avond: ja.
+4. **wegrestaurant** - Een klein eethuisje langs een lange weg, binnen: krukken aan een toog, een jukebox, een taart onder een stolp, een raam met een vrachtwagen ervoor. Los: `stolp` (taart heel / halve taart / kruimels), `jukebox` (4), `koffie` (2), `vrachtwagen` (staat / weg), `bord1` (leeg), `ventilator` (4).

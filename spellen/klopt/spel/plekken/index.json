@@ -1,0 +1,8 @@
+{"plekken":{
+ "geitcafe":{"naam":"Het café van Geit","gebied":"praatum","binnen":true,"maat":[270,360],"uitgangen":["praatplein"],"avond":true,"voor":true,"dingen":true},
+ "klokkamer":{"naam":"De klokkamer","gebied":"praatum","binnen":true,"maat":[270,360],"uitgangen":["torentrap"],"avond":true,"voor":false,"dingen":true},
+ "praatplein":{"naam":"Het praatplein","gebied":"praatum","binnen":false,"maat":[270,360],"uitgangen":["torentrap","praatstraat","remise"],"avond":true,"voor":false,"dingen":true},
+ "praatstraat":{"naam":"De praatstraat","gebied":"praatum","binnen":false,"maat":[270,360],"uitgangen":["praatplein","remise"],"avond":true,"voor":true,"dingen":true},
+ "telefooncel":{"naam":"Het kantoor in de telefooncel","gebied":"praatum","binnen":true,"maat":[270,360],"uitgangen":["praatplein"],"avond":true,"voor":true,"dingen":true},
+ "torentrap":{"naam":"De torentrap","gebied":"praatum","binnen":true,"maat":[270,360],"uitgangen":["praatplein","klokkamer"],"avond":false,"voor":false,"dingen":true}
+}}

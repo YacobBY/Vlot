@@ -1,0 +1,86 @@
+{
+  "plaatsen": [
+    {
+      "id": "hup",
+      "naam": "Het weggetje",
+      "spel": "Hup",
+      "groep": "2",
+      "niveau": "nog geen AVI, er wordt niets gelezen",
+      "leert": "Losse klanken tegen elkaar schuiven tot het een woord is: s, oe, p wordt soep.",
+      "adres": "",
+      "klaar": "nee",
+      "haak": [
+        "Die slak is al onderweg. Sinds gisteren.",
+        "Ik ruik soep. Ik zeg niets.",
+        "Hier wordt nog gebouwd. Heel. Langzaam."
+      ]
+    },
+    {
+      "id": "los",
+      "naam": "Het dorp",
+      "spel": "Los",
+      "groep": "3",
+      "niveau": "AVI Start, M3 en E3",
+      "leert": "Een letter verandert het ding: van boom maak je boot. Het kind leest, vangt en schrijft zelf.",
+      "adres": "https://yacobby.github.io/Los/",
+      "klaar": "ja",
+      "haak": []
+    },
+    {
+      "id": "leesspel",
+      "naam": "Klaverdal",
+      "spel": "Leesspel",
+      "groep": "4 en 5",
+      "niveau": "AVI M4 tot en met E5",
+      "leert": "Hardop voorlezen: de zin die je kiest en voorleest, gebeurt.",
+      "adres": "https://yacobby.github.io/Leesspel/spel/",
+      "klaar": "ja",
+      "haak": []
+    },
+    {
+      "id": "klopt",
+      "naam": "Praatum",
+      "spel": "Klopt",
+      "groep": "6",
+      "niveau": "AVI M6 en E6",
+      "leert": "Begrijpen wat er staat: je loopt rond in wat iemand vertelt, en merkt wat er niet klopt.",
+      "adres": "",
+      "klaar": "nee",
+      "haak": [
+        "Die klok slaat vals. Al veertig jaar.",
+        "Er hangt een sok aan de toren. Niemand heeft het gedaan.",
+        "Hier woon ik. Het is nog niet af. Dat heb je niet van mij."
+      ]
+    },
+    {
+      "id": "tenzij",
+      "naam": "Regelrecht",
+      "spel": "Tenzij",
+      "groep": "7",
+      "niveau": "AVI M7 en E7",
+      "leert": "Precies lezen: elke regel doet wat er staat, ook het kleine woordje tenzij.",
+      "adres": "",
+      "klaar": "nee",
+      "haak": [
+        "Niemand mag hier al naar binnen. Vraag maar aan Niemand.",
+        "Die borden? Ik heb er een gelezen. Er stond: lees ze allemaal.",
+        "De sluis gaat open. Voor eenden."
+      ]
+    },
+    {
+      "id": "bron",
+      "naam": "Monding",
+      "spel": "Bron",
+      "groep": "8",
+      "niveau": "AVI Plus",
+      "leert": "Een krant plakken uit echte berichten, en zien wat een kop met een stad doet.",
+      "adres": "",
+      "klaar": "nee",
+      "haak": [
+        "Hier houdt de rivier op. Of hier begint de zee. Ik was er niet bij.",
+        "Dat licht is voor boten. Niet voor eksters.",
+        "De vleermuis weet wanneer het af is. Hij zei: bijna..."
+      ]
+    }
+  ]
+}

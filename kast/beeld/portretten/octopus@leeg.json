@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "octopus@leeg/blij/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/blij/1":{"x":445,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/blij/2":{"x":534,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/blij/dicht":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/boos/0":{"x":534,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/boos/1":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/boos/2":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/boos/dicht":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/denkt/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/denkt/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/denkt/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/denkt/dicht":{"x":445,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/lacht/0":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/lacht/1":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/lacht/2":{"x":445,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/lacht/dicht":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/neutraal/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/neutraal/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/neutraal/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/neutraal/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/schrik/0":{"x":445,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/schrik/1":{"x":534,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/schrik/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/schrik/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/sip/0":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/sip/1":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/sip/2":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "octopus@leeg/sip/dicht":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

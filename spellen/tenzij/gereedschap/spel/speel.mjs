@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Speelt Tenzij in een browser zonder scherm, met een nagedaan kind dat leest, sleept en tikt, en maakt foto's.
+//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | straat] [--vanaf 1] [--stop formulier] [--met hond,emmer = hiermee probeert het eerst] [--foto tmp/foto/a] [--echt = op het eigen tempo] [--max 50]
+//   --tot 10            stop zodra dit hoofdstukje begint (10 = de straat): --hoofdstuk 1 --tot 10 is het hele verhaal achter elkaar
+//   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
+//   --alleen titel      alleen een foto van het beginscherm
+// Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
+import { createRequire } from 'module';
+import fs from 'fs';
+const require = createRequire(import.meta.url), a = process.argv.slice(2), opt = (n, d) => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, vlag = (n) => a.includes('--' + n);
+const { chromium } = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright');
+const { serveer } = require('./serveer.js');
+const [b, h] = opt('maat', '360x640').split('x').map(Number), max = +opt('max', 50) * 1000, foto = opt('foto', ''), met = opt('met', '').split(',').filter(Boolean);
+const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
+const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 2), hasTouch: true });
+const p = await ctx.newPage(), fouten = [];
+p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 400)); if (vlag('praat')) console.log(t); });
+p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
+await p.goto(`${url}?vanaf=${opt('vanaf', '')}&bord=${opt('bord', '')}${vlag('echt') ? '' : '&vlug=1'}`);
+const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));
+const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
+const tik = async (v) => { await p.mouse.click(...mid(v)); };
+const sleep = async (van, naar, tussen) => { await p.mouse.move(...mid(van)); await p.mouse.down(); await p.mouse.move(mid(van)[0], mid(van)[1] - 20, { steps: 2 }); await p.mouse.move(...mid(naar), { steps: 7 }); await slaap(160); if (tussen) await tussen(); await p.mouse.up(); };
+if (foto) fs.mkdirSync(foto, { recursive: true });
+let bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
+const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
+const klaar = async () => { console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten'); await ctx.close(); await br.close(); srv.close(); process.exit(0); };
+while (Date.now() - begin < max) {
+  const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
+  const hier = `${s.scherm}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
+  if (hier !== was && s.scherm) { was = hier; keer = 0; await slaap(s.scherm === 'titel' ? 900 : 650); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
+  if (s.scherm === 'titel') {
+    if (speelt) { uit = true; break; }
+    if (opt('alleen', '') === 'titel') break;
+    const wil = opt('hoofdstuk', '1');
+    if (wil === 'straat') await tik(k.straat);
+    else { if (k['hoofdstuk' + wil]) await tik(k['hoofdstuk' + wil]); else if (k.verhaal1) await tik(k.verhaal1); }
+    await slaap(500); continue;
+  }
+  if (r) speelt = true;
+  if (r?.stap === opt('stop', '-')) break;
+  if (r && String(r.hoofdstuk) === opt('tot', '-')) { uit = true; break; }
+  if (r && vlag('een') && String(r.hoofdstuk) !== opt('hoofdstuk', '1')) { uit = true; break; }
+  keer++;
+  if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
+  else if (w.soort === 'weg') { const u = Object.keys(k).find((n) => n.startsWith('uitgang')) ; if (k['weg']) await tik(k['weg']); else if (u) await tik(k[u]); await slaap(700); }
+  else if (w.soort === 'lees' && k.blad) { await tik(k.blad); await slaap(300); }
+  else if (w.soort === 'leg') {
+    const id = w.mag.find((i) => k['tas:' + i] || k['los:' + i]), van = k['tas:' + id] ?? k['los:' + id], doel = k['doel:' + w.wat] ?? k['kring:' + w.wat];
+    if (id && doel) await sleep(van, doel, keer === 1 ? () => maakFoto('sleept-' + id) : null);
+    else if (k.blad && !w.wat.startsWith('blad:')) await tik(k.blad);
+    await slaap(400);
+  }
+  else if (w.soort === 'borden') { const l = ['bord2', 'bord1', 'bord3', 'bord6'], b2 = k['ding:' + l[bordNr++ % l.length]]; if (b2) await tik(b2); await slaap(600); }
+  else if (w.soort === 'otter') { if (k['tas:friet'] && k['doel:otter']) await sleep(k['tas:friet'], k['doel:otter']); else if (k['dier:otter']) await tik(k['dier:otter']); await slaap(500); }
+  else if (w.soort === 'woord' && k['woord:' + w.wat]) { await tik(k['woord:' + w.wat]); await slaap(400); }
+  else if (w.soort === 'plat') { await tik(k.figuur); await slaap(350); }
+  else if (w.soort === 'worden') { if (r.t.benen !== 1) await tik(k.figuur); else if (k['los:dier:maatje']) await sleep(k['los:dier:maatje'], k['kring:voet'], () => maakFoto('sleept-puntkomma')); await slaap(450); }
+  else if (w.soort === 'zetgoed') {
+    if (w.wat === 'ladder' && k['ding:ladder']) await tik(k['ding:ladder']);
+    else if (w.wat === 'bus' && k['ding:luikje']) await tik(k['ding:luikje']);
+    else if (w.wat === 'zwaai' && k['los:handschoen']) await sleep(k['los:handschoen'], k['kring:hand']);
+    await slaap(700);
+  }
+  else if (w.soort === 'schrijf' && k.toets_b) { for (const t of ['b', 'o', 'klaar']) { await tik(k['toets_' + t]); await slaap(220); } }
+  else if (w.soort === 'regel' && !r.zegt) {
+    const woord = Object.keys(k).find((n) => n.startsWith('woord:'));
+    if (keer === 1 && woord) { await tik(k[woord]); await slaap(500); await maakFoto('woord-open'); }
+    else {
+      const wil = met[(keer - 2) % Math.max(1, met.length)] ?? Object.keys(k).filter((n) => n.startsWith('tas:'))[(keer - 2) % 10]?.slice(4);
+      const [id, slot, benen] = (wil ?? '').split('@');
+      if (benen !== undefined) for (let i = 0; i < 3 && (await stand()).regie?.t?.benen !== +benen; i++) { await tik(k.figuur); await slaap(250); }
+      if (id && k['tas:' + id]) { await sleep(k['tas:' + id], (await stand()).knoppen['kring:' + (slot || 'boven')], keer === 2 ? () => maakFoto('sleept-' + id) : null); await slaap(500); await maakFoto('met-' + id); }
+    }
+  }
+  await slaap(140);
+}
+await maakFoto('eind');
+await klaar();

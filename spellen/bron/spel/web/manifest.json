@@ -1,0 +1,2 @@
+{"name": "Bron, een leesspel voor groep 8", "short_name": "Bron", "start_url": "./", "display": "fullscreen", "orientation": "portrait", "background_color": "#1f2644", "theme_color": "#1f2644", "lang": "nl",
+ "icons": [{"src": "icoon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icoon-512.png", "sizes": "512x512", "type": "image/png"}]}

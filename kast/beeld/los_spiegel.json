@@ -1,0 +1,15 @@
+{
+ "plek":{"spiegel_tegel":["plas",160,122,"in het open water achter de boot"],"spiegel_zegel":["plas",160,122,"in het open water achter de boot"],"spiegel_kegels":["plas",160,122,"in het open water achter de boot"],"spiegel_punt":["plas",160,122,"in het open water achter de boot"],"spiegel_samen":["plas",160,122,"in het open water achter de boot"]},
+ "platen":{
+  "spiegel_kegels#0":{"x":0,"y":57,"b":181,"h":50,"dx":-92,"dy":0},
+  "spiegel_kegels#1":{"x":182,"y":57,"b":181,"h":50,"dx":-92,"dy":0},
+  "spiegel_punt#0":{"x":444,"y":57,"b":53,"h":37,"dx":-28,"dy":0},
+  "spiegel_punt#1":{"x":0,"y":108,"b":53,"h":37,"dx":-28,"dy":0},
+  "spiegel_samen#0":{"x":166,"y":0,"b":106,"h":55,"dx":-50,"dy":0},
+  "spiegel_samen#1":{"x":273,"y":0,"b":106,"h":55,"dx":-50,"dy":0},
+  "spiegel_tegel#0":{"x":0,"y":0,"b":82,"h":56,"dx":-41,"dy":0},
+  "spiegel_tegel#1":{"x":83,"y":0,"b":82,"h":56,"dx":-41,"dy":0},
+  "spiegel_zegel#0":{"x":364,"y":57,"b":39,"h":38,"dx":-19,"dy":0},
+  "spiegel_zegel#1":{"x":404,"y":57,"b":39,"h":38,"dx":-19,"dy":0}
+ }
+}

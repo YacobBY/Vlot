@@ -1,0 +1,47 @@
+{
+ "id":"beekweg",
+ "naam":"Het weggetje langs de beek",
+ "gebied":"dorp",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"water",
+ "vloer":[[72,132],[66,114],[75,105],[68,90],[67,83],[77,83],[88,86],[106,86],[119,91],[139,75],[156,92],[94,154]],
+ "staan":{"speler":[114,106,1],"maatje":[74,119,0],"krul_beek":[77,89,1],"bij_put":[125,97,1],"over":[64,25,1],"weg":[103,123,0],"steen1":[68,81,1],"steen2":[69,70,1],"steen3":[69,58,1],"steen4":[69,47,1],"steen5":[69,36,1]},
+ "uitgangen":[
+  {"id":"das","naar":"dashuis","vlak":[176,60,70,58],"loop":[74,86],"richting":"achter"}
+ ],
+ "blok":[[88,106,89,107]],
+ "dingen":[
+  {"id":"water_beweegt","plaat":"water_beweegt#0","x":0,"z":0,"y":0,"d":0,"ver":true,"beeld":["water_beweegt#0","water_beweegt#1","water_beweegt#2","water_beweegt#3"],"ms":420,"lus":true},
+  {"id":"damp","plaat":"damp#0","x":22.0,"z":-12.0,"y":13.0,"d":0,"ver":true,"beeld":["damp#0","damp#1","damp#2","damp#3"],"ms":420,"lus":true},
+  {"id":"riet1","plaat":"riet1#0","x":56.0,"z":44.0,"y":-1,"d":0,"ver":false,"beeld":["riet1#0","riet1#1","riet1#2","riet1#3"],"ms":340,"lus":true},
+  {"id":"riet2","plaat":"riet2#0","x":80.0,"z":22.0,"y":-1,"d":0,"ver":false,"beeld":["riet2#0","riet2#1","riet2#2","riet2#3"],"ms":300,"lus":true},
+  {"id":"vis","plaat":"vis#0","x":69.0,"z":17.0,"y":-2,"d":0,"ver":true,"beeld":["vis#0"],"ms":120,"lus":false},
+  {"id":"plas","plaat":"plas#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["plas#0","plas#1","plas#2","plas#3"],"ms":400,"lus":true},
+  {"id":"steen1","plaat":"steen1#0","x":67.0,"z":80.0,"y":-2,"d":0,"ver":true,"beeld":["steen1#0"],"ms":120,"lus":false},
+  {"id":"steen2","plaat":"steen2#0","x":68.0,"z":69.0,"y":-2,"d":0,"ver":true,"beeld":["steen2#0"],"ms":120,"lus":false},
+  {"id":"steen3","plaat":"steen3#0","x":68.0,"z":57.0,"y":-2,"d":0,"ver":true,"beeld":["steen3#0"],"ms":120,"lus":false},
+  {"id":"steen4","plaat":"steen4#0","x":68.0,"z":46.0,"y":-2,"d":0,"ver":true,"beeld":["steen4#0"],"ms":120,"lus":false},
+  {"id":"steen5","plaat":"steen5#0","x":68.0,"z":35.0,"y":-2,"d":0,"ver":true,"beeld":["steen5#0"],"ms":120,"lus":false},
+  {"id":"spoor","plaat":"spoor#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["spoor#0","spoor#1","spoor#2","spoor#3"],"ms":300,"lus":true,"avond":"spoor#0"},
+  {"id":"rabarber","plaat":"rabarber#0","x":58.0,"z":114.0,"y":0,"d":-40,"ver":false,"beeld":["rabarber#0"],"ms":120,"lus":false},
+  {"id":"busje","plaat":"busje#0","x":88.0,"z":106.0,"y":0,"d":0,"ver":false,"beeld":["busje#0"],"ms":120,"lus":false},
+  {"id":"put","plaat":"put#0","x":121.0,"z":74.0,"y":0,"d":0,"ver":false,"beeld":["put#0"],"ms":120,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"put","ding":"put","geluid":"plons","doet":[{"beeld":"put#1","ms":700},{"beeld":"put#0","ms":300},{"beeld":"put#1","ms":400},{"beeld":"put#2","ms":1500},{"beeld":"put#1","ms":260},{"beeld":"put#0","ms":100}],"derde":[{"beeld":"put#1","ms":400},{"beeld":"put#0","ms":200},{"beeld":"put#1","ms":300},{"beeld":"put#3","ms":1900},{"beeld":"put#1","ms":260},{"beeld":"put#0","ms":100}]},
+  {"id":"busje","ding":"busje","vlak":[82,260,36,36],"geluid":"klik","doet":[{"beeld":"busje#1","ms":900},{"beeld":"busje#0","ms":200},{"beeld":"busje#1","ms":700},{"beeld":"busje#0","ms":100}]},
+  {"id":"blad","ding":"rabarber","vlak":[2,188,98,46],"geluid":"blaadjes","doet":[{"schud":2},{"deeltjes":"druppel"},{"wacht":200},{"schud":1}]},
+  {"id":"vis","ding":"vis","vlak":[214,148,46,38],"geluid":"plons","doet":[{"beeld":"vis#1","ms":130},{"beeld":"vis#2","ms":140},{"beeld":"vis#3","ms":170},{"beeld":"vis#4","ms":140},{"beeld":"vis#5","ms":130},{"beeld":"vis#6","ms":340},{"beeld":"vis#0","ms":100},{"deeltjes":"druppel"}]},
+  {"id":"riet","ding":"riet1","geluid":"blaadjes","doet":[{"schud":3},{"wacht":200},{"schud":2}]}
+ ],
+ "verstop":[
+  {"id":"onder_blad","x":68,"z":116,"y":0,"achter":"rabarber"},
+  {"id":"achter_put","x":117,"z":87,"y":0,"achter":"put"},
+  {"id":"bij_busje","x":89,"z":107,"y":0,"achter":"busje"},
+  {"id":"in_gras","x":142,"z":92,"y":0,"achter":""}
+ ],
+ "eigen_zit":["steen1","steen2","steen3","steen4","steen5","krul_beek","bij_put","over","weg"],
+ "avond":{"tint":[0.45,0.52,0.76],"lichtjes":[[207,104,26]]}
+}

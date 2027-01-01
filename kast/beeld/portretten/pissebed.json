@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "pissebed/blij/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/blij/1":{"x":445,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/blij/2":{"x":534,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/blij/dicht":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/boos/0":{"x":534,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/boos/1":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/boos/2":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/boos/dicht":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/denkt/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/denkt/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/denkt/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/denkt/dicht":{"x":445,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/lacht/0":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/lacht/1":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/lacht/2":{"x":445,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/lacht/dicht":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/neutraal/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/neutraal/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/neutraal/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/neutraal/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/schrik/0":{"x":445,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/schrik/1":{"x":534,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/schrik/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/schrik/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/sip/0":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/sip/1":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/sip/2":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "pissebed/sip/dicht":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

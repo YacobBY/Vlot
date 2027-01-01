@@ -1,0 +1,10 @@
+{
+ "plek":{"put_vol":["beekweg",229,291,false],"dak_kikker":["beekweg",227,229,false]},
+ "platen":{
+  "dak_kikker#0":{"x":208,"y":0,"b":32,"h":24,"dx":-16,"dy":-16},
+  "dak_kikker#1":{"x":241,"y":0,"b":32,"h":24,"dx":-16,"dy":-16},
+  "dak_kikker#2":{"x":170,"y":0,"b":37,"h":26,"dx":-20,"dy":-24},
+  "put_vol#0":{"x":0,"y":0,"b":84,"h":96,"dx":-41,"dy":-81},
+  "put_vol#1":{"x":85,"y":0,"b":84,"h":96,"dx":-41,"dy":-81}
+ }
+}

@@ -1,0 +1,8 @@
+# Tekenaar dier1: de kleine dieren van het weggetje (Hup en Los)
+Kijk eerst welke dieren er al zijn (`gereedschap/kunst/kern/dieren/`, `kern/gast/`; platen in `spellen/leesspel/spel/beeld/`, `spellen/baab/spel/beeld/` en `spellen/los/spel/beeld/`): de jouwe moeten er in een oogopslag van te onderscheiden zijn, ook klein op een telefoon. Alle gewone houdingen en een portret. Zinnen over "eigen grapje" zijn twee extra houdingen (`<naam>A`, `<naam>B`).
+
+1. **krul** - Krul de slak, het maatje van Hup. Klein (ongeveer als het maatje Punt, 38 x 40), een zacht roomkleurig lijf en een groot oranje huisje met een duidelijke spiraal, ogen op steeltjes. Hij loopt door zijn hele lijf uit te rekken en het bij te trekken (`loopA` lang, `loopB` kort). Rustig, vriendelijk, nooit haast. Eigen grapje `binnen`: hij kruipt in zijn huisje, en er kijkt een oog uit.
+2. **eend** - Eend, verstaat alles verkeerd en is er blij mee. Rond, lichtgeel met een oranje snavel, een blauw zakdoekje om, veertje overeind. Waggelt. Eigen grapje `duik`: kop onder, staart omhoog.
+3. **haas** - Haas, praat en rent te vlug. Mager en lang, lange oren die achterover waaien, bruin met een witte buik, een sjaaltje dat altijd achter hem aan wappert. Duidelijk een ander dier dan het konijn. Eigen grapje `ren`: een wolk van poten.
+4. **mier** - Mier, klein en de baas. De kleinste van allemaal (ongeveer 24 hoog), roodbruin, met een koffer en een hoedje, handen in de zij. Eigen grapje `wijst`: heel beslist.
+5. **kip** - Kip, broedt overal op. Breed, warm bruin, rode kam, halfdichte ogen van tevredenheid. Zit meer dan ze staat. Eigen grapje `broed`: ze zakt en wordt twee keer zo breed.

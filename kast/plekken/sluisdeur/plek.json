@@ -1,0 +1,41 @@
+{
+ "id":"sluisdeur",
+ "naam":"De sluisdeur",
+ "gebied":"regelrecht",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,300],
+ "geluid":"water",
+ "vloer":[[-7.75,53.75],[53.75,-7.75],[22.75,-38.75],[-38.75,22.75]],
+ "staan":{"speler":[9.75,14.25,1],"maatje":[3.25,36.75,0],"bever":[25.25,-7.25,3],"duw1":[-34.75,22.75,0],"duw2":[-21.75,15.75,0],"duw3":[-14.25,2.25,0],"duw4":[-4.25,-10.75,3],"duw5":[10.75,-20.75,3],"duw6":[19.75,-33.75,3]},
+ "uitgangen":[
+  {"id":"kade","naar":"sluiskade","vlak":[0,262,38,48],"loop":[-30.25,30.25],"richting":"links","binnen":[-12.75,24.75]}
+ ],
+ "blok":[[-14.75,46.75,-10.75,50.75],[-12.0,44.0,-8.0,48.0],[-9.75,41.75,-5.75,45.75],[42.75,-8.75,46.75,-4.75],[45.5,-11.5,49.5,-7.5],[48.25,-14.25,52.25,-10.25],[48.75,-14.75,52.75,-10.75]],
+ "dingen":[
+  {"id":"scheur","plaat":"scheur","x":-98.25,"z":-67.75,"y":0,"d":0,"ver":true,"beeld":["scheur"],"ms":200,"lus":false},
+  {"id":"kijkgat","plaat":"kijkgat#0","x":-35.75,"z":-70.25,"y":0,"d":0,"ver":true,"beeld":["kijkgat#0"],"ms":200,"lus":false},
+  {"id":"oudbord","plaat":"oudbord","x":-102.25,"z":-113.75,"y":0,"d":0,"ver":true,"beeld":["oudbord"],"ms":200,"lus":false,"schrijfvak":[114,62,88,34]},
+  {"id":"plank","plaat":"niets","x":-95.75,"z":-64.25,"y":0,"d":0,"ver":true,"beeld":["niets"],"ms":200,"lus":false},
+  {"id":"lap","plaat":"niets","x":-98.75,"z":-65.25,"y":0,"d":0,"ver":true,"beeld":["niets"],"ms":200,"lus":false},
+  {"id":"straal","plaat":"straal#klein0","x":-60.25,"z":-29.75,"y":0,"d":62,"ver":false,"beeld":["straal#klein0","straal#klein1"],"ms":260,"lus":true},
+  {"id":"lantaarn","plaat":"lantaarn#uit","x":-10.25,"z":46.25,"y":0,"d":0,"ver":false,"beeld":["lantaarn#uit"],"ms":200,"lus":false,"avond":"lantaarn@avond"},
+  {"id":"emmer","plaat":"emmer","x":47.75,"z":-9.75,"y":0,"d":0,"ver":false,"beeld":["emmer"],"ms":200,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"straal","ding":"straal","vlak":[50,150,46,110],"geluid":"plons","doet":[{"beeld":"straal#0","ms":140},{"beeld":"straal#1","ms":140},{"deeltjes":"druppel","aantal":5},{"beeld":"straal#2","ms":140},{"beeld":"straal#0","ms":140},{"beeld":"straal#1","ms":140},{"geluid":"druppel"},{"beeld":"straal#klein0","ms":100}]},
+  {"id":"oudbord","ding":"oudbord","vlak":[106,58,104,52],"geluid":"klop","doet":[{"schuif":[0,1],"ms":120},{"schuif":[0,-2],"ms":160},{"terug":true},{"deeltjes":"stof","aantal":3}]},
+  {"id":"kijkgat","ding":"kijkgat","vlak":[184,174,40,40],"geluid":"plop","doet":[{"beeld":"kijkgat#1","ms":900},{"beeld":"kijkgat#2","ms":140},{"beeld":"kijkgat#1","ms":700},{"beeld":"kijkgat#2","ms":120},{"beeld":"kijkgat#0","ms":100}],"derde":[{"beeld":"kijkgat#1","ms":700},{"beeld":"kijkgat#spuugt0","ms":160},{"geluid":"plons"},{"beeld":"kijkgat#spuugt1","ms":160},{"deeltjes":"druppel","aantal":5},{"beeld":"kijkgat#spuugt0","ms":160},{"beeld":"kijkgat#spuugt1","ms":160},{"beeld":"kijkgat#1","ms":800},{"beeld":"kijkgat#2","ms":140},{"beeld":"kijkgat#0","ms":100}]},
+  {"id":"lantaarn","ding":"lantaarn","vlak":[2,316,40,40],"geluid":"klik","doet":[{"beeld":"lantaarn#aan","ms":500},{"beeld":"lantaarn#uit","ms":140},{"beeld":"lantaarn#aan","ms":600},{"beeld":"lantaarn#uit","ms":100}]},
+  {"id":"emmer","ding":"emmer","vlak":[230,304,40,44],"geluid":"klop","doet":[{"hop":5},{"geluid":"klop"},{"schud":1}]}
+ ],
+ "verstop":[
+  {"id":"bij_de_lantaarn","x":-7.25,"z":37.25,"y":0,"achter":"lantaarn"},
+  {"id":"bij_de_emmer","x":38.75,"z":-6.75,"y":0,"achter":"emmer"},
+  {"id":"onder_de_scheur","x":-10.75,"z":10.75,"y":0,"achter":""},
+  {"id":"voor","x":26.75,"z":15.25,"y":0,"achter":""}
+ ],
+ "grond":"steen",
+ "eigen_zit":["duw1","duw2","duw3","duw4","duw5","duw6"],
+ "avond":{"tint":[0.36,0.42,0.7],"lichtjes":[[22,314,110]]}
+}

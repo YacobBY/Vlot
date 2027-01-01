@@ -1,0 +1,7 @@
+# Tekenaar toekomst1: school en bibliotheek (voor later, voor alle spellen)
+Kijk eerst welke plekken er al zijn (`kast/plekken/`, `spellen/leesspel/spel/plekken/`, `spellen/baab/spel/plekken/`): de jouwe moeten iets nieuws toevoegen. Er is nog geen verhaal; teken de plek zo dat iedereen er meteen een verhaal bij bedenkt: iets vreemds om naartoe te lopen, drie dingen die iets doen, een geheim.
+
+1. **bibliotheek** - Een oude bibliotheek in een boom: wenteltrappen, kasten die meegroeien met de stam, een luie stoel, een luikje waar boeken door naar buiten glijden. Los: `boek1` tot `boek3` (een op een standaard, dicht / open), `trap` (links / rechts), `kat` (slaapt op een stapel, 2), `luik` (dicht / open), `lampje` (uit / aan), `mot` (4), `bord1` (leeg).
+2. **klaslokaal** - Een klein klaslokaal met een bord, een kachel, kaarten zonder letters, lage tafeltjes, een aquarium. Los: `schoolbord` (groot, leeg), `wijzer`, `krijt`, `aquarium` (4), `raam` (open / dicht), `tas1` tot `tas3`, `wereldbol` (4, draait).
+3. **schoolplein** - Het plein ervoor: een hek, een klimboom, een hinkelbaan zonder cijfers, een bel. Los: `bel` (2), `bal`, `touw`, `hek` (dicht / open), `bladeren` (4), `fiets`.
+4. **theater** - Een klein theater met een rood gordijn, gezien vanuit de zaal; op het toneel kan alles. Los: `gordijn` (dicht / half / open), `decor1` (bos), `decor2` (zee), `decor3` (kamer), `spot` (uit / aan), `souffleur` (een hokje met twee ogen, 2), `stoelen`.

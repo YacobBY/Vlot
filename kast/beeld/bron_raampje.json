@@ -1,0 +1,15 @@
+{
+ "platen":{
+  "raampje/donker":{"x":0,"y":0,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/kaars_uit":{"x":130,"y":0,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/licht":{"x":260,"y":0,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/loopt0":{"x":0,"y":130,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/loopt1":{"x":130,"y":130,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/loopt2":{"x":260,"y":130,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/loopt3":{"x":0,"y":260,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/meeuw":{"x":130,"y":260,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/meeuw_dicht":{"x":260,"y":260,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/meeuw_praat":{"x":0,"y":390,"b":129,"h":129,"dx":-64,"dy":-64},
+  "raampje/meeuw_sip":{"x":130,"y":390,"b":129,"h":129,"dx":-64,"dy":-64}
+ }
+}

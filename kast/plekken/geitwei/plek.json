@@ -1,0 +1,47 @@
+{
+ "id":"geitwei",
+ "naam":"De wei van Geit",
+ "gebied":"dorp",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"wind",
+ "vloer":[[77,95],[68,80],[94,54],[115,51],[157,93],[95,155],[87,147],[98,120]],
+ "staan":{"speler":[119,111,1],"maatje":[102,124,0],"geit":[91,75,3],"geit_hok":[90,102,0],"haas":[131,95,2],"hang1":[-17.25,28.25,0],"hang2":[-7.5,20.5,0],"hang3":[1.75,12.25,0],"hang4":[10.5,3.5,0],"hang5":[17.75,-6.75,0],"hang6":[24.5,-17.5,0]},
+ "uitgangen":[
+  {"id":"weggetje","naar":"beekweg","vlak":[0,318,40,40],"loop":[94,146],"richting":"links"}
+ ],
+ "blok":[[66,108,89,128],[91,57,106,68]],
+ "dingen":[
+  {"id":"hek","plaat":"hek_#0","x":0.0,"z":0.0,"y":0,"d":116,"ver":false,"beeld":["hek_#0"],"ms":120,"lus":false},
+  {"id":"lijn","plaat":"lijn#0","x":0.0,"z":0.0,"y":0,"d":144,"ver":false,"beeld":["lijn#0","lijn#1","lijn#2","lijn#3"],"ms":380,"lus":true},
+  {"id":"sok","plaat":"sok#0","x":-17.25,"z":28.25,"y":0,"d":135,"ver":false,"beeld":["sok#0","sok#1","sok#2","sok#3"],"ms":380,"lus":true},
+  {"id":"rok","plaat":"rok#0","x":-7.5,"z":20.5,"y":0,"d":133,"ver":false,"beeld":["rok#0","rok#1","rok#2","rok#3"],"ms":380,"lus":true},
+  {"id":"muts","plaat":"muts#0","x":1.75,"z":12.25,"y":0,"d":132,"ver":false,"beeld":["muts#0","muts#1","muts#2","muts#3"],"ms":380,"lus":true},
+  {"id":"laken","plaat":"laken#0","x":10.5,"z":3.5,"y":0,"d":132,"ver":false,"beeld":["laken#0","laken#1","laken#2","laken#3"],"ms":380,"lus":true},
+  {"id":"vest","plaat":"vest#0","x":17.75,"z":-6.75,"y":0,"d":135,"ver":false,"beeld":["vest#0","vest#1","vest#2","vest#3"],"ms":380,"lus":true},
+  {"id":"vent","plaat":"vent#0","x":17.75,"z":-6.75,"y":0,"d":135,"ver":false,"beeld":["vent#0","vent#1","vent#2"],"ms":260,"lus":true},
+  {"id":"blok","plaat":"blok#0","x":24.5,"z":-17.5,"y":0,"d":139,"ver":false,"beeld":["blok#0","blok#1","blok#2","blok#3"],"ms":380,"lus":true},
+  {"id":"vogel","plaat":"vogel#0","x":30.0,"z":-30.0,"y":0,"d":150,"ver":false,"beeld":["vogel#0"],"ms":120,"lus":false},
+  {"id":"hok","plaat":"hok#0","x":77.0,"z":117.0,"y":0,"d":0,"ver":false,"beeld":["hok#0"],"ms":120,"lus":false},
+  {"id":"hooi","plaat":"hooi#0","x":129.0,"z":81.0,"y":0,"d":0,"ver":false,"beeld":["hooi#0"],"ms":120,"lus":false},
+  {"id":"mand","plaat":"mand#0","x":98.0,"z":62.0,"y":0,"d":0,"ver":false,"beeld":["mand#0"],"ms":120,"lus":false},
+  {"id":"vlinder","plaat":"vlinder#0","x":66.0,"z":74.0,"y":0,"d":30,"ver":false,"beeld":["vlinder#0","vlinder#1","vlinder#2","vlinder#3"],"ms":140,"lus":true},
+  {"id":"vast_2","plaat":"paal_~2","x":47.0,"z":99.0,"y":0,"d":0,"ver":false,"beeld":["paal_~2"],"ms":0,"lus":false},
+  {"id":"vast_3","plaat":"paal_~3","x":97.0,"z":45.0,"y":0,"d":0,"ver":false,"beeld":["paal_~3"],"ms":0,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"hek","ding":"hek","vlak":[146,176,46,40],"geluid":"hap","doet":[{"schud":2},{"deeltjes":"kruimel"},{"wacht":200},{"schud":1}]},
+  {"id":"vogel","ding":"vogel","vlak":[228,64,40,36],"geluid":"noot","doet":[{"beeld":"vogel#1","ms":300},{"beeld":"vogel#2","ms":260},{"beeld":"vogel#1","ms":160},{"beeld":"vogel#2","ms":420},{"deeltjes":"noot"},{"beeld":"vogel#3","ms":120},{"beeld":"vogel#4","ms":120},{"beeld":"vogel#3","ms":120},{"beeld":"vogel#4","ms":120},{"beeld":"vogel#0","ms":100}]},
+  {"id":"hooi","ding":"hooi","vlak":[190,274,78,54],"geluid":"blaadjes","doet":[{"schud":2},{"beeld":"hooi#1","ms":800},{"beeld":"hooi#0","ms":300},{"beeld":"hooi#1","ms":300},{"beeld":"hooi#2","ms":1400},{"beeld":"hooi#1","ms":200},{"beeld":"hooi#0","ms":100}]},
+  {"id":"hok","ding":"hok","geluid":"deur","doet":[{"schud":2},{"deeltjes":"stof"},{"wacht":300},{"schud":1}]},
+  {"id":"mand","ding":"mand","vlak":[184,224,44,46],"geluid":"plof","doet":[{"hop":7},{"hop":4},{"deeltjes":"stof"}]}
+ ],
+ "verstop":[
+  {"id":"achter_hok","x":79,"z":97,"y":0,"achter":"hok"},
+  {"id":"achter_hooi","x":109,"z":71,"y":0,"achter":"hooi"},
+  {"id":"bij_mand","x":92,"z":64,"y":0,"achter":"mand"},
+  {"id":"in_gras","x":96,"z":144,"y":0,"achter":""}
+ ],
+ "eigen_zit":["hang1","hang2","hang3","hang4","hang5","hang6","geit_hok","haas"]
+}

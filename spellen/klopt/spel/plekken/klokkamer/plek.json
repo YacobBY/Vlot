@@ -1,0 +1,38 @@
+{
+ "id":"klokkamer",
+ "naam":"De klokkamer",
+ "gebied":"praatum",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,240],
+ "geluid":"wind",
+ "vloer":[[-1.25,19.25],[22.25,-4.25],[66.25,39.75],[22.75,83.25],[6.75,67.25],[20.25,43.75]],
+ "staan":{"speler":[48.25,37.75,2],"maatje":[38.25,55.75,0],"klepel":[17.25,24.75,1],"raderen":[17.75,56.25,2],"reiger":[27.25,8.75,3],"luiaard":[17.75,64.25,0],"trap":[60.75,35.25,2]},
+ "uitgangen":[
+  {"id":"trap","naar":"torentrap","vlak":[190,290,68,52],"loop":[54.75,31.25],"richting":"rechts"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"raderen","plaat":"raderen#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["raderen#0","raderen#1","raderen#2","raderen#3"],"ms":240,"lus":true,"avond":"raderen#0@avond"},
+  {"id":"duif","plaat":"duif#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["duif#0","duif#0","duif#1"],"ms":1400,"lus":true},
+  {"id":"klepel","plaat":"klepel#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["klepel#0"],"ms":300,"lus":false,"avond":"klepel#0@avond"},
+  {"id":"klepel_sok","plaat":"niets","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["niets"],"ms":300,"lus":false},
+  {"id":"klok","plaat":"klok#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["klok#0"],"ms":300,"lus":false,"avond":"klok#0@avond"}
+ ],
+ "grapjes":[
+  {"id":"klok","ding":"klok","vlak":[70,52,130,118],"geluid":"bonk","doet":[{"schud":1},{"deeltjes":"stof"}]},
+  {"id":"klepel","ding":"klepel","vlak":[114,176,42,46],"geluid":"tik","doet":[{"beeld":"klepel#1","ms":260},{"beeld":"klepel#0","ms":140},{"beeld":"klepel#2","ms":260},{"beeld":"klepel#0","ms":100}]},
+  {"id":"raderen","ding":"raderen","vlak":[10,156,76,104],"geluid":"ratel","doet":[{"schud":1},{"deeltjes":"ster"}]},
+  {"id":"duif","ding":"duif","vlak":[190,170,42,40],"geluid":"vleugels","doet":[{"beeld":"duif#2","ms":160},{"hop":6},{"beeld":"duif#2","ms":160},{"beeld":"duif#1","ms":700},{"beeld":"duif#0","ms":100}],"derde":[{"beeld":"duif#2","ms":120},{"schuif":[30,-90],"ms":600},{"weg":true},{"wacht":1400},{"terug":true},{"beeld":"duif#1","ms":500},{"beeld":"duif#0","ms":100}]},
+  {"id":"uitzicht","vlak":[32,72,36,76],"geluid":"wind","doet":[{"deeltjes":"blad"}]}
+ ],
+ "verstop":[
+  {"id":"bij_raderen","x":19.25,"z":40.75,"y":0,"achter":""},
+  {"id":"onder_klok","x":15.25,"z":12.75,"y":0,"achter":""},
+  {"id":"voor_links","x":24.25,"z":71.75,"y":0,"achter":""},
+  {"id":"bij_trapgat","x":41.75,"z":18.25,"y":0,"achter":""}
+ ],
+ "grond":"hout",
+ "eigen_zit":["klepel","raderen","reiger","luiaard","trap"],
+ "avond":{"tint":[0.5,0.59,0.86],"lichtjes":[]}
+}

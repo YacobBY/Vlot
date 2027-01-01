@@ -1,0 +1,57 @@
+# Klopt: waar het staat (het kunstje en verhaal 1)
+
+1 januari 2027. Gemaakt door de bouwer van het kunstje. De spelletjes staan in `STAND-spelletjes.md`.
+
+## Wat er te spelen is
+Zaak 1, alle vijf de hoofdstukken, van begin tot eind, met de tekst uit `verhalen/uitgeschreven/klopt-1.md`:
+1. **De bekentenissen**: de klok zwijgt, de brief van Luiaard, de rij, en de eerste versie (drie meeuwen, een wijzer die overal tegelijk ligt). Die versie scheurt vanzelf; zo leert het kind het vel schuiven.
+2. **Geit**: het doorgebeten touw dat er nog hangt, en haar mond vol tanden (raar, maar geen leugen). Het kind kiest de zin die niet kan.
+3. **Bever**: het witte gat op de trap. Uitknippen (en dan kijk je door het gat naar wie er echt hangt), passen op Luiaard, en dan de zin.
+4. **Luiaard en de dichter**: een getuige die niet liegt, dus zijn vel scheurt niet, wat je ook kiest. Luisteren: naar boven niets, naar beneden *tik, stil, tik, stil*. Dan het gedicht van Nachtegaal: een woord rijmt niet en valt van het blad, en het kind zegt of schrijft wat er hoort.
+5. **De klok**: de sok om de klepel. **Zo was het**: negen stroken, zes vakjes; elke strook speelt meteen, en de film laat precies zien wat er ligt (Geit loopt dwars door het touw). Dan het lange smalle knipsel passen op iedereen, de verklaring van de burgemeester ("nooit iets aan de grote klok gehangen"), zijn blote poot, wet 2 en de taart.
+
+**Het kunstje:** een verklaring is een vel papier dat over de echte plek ligt. Met een veeg schuif je de rafelrand heen en weer. Tik op wat wringt, en de zinnen komen terug als losse stroken; pak er een, lees hem hardop (met de microfoon) of veeg hem omhoog. Klopt je keus, dan scheurt het hele beeld; anders veert de strook terug en zegt Haak iets dat helpt. Niets is fout. Houdt een kind halverwege op, dan begint het hoofdstuk straks weer waar het was.
+
+## Starten
+- In de browser: `gereedschap/spel/bouw.sh`, dan `node gereedschap/spel/serveer.js` en http://localhost:8655/ openen. Met `--lan` erachter ook op een telefoon.
+- Proeven: `gereedschap/spel/test.sh` (ongeveer een halve minuut), en `gereedschap/spel/test_begin.sh` (elk hoofdstuk vanaf elk punt waar een kind kan ophouden). Foto's zonder browser: `gereedschap/spel/foto.sh 2 tmp/foto/x`. In de browser: `node gereedschap/spel/speel.mjs --hoofdstuk 2 --foto tmp/foto/x`. Ergens middenin beginnen: `?vanaf=2` achter het adres.
+
+## Hoe het in elkaar zit
+| bestand | wat |
+|---|---|
+| `spel/kern/toneel.gd` | een plek met alles erop; er zijn er twee: echt en versie |
+| `spel/ui/doek.gd`, `doek.gdshader` | het vel eroverheen: schuiven, scheurrand, wit gat, kapot scheuren |
+| `spel/kern/regie.gd` | wat een hoofdstuk kan: `zeg`, `tik`, `lees_vel`, `in_versie`, `veeg`, `zoek`, `probeer`, `knip`, `pas`, `rijm`, `film` |
+| `spel/verhaal/vellen/*.json` | een bestand per verklaring: de zinnen, welke niet klopt, wat Haak bij de andere zegt, en hoe de plek er dan uitziet |
+| `spel/ui/stroken.gd`, `film.gd`, `rijm.gd`, `bakje.gd`, `kijkje.gd` | de losse stroken, de film, het rijm, het bakje, en door een raam kijken |
+| `spel/verhaal/hoofdstuk<nr>.gd` | wat er na elkaar gebeurt |
+| `gereedschap/tekst/neem_over.py` | neemt alle gesproken zinnen over uit het verhaal: **verander een zin daar**, en draai dit dan |
+
+## Wat de proefspeler vond, en wat er nu aan gedaan is (`PROEFVERSLAG-zaak1.md`)
+- Hints kwamen twee keer en hielden dan op. Nu komen ze steeds terug; is het praatvak leeg, dan zegt Haak bijna meteen wat je kunt doen; een tik op het praatvak of op Haak vraagt om hulp; en tikt een kind ergens anders, dan is de hint na vier tellen terug.
+- Na de tweede hint doet een **hand** het voor op het ding zelf, en ligt dat onder het vel, dan schuift het vel opzij. Bij de dichter gaat het blad daarna vanzelf open; bij Geit, Bever en de burgemeester komen de stroken dan vanzelf.
+- Het knipsel: een hand sleept het vanaf het begin steeds opnieuw naar Luiaard. In hoofdstuk 5 doet hij het voor bij Geit, Bever en een meeuw, zodat hij de dader niet verklapt. Tik op het knipsel en dan op een dier mag ook.
+- Een tik op het goede terwijl Haak nog praat werkt nu meteen (eerst pas als zijn zin uit was).
+- Bij de film staan het mapje en het kruisje nu in beeld.
+- Niet veranderd: "zij" en "hij" in een hint van Haak (`hint_wat_schrijft_zij`) bracht hem in de war, en *Klokstiller*, *achtentachtig* en *klepel* waren lastig te lezen. Dat is tekst, voor de schrijver.
+
+**De tweede proefspeler** (`PROEFVERSLAG-zaak1-tweede.md`) kwam door hoofdstuk 1 tot en met 3. Daarna veranderd:
+- Het lopende witte gat (hoofdstuk 4): een tik ruim ernaast telt ook, en het staat dan meteen stil.
+- Het knipsel: een kring om wie het gaat en een spoor van stippen erheen; "Veeg eens terug" verdwijnt zodra het kind dat deed.
+- Een tik om een ballon weg te krijgen kiest niet meer per ongeluk een strook: na een ballon telt een tik ruim een halve tel niet.
+- Een tik op het praatvak haalt een oude zin nu weg, en bij de burgemeester gaat het verhaal dan door.
+- Niet veranderd: lange lijsten met zinnen sloeg hij over, en de brief las hij niet. Ook begreep hij "een poot die tikt en een poot die zwijgt" niet. Dat is aan de schrijver en de eigenaar.
+- Na deze laatste wijzigingen heeft geen proefspeler het nog gespeeld.
+
+## Wat nog niet goed is
+- Er zijn nog geen stemmen. Elke zin staat 1,2 tel plus 72 ms per letter in beeld (iets langer dan afgesproken: het kind moet hem nu zelf lezen); een tik op het praatvak gaat sneller. Komt er een opname in `spel/stem/nl/<id>.ogg`, dan klinkt die vanzelf.
+- De microfoon bij het hardop lezen van een strook is alleen met een nagedaan oor geprobeerd, niet met een echt kind.
+- Het is gespeeld zonder videokaart en op een overvolle computer. Of het schuiven van het vel op een echte telefoon zo soepel voelt als bedoeld, moet iemand met een vinger proberen.
+- Niet gebouwd uit de tekst: het snijden van de taart (Bever zegt het, je ziet het niet).
+- De oren, de knop "Of lees hem voor" en de microfoonvraag van de browser zijn nog van Los; een vraag vooraf door Haak is er niet.
+
+## Wat de eigenaar moet beslissen
+1. De stemmen van Haak, Reiger, Geit, Bever, Luiaard, Nachtegaal en de meeuwen.
+2. Een tweede verdachte? De redacteur stelt Ooievaar voor (`verhalen/uitgeschreven/redactie-klopt.md`): dan moet het kind met *tik, stil* kiezen wie het was. Dat maakt van "hoe" ook "wie".
+3. Mag een kind dat niet hardop wil lezen een strook altijd stil omhoog vegen? (Nu wel.)
+4. Nieuwe kleine woorden in beeld die niet uit het verhaal komen: "Stap in haar verhaal", "Scheur hem kapot", "Of lees hem voor", "In het dossier", "Verder", "Genoeg voor nu", en twee zinnen van Haak (`haak_hint_wet`, `haak_niet_deze`).

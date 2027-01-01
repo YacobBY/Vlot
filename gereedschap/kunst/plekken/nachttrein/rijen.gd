@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+extends RefCounted
+## De kleuren van de plekken onderweg, elk in tien tinten van vol licht naar diepe schaduw: in het licht warm, in de schaduw koel. HOUT, GOUD en PAPIER komen uit plekken/hotelhal/rijen.gd.
+const HOUT: Array = [Color("#FBDCB0"), Color("#EBB888"), Color("#D39468"), Color("#B67654"), Color("#985E48"), Color("#7C4A40"), Color("#633B37"), Color("#4D2E32"), Color("#3A232B"), Color("#2A1A22")]
+const LICHTHOUT: Array = [Color("#FFF0CC"), Color("#F8DCAC"), Color("#E8C28C"), Color("#D0A472"), Color("#B3865F"), Color("#946B52"), Color("#765348"), Color("#5B3F3F"), Color("#433036"), Color("#30242C")]
+const GOUD: Array = [Color("#FFFCDF"), Color("#FFEFA8"), Color("#FAD56C"), Color("#E8B44D"), Color("#C99142"), Color("#A47140"), Color("#80563D"), Color("#623F3A"), Color("#493031"), Color("#35242C")]
+const PAPIER: Array = [Color("#FFFEF4"), Color("#FDF6E4"), Color("#F3E7D0"), Color("#E3D3BC"), Color("#CBB9A8"), Color("#AD9C95"), Color("#8E8082"), Color("#716871"), Color("#585363"), Color("#434051")]
+const PETROL: Array = [Color("#CDE7D8"), Color("#9CCDBF"), Color("#70B0A6"), Color("#4E938F"), Color("#3B7A7B"), Color("#306469"), Color("#284F58"), Color("#213E49"), Color("#1B2F3B"), Color("#16232E")]
+const WIJN: Array = [Color("#FBC9B4"), Color("#F0A08C"), Color("#DB776C"), Color("#BE565B"), Color("#9C4250"), Color("#7C3346"), Color("#60283B"), Color("#481F30"), Color("#351927"), Color("#26131E")]
+const OKER: Array = [Color("#FFF0B8"), Color("#F8D884"), Color("#E6B95E"), Color("#CB994C"), Color("#A97A44"), Color("#865F3E"), Color("#674838"), Color("#4F3733"), Color("#3B2A2C"), Color("#2B1F24")]
+const BLAUW: Array = [Color("#D6E6F2"), Color("#AECBE2"), Color("#86ACCE"), Color("#658CB6"), Color("#4E719D"), Color("#3F5B85"), Color("#34496D"), Color("#2A3A58"), Color("#222D45"), Color("#1A2235")]
+const LEER: Array = [Color("#F9D9A8"), Color("#E6B682"), Color("#CD9364"), Color("#AF7651"), Color("#905E46"), Color("#744A3E"), Color("#5B3A37"), Color("#482D30"), Color("#362329"), Color("#28191F")]
+const ZILVER: Array = [Color("#FBFCFF"), Color("#DDE3EE"), Color("#BAC3D6"), Color("#98A2BC"), Color("#7A84A2"), Color("#606988"), Color("#4B5270"), Color("#3A4059"), Color("#2C3146"), Color("#212535")]
+const VACHT: Array = [Color("#F4E0C4"), Color("#DFC3A2"), Color("#C4A385"), Color("#A7866E"), Color("#8A6C5D"), Color("#70564F"), Color("#594444"), Color("#45353A"), Color("#342830"), Color("#261D26")]
+const GRIJS: Array = [Color("#F1EEF0"), Color("#D6D2DA"), Color("#B8B3C0"), Color("#9A95A6"), Color("#7E798D"), Color("#656175"), Color("#504D60"), Color("#3E3C4D"), Color("#2F2D3D"), Color("#22212E")]
+const ROZE: Array = [Color("#FFE9DE"), Color("#FACBC0"), Color("#E8A5A1"), Color("#CD8287"), Color("#AB6671"), Color("#89505E"), Color("#6B3F4D"), Color("#53313F"), Color("#3E2631"), Color("#2D1C25")]
+const GROEN: Array = [Color("#E4EDBE"), Color("#C0D69A"), Color("#98BB80"), Color("#759D6E"), Color("#5B8062"), Color("#486757"), Color("#3A524C"), Color("#2F4142"), Color("#253236"), Color("#1C262A")]
+const PERZIK: Array = [Color("#FFF4E2"), Color("#FDE3CB"), Color("#F6CDB3"), Color("#E8B49F"), Color("#D29A8F"), Color("#B58082"), Color("#956976"), Color("#765468"), Color("#594256"), Color("#413244")]
+const CHROOM: Array = [Color("#FFFFFF"), Color("#EAF0F4"), Color("#CBD5DE"), Color("#A9B5C4"), Color("#8894A8"), Color("#6B758D"), Color("#545C75"), Color("#42485F"), Color("#33374C"), Color("#26293B")]
+const KIKKER: Array = [Color("#E0F0B0"), Color("#B9DC8C"), Color("#90C27A"), Color("#6DA46C"), Color("#538663"), Color("#426C59"), Color("#36564F"), Color("#2C4344"), Color("#243438"), Color("#1C272C")]

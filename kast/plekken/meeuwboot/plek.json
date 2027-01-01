@@ -1,0 +1,47 @@
+{
+ "id":"meeuwboot",
+ "naam":"De boot van Meeuw",
+ "gebied":"monding",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,140],
+ "geluid":"water",
+ "vloer":[[32,66],[50,42],[54,27],[66,27],[66,38],[84,38],[104,52],[112,84],[86,120],[70,124],[44,92]],
+ "staan":{"speler":[92,86,2],"maatje":[10.2,14.8,0],"naast":[84,108,0],"gast":[78,54,3],"meeuw":[50,62,0],"tafel":[51,40,2],"trap":[60,32,3],"foto":[34,60,1]},
+ "uitgangen":[
+  {"id":"gracht","naar":"gracht","vlak":[228,104,42,70],"loop":[60,30],"richting":"deur"}
+ ],
+ "blok":[[96,46,116,61],[51,95,66,110]],
+ "dingen":[
+  {"id":"afdruk","plaat":"afdruk#0","x":23.0,"z":5.0,"y":15,"d":20,"ver":false,"beeld":["afdruk#0"],"ms":0,"lus":false},
+  {"id":"fotos","plaat":"fotos#0","x":-77.75,"z":-14.25,"y":0,"d":0,"ver":true,"beeld":["fotos#0","fotos#1","fotos#2","fotos#3"],"ms":700,"lus":true},
+  {"id":"hangmat","plaat":"hangmat#0","x":2.0,"z":8.0,"y":0,"d":0,"ver":false,"beeld":["hangmat#0"],"ms":120,"lus":false},
+  {"id":"munten","plaat":"munten#acht","x":96.0,"z":46.0,"y":0,"d":30,"ver":false,"beeld":["munten#acht"],"ms":0,"lus":false},
+  {"id":"kaars","plaat":"kaars#uit","x":99.0,"z":56.0,"y":11,"d":32,"ver":false,"beeld":["kaars#uit"],"ms":0,"lus":false},
+  {"id":"camera","plaat":"camera#0","x":58.0,"z":103.0,"y":0,"d":0,"ver":false,"beeld":["camera#0"],"ms":120,"lus":false},
+  {"id":"emmers","plaat":"emmers#laag","x":0.0,"z":0.0,"y":0,"d":96,"ver":false,"beeld":["emmers#laag"],"ms":0,"lus":false},
+  {"id":"eendje","plaat":"eendje#0","x":41.0,"z":24.0,"y":6,"d":50,"ver":false,"beeld":["eendje#0","eendje#1"],"ms":800,"lus":true},
+  {"id":"druppels","plaat":"druppels#0","x":0.0,"z":0.0,"y":0,"d":98,"ver":false,"beeld":["druppels#0","druppels#1","druppels#2","druppels#3"],"ms":300,"lus":true},
+  {"id":"vis","plaat":"vis#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["vis#0"],"ms":0,"lus":false},
+  {"id":"lamp","plaat":"lamp#rood","x":-45.25,"z":-80.75,"y":0,"d":900,"ver":false,"beeld":["lamp#rood"],"ms":0,"lus":false,"avond":"lamp#rood@avond"},
+  {"id":"vast_2","plaat":"krat_","x":96.0,"z":46.0,"y":0,"d":0,"ver":false,"beeld":["krat_"],"ms":0,"lus":false,"avond":"krat_@avond_2"}
+ ],
+ "grapjes":[
+  {"id":"afdruk","ding":"afdruk","vlak":[134,128,44,40],"geluid":"plop","doet":[{"beeld":"afdruk#1","ms":700},{"deeltjes":"druppel"},{"beeld":"afdruk#2","ms":1000},{"beeld":"afdruk#3","ms":1600},{"beeld":"afdruk#1","ms":300},{"beeld":"afdruk#0","ms":100}]},
+  {"id":"camera","ding":"camera","geluid":"klik","doet":[{"schud":1},{"beeld":"camera#1","ms":160},{"beeld":"camera#0","ms":300},{"deeltjes":"ster"}],"derde":[{"beeld":"camera#1","ms":160},{"beeld":"camera#0","ms":500},{"geluid":"papier"},{"beeld":"camera#2","ms":260},{"beeld":"camera#3","ms":260},{"beeld":"camera#4","ms":2200},{"beeld":"camera#0","ms":100}]},
+  {"id":"vis","ding":"vis","vlak":[74,80,40,40],"geluid":"blub","doet":[{"beeld":"vis#1","ms":400},{"beeld":"vis#2","ms":500},{"beeld":"vis#3","ms":1100},{"beeld":"vis#2","ms":400},{"beeld":"vis#1","ms":300},{"beeld":"vis#0","ms":100}]},
+  {"id":"hangmat","ding":"hangmat","vlak":[28,124,90,42],"geluid":"piep","doet":[{"beeld":"hangmat#1","ms":300},{"beeld":"hangmat#0","ms":200},{"beeld":"hangmat#2","ms":300},{"beeld":"hangmat#0","ms":200},{"beeld":"hangmat#1","ms":360},{"beeld":"hangmat#0","ms":100}]},
+  {"id":"eendje","ding":"eendje","vlak":[146,186,48,36],"geluid":"kwak","doet":[{"beeld":"eendje#2","ms":500},{"hop":4},{"deeltjes":"druppel"},{"beeld":"eendje#1","ms":300},{"beeld":"eendje#0","ms":100}]},
+  {"id":"fotos","ding":"fotos","vlak":[24,40,164,36],"geluid":"papier","doet":[{"schud":1},{"wacht":300},{"schud":1}]}
+ ],
+ "verstop":[
+  {"id":"onder_hangmat","x":24,"z":44,"y":0,"achter":""},
+  {"id":"bij_tafel","x":52,"z":34,"y":0,"achter":""},
+  {"id":"bij_camera","x":70,"z":104,"y":0,"achter":""},
+  {"id":"bij_krat","x":90,"z":62,"y":0,"achter":""},
+  {"id":"voor","x":92,"z":100,"y":0,"achter":""}
+ ],
+ "grond":"hout",
+ "eigen_zit":["maatje","naast","tafel","trap","foto"],
+ "avond":{"tint":[0.6,0.17,0.2],"lichtjes":[[202,92,124,"#ff6a50"],[168,232,84,"#ff6a50"]]}
+}

@@ -1,0 +1,47 @@
+{
+ "id":"hotelhal",
+ "naam":"De hal van het hotel",
+ "gebied":"monding",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,204],
+ "geluid":"hal",
+ "vloer":[[15.25,26.75],[32.25,9.75],[43.25,16.75],[61.75,-1.75],[96.75,33.25],[35.75,94.25],[23.75,82.25],[47.25,58.75]],
+ "staan":{"speler":[56.25,47.75,2],"maatje":[47.75,64.25,0,7.0],"gast":[32.25,23.75,0],"balie":[55.25,16.75,2],"naast":[53.25,68.75,0],"zeehond":[42.25,-6.25,3,16.0],"trap":[-1.25,3.25,0,9.0],"lift":[-23.75,26.75,0,0.5]},
+ "uitgangen":[
+  {"id":"gracht","naar":"gracht","vlak":[104,318,62,40],"loop":[61.0,61.0],"richting":"voor"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"lift","plaat":"lift#dicht","x":0.5,"z":0.5,"y":0,"d":0,"ver":true,"beeld":["lift#dicht"],"ms":0,"lus":false},
+  {"id":"klokken","plaat":"klokken#0","x":0.5,"z":0.5,"y":0,"d":0,"ver":true,"beeld":["klokken#0"],"ms":0,"lus":false},
+  {"id":"schilderij","plaat":"schilderij#0","x":0.5,"z":0.5,"y":0,"d":0,"ver":true,"beeld":["schilderij#0"],"ms":0,"lus":false},
+  {"id":"sleutels","plaat":"sleutels#weinig","x":0.5,"z":0.5,"y":0,"d":0,"ver":true,"beeld":["sleutels#weinig"],"ms":0,"lus":false},
+  {"id":"stof","plaat":"stof#0","x":16.0,"z":16.0,"y":0,"d":0,"ver":false,"beeld":["stof#0","stof#1","stof#2","stof#3"],"ms":520,"lus":true},
+  {"id":"balie","plaat":"balie","x":25.0,"z":25.0,"y":0,"d":0,"ver":false,"beeld":["balie"],"ms":0,"lus":false},
+  {"id":"bel","plaat":"bel#0","x":25.5,"z":25.5,"y":0,"d":0,"ver":false,"beeld":["bel#0"],"ms":0,"lus":false},
+  {"id":"bureaulamp","plaat":"bureaulamp#0","x":25.5,"z":25.5,"y":0,"d":0,"ver":false,"beeld":["bureaulamp#0"],"ms":0,"lus":false},
+  {"id":"bord","plaat":"bord","x":26.0,"z":26.0,"y":0,"d":0,"ver":false,"beeld":["bord"],"ms":0,"lus":false},
+  {"id":"kar","plaat":"kar","x":45.0,"z":45.0,"y":0,"d":0,"ver":false,"beeld":["kar"],"ms":0,"lus":false},
+  {"id":"koffertje","plaat":"koffertje#0","x":45.5,"z":45.5,"y":0,"d":0,"ver":false,"beeld":["koffertje#0"],"ms":0,"lus":false},
+  {"id":"koffers","plaat":"niets","x":49.5,"z":49.5,"y":0,"d":0,"ver":false,"beeld":["niets"],"ms":0,"lus":false},
+  {"id":"kapstok","plaat":"kapstok","x":55.0,"z":55.0,"y":0,"d":0,"ver":false,"beeld":["kapstok"],"ms":0,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"bel","ding":"bel","vlak":[192,176,36,36],"geluid":"belletje","doet":[{"beeld":"bel#1","ms":160},{"beeld":"bel#0","ms":120},{"beeld":"bel#1","ms":420},{"deeltjes":"noot"},{"beeld":"bel#0","ms":100}]},
+  {"id":"lift","ding":"lift","geluid":"belletje","doet":[{"beeld":"lift#kier","ms":260},{"beeld":"lift#open","ms":1500},{"beeld":"lift#kier","ms":260},{"geluid":"klap"},{"beeld":"lift#dicht","ms":100}]},
+  {"id":"klokken","ding":"klokken","vlak":[196,48,72,36],"geluid":"tik","doet":[{"beeld":"klokken#1","ms":120},{"beeld":"klokken#2","ms":120},{"beeld":"klokken#3","ms":120},{"beeld":"klokken#1","ms":120},{"beeld":"klokken#2","ms":120},{"beeld":"klokken#3","ms":160},{"beeld":"klokken#0","ms":100}]},
+  {"id":"schilderij","ding":"schilderij","geluid":"plons","doet":[{"beeld":"schilderij#1","ms":500},{"beeld":"schilderij#2","ms":1100},{"beeld":"schilderij#1","ms":400},{"beeld":"schilderij#0","ms":100}]},
+  {"id":"koffertje","ding":"koffertje","vlak":[10,214,46,40],"geluid":"klik","doet":[{"beeld":"koffertje#1","ms":1000},{"geluid":"klap"},{"beeld":"koffertje#0","ms":400},{"beeld":"koffertje#2","ms":900},{"beeld":"koffertje#0","ms":100}]},
+  {"id":"bureaulamp","ding":"bureaulamp","vlak":[234,168,36,38],"geluid":"klik","doet":[{"beeld":"bureaulamp#1","ms":500},{"geluid":"klik"},{"beeld":"bureaulamp#0","ms":200}]}
+ ],
+ "verstop":[
+  {"id":"onder_aan_de_trap","x":22.75,"z":25.25,"y":0,"achter":""},
+  {"id":"bij_de_balie","x":50.25,"z":17.75,"y":0,"achter":""},
+  {"id":"bij_de_koffers","x":48.25,"z":59.75,"y":0,"achter":""},
+  {"id":"op_de_loper","x":60.75,"z":65.25,"y":0,"achter":""},
+  {"id":"rechts_vooraan","x":79.75,"z":34.25,"y":0,"achter":""}
+ ],
+ "grond":"steen",
+ "eigen_zit":["maatje","zeehond","trap","lift","balie","naast"]
+}

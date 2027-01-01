@@ -1,0 +1,590 @@
+{
+"woorden": {
+"kat": {
+"stukken": 1,
+"klanken": [
+"k",
+"a",
+"t"
+]
+},
+"koek": {
+"stukken": 1,
+"klanken": [
+"k",
+"oe",
+"k"
+]
+},
+"kaas": {
+"stukken": 1,
+"klanken": [
+"k",
+"aa",
+"s"
+]
+},
+"banaan": {
+"stukken": 2,
+"klanken": [
+"b",
+"a",
+"n",
+"aa",
+"n"
+]
+},
+"tomaat": {
+"stukken": 2,
+"klanken": [
+"t",
+"oo",
+"m",
+"aa",
+"t"
+]
+},
+"wortel": {
+"stukken": 2,
+"klanken": [
+"w",
+"o",
+"r",
+"t",
+"u",
+"l"
+]
+},
+"pannenkoek": {
+"stukken": 3,
+"klanken": [
+"p",
+"a",
+"n",
+"u",
+"k",
+"oe",
+"k"
+]
+},
+"olifant": {
+"stukken": 3,
+"klanken": [
+"oo",
+"l",
+"j",
+"v",
+"a",
+"n",
+"t"
+]
+},
+"ananas": {
+"stukken": 3,
+"klanken": [
+"a",
+"n",
+"a",
+"n",
+"a",
+"s"
+]
+},
+"limonade": {
+"stukken": 4,
+"klanken": [
+"l",
+"i",
+"m",
+"oo",
+"n",
+"aa",
+"d",
+"u"
+]
+},
+"sok": {
+"stukken": 1,
+"klanken": [
+"s",
+"o",
+"k"
+]
+},
+"rok": {
+"stukken": 1,
+"klanken": [
+"r",
+"o",
+"k"
+]
+},
+"klok": {
+"stukken": 1,
+"klanken": [
+"k",
+"l",
+"o",
+"k"
+]
+},
+"blok": {
+"stukken": 1,
+"klanken": [
+"b",
+"l",
+"o",
+"k"
+]
+},
+"stok": {
+"stukken": 1,
+"klanken": [
+"s",
+"t",
+"o",
+"k"
+]
+},
+"boot": {
+"stukken": 1,
+"klanken": [
+"b",
+"oo",
+"t"
+]
+},
+"noot": {
+"stukken": 1,
+"klanken": [
+"n",
+"oo",
+"t"
+]
+},
+"brood": {
+"stukken": 1,
+"klanken": [
+"b",
+"r",
+"oo",
+"t"
+]
+},
+"poot": {
+"stukken": 1,
+"klanken": [
+"p",
+"oo",
+"t"
+]
+},
+"maan": {
+"stukken": 1,
+"klanken": [
+"m",
+"aa",
+"n"
+]
+},
+"haan": {
+"stukken": 1,
+"klanken": [
+"h",
+"aa",
+"n"
+]
+},
+"kraan": {
+"stukken": 1,
+"klanken": [
+"k",
+"r",
+"aa",
+"n"
+]
+},
+"boek": {
+"stukken": 1,
+"klanken": [
+"b",
+"oe",
+"k"
+]
+},
+"broek": {
+"stukken": 1,
+"klanken": [
+"b",
+"r",
+"oe",
+"k"
+]
+},
+"doek": {
+"stukken": 1,
+"klanken": [
+"d",
+"oe",
+"k"
+]
+},
+"tak": {
+"stukken": 1,
+"klanken": [
+"t",
+"a",
+"k"
+]
+},
+"zak": {
+"stukken": 1,
+"klanken": [
+"z",
+"a",
+"k"
+]
+},
+"bak": {
+"stukken": 1,
+"klanken": [
+"b",
+"a",
+"k"
+]
+},
+"slak": {
+"stukken": 1,
+"klanken": [
+"s",
+"l",
+"a",
+"k"
+]
+},
+"jas": {
+"stukken": 1,
+"klanken": [
+"j",
+"a",
+"s"
+]
+},
+"tas": {
+"stukken": 1,
+"klanken": [
+"t",
+"a",
+"s"
+]
+},
+"das": {
+"stukken": 1,
+"klanken": [
+"d",
+"a",
+"s"
+]
+},
+"want": {
+"stukken": 1,
+"klanken": [
+"w",
+"a",
+"n",
+"t"
+]
+},
+"tand": {
+"stukken": 1,
+"klanken": [
+"t",
+"a",
+"n",
+"t"
+]
+},
+"krant": {
+"stukken": 1,
+"klanken": [
+"k",
+"r",
+"a",
+"n",
+"t"
+]
+},
+"taart": {
+"stukken": 1,
+"klanken": [
+"t",
+"aa",
+"r",
+"t"
+]
+},
+"kaart": {
+"stukken": 1,
+"klanken": [
+"k",
+"aa",
+"r",
+"t"
+]
+},
+"staart": {
+"stukken": 1,
+"klanken": [
+"s",
+"t",
+"aa",
+"r",
+"t"
+]
+},
+"baard": {
+"stukken": 1,
+"klanken": [
+"b",
+"aa",
+"r",
+"t"
+]
+},
+"muts": {
+"stukken": 1,
+"klanken": [
+"m",
+"u",
+"t",
+"s"
+]
+},
+"mat": {
+"stukken": 1,
+"klanken": [
+"m",
+"a",
+"t"
+]
+},
+"muis": {
+"stukken": 1,
+"klanken": [
+"m",
+"u",
+"j",
+"s"
+]
+},
+"melk": {
+"stukken": 1,
+"klanken": [
+"m",
+"e",
+"l",
+"k"
+]
+},
+"soep": {
+"stukken": 1,
+"klanken": [
+"s",
+"oe",
+"p"
+]
+},
+"ster": {
+"stukken": 1,
+"klanken": [
+"s",
+"t",
+"e",
+"r"
+]
+},
+"slee": {
+"stukken": 1,
+"klanken": [
+"s",
+"l",
+"ee"
+]
+},
+"zon": {
+"stukken": 1,
+"klanken": [
+"z",
+"o",
+"n"
+]
+},
+"zeep": {
+"stukken": 1,
+"klanken": [
+"z",
+"ee",
+"p"
+]
+},
+"zaag": {
+"stukken": 1,
+"klanken": [
+"z",
+"aa",
+"h"
+]
+},
+"zeef": {
+"stukken": 1,
+"klanken": [
+"z",
+"ee",
+"v"
+]
+},
+"roos": {
+"stukken": 1,
+"klanken": [
+"r",
+"oo",
+"s"
+]
+},
+"raket": {
+"stukken": 2,
+"klanken": [
+"r",
+"a",
+"k",
+"e",
+"t"
+]
+},
+"raam": {
+"stukken": 1,
+"klanken": [
+"r",
+"aa",
+"m"
+]
+},
+"vis": {
+"stukken": 1,
+"klanken": [
+"v",
+"i",
+"s"
+]
+},
+"vos": {
+"stukken": 1,
+"klanken": [
+"v",
+"o",
+"s"
+]
+},
+"veer": {
+"stukken": 1,
+"klanken": [
+"v",
+"ee",
+"r"
+]
+},
+"vork": {
+"stukken": 1,
+"klanken": [
+"v",
+"o",
+"r",
+"k"
+]
+},
+"bal": {
+"stukken": 1,
+"klanken": [
+"b",
+"a",
+"l"
+]
+},
+"appel": {
+"stukken": 2,
+"klanken": [
+"a",
+"p",
+"u",
+"l"
+]
+},
+"hoed": {
+"stukken": 1,
+"klanken": [
+"h",
+"oe",
+"t"
+]
+},
+"bloem": {
+"stukken": 1,
+"klanken": [
+"b",
+"l",
+"oe",
+"m"
+]
+},
+"kroon": {
+"stukken": 1,
+"klanken": [
+"k",
+"r",
+"oo",
+"n"
+]
+},
+"hup": {
+"stukken": 1,
+"klanken": [
+"h",
+"u",
+"p"
+]
+},
+"krul": {
+"stukken": 1,
+"klanken": [
+"k",
+"r",
+"u",
+"l"
+]
+},
+"eend": {
+"stukken": 1,
+"klanken": [
+"ee",
+"n",
+"t"
+]
+},
+"geit": {
+"stukken": 1,
+"klanken": [
+"h",
+"ij",
+"t"
+]
+},
+"haas": {
+"stukken": 1,
+"klanken": [
+"h",
+"aa",
+"s"
+]
+}
+}
+}

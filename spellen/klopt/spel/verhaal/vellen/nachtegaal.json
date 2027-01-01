@@ -1,0 +1,71 @@
+{
+ "titel": "De verklaring van Nachtegaal",
+ "wie": "nachtegaal",
+ "knop": "Stap in zijn gedicht",
+ "soort": "gedicht",
+ "regels": [
+  "Ik zing bij nacht, dat is mijn vak,\nik zit daarvoor op ieders dak.",
+  "Maar elk kwartier, bij ieder lied,\nslaat BOINK de klok. Dan rijmt het niet.",
+  "Vannacht om twaalf, de maan scheen fel,\nkwam iemand langs. Ik zag hem wel.",
+  "Hij liep de torentrap op, zacht,\nen boven heeft hij lang gewacht.",
+  "Toen boog hij over naar de klok,\nen om de klepel kwam een doek.",
+  "Nu zing ik door uit volle keel,\nen ieder liedje blijft weer heel."
+ ],
+ "versie": {
+  "avond": true,
+  "klok": [
+   12,
+   0
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "wetbord",
+    "plaat": "wetbord",
+    "px": [
+     117,
+     168
+    ],
+    "laag": 1001
+   },
+   {
+    "id": "theedoek",
+    "plaat": "theedoek",
+    "px": [
+     113,
+     70
+    ],
+    "laag": 1400
+   }
+  ],
+  "dieren": [
+   {
+    "id": "nachtegaal_papier",
+    "plaat": "nachtegaal",
+    "px": [
+     53,
+     98
+    ],
+    "kijkt": 0,
+    "houding": "zingt"
+   }
+  ],
+  "gaten": [
+   {
+    "id": "gat",
+    "dier": "reiger@kettingsok",
+    "houding": "sluipM",
+    "kijkt": 3,
+    "px": [
+     196,
+     250
+    ],
+    "past": "reiger"
+   }
+  ]
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "geluiden": {
+  "wapper": [
+   "ding",
+   1
+  ],
+  "kies": [
+   "grap",
+   1
+  ],
+  "gelukt": [
+   "grap",
+   1
+  ],
+  "film_nacht": [
+   "film",
+   1
+  ],
+  "blaadjes": [
+   "natuur",
+   1
+  ],
+  "bord_aan": [
+   "licht",
+   1
+  ],
+  "tik": [
+   "knop",
+   1
+  ],
+  "plof": [
+   "grap",
+   1
+  ],
+  "kwak": [
+   "grap",
+   2
+  ],
+  "haan_kraait": [
+   "dier",
+   1
+  ],
+  "plons": [
+   "natuur",
+   1
+  ],
+  "lichtjes": [
+   "grap",
+   1
+  ],
+  "hap": [
+   "grap",
+   1
+  ],
+  "pen": [
+   "grap",
+   1
+  ],
+  "stap_gras": [
+   "grap",
+   2
+  ],
+  "nies": [
+   "dier",
+   1
+  ],
+  "poef": [
+   "grap",
+   1
+  ],
+  "stap_hout": [
+   "stap",
+   2
+  ],
+  "papier": [
+   "ding",
+   1
+  ],
+  "deur": [
+   "ding",
+   1
+  ],
+  "blad": [
+   "knop",
+   1
+  ],
+  "noot": [
+   "grap",
+   2
+  ],
+  "tover": [
+   "grap",
+   1
+  ],
+  "gaap": [
+   "dier",
+   1
+  ],
+  "tas_in": [
+   "ding",
+   1
+  ],
+  "hint": [
+   "knop",
+   1
+  ],
+  "goed": [
+   "grap",
+   1
+  ],
+  "klik": [
+   "ding",
+   1
+  ],
+  "plonsje": [
+   "natuur",
+   2
+  ],
+  "tinkel": [
+   "natuur",
+   1
+  ],
+  "roeispaan": [
+   "grap",
+   1
+  ],
+  "zwiep": [
+   "grap",
+   1
+  ],
+  "vleugels": [
+   "dier",
+   1
+  ],
+  "plop": [
+   "grap",
+   1
+  ],
+  "einde": [
+   "deun",
+   1
+  ],
+  "wind_terug": [
+   "grap",
+   1
+  ],
+  "windvlaag": [
+   "grap",
+   1
+  ],
+  "bord_neer": [
+   "ding",
+   1
+  ],
+  "boing": [
+   "grap",
+   1
+  ],
+  "plop_los": [
+   "grap",
+   1
+  ],
+  "film_ochtend": [
+   "film",
+   1
+  ],
+  "juich": [
+   "grap",
+   1
+  ],
+  "glinster": [
+   "grap",
+   1
+  ],
+  "vondst": [
+   "deun",
+   1
+  ],
+  "ster": [
+   "grap",
+   1
+  ],
+  "woord": [
+   "grap",
+   1
+  ],
+  "stap_steen": [
+   "stap",
+   2
+  ],
+  "toeter": [
+   "ding",
+   1
+  ],
+  "miauw": [
+   "dier",
+   1
+  ],
+  "snurk": [
+   "dier",
+   1
+  ],
+  "druppel": [
+   "natuur",
+   2
+  ],
+  "pruttel": [
+   "ding",
+   1
+  ],
+  "uil": [
+   "ver",
+   1
+  ],
+  "koekoek": [
+   "ver",
+   1
+  ],
+  "kwaak": [
+   "dier",
+   2
+  ],
+  "piep": [
+   "grap",
+   1
+  ],
+  "ritsel": [
+   "natuur",
+   2
+  ],
+  "belletje": [
+   "ding",
+   1
+  ],
+  "fluitketel": [
+   "ding",
+   1
+  ],
+  "praat_krul": [
+   "grap",
+   5
+  ],
+  "praat_eend": [
+   "grap",
+   5
+  ],
+  "praat_haas": [
+   "grap",
+   5
+  ],
+  "praat_das": [
+   "grap",
+   5
+  ],
+  "praat_geit": [
+   "grap",
+   5
+  ],
+  "slijm": [
+   "grap",
+   2
+  ],
+  "blaas": [
+   "grap",
+   1
+  ],
+  "zoef": [
+   "grap",
+   1
+  ],
+  "ting": [
+   "licht",
+   1
+  ],
+  "lepel": [
+   "grap",
+   1
+  ],
+  "glas": [
+   "licht",
+   1
+  ],
+  "rek": [
+   "grap",
+   1
+  ],
+  "trek": [
+   "licht",
+   1
+  ]
+ },
+ "sfeer": {
+  "water": 15.0,
+  "nacht": 16.0,
+  "wind": 13.0,
+  "vuur": 15.0,
+  "sneeuw": 9.0,
+  "binnen": 11.0,
+  "regen": 9.0
+ },
+ "sfeer_db": -13.0
+}

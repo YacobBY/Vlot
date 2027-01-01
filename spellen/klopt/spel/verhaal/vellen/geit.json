@@ -1,0 +1,93 @@
+{
+ "titel": "De verklaring van Geit",
+ "wie": "geit",
+ "knop": "Stap in haar verhaal",
+ "hap": true,
+ "zinnen": [
+  {
+   "t": "Gisteravond deed ik om tien uur het café dicht.",
+   "haak": "kan_best"
+  },
+  {
+   "t": "Ik kon niet slapen, want die klok sloeg elk kwartier vlak boven mijn bed.",
+   "haak": "kan_best"
+  },
+  {
+   "t": "Om elf uur was ik het zat, en ik liep het plein op.",
+   "haak": "kan_best"
+  },
+  {
+   "t": "Daar stond ik even met mijn mond vol tanden: wat is die toren hoog!",
+   "letterlijk": [
+    "geit_dat_zeg_je_zo",
+    "dan_is_het_niet_gelogen"
+   ]
+  },
+  {
+   "t": "Maar langs de muur hing het touw van de klok, en touw kan ik aan.",
+   "haak": "touw_is_gewoon_waar"
+  },
+  {
+   "t": "Ik heb het doorgebeten, in drie happen, en daarna bleef het stil.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Het losse eind heb ik meegenomen. Dat is mijn bewijs.",
+   "haak": "maar_welk_touw"
+  }
+ ],
+ "versie": {
+  "avond": true,
+  "klok": [
+   11,
+   0
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "touw": false,
+   "touw_kapot": true
+  },
+  "los": [
+   {
+    "id": "wetbord",
+    "plaat": "wetbord",
+    "px": [
+     117,
+     168
+    ],
+    "laag": 1001
+   },
+   {
+    "id": "tanden",
+    "plaat": "tanden",
+    "px": [
+     110,
+     240
+    ],
+    "laag": 1500
+   },
+   {
+    "id": "touw_eind2",
+    "plaat": "touw_eind",
+    "px": [
+     112,
+     252
+    ],
+    "laag": 1501
+   }
+  ],
+  "dieren": [
+   {
+    "id": "geit_papier",
+    "plaat": "geit@cafe",
+    "px": [
+     128,
+     262
+    ],
+    "kijkt": 3,
+    "houding": "schrik"
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "titel": "De verklaring van Luiaard",
+ "wie": "luiaard",
+ "knop": "Stap in zijn verhaal",
+ "zinnen": [
+  {
+   "t": "Vorige week dinsdag heb ik een brief geschreven, en daarna ben ik vertrokken."
+  },
+  {
+   "t": "Woensdag was ik bij de toren, en sinds donderdag hang ik op de trap."
+  },
+  {
+   "t": "Elk kwartier sloeg de klok. Dan schrok ik wakker, en dan wist ik niet meer waar ik was."
+  },
+  {
+   "t": "Vannacht sloeg hij twaalf keer. Ik heb ze allemaal geteld."
+  },
+  {
+   "t": "Naar boven heb ik daarna niemand gehoord."
+  },
+  {
+   "t": "Een kwartier later sloeg de klok nog een keer. Dat was de laatste."
+  },
+  {
+   "t": "Toen kwam er iemand van boven, en die stapte over mij heen."
+  },
+  {
+   "t": "Ik hoorde: tik. Stil. Tik. Stil."
+  },
+  {
+   "t": "Ik deed mijn ogen open. Toen ik daarmee klaar was, zag ik alleen nog een schaduw op de muur."
+  },
+  {
+   "t": "Die was lang en smal. Daarna heb ik eindelijk doorgeslapen, tot er iemand op mij tikte."
+  }
+ ],
+ "versie": {
+  "dingen": {
+   "gat": false
+  },
+  "dieren": [
+   {
+    "id": "luiaard_papier",
+    "plaat": "luiaard",
+    "px": [
+     142,
+     199
+    ],
+    "kijkt": 0,
+    "houding": "hangt_slaapt"
+   }
+  ],
+  "gaten": [
+   {
+    "id": "gat",
+    "dier": "reiger@kettingsok",
+    "houding": "sluipM",
+    "kijkt": 0,
+    "px": [
+     60,
+     318
+    ],
+    "past": "reiger"
+   }
+  ]
+ }
+}

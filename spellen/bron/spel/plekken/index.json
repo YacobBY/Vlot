@@ -1,0 +1,7 @@
+{"plekken":{
+ "gracht":{"naam":"De gracht","gebied":"monding","binnen":false,"maat":[270,360],"uitgangen":["hotelhal","pontkade"],"avond":true,"voor":false,"dingen":true},
+ "hotelhal":{"naam":"De hal van het hotel","gebied":"monding","binnen":true,"maat":[270,360],"uitgangen":["gracht"],"avond":false,"voor":true,"dingen":true},
+ "overkant":{"naam":"De overkant","gebied":"monding","binnen":false,"maat":[270,360],"uitgangen":["pontkade"],"avond":true,"voor":true,"dingen":true},
+ "pontkade":{"naam":"De pontkade","gebied":"monding","binnen":false,"maat":[270,360],"uitgangen":["gracht"],"avond":true,"voor":false,"dingen":true},
+ "redactie":{"naam":"De redactie van De Bron","gebied":"monding","binnen":true,"maat":[270,360],"uitgangen":["gracht","drukzolder"],"avond":true,"voor":true,"dingen":true}
+}}

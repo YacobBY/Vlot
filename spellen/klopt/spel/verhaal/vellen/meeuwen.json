@@ -1,0 +1,13 @@
+{"titel": "De verklaring van de drie meeuwen", "wie": "meeuw1", "knop": "Stap in hun verhaal",
+ "zinnen": [
+  {"t": "Vannacht vlogen wij met zijn drieën naar de toren."},
+  {"t": "Daar trokken wij de grote wijzer van de klok."},
+  {"t": "Een klok zonder wijzer weet niet hoe laat het is, dus slaat hij ook niet meer."},
+  {"t": "Ik gooide de wijzer in de fontein.", "inkt": "blauw"},
+  {"t": "Nee, ik bracht hem naar zee.", "inkt": "groen"},
+  {"t": "Nee, hij ligt bij mij thuis, op het dak van het café.", "inkt": "rood"},
+  {"t": "Meer weten wij er niet van."}],
+ "versie": {"avond": true, "klok": [12, 20], "dingen": {"zeil": false, "wijzers": false},
+  "los": [{"id": "wetbord", "plaat": "wetbord", "px": [117, 168], "laag": 1001},
+   {"id": "wijzer_fontein", "plaat": "wijzer_fontein", "px": [222, 158], "laag": 2000}, {"id": "wijzer_lucht", "plaat": "wijzer_lucht", "px": [226, 62], "laag": 2000}, {"id": "wijzer_dak", "plaat": "wijzer_dak", "px": [30, 98], "laag": 2000}],
+  "dieren": [{"id": "meeuw1", "plaat": "meeuw", "px": [104, 104], "kijkt": 0, "houding": "vlieg"}, {"id": "meeuw2", "plaat": "meeuw", "px": [176, 122], "kijkt": 3, "houding": "vlieg"}, {"id": "meeuw3", "plaat": "meeuw", "px": [150, 78], "kijkt": 0, "houding": "vlieg"}]}}

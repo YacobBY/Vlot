@@ -1,0 +1,7 @@
+# Tekenaar dorp4: het dorp van Los, in de winter en de zomer (groep 3)
+Lees `verhalen/3-los.md`, verhaal 2 en 4. Hetzelfde dorp als `plas` en `weg` (`spellen/los/gereedschap/kunst/plekken/`).
+
+1. **torenhal** - Winter. Onder in de toren van het plein, binnen: een hoge ronde ruimte met een houten trap die langs de muur omhoog draait, touwen, een bel, sneeuw die door de open deur waait. Los: `staart` (hangt van boven tot halverwege, zo lang als een trap, zacht en gestreept, met een strik erin; 2, zwaait), `klok / vlok` (een kleine tikkende klok die omlaag dwarrelt, of een sneeuwvlok: 4 elk), `strik`, `touw`.
+2. **waslijntuin** - Winter. Een achtertuin met een waslijn, een schutting en een sneeuwpop zonder gezicht. Los: `vent / vest` (aan twee knijpers hangt een platte, verontwaardigde man van stof, of een reusachtig gebreid vest), `knijpers`, `mand`, `sneeuwpop` (2), `ijspegels`.
+3. **zomerstoep** - Zomer. Een straatje met een stoep van grote tegels, een ijskar, stoepkrijt, huizen met open ramen. Los: `tegels` (de stoep), `tegelpunt` (een tegel met een gezichtje en een oranje-wit gestreept sjaaltje: 3, kijkt, zegt au, lacht), `ijskar`, `krijt`, `brievenbus` (2, klep open), `brief`.
+4. **dorpskermis** - Zomer, tegen de avond. Een kleine kermis op het gras: een kegelbaan, een kraam met een luifel, slingers, een draaimolen ver weg. Los: `kegels` (8, in een rij), `bal` (3, rolt), `tafel / wafel` (een tafel met een kleedje, of een wafel op vier poten met een kleedje), `slinger` (uit / aan), `draaimolen` (4), `bord1`. Avond: ja.

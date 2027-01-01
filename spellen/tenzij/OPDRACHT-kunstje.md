@@ -1,0 +1,11 @@
+# Tenzij: het kunstje en verhaal 1 (groep 7, 10 en 11 jaar; AVI M7 en E7)
+Lees `../BOUWEN.md` en `../../verhalen/7-tenzij.md`. Het spel is een grap over regels die precies zo gelden als ze er staan. Wat het kind leest zijn regels, omschrijvingen van woorden, en kleine gesprekken.
+
+**1. De regelmachine** (begin hier, in `spel/kern/regels.gd`, met een eigen proef zonder beeld):
+- Een regel is **gegevens**: wie, doet wat, waar, tenzij; plus de tekst. Een woord met een stippellijn heeft een eigen omschrijving, en die is ook gegevens: *een paraplu is elk voorwerp dat je boven je hoofd houdt.*
+- Elk ding heeft **eigenschappen** (is van metaal, is een dier, drijft, is nat, is groter dan een emmer) en elk figuur een toestand: wat is boven zijn hoofd, in zijn hand, onder zijn voeten, staat hij op een been, ligt hij plat, hoe heet hij. De wereld rekent steeds uit of een regel geldt. **Er is geen lijst met goede antwoorden**: alles wat klopt met de letter werkt. Kent het spel een combinatie niet, dan zegt Reiger: "Daar hebben wij nog geen regel voor."
+- **De regel leert van jou**: vindt het kind een gat, dan plakt de ambtenaar er een zin bij over wat het deed, en die zin geldt vanaf dan ook echt: *...elk voorwerp dat je boven je hoofd houdt, behalve een koekenpan.* Het bord groeit, tot er een regel hangt die alleen in dit spel bestaat (bewaren op het toestel).
+**2. Met een vinger**: een tas met twaalf tot twintig dingen onderaan; je sleept een ding naar je figuur: boven het hoofd, in de hand, voor de voeten. Het figuur zet je met een tik op een been of plat. Het moet grappig zijn om te doen: alles wiebelt, een vis boven je hoofd druipt, een hond kijkt om zich heen. Je kunt ook dingen uit de plek pakken, en zelfs Reiger.
+**3. De borden**: tik op een bord en je hebt de regel voor je neus, groot; tik op een woord met een stippellijn en de omschrijving klapt eronder open.
+**4. Verhaal 1: Niemand**, hoofdstuk 1 tot en met 3 (de vlek, niemand mag hier door, overig is op), 4 en 5 als je tijd hebt. Plekken: `loketten`, `rechtstraat`, `gevonden`. Dieren: `wezel` (Puntkomma), `reiger`, `otter`, `raaf`, `schildpad`. Tussendoor een vrij stuk straat met minstens acht regels die allemaal werken en elk minstens drie uitwegen hebben, want daar zit het plezier.
+**5. Het beginscherm**: de stad vol borden; een knop Verder, drie verhalen, een knop Spelletjes.

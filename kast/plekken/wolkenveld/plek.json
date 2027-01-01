@@ -1,0 +1,45 @@
+{
+ "id":"wolkenveld",
+ "naam":"Het wolkenveld",
+ "gebied":"wild",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,104],
+ "geluid":"wind",
+ "vloer":[[56.75,91.25],[60.25,71.75],[70.75,75.25],[85.25,90.75],[102.75,95.25],[119.75,80.25],[125.75,70.25],[149.75,90.25],[104.75,137.25],[95.25,120.75],[81.75,110.25]],
+ "staan":{"speler":[90.75,103.25,0],"maatje":[118.25,105.75,0],"gast":[109.75,128.25,0],"gat":[128.75,87.25,2],"ladder":[63.75,82.25,1]},
+ "uitgangen":[
+  {"id":"ladder","naar":"","vlak":[88,70,48,150],"loop":[62.25,79.75],"richting":"achter"}
+ ],
+ "blok":[[72.75,117.25,92.75,137.25]],
+ "dingen":[
+  {"id":"ganzen","plaat":"ganzen#0","x":6.25,"z":-32.25,"y":0,"d":0,"ver":true,"beeld":["ganzen#0","ganzen#1","ganzen#2","ganzen#3"],"ms":240,"lus":true},
+  {"id":"regenboog","plaat":"regenboog#half","x":-85.75,"z":-18.25,"y":0,"d":0,"ver":true,"beeld":["regenboog#half","regenboog#half1"],"ms":900,"lus":true},
+  {"id":"maan","plaat":"maan#slaapt","x":-36.5,"z":-34.5,"y":0,"d":0,"ver":true,"beeld":["maan#slaapt"],"ms":200,"lus":false},
+  {"id":"ladder","plaat":"ladder#0","x":-85.75,"z":-18.25,"y":0,"d":222,"ver":false,"beeld":["ladder#0"],"ms":200,"lus":false},
+  {"id":"klos","plaat":"klos#0","x":37.75,"z":90.25,"y":0,"d":0,"ver":false,"beeld":["klos#0"],"ms":120,"lus":false},
+  {"id":"zon","plaat":"zon#slaapt","x":64.75,"z":29.25,"y":0,"d":0,"ver":false,"beeld":["zon#slaapt","zon#ademt"],"ms":1300,"lus":true},
+  {"id":"gat","plaat":"gat#0","x":94.75,"z":69.25,"y":0,"d":0,"ver":true,"beeld":["gat#0"],"ms":200,"lus":false},
+  {"id":"gieter","plaat":"gieter#0","x":99.5,"z":46.5,"y":0,"d":30,"ver":false,"beeld":["gieter#0"],"ms":120,"lus":false},
+  {"id":"onweerskist","plaat":"onweerskist#dicht","x":82.75,"z":127.25,"y":0,"d":0,"ver":false,"beeld":["onweerskist#dicht"],"ms":200,"lus":false},
+  {"id":"wolkenschaap","plaat":"wolkenschaap#slaapt","x":63.75,"z":56.25,"y":0,"d":0,"ver":false,"beeld":["wolkenschaap#slaapt"],"ms":200,"lus":false},
+  {"id":"vast_5","plaat":"kussen~5","x":51.75,"z":70.25,"y":0,"d":6,"ver":false,"beeld":["kussen~5"],"ms":0,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"zon","ding":"zon","vlak":[162,112,88,84],"geluid":"gaap","doet":[{"beeld":"zon#wakker","ms":900},{"beeld":"zon#knipoog","ms":420},{"beeld":"zon#wakker","ms":600},{"deeltjes":"ster"},{"beeld":"zon#slaapt","ms":100}]},
+  {"id":"gieter","ding":"gieter","geluid":"regen","doet":[{"beeld":"gieter#1","ms":180},{"beeld":"gieter#2","ms":180},{"beeld":"gieter#3","ms":180},{"beeld":"gieter#1","ms":180},{"beeld":"gieter#2","ms":180},{"beeld":"gieter#3","ms":180},{"beeld":"gieter#1","ms":180},{"beeld":"gieter#2","ms":180},{"beeld":"gieter#0","ms":100}]},
+  {"id":"onweerskist","ding":"onweerskist","geluid":"donder","doet":[{"schud":2},{"beeld":"onweerskist#kier","ms":320},{"beeld":"onweerskist#dicht","ms":200},{"beeld":"onweerskist#kier","ms":260},{"beeld":"onweerskist#open","ms":1500},{"deeltjes":"druppel"},{"beeld":"onweerskist#kier","ms":160},{"beeld":"onweerskist#dicht","ms":100}]},
+  {"id":"regenboog","ding":"regenboog","vlak":[2,72,60,106],"geluid":"tinkel","doet":[{"beeld":"regenboog#half1","ms":160},{"beeld":"regenboog#half","ms":160},{"beeld":"regenboog#half1","ms":160},{"beeld":"regenboog#heel","ms":1700},{"beeld":"regenboog#half","ms":100},{"deeltjes":"ster"}]},
+  {"id":"klos","ding":"klos","geluid":"ratel","doet":[{"beeld":"klos#1","ms":110},{"beeld":"klos#2","ms":110},{"beeld":"klos#3","ms":110},{"beeld":"klos#0","ms":110},{"beeld":"klos#1","ms":110},{"beeld":"klos#2","ms":110},{"beeld":"klos#3","ms":110},{"beeld":"klos#0","ms":100}]},
+  {"id":"maan","ding":"maan","geluid":"tinkel","doet":[{"beeld":"maan#kijkt","ms":900},{"beeld":"maan#slaapt","ms":100}]},
+  {"id":"wolkenschaap","ding":"wolkenschaap","geluid":"bee","doet":[{"beeld":"wolkenschaap#kijkt","ms":700},{"beeld":"wolkenschaap#blaat","ms":500},{"beeld":"wolkenschaap#kijkt","ms":500},{"beeld":"wolkenschaap#slaapt","ms":100}]},
+  {"id":"gat","ding":"gat","vlak":[140,272,84,26],"geluid":"klok","doet":[{"deeltjes":"blad"}]}
+ ],
+ "verstop":[
+  {"id":"bij_klos","x":59.75,"z":92.25,"y":0,"achter":""},
+  {"id":"bij_kist","x":98.25,"z":119.75,"y":0,"achter":""},
+  {"id":"bij_gat","x":92.75,"z":93.25,"y":0,"achter":""},
+  {"id":"vooraan","x":132.25,"z":101.75,"y":0,"achter":""},
+  {"id":"voor_ladder","x":65.25,"z":74.75,"y":0,"achter":""}
+ ]
+}

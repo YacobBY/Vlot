@@ -1,0 +1,25 @@
+{
+ "uitleg": "Zinnen die in stukjes uit elkaar moeten kunnen, en losse woorden. stemmen/brok.py laat elk stel in een keer zeggen, met een stilte tussen de stukjes, en knipt het daar: zo blijft het een stem met een wijsje. wie = welke stem (stemmen/keuze.json; lees = de leesstem uit Los), regie = hoe, keer = zo lang, rust = de stilte. stukken: [waar het komt, wat er gezegd wordt]; een lege plek = niet bewaren. meng: een plek -> welke stukjes, met losse klanken ertussen (die kan de stem zelf niet zeggen). woorden: woord -> hoe het gezegd wordt; lettergrepen: woord -> de stukjes ervan.",
+ "brokken": {
+  "haas_ik_ga_naar_das": {"wie": "haas", "regie": "quick and casual, clear, a bit out of breath", "stukken": [["stem/woord/h_ik", "Ik"], ["stem/woord/h_ga_naar_das", "ga naar Das,"], ["stem/woord/h_en_das", "en Das"], ["stem/woord/h_heeft_soep", "heeft soep."]]},
+  "haas_das_woont_daar_niet": {"wie": "haas", "regie": "clear, a little offended, out of breath", "stukken": [["stem/woord/h_das", "Das"], ["stem/woord/h_woont_daar", "woont daar"], ["stem/woord/h_niet", "niet."]]},
+  "haas_kun_je_zwemmen": {"wie": "haas", "regie": "clear and curious, friendly", "stukken": [["stem/woord/h_kun_je", "Kun je"], ["stem/woord/h_wel_zwemmen", "wel zwemmen?"]]},
+  "haas_boot_voor_je": {"wie": "haas", "regie": "clear and proud, friendly", "stukken": [["stem/woord/h_ik_heb", "Ik heb"], ["stem/woord/h_een_boot", "een boot"], ["stem/woord/h_voor_je", "voor je."]]},
+  "haas_morgen": {"wie": "haas", "regie": "sleepy, mumbling a little, but clear", "stukken": [["stem/woord/h_morgen", "Morgen."], ["stem/woord/h_of_bij", "Of bij"], ["stem/woord/h_volle_maan", "volle maan."]]},
+  "een_dag_te_vroeg": {"wie": "das", "regie": "very slow and kind, one word per breath", "keer": 1.35, "heel": "stem/nl/een_dag_te_vroeg_langzaam", "stukken": [["stem/woord/d_een_dag", "Een dag"], ["stem/woord/d_te", "te"], ["stem/woord/d_vroeg", "vroeg."]]},
+  "aftelvers_1": {"wie": "krul", "regie": "a counting-out rhyme, slow and even, rocking", "keer": 1.1, "rust": 0.7, "stukken": [["stem/nl/tel_een_voor", "Een voor"], ["stem/nl/tel_krul_en", "Krul en"], ["", "een voor"], ["stem/nl/tel_haas", "Haas,"]]},
+  "aftelvers_2": {"wie": "krul", "regie": "a counting-out rhyme, slow and even, rocking", "keer": 1.1, "rust": 0.7, "stukken": [["", "een voor"], ["stem/nl/tel_poes_want", "Poes, want"], ["stem/nl/tel_poes_is", "Poes is"], ["stem/nl/tel_baas", "baas."]]},
+  "aftelvers_3": {"wie": "krul", "regie": "a counting-out rhyme, slow and even, rocking, mock sad at the end", "keer": 1.1, "rust": 0.7, "stukken": [["", "een voor"], ["stem/nl/tel_eend_en", "Eend, en"], ["stem/nl/tel_wat_een", "wat een"], ["stem/nl/tel_pech", "pech:"]]},
+  "aftelvers_4": {"wie": "krul", "regie": "a counting-out rhyme, slow and even, a small bounce in every beat", "keer": 1.1, "rust": 0.7, "stukken": [["stem/nl/tel_hup", "hup,"], ["", "hup,"], ["stem/nl/tel_hup_en", "hup, en"], ["stem/nl/tel_jij_bent", "jij bent..."]]},
+  "de_s_moet_vooraan": {"wie": "krul", "regie": "slow and helpful, explaining", "keer": 1.3, "rust": 0.6, "stukken": [["", "De"], ["", "moet vooraan."]], "meng": {"stem/nl/de_s_moet_vooraan": [0, "stem/klank/s", 1]}},
+  "spoor": {"wie": "krul", "regie": "slow, curious, the sentence is left open", "keer": 1.3, "stukken": [["", "Wat plakt er aan mijn..."]], "meng": {"stem/nl/spoor_m": [0, "stem/klank/m"], "stem/nl/spoor_s": [0, "stem/klank/s"], "stem/nl/spoor_z": [0, "stem/klank/z"], "stem/nl/spoor_r": [0, "stem/klank/r"], "stem/nl/spoor_v": [0, "stem/klank/v"]}},
+  "aftelspel": {"wie": "krul", "regie": "a counting-out rhyme, slow and even, a small bounce in every beat, funny at the end", "keer": 1.0, "rust": 0.6, "stukken": [["spelletjes/stem/vers/aftel_13", "Hup,"], ["spelletjes/stem/vers/aftel_14", "hup,"], ["spelletjes/stem/vers/aftel_15", "hup,"], ["spelletjes/stem/vers/aftel_16", "en jij bent"], ["spelletjes/stem/vers/aftel_17", "weg!"]]}
+ },
+ "woorden": {
+  "stem/woord": {"naam": "Naam", "nap": "Nap", "nep": "Nep", "oep": "Oep", "oeps": "Oeps", "pe": "Pe", "sad": "Sat", "tep": "Tep", "toob": "Toop"},
+  "spelletjes/stem/woord": {"krul": "Krul", "eend": "Eend", "geit": "Geit"}
+ },
+ "lettergrepen": {
+  "spelletjes/stem/stuk": {"banaan": ["Ba", "naan"], "tomaat": ["Too", "maat"], "wortel": ["Wor", "tel"], "pannenkoek": ["Pan", "nuh", "koek"], "olifant": ["O", "lie", "fant"], "ananas": ["A", "na", "nas"], "limonade": ["Lie", "mo", "na", "de"], "raket": ["Ra", "ket"], "appel": ["Ap", "pel"]}
+ }
+}

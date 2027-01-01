@@ -1,0 +1,6 @@
+{
+ "uitleg": "Punten voor het kippenhof in Los, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. schuil = midden op de bovenrand van de dingen waar een letter zich achter verstopt: de ton, de bloesemboom, het hok, de emmer, de bloemen rechts vooraan. weg = wat er bij het begin nog niet staat.",
+ "weg": ["nest", "emmer_leeg", "ei"],
+ "bord_mest": [196, 270],
+ "schuil": [[30, 202], [236, 63], [62, 119], [84, 222], [244, 336]]
+}

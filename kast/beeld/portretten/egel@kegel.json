@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "egel@kegel/blij/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/blij/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/blij/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/blij/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/boos/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/boos/1":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/boos/2":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/boos/dicht":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/denkt/0":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/denkt/1":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/denkt/2":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/denkt/dicht":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/lacht/0":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/lacht/1":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/lacht/2":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/lacht/dicht":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/neutraal/0":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/neutraal/1":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/neutraal/2":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/neutraal/dicht":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/schrik/0":{"x":0,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/schrik/1":{"x":89,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/schrik/2":{"x":178,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/schrik/dicht":{"x":267,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/sip/0":{"x":356,"y":392,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/sip/1":{"x":0,"y":490,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/sip/2":{"x":89,"y":490,"b":88,"h":97,"dx":-44,"dy":-96},
+  "egel@kegel/sip/dicht":{"x":178,"y":490,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id":"letterzetterij",
+ "naam":"De letterzetterij",
+ "gebied":"later",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,242],
+ "geluid":"drukkerij",
+ "vloer":[[21.25,82.75],[82.75,21.25],[51.75,-9.75],[20.75,21.25],[8.75,9.25],[-8.25,26.25],[14.75,49.25],[4.25,65.75]],
+ "staan":{"speler":[33.75,52.25,1],"maatje":[35.75,28.25,0],"drukker":[62.75,27.25,3],"bij_de_kast":[6.75,27.25,2]},
+ "uitgangen":[
+  {"id":"straat","naar":"","vlak":[228,298,42,60],"loop":[71.75,16.25],"richting":"rechts","binnen":[59.25,26.75]}
+ ],
+ "blok":[[13.25,10.75,17.25,14.75]],
+ "dingen":[
+  {"id":"vellen","plaat":"vellen#0","x":-91.0,"z":-91.0,"y":0,"d":0,"ver":true,"beeld":["vellen#0","vellen#1","vellen#2","vellen#3"],"ms":420,"lus":true},
+  {"id":"vel","plaat":"vel","x":-76.5,"z":-76.5,"y":0,"d":0,"ver":true,"beeld":["vel"],"ms":200,"lus":false},
+  {"id":"muis","plaat":"muis#0","x":-48.0,"z":-27.0,"y":0,"d":0,"ver":true,"beeld":["muis#0","muis#1"],"ms":900,"lus":true},
+  {"id":"vakje","plaat":"vakje#dicht","x":-11.5,"z":7.5,"y":0,"d":0,"ver":true,"beeld":["vakje#dicht"],"ms":200,"lus":false},
+  {"id":"pers","plaat":"pers#open","x":37.75,"z":-7.75,"y":0,"d":0,"ver":false,"beeld":["pers#open"],"ms":200,"lus":false},
+  {"id":"inkt","plaat":"inkt#0","x":2.75,"z":55.25,"y":0,"d":0,"ver":false,"beeld":["inkt#0"],"ms":200,"lus":false},
+  {"id":"stof","plaat":"stof#0","x":29.0,"z":29.0,"y":0,"d":600,"ver":false,"beeld":["stof#0","stof#1","stof#2","stof#3","stof#4","stof#5","stof#6","stof#7"],"ms":360,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"pers","ding":"pers","vlak":[194,72,70,200],"geluid":"pers","doet":[{"beeld":"pers#dicht","ms":900},{"schud":1},{"geluid":"krak"},{"beeld":"pers#open","ms":200},{"deeltjes":"druppel","aantal":3}]},
+  {"id":"inkt","ding":"inkt","vlak":[0,234,62,62],"geluid":"plak","doet":[{"beeld":"inkt#1","ms":300},{"beeld":"inkt#0","ms":300},{"beeld":"inkt#1","ms":300},{"beeld":"inkt#0","ms":100}]},
+  {"id":"vakje","ding":"vakje","vlak":[78,212,40,38],"geluid":"la","doet":[{"beeld":"vakje#open","ms":1500},{"deeltjes":"ster","aantal":3},{"geluid":"klop"},{"beeld":"vakje#dicht","ms":100}]},
+  {"id":"muis","ding":"muis","vlak":[74,140,40,40],"geluid":"piep","doet":[{"beeld":"muis#wakker","ms":1100},{"beeld":"muis#0","ms":100}]},
+  {"id":"vellen","ding":"vellen","vlak":[0,8,72,54],"geluid":"papier","doet":[{"beeld":"vellen#1","ms":90},{"beeld":"vellen#2","ms":90},{"beeld":"vellen#3","ms":90},{"beeld":"vellen#0","ms":90},{"beeld":"vellen#1","ms":90},{"beeld":"vellen#2","ms":90},{"beeld":"vellen#3","ms":90},{"beeld":"vellen#0","ms":100}]},
+  {"id":"vel","ding":"vel","vlak":[77,8,116,82],"geluid":"papier","doet":[{"schud":1}]}
+ ],
+ "verstop":[
+  {"id":"bij_de_kast","x":6.25,"z":13.75,"y":0,"achter":""},
+  {"id":"bij_de_pers","x":37.75,"z":10.25,"y":0,"achter":""},
+  {"id":"bij_de_inkt","x":14.25,"z":45.75,"y":0,"achter":""},
+  {"id":"vooraan","x":29.75,"z":72.25,"y":0,"achter":""},
+  {"id":"vooraan_rechts","x":76.25,"z":19.75,"y":0,"achter":""}
+ ],
+ "grond":"steen",
+ "eigen_zit":["bij_de_kast"]
+}

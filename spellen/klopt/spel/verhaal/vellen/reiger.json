@@ -1,0 +1,39 @@
+{
+ "titel": "Verklaring van de burgemeester",
+ "wie": "reiger",
+ "gevoel": "boos",
+ "knop": "In het dossier",
+ "zinnen": [
+  {
+   "t": "Ik was het niet.",
+   "haak": "dat_zegt_hij_altijd"
+  },
+  {
+   "t": "Vannacht lag ik in bed, zoals het hoort.",
+   "haak": "dat_zegt_hij_altijd"
+  },
+  {
+   "t": "Ik ben in geen jaren boven in de toren geweest.",
+   "haak": "geen_burgemeester"
+  },
+  {
+   "t": "Ik sta op een poot omdat alle reigers dat doen.",
+   "haak": "dat_doen_alle_reigers"
+  },
+  {
+   "t": "Ik draag sokken omdat dat deftig is.",
+   "haak": "ik_zag_er_een"
+  },
+  {
+   "t": "En ik heb nooit iets aan de grote klok gehangen.",
+   "klopt_niet": true
+  }
+ ],
+ "versie": {
+  "avond": true,
+  "dingen": {
+   "klepel": "klepel#0",
+   "klepel_sok": false
+  }
+ }
+}

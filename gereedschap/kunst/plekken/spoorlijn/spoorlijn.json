@@ -1,0 +1,6 @@
+{
+ "uitleg": "Punten voor hoofdstukje 14 in Los, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. schuil = midden op de bovenrand van de dingen waar een letter zich achter verstopt: de seinpaal, de rook, de koffer op de bank, de struik, de slagboom. weg = wat er bij het begin nog niet staat.",
+ "weg": ["spoor", "treinrijdt"],
+ "bord_spook": [92, 288],
+ "schuil": [[246, 52], [158, 126], [236, 200], [26, 306], [121, 252]]
+}

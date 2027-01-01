@@ -1,0 +1,44 @@
+{
+ "id":"regenbrug",
+ "naam":"De regenbrug",
+ "gebied":"monding",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,110],
+ "geluid":"regen",
+ "vloer":[[56,16],[86,16],[86,128],[56,128]],
+ "staan":{"speler":[76,90,2],"maatje":[40,54,0],"gast":[70,46,3],"naast":[68,112,0],"broer":[60,62,0],"leuning":[60,90,2]},
+ "uitgangen":[
+  {"id":"gracht","naar":"gracht","vlak":[234,150,36,62],"loop":[68,20],"richting":"rechts"},
+  {"id":"links","naar":"","vlak":[0,262,36,62],"loop":[64,124],"richting":"links"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"lantaarn","plaat":"lantaarn#aan","x":48.0,"z":52.0,"y":12,"d":-80,"ver":false,"beeld":["lantaarn#aan"],"ms":0,"lus":false,"avond":"lantaarn#aan"},
+  {"id":"jas","plaat":"jas#0","x":47.0,"z":76.0,"y":10,"d":2,"ver":false,"beeld":["jas#0"],"ms":0,"lus":false,"avond":"jas#0"},
+  {"id":"dagboek","plaat":"dagboek#0","x":47.0,"z":33.0,"y":10,"d":2,"ver":false,"beeld":["dagboek#0"],"ms":0,"lus":false,"avond":"dagboek#0"},
+  {"id":"kikker","plaat":"kikker#rust","x":94.0,"z":70.0,"y":10,"d":2,"ver":false,"beeld":["kikker#rust"],"ms":0,"lus":false,"avond":"kikker#rust"},
+  {"id":"raampje","plaat":"raampje#0","x":23.0,"z":-15.0,"y":28,"d":0,"ver":true,"beeld":["raampje#0"],"ms":0,"lus":false,"avond":"raampje#0"},
+  {"id":"mist","plaat":"mist#0","x":-39.75,"z":27.75,"y":0,"d":0,"ver":true,"beeld":["mist#0"],"ms":0,"lus":false,"avond":"mist#0"},
+  {"id":"tramlicht","plaat":"tramlicht#0","x":-24.75,"z":31.75,"y":0,"d":0,"ver":true,"beeld":["tramlicht#0"],"ms":0,"lus":false,"avond":"tramlicht#0"},
+  {"id":"regen","plaat":"regen#0","x":-88.75,"z":-21.25,"y":0,"d":900,"ver":false,"beeld":["regen#0","regen#1","regen#2","regen#3"],"ms":110,"lus":true,"avond":"regen#0"}
+ ],
+ "grapjes":[
+  {"id":"lantaarn","ding":"lantaarn","vlak":[106,88,44,90],"geluid":"zoem","doet":[{"beeld":"lantaarn#uit","ms":90},{"beeld":"lantaarn#aan","ms":120},{"beeld":"lantaarn#uit","ms":160},{"beeld":"lantaarn#aan","ms":60},{"beeld":"lantaarn#uit","ms":420},{"beeld":"lantaarn#aan","ms":100}]},
+  {"id":"tram","ding":"tramlicht","vlak":[14,92,76,40],"geluid":"belletje","doet":[{"beeld":"tramlicht#1","ms":700},{"beeld":"tramlicht#2","ms":700},{"beeld":"niets","ms":1400},{"beeld":"tramlicht#0","ms":100}]},
+  {"id":"jas","ding":"jas","geluid":"druppel","doet":[{"beeld":"jas#1","ms":260},{"beeld":"jas#0","ms":260},{"beeld":"jas#1","ms":260},{"deeltjes":"druppel"},{"beeld":"jas#0","ms":100}]},
+  {"id":"dagboek","ding":"dagboek","vlak":[152,156,38,36],"geluid":"ritsel","doet":[{"beeld":"dagboek#1","ms":360},{"beeld":"dagboek#2","ms":260},{"beeld":"dagboek#1","ms":700},{"geluid":"klap"},{"beeld":"dagboek#0","ms":100}]},
+  {"id":"raam","ding":"raampje","vlak":[196,60,38,44],"geluid":"klik","doet":[{"beeld":"raampje#1","ms":600},{"beeld":"raampje#2","ms":1400},{"beeld":"raampje#1","ms":300},{"beeld":"raampje#0","ms":100}]},
+  {"id":"kikker","ding":"kikker","vlak":[165,228,38,36],"geluid":"kwaak","doet":[{"beeld":"kikker#kwaak","ms":420},{"beeld":"kikker#rust","ms":260},{"beeld":"kikker#kwaak","ms":420},{"beeld":"kikker#knipper","ms":200},{"beeld":"kikker#rust","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"onder_de_lamp","x":58,"z":50,"y":0,"achter":""},
+  {"id":"onder_de_jas","x":58,"z":76,"y":0,"achter":""},
+  {"id":"bij_de_plas","x":80,"z":70,"y":0,"achter":""},
+  {"id":"aan_het_eind","x":74,"z":24,"y":0,"achter":""},
+  {"id":"vooraan","x":80,"z":116,"y":0,"achter":""}
+ ],
+ "grond":"steen",
+ "eigen_zit":["maatje","broer","leuning","naast"],
+ "avond":{"tint":[0.38,0.44,0.68],"lichtjes":[[127,120,74],[139,232,112]]}
+}

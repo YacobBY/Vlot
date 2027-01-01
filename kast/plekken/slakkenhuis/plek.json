@@ -1,0 +1,46 @@
+{
+ "id":"slakkenhuis",
+ "naam":"Het huisje van Krul",
+ "gebied":"dorp",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"binnen",
+ "vloer":[[66,122],[67,105],[77,89],[92,74],[108,64],[125,65],[156,92],[93,155]],
+ "staan":{"speler":[119,111,1],"maatje":[94,110,0],"mier":[119,75,3],"midden":[94,86,0]},
+ "uitgangen":[
+  {"id":"buiten","naar":"beekweg","vlak":[0,322,44,36],"loop":[95,145],"richting":"voor"}
+ ],
+ "blok":[[75,115,90,130],[120,79,135,89]],
+ "dingen":[
+  {"id":"voetjes","plaat":"voetjes#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["voetjes#0"],"ms":120,"lus":false},
+  {"id":"kapstok","plaat":"kapstok#0","x":13.0,"z":43.0,"y":0,"d":0,"ver":true,"beeld":["kapstok#0"],"ms":120,"lus":false},
+  {"id":"schilderijtje","plaat":"schilderijtje#0","x":-11.0,"z":19.0,"y":0,"d":0,"ver":true,"beeld":["schilderijtje#0"],"ms":120,"lus":false},
+  {"id":"lampje","plaat":"lampje#0","x":-9.0,"z":-37.0,"y":0,"d":0,"ver":true,"beeld":["lampje#0"],"ms":120,"lus":false},
+  {"id":"papiermaan","plaat":"papiermaan#0","x":-20.0,"z":-76.0,"y":0,"d":0,"ver":true,"beeld":["papiermaan#0","papiermaan#1","papiermaan#2","papiermaan#3"],"ms":520,"lus":true},
+  {"id":"mat","plaat":"mat#0","x":109.0,"z":107.0,"y":0,"d":0,"ver":true,"beeld":["mat#0"],"ms":120,"lus":false},
+  {"id":"glinster0","plaat":"glinster#0","x":-44.0,"z":8.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":300,"lus":true},
+  {"id":"glinster1","plaat":"glinster#0","x":-37.0,"z":-29.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":360,"lus":true},
+  {"id":"glinster2","plaat":"glinster#0","x":63.0,"z":19.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":420,"lus":true},
+  {"id":"glinster3","plaat":"glinster#0","x":37.0,"z":57.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":340,"lus":true},
+  {"id":"glinster4","plaat":"glinster#0","x":70.0,"z":48.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":390,"lus":true},
+  {"id":"glinster5","plaat":"glinster#0","x":34.0,"z":84.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":450,"lus":true},
+  {"id":"mand","plaat":"mand#0","x":82.0,"z":122.0,"y":0,"d":0,"ver":false,"beeld":["mand#0"],"ms":120,"lus":false},
+  {"id":"muts","plaat":"muts#0","x":105.0,"z":131.0,"y":0,"d":0,"ver":false,"beeld":["muts#0"],"ms":120,"lus":false},
+  {"id":"koffer","plaat":"koffer#0","x":127.0,"z":83.0,"y":0,"d":-24,"ver":false,"beeld":["koffer#0"],"ms":120,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"lampje","ding":"lampje","vlak":[171,46,39,44],"geluid":"tik","doet":[{"beeld":"lampje#1","ms":1400},{"beeld":"lampje#0","ms":200},{"beeld":"lampje#1","ms":300},{"beeld":"lampje#0","ms":100}]},
+  {"id":"kapstok","ding":"kapstok","geluid":"klik","doet":[{"schud":1},{"beeld":"kapstok#1","ms":190},{"beeld":"kapstok#0","ms":120},{"beeld":"kapstok#1","ms":160},{"beeld":"kapstok#0","ms":100}]},
+  {"id":"schilderijtje","ding":"schilderijtje","vlak":[54,82,40,42],"geluid":"hap","doet":[{"beeld":"schilderijtje#1","ms":420},{"beeld":"schilderijtje#2","ms":420},{"beeld":"schilderijtje#3","ms":1100},{"beeld":"schilderijtje#0","ms":100},{"deeltjes":"blad"}]},
+  {"id":"koffer","ding":"koffer","geluid":"klik","doet":[{"beeld":"koffer#1","ms":1500},{"beeld":"koffer#0","ms":100},{"deeltjes":"stof"}]},
+  {"id":"maan","ding":"papiermaan","vlak":[222,0,48,98],"geluid":"papier","doet":[{"beeld":"papiermaan#1","ms":200},{"beeld":"papiermaan#2","ms":200},{"beeld":"papiermaan#3","ms":200},{"beeld":"papiermaan#2","ms":200},{"beeld":"papiermaan#1","ms":200},{"beeld":"papiermaan#0","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"achter_mand","x":73,"z":119,"y":0,"achter":"mand"},
+  {"id":"achter_koffer","x":120,"z":74,"y":0,"achter":"koffer"},
+  {"id":"onder_mat","x":109,"z":107,"y":0,"achter":""},
+  {"id":"in_de_krul","x":88,"z":80,"y":0,"achter":""}
+ ],
+ "eigen_zit":["midden","mier"]
+}

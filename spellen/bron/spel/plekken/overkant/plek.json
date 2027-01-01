@@ -1,0 +1,46 @@
+{
+ "id":"overkant",
+ "naam":"De overkant",
+ "gebied":"monding",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,112],
+ "geluid":"water",
+ "vloer":[[40,42],[51,42],[53,12],[60,12],[61,46],[84,52],[112,66],[126,96],[104,126],[66,124],[40,92]],
+ "staan":{"speler":[88,88,2],"maatje":[74,104,0],"gast":[70,62,3],"bakker":[44,76,0],"steiger":[56,22,1],"bel":[72,52,2],"bank":[46,60,1],"pad":[108,84,3]},
+ "uitgangen":[
+  {"id":"pontkade","naar":"pontkade","vlak":[206,142,44,50],"loop":[56,16],"richting":"achter"}
+ ],
+ "blok":[[45,45,52,52],[65,44,68,52],[34,54,54,62],[47,104,77,117]],
+ "dingen":[
+  {"id":"etalage","plaat":"etalage#leeg","x":30.0,"z":54.0,"y":0,"d":0,"ver":true,"beeld":["etalage#leeg"],"ms":0,"lus":false,"avond":"etalage#leeg@avond"},
+  {"id":"rook","plaat":"rook#0","x":18.0,"z":48.0,"y":36,"d":0,"ver":true,"beeld":["rook#0","rook#1","rook#2","rook#3"],"ms":320,"lus":true},
+  {"id":"zolderlicht","plaat":"zolderlicht#0","x":30.0,"z":33.0,"y":0,"d":0,"ver":true,"beeld":["zolderlicht#0"],"ms":0,"lus":false,"avond":"zolderlicht#0@avond"},
+  {"id":"lantaarn","plaat":"lantaarn#uit","x":48.0,"z":48.0,"y":0,"d":0,"ver":false,"beeld":["lantaarn#uit"],"ms":0,"lus":false,"avond":"lantaarn#aan@avond"},
+  {"id":"pontbel","plaat":"pontbel#0","x":66.0,"z":45.0,"y":0,"d":0,"ver":false,"beeld":["pontbel#0"],"ms":120,"lus":false},
+  {"id":"wachtbank","plaat":"wachtbank#0","x":44.0,"z":58.0,"y":0,"d":0,"ver":false,"beeld":["wachtbank#0"],"ms":120,"lus":false,"avond":"wachtbank#0@avond"},
+  {"id":"roeiboot","plaat":"roeiboot~#0","x":70.0,"z":22.0,"y":-9.0,"d":-30,"ver":false,"beeld":["roeiboot~#0","roeiboot~#1","roeiboot~#2","roeiboot~#3","roeiboot~#4","roeiboot~#5"],"ms":620,"lus":true},
+  {"id":"bakfiets","plaat":"bakfiets#leeg","x":64.0,"z":110.0,"y":0,"d":0,"ver":false,"beeld":["bakfiets#leeg"],"ms":0,"lus":false},
+  {"id":"schaap","plaat":"schaap#graast","x":112.0,"z":64.0,"y":0,"d":0,"ver":false,"beeld":["schaap#graast","schaap#kauwt","schaap#graast","schaap#kauwt","schaap#graast","schaap#rust"],"ms":700,"lus":true},
+  {"id":"riet","plaat":"riet#0","x":96.0,"z":38.0,"y":0,"d":0,"ver":false,"beeld":["riet#0","riet#1","riet#2","riet#3"],"ms":300,"lus":true},
+  {"id":"vogel","plaat":"vogel#0","x":-7.25,"z":-42.75,"y":0,"d":0,"ver":true,"beeld":["vogel#0","vogel#1","vogel#2","vogel#3","vogel#4","vogel#5","vogel#6","vogel#7","vogel#8","vogel#9","vogel#10","vogel#11"],"ms":260,"lus":true},
+  {"id":"golven","plaat":"golven#0","x":0,"z":0,"y":0,"d":0,"ver":true,"beeld":["golven#0","golven#1","golven#2","golven#3"],"ms":460,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"pontbel","ding":"pontbel","geluid":"bel","doet":[{"beeld":"pontbel#1","ms":150},{"beeld":"pontbel#0","ms":90},{"beeld":"pontbel#2","ms":150},{"beeld":"pontbel#0","ms":90},{"beeld":"pontbel#1","ms":190},{"deeltjes":"noot"},{"beeld":"pontbel#0","ms":110},{"beeld":"pontbel#2","ms":230},{"beeld":"pontbel#0","ms":100}]},
+  {"id":"schaap","ding":"schaap","geluid":"blaat","doet":[{"beeld":"schaap#kijk","ms":600},{"beeld":"schaap#blaat","ms":420},{"beeld":"schaap#kijk","ms":260},{"beeld":"schaap#blaat","ms":500},{"beeld":"schaap#rust","ms":500},{"beeld":"schaap#graast","ms":100}]},
+  {"id":"boot","ding":"roeiboot","geluid":"klots","doet":[{"schuif":[3,2],"ms":260},{"deeltjes":"druppel"},{"schuif":[-4,-3],"ms":300},{"terug":true}]},
+  {"id":"bakfiets","ding":"bakfiets","geluid":"tring","doet":[{"schud":1},{"geluid":"tring"},{"wacht":200},{"schuif":[6,3],"ms":260},{"schuif":[-6,-3],"ms":320},{"terug":true}]},
+  {"id":"etalage","ding":"etalage","geluid":"klop","doet":[{"schud":1},{"wacht":300},{"deeltjes":"kruimel"}]},
+  {"id":"luikje","ding":"zolderlicht","vlak":[88,120,34,34],"geluid":"klop","doet":[{"beeld":"zolderlicht#1","ms":700},{"beeld":"zolderlicht#2","ms":260},{"beeld":"zolderlicht#1","ms":600},{"beeld":"zolderlicht#0","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"bij_bank","x":44,"z":54,"y":0,"achter":""},
+  {"id":"op_de_steiger","x":57,"z":30,"y":0,"achter":""},
+  {"id":"bij_de_bel","x":76,"z":50,"y":0,"achter":""},
+  {"id":"onder_etalage","x":42,"z":84,"y":0,"achter":""},
+  {"id":"voor","x":100,"z":106,"y":0,"achter":""}
+ ],
+ "eigen_zit":["bank","bakker","bel","pad"],
+ "avond":{"tint":[0.44,0.51,0.8],"lichtjes":[[135,140,74],[135,218,58],[45,217,60],[107,176,36]]}
+}

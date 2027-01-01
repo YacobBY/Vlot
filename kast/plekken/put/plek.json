@@ -1,0 +1,43 @@
+{
+ "id":"put",
+ "naam":"De put in het bosje",
+ "gebied":"dorp",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,92],
+ "geluid":"wind",
+ "vloer":[[55,121],[60,110],[74,116],[93,115],[108,106],[116,92],[117,73],[111,59],[120,54],[162,96],[96,162]],
+ "staan":{"speler":[115,129,1],"maatje":[126,110,2],"links":[74,126,0],"rechts":[127,73,3],"op_de_rand":[87,57,3]},
+ "uitgangen":[
+  {"id":"weg","naar":"beekweg","vlak":[226,300,44,50],"loop":[145,89],"richting":"rechts"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"water","plaat":"water#0","x":53.0,"z":51.0,"y":0,"d":1,"ver":false,"beeld":["water#0"],"ms":120,"lus":false},
+  {"id":"stofjes","plaat":"stofjes#0","x":64.0,"z":60.0,"y":0,"d":2,"ver":false,"beeld":["stofjes#0","stofjes#1","stofjes#2","stofjes#3"],"ms":520,"lus":true},
+  {"id":"emmer","plaat":"emmer#0","x":53.0,"z":51.0,"y":0,"d":4,"ver":false,"beeld":["emmer#0"],"ms":120,"lus":false},
+  {"id":"kikker","plaat":"niets","x":57.0,"z":78.0,"y":0,"d":6,"ver":false,"beeld":["niets"],"ms":120,"lus":false},
+  {"id":"echo","plaat":"niets","x":53.0,"z":51.0,"y":0,"d":40,"ver":false,"beeld":["niets"],"ms":170,"lus":true},
+  {"id":"vogel","plaat":"vogel#0","x":-27.0,"z":-7.0,"y":0,"d":200,"ver":false,"beeld":["vogel#0"],"ms":120,"lus":false},
+  {"id":"varen","plaat":"varen#0","x":109.0,"z":49.0,"y":0,"d":0,"ver":false,"beeld":["varen#0"],"ms":120,"lus":false},
+  {"id":"paddo","plaat":"paddo#0","x":62.0,"z":110.0,"y":0,"d":0,"ver":false,"beeld":["paddo#0"],"ms":120,"lus":false},
+  {"id":"vlinder","plaat":"vlinder#0","x":70.0,"z":22.0,"y":0,"d":60,"ver":false,"beeld":["vlinder#0","vlinder#1","vlinder#2","vlinder#3"],"ms":140,"lus":true},
+  {"id":"vast_4","plaat":"put_groot","x":53.0,"z":51.0,"y":0,"d":0,"ver":false,"beeld":["put_groot"],"ms":0,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"emmer","ding":"emmer","vlak":[140,88,46,72],"geluid":"plons","doet":[{"schud":1},{"beeld":"emmer#1","ms":1500},{"geluid":"druppel"},{"beeld":"emmer#0","ms":100}],"derde":[{"beeld":"emmer#1","ms":1200},{"geluid":"druppel"},{"beeld":"emmer#2","ms":900},{"geluid":"kwaak"},{"schud":1},{"beeld":"emmer#2","ms":900},{"geluid":"plons"},{"beeld":"emmer#1","ms":900},{"beeld":"emmer#0","ms":100}]},
+  {"id":"water","ding":"water","vlak":[116,192,60,36],"geluid":"druppel","doet":[{"beeld":"water#1","ms":150},{"beeld":"water#2","ms":150},{"beeld":"water#3","ms":150},{"beeld":"water#1","ms":150},{"beeld":"water#2","ms":150},{"beeld":"water#3","ms":150},{"beeld":"water#0","ms":100}]},
+  {"id":"vogel","ding":"vogel","vlak":[76,24,40,38],"geluid":"piep","doet":[{"beeld":"vogel#1","ms":400},{"beeld":"vogel#2","ms":500},{"beeld":"vogel#0","ms":200},{"beeld":"vogel#2","ms":500},{"beeld":"vogel#3","ms":120},{"beeld":"vogel#0","ms":100}]},
+  {"id":"varen","ding":"varen","vlak":[224,214,46,40],"geluid":"ritsel","doet":[{"beeld":"varen#1","ms":160},{"beeld":"varen#2","ms":160},{"beeld":"varen#1","ms":160},{"beeld":"varen#2","ms":160},{"beeld":"varen#0","ms":100}]},
+  {"id":"paddo","ding":"paddo","vlak":[16,236,42,36],"geluid":"plop","doet":[{"beeld":"paddo#1","ms":120},{"beeld":"paddo#2","ms":700},{"beeld":"paddo#1","ms":120},{"beeld":"paddo#0","ms":100}]},
+  {"id":"vlinder","ding":"vlinder","vlak":[214,162,40,38],"geluid":"vleugels","doet":[{"schuif":[-22,-24],"ms":420},{"wacht":160},{"schuif":[-24,10],"ms":380},{"wacht":200},{"schuif":[46,14],"ms":560},{"terug":true}]},
+  {"id":"kikker","ding":"kikker","vlak":[60,188,52,44],"altijd":true,"geluid":"kwaak","doet":[{"beeld":"kikker#0","ms":500},{"beeld":"kikker#1","ms":700},{"beeld":"kikker#2","ms":500},{"beeld":"kikker#3","ms":420},{"beeld":"kikker#1","ms":300},{"beeld":"kikker#3","ms":420},{"beeld":"kikker#1","ms":400},{"beeld":"kikker#0","ms":300},{"beeld":"niets","ms":100}]}
+ ],
+ "verstop":[
+  {"id":"bij_de_boom","x":77,"z":121,"y":0,"achter":""},
+  {"id":"bij_de_put","x":95,"z":117,"y":0,"achter":""},
+  {"id":"rechts_van_de_put","x":116,"z":68,"y":0,"achter":""},
+  {"id":"in_het_mos","x":139,"z":107,"y":0,"achter":""}
+ ],
+ "eigen_zit":["op_de_rand"]
+}

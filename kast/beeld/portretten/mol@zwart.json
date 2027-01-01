@@ -1,0 +1,32 @@
+{
+ "platen":{
+  "mol@zwart/blij/0":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/blij/1":{"x":445,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/blij/2":{"x":534,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/blij/dicht":{"x":356,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/boos/0":{"x":445,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/boos/1":{"x":534,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/boos/2":{"x":0,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/boos/dicht":{"x":89,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/denkt/0":{"x":89,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/denkt/1":{"x":178,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/denkt/2":{"x":267,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/denkt/dicht":{"x":356,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/lacht/0":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/lacht/1":{"x":267,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/lacht/2":{"x":356,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/lacht/dicht":{"x":178,"y":294,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/neutraal/0":{"x":0,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/neutraal/1":{"x":89,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/neutraal/2":{"x":178,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/neutraal/dicht":{"x":267,"y":0,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/schrik/0":{"x":356,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/schrik/1":{"x":445,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/schrik/2":{"x":534,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/schrik/dicht":{"x":0,"y":196,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/sip/0":{"x":0,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/sip/1":{"x":89,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/sip/2":{"x":178,"y":98,"b":88,"h":97,"dx":-44,"dy":-96},
+  "mol@zwart/sip/dicht":{"x":267,"y":98,"b":88,"h":97,"dx":-44,"dy":-96}
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "titel": "De verklaring van Bever",
+ "wie": "bever",
+ "knop": "In het dossier",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": "Om half twaalf pakte ik mijn Klokstiller en liep ik naar de toren.",
+   "haak": "half_twaalf_kan"
+  },
+  {
+   "t": "De deur zat niet op slot, dus ging ik zonder kloppen naar binnen.",
+   "haak": "deur_nooit_op_slot"
+  },
+  {
+   "t": "Ik sloop de trap op en telde de treden: het zijn er achtentachtig.",
+   "haak": "van_haar_tekening"
+  },
+  {
+   "t": "De trap was leeg. Ik kwam onderweg niets en niemand tegen.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Op de krakende treden stapte ik niet, zodat niemand mij hoorde.",
+   "haak": "ze_kraken_echt"
+  },
+  {
+   "t": "Boven draaide ik de Klokstiller vast op de klepel.",
+   "haak": "hoe_kwam_zij_er_dan"
+  },
+  {
+   "t": "Daarna sloop ik dezelfde weg terug, zonder licht.",
+   "haak": "hoe_kwam_zij_er_dan"
+  },
+  {
+   "t": "De tekening heb ik bij me. Die mag je houden.",
+   "haak": "tekening_bij_zich"
+  }
+ ],
+ "versie": {
+  "dingen": {
+   "gat": false
+  },
+  "dieren": [
+   {
+    "id": "bever_papier",
+    "plaat": "bever",
+    "px": [
+     96,
+     300
+    ],
+    "kijkt": 0,
+    "houding": "stap"
+   }
+  ],
+  "gaten": [
+   {
+    "id": "gat",
+    "dier": "luiaard",
+    "houding": "hangt",
+    "kijkt": 0,
+    "px": [
+     142,
+     199
+    ],
+    "past": "luiaard"
+   }
+  ]
+ }
+}

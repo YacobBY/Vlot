@@ -1,0 +1,43 @@
+{
+ "id":"slakkenbocht",
+ "naam":"Een bocht verder",
+ "gebied":"dorp",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"binnen",
+ "vloer":[[68,126],[126,68],[157,93],[93,157]],
+ "staan":{"speler":[130,104,1],"maatje":[102,124,0],"links":[93,141,0]},
+ "uitgangen":[
+  {"id":"terug","naar":"slakkenhuis","vlak":[0,300,60,60],"loop":[91,139],"richting":"voor"},
+  {"id":"verder","naar":"mierkamer","vlak":[84,108,56,56],"loop":[106,98],"richting":"achter"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"stap1","plaat":"stap1#0","x":81.0,"z":75.0,"y":0,"d":0,"ver":true,"beeld":["stap1#0"],"ms":120,"lus":false},
+  {"id":"stap2","plaat":"stap2#0","x":13.0,"z":67.0,"y":0,"d":0,"ver":true,"beeld":["stap2#0"],"ms":120,"lus":false},
+  {"id":"stap3","plaat":"stap3#0","x":-26.0,"z":-4.0,"y":0,"d":0,"ver":true,"beeld":["stap3#0"],"ms":120,"lus":false},
+  {"id":"stap4","plaat":"stap4#0","x":23.0,"z":5.0,"y":0,"d":0,"ver":true,"beeld":["stap4#0"],"ms":120,"lus":false},
+  {"id":"oogjes","plaat":"oogjes#0","x":24.0,"z":12.0,"y":0,"d":0,"ver":true,"beeld":["oogjes#0"],"ms":120,"lus":false},
+  {"id":"glinster0","plaat":"glinster#0","x":-42.0,"z":6.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":300,"lus":true},
+  {"id":"glinster1","plaat":"glinster#0","x":8.0,"z":-32.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":360,"lus":true},
+  {"id":"glinster2","plaat":"glinster#0","x":76.0,"z":24.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":420,"lus":true},
+  {"id":"glinster3","plaat":"glinster#0","x":49.0,"z":87.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":340,"lus":true},
+  {"id":"glinster4","plaat":"glinster#0","x":96.0,"z":70.0,"y":0,"d":0,"ver":true,"beeld":["glinster#0","glinster#1","glinster#2","glinster#3"],"ms":390,"lus":true}
+ ],
+ "grapjes":[
+  {"id":"stap1","ding":"stap1","vlak":[124,232,44,40],"geluid":"tik","doet":[{"beeld":"stap1#1","ms":420},{"beeld":"stap1#0","ms":100}]},
+  {"id":"stap2","ding":"stap2","vlak":[4,156,44,40],"geluid":"tik","doet":[{"beeld":"stap2#1","ms":420},{"beeld":"stap2#0","ms":100}]},
+  {"id":"stap3","ding":"stap3","vlak":[70,46,44,40],"geluid":"tik","doet":[{"beeld":"stap3#1","ms":420},{"beeld":"stap3#0","ms":100}]},
+  {"id":"stap4","ding":"stap4","vlak":[148,104,44,40],"geluid":"tik","doet":[{"beeld":"stap4#1","ms":420},{"beeld":"stap4#0","ms":100}]},
+  {"id":"wand","vlak":[196,30,70,60],"geluid":"ting","doet":[{"deeltjes":"ster"},{"wacht":200}]}
+ ],
+ "verstop":[
+  {"id":"onder1","x":95,"z":127,"y":0,"achter":""},
+  {"id":"onder2","x":119,"z":121,"y":0,"achter":""},
+  {"id":"onder3","x":126,"z":94,"y":0,"achter":""},
+  {"id":"onder4","x":145,"z":95,"y":0,"achter":""}
+ ],
+ "eigen_zit":["links"],
+ "avond":{"tint":[0.72,0.66,0.78],"lichtjes":[]}
+}
