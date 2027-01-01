@@ -59,7 +59,7 @@ func _draw() -> void:
 	var k := Vector2(238, 168) * _f
 	draw_rect(Rect2(Vector2(5, 8), k), Color(0.15, 0.1, 0.2, 0.3))
 	draw_texture_rect(q.tex, Rect2(Vector2.ZERO, k), false)
-	draw_string(Stijl.LEES_VET, Vector2(36, 149) * _f, "De Sluiskade", HORIZONTAL_ALIGNMENT_CENTER, 72.0 * _f, int(9.5 * _f), Stijl.INKT)
+	draw_string(Stijl.LEES_VET, Vector2(30, 141) * _f, "De Sluiskade", HORIZONTAL_ALIGNMENT_CENTER, 71.0 * _f, int(9.5 * _f), Stijl.INKT)
 	var rood := Color("c0392b")
 	var hoek := func(i: int) -> float: return (PRIK[i] - DEUR).angle()
 	if kring > 0.0:                                                   # de boog gaat door, en wordt een kring; wat buiten de kaart valt zie je niet

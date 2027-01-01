@@ -262,6 +262,7 @@ func _probeer() -> void:
 	r.hoor("boing", -4.0)
 	await k.schuif(r.figuur, Kade.STREEP, 0.3)
 	if r.gestopt: return
+	r.handen.mag_slepen = true                                          # wie nu al iets bedenkt, hoeft niet te wachten tot Puntkomma uitgepraat is
 	if int(t["benen"]) == 1 and not _gezegd.has("been"):
 		_gezegd["been"] = true
 		r.dier_kijkt("maatje", 0)
@@ -278,7 +279,6 @@ func _probeer() -> void:
 		_gezegd["negen"] = true
 		await r.zeg("negen_grote_stappen")
 	else: await r.zeg("wat_kunt_u_nog_meer")
-	r.handen.mag_slepen = true
 
 # ------------------------------------------------------------------ 5. en Bever
 

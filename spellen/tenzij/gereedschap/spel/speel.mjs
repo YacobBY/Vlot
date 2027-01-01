@@ -2,6 +2,7 @@
 // Speelt Tenzij in een browser zonder scherm, met een nagedaan kind dat leest, sleept en tikt, en maakt foto's.
 //   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | straat] [--vanaf 1] [--stop formulier] [--met hond,emmer = hiermee probeert het eerst] [--foto tmp/foto/a] [--echt = op het eigen tempo] [--max 50]
 //   --tot 10            stop zodra dit hoofdstukje begint (6 = verhaal 2, 90 = de straat): --hoofdstuk 1 --tot 90 is het hele verhaal achter elkaar
+//   --doet              zegt erbij wat het nagedane kind probeert
 //   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
 //   --alleen titel      alleen een foto van het beginscherm
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
@@ -45,10 +46,11 @@ while (Date.now() - begin < max) {
   keer++;
   if (r?.kind?.length && !r.zegt) {                       // het hoofdstukje zegt zelf wat een kind hier kan doen: ["tik", "dier:bever"], ["sleep", "hand", "kring:boven"], ["veeg", "steen"]
     const d = r.kind[kindNr++ % r.kind.length], van = k[d[1]], naar = k[d[2]];
+    if (vlag('doet')) console.log(((Date.now() - begin) / 1000).toFixed(1), d.join(' '), van ? 'kan' : 'IS ER NIET', JSON.stringify(r.t));
     if (d[0] === 'veeg' && van) { await p.mouse.move(van[0] + 6, van[1] + 6); await p.mouse.down(); for (let i = 0; i < 9; i++) await p.mouse.move(van[0] + (i % 2 ? 6 : van[2] - 6), van[1] + 6 + i * 3, { steps: 4 }); await p.mouse.up(); }
     else if (d[0] === 'sleep' && van && naar) await sleep(van, naar, keer === 1 ? () => maakFoto('sleept-' + d[1]) : null);
     else if (van) await tik(van);
-    await slaap(420);
+    await slaap(420 + (keer % 7) * 110);                  // niet steeds in dezelfde maat: anders valt elke poging net in de tel dat het spel bezig is
   }
   else if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
   else if (w.soort === 'weg') { const u = Object.keys(k).find((n) => n.startsWith('uitgang')) ; if (k['weg']) await tik(k['weg']); else if (u) await tik(k[u]); await slaap(700); }
