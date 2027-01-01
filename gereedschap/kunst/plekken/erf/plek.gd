@@ -24,12 +24,11 @@ func gegevens() -> Dictionary:
 			{"id": "staldeur", "ding": "staldeur", "geluid": "deur", "doet": b_("staldeur", [[1, 1600], [0, 100]])},
 			{"id": "luik", "ding": "luik", "vlak": [48, 162, 38, 36], "geluid": "blaadjes", "doet": b_("luik", [[1, 700], [0, 300], [1, 300], [2, 1400], [1, 200], [0, 100]])},
 			{"id": "drinkbak", "ding": "drinkbak", "geluid": "plons", "doet": [{"schud": 2}, {"deeltjes": "druppel"}]},
-			{"id": "emmer", "ding": "emmer", "vlak": [88, 318, 36, 36], "geluid": "plof", "doet": [{"hop": 10}, {"hop": 5}]},
-			{"id": "vest", "ding": "vest", "geluid": "poef", "doet": [{"schud": 2}, {"deeltjes": "stof"}]}],
+			{"id": "emmer", "ding": "emmer", "vlak": [88, 318, 36, 36], "geluid": "plof", "doet": [{"hop": 10}, {"hop": 5}]}],
 		"verstop": [
 			{"id": "achter_bak", "x": M.v(84, 320)[0], "z": M.v(84, 320)[1], "y": 0, "achter": "drinkbak"},
 			{"id": "achter_paal", "x": M.v(150, 246)[0], "z": M.v(150, 246)[1], "y": 0, "achter": "paal"},
-			{"id": "bij_nest", "x": M.v(190, 276)[0], "z": M.v(190, 276)[1], "y": 0, "achter": "vest"},
+			{"id": "bij_nest", "x": M.v(190, 276)[0], "z": M.v(190, 276)[1], "y": 0, "achter": "nest"},
 			{"id": "op_het_erf", "x": M.v(178, 336)[0], "z": M.v(178, 336)[1], "y": 0, "achter": ""}],
 	}
 
@@ -93,7 +92,6 @@ func bouw() -> void:
 	# --- op het erf
 	los("strooi", "strooi_", Vector2(150, 302), 1, {"ver": true, "blok": false, "schaduw": false})
 	los("paal", "paal_", M.PAAL, 1, {"d": -70})
-	los("vest", "vest_", M.NEST, 1, {})
 	los("nest", "nest_", M.NEST, 1, {})
 	los("drinkbak", "drinkbak_", M.BAK, 1, {})
 	los("emmer", "emmer", Vector2(106, 342), 1, {})

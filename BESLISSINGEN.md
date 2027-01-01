@@ -14,7 +14,7 @@
 - **Klopt, stemmen:** Bakker = Hamster 1, Wolf = Wolf 3, Specht = Specht 2 (met zijn oren gekozen).
 - **Klopt, de hik:** een echt hikje, geen woord (`stemmen/hik.py`).
 - **Klopt, Regelrecht aan de telefoon:** goed zo, met de stem van Puntkomma.
-- **Los, hoofdstukje 11:** geen mest. Het nest wordt nu een *vest* (het rode uit de winter), en het hoopje ernaast is zand.
+- **Los, hoofdstukje 11:** geen mest, en iets leukers ervoor in de plaats: de n waait van het bordje, het nest is weg, en Kip zit op *niks* ("Niks aan de hand."). Het hoopje ernaast is zand.
 - **De andere computer** is herstart; de videokaart doet het weer.
 - Hij speelt eerst zelf. Tot dan: verder met wat openstaat en met verfijnen, zonder nieuwe vragen.
 

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends RefCounted
-## Eigen modellen van het erf: de stal met zijn halve deur en de neus van Koe, de paal van Haan, de drinkbak, het opgevouwen vest en het reuzennest, het strooi, en de zon met zijn gezicht.
+## Eigen modellen van het erf: de stal met zijn halve deur en de neus van Koe, de paal van Haan, de drinkbak en het reuzennest, het strooi, en de zon met zijn gezicht.
 const Vorm := preload("res://kern/vorm.gd")
 const Palet := preload("res://kern/palet.gd")
 const Ruis := preload("res://kern/ruis.gd")
@@ -9,9 +9,6 @@ const Penseel := preload("res://tas/penseel.gd")
 const Beestjes := preload("res://kern/gasten_beestjes.gd")
 const Beek := preload("res://plekken/beekweg/modellen.gd")
 const M := preload("res://plekken/erf/maten.gd")
-const Doek := preload("res://plekken/torenhal/doek.gd")
-const Spul := preload("res://plekken/torenhal/spul.gd")
-const Kleren := preload("res://plekken/waslijntuin/kleren.gd")
 
 const WIT := Palet.WITHOUT
 const OOG := Color("#4A3F47")
@@ -20,7 +17,7 @@ const MUUR := [Color("#F0A58C"), Color("#DD8672"), Color("#C96F62"), Color("#AE5
 const RIET := [Color("#F3DDAE"), Color("#E3C48E"), Color("#CFAA76"), Color("#B58F66"), Color("#96745A")]
 
 static func tabel() -> Dictionary:
-	return {"stal": stal, "staldeur_": staldeur_, "luik_": luik_, "paal_": paal_, "drinkbak_": drinkbak_, "vest_": vest_, "nest_": nest_, "strooi_": strooi_, "zon_": zon_, "dauw": dauw, "lantaarntje": lantaarntje, "pol": Beek.pol}
+	return {"stal": stal, "staldeur_": staldeur_, "luik_": luik_, "paal_": paal_, "drinkbak_": drinkbak_, "nest_": nest_, "strooi_": strooi_, "zon_": zon_, "dauw": dauw, "lantaarntje": lantaarntje, "pol": Beek.pol}
 
 # ------------------------------------------------------------------ de stal
 
@@ -194,19 +191,7 @@ static func _hoop(v: Array, rij: Array, hoog: float) -> void:
 			var top := roundi(hoog * (1.0 - pow(d, 2.0)) + (Ruis.punt(x, z, 6) - 0.5) * 1.5)
 			for y in range(maxi(0, top - 4), top + 1): v.append({"x": x, "y": y, "z": z, "k": rij[1 + Ruis.heel((x + y) >> 1, (z - y) >> 1, 8) % 3]})
 
-## Het vest uit de winter, opgevouwen tot een stapel die even breed is als het nest. De grote knoop steekt rechts naast Kip uit.
-static func vest_(_p := {}) -> Art.Plaat:
-	var d := Doek.new(100, 64)
-	for i in 3:
-		var y := 54.0 - i * 10.5
-		d.vorm(Rect2i(10 - i, int(y) - 13, 80, 15), Kleren.WOL, func(x: int, py: int) -> bool: return Vector2(maxf(0.0, absf(x + 0.5 - 50.0) - 30.0 + i * 2.0) / 7.0, (py + 0.5 - y + 5.5) / 6.6).length() <= 1.0, func(x: int, py: int) -> float: return 2.8 + (0.6 if posmod(x + py, 4) < 2 else 0.0) + (1.2 if py > y - 2 else 0.0) - (0.8 if x > 68 else 0.0), 1.8)
-	d.blok(61, 20, 75, 31, Kleren.BOORD, func(x: int, _y: int) -> float: return 1.9 + (1.0 if x % 3 == 0 else 0.0))
-	d.ovaal(68, 25.5, 5.6, 5.0, Kleren.STOF, 1.4, 2.2)
-	for q: Vector2i in [Vector2i(66, 24), Vector2i(69, 24), Vector2i(66, 27), Vector2i(69, 27)]: d.zet(q.x, q.y, Kleren.STOF, 5.5)
-	var q_ := Spul.snij(Spul.rand(d.klaar(func(_x: int, _y: int) -> float: return 0.0), 0.56))
-	return Art.Plaat.new(q_.img, q_.dx - 50, q_.dy - 45)
-
-## Een nest, even groot als het vest, met drie eieren.
+## Het reuzennest, met drie eieren.
 static func nest_(_p := {}) -> Art.Plaat:
 	var v: Array = []
 	for x in range(-15, 16):
