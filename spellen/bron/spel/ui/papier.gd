@@ -37,6 +37,11 @@ const SOORT := {
 	"knipsel": {"papier": Color("e2cd97"), "inkt": Color("3d332c"), "letter": "krant", "fs": 0.95, "sx": 1.0},
 	"verklaring": {"papier": Color("fdfbf3"), "inkt": Color("3a4f8f"), "letter": "hand", "fs": 1.0, "sx": 1.0},
 	"gevraagd": {"papier": Color("f5d76e"), "inkt": Color("33261f"), "letter": "krantvet", "fs": 0.95, "sx": 1.0},
+	# verhaal 3: de krant die jij niet schreef (net niet zwart: heel donker groen), wat Aanhaal schrijft, en een kind van zes
+	"vals": {"papier": Color("ece3cd"), "inkt": Color("1f3a30"), "letter": "krant", "fs": 0.95, "sx": 1.0},
+	"groen": {"papier": Color("f3f0dc"), "inkt": Color("2c6b4f"), "letter": "krantvet", "fs": 0.9, "sx": 0.96},
+	"meeuw": {"papier": Color("dfd6c2"), "inkt": Color("47414c"), "letter": "potlood", "fs": 0.96, "sx": 1.0},
+	"krijt": {"papier": Color("f6ecd2"), "inkt": Color("3c4f86"), "letter": "potlood", "fs": 2.3, "sx": 1.0},
 	"teken": {"papier": Color("fffdf4"), "inkt": Color("1c1a22"), "letter": "kop", "fs": 1.12, "sx": 1.0},
 }
 
@@ -96,6 +101,7 @@ static func schuif(p: PackedVector2Array, met: Vector2, keer := 1.0) -> PackedVe
 
 ## Papier met een schaduw: `hoog` = zo ver ligt het boven de tafel.
 static func leg(op: CanvasItem, p: PackedVector2Array, kleur: Color, hoog := 0.0) -> void:
+	if p.size() < 3: return                                 # nog geen maat: het vel is nog niet neergelegd
 	op.draw_colored_polygon(schuif(p, Vector2(1.5 + hoog * 0.35, 2.5 + hoog)), Color(0.07, 0.04, 0.1, 0.38 - minf(hoog, 20.0) * 0.008))
 	op.draw_colored_polygon(p, kleur)
 	var om := p.duplicate()

@@ -1,0 +1,591 @@
+{
+ "id": "drukzolder",
+ "naam": "De drukzolder",
+ "gebied": "monding",
+ "binnen": true,
+ "maat": [
+  270,
+  360
+ ],
+ "oorsprong": [
+  135,
+  96
+ ],
+ "geluid": "zolder",
+ "vloer": [
+  [
+   65.3,
+   88.8
+  ],
+  [
+   84.3,
+   69.8
+  ],
+  [
+   106.3,
+   85.8
+  ],
+  [
+   126.3,
+   71.8
+  ],
+  [
+   150.8,
+   93.3
+  ],
+  [
+   96.8,
+   147.3
+  ],
+  [
+   89.8,
+   140.3
+  ],
+  [
+   105.3,
+   120.8
+  ],
+  [
+   87.3,
+   98.8
+  ]
+ ],
+ "staan": {
+  "speler": [
+   113.3,
+   124.8,
+   1
+  ],
+  "maatje": [
+   112.3,
+   99.8,
+   0
+  ],
+  "gast": [
+   134.8,
+   95.3,
+   3
+  ],
+  "onder_de_stok": [
+   83.8,
+   82.3,
+   0
+  ],
+  "nest": [
+   105.8,
+   66.3,
+   3
+  ]
+ },
+ "uitgangen": [],
+ "blok": [
+  [
+   100.25,
+   79.75,
+   104.25,
+   83.75
+  ]
+ ],
+ "dingen": [
+  {
+   "id": "raam",
+   "plaat": "raam#dicht",
+   "x": -2.0,
+   "z": -2.0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "raam#dicht"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "zeeglans",
+   "plaat": "zeeglans#0",
+   "x": 11.0,
+   "z": 11.0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "zeeglans#0",
+    "zeeglans#1",
+    "zeeglans#2"
+   ],
+   "ms": 560,
+   "lus": true
+  },
+  {
+   "id": "lijntjes",
+   "plaat": "lijntjes#0",
+   "x": -18.0,
+   "z": -18.0,
+   "y": 0,
+   "d": 140,
+   "ver": false,
+   "beeld": [
+    "lijntjes#0",
+    "lijntjes#1",
+    "lijntjes#2",
+    "lijntjes#3"
+   ],
+   "ms": 420,
+   "lus": true
+  },
+  {
+   "id": "torens",
+   "plaat": "torens#0",
+   "x": 70.0,
+   "z": 70.0,
+   "y": 0,
+   "d": 1,
+   "ver": false,
+   "beeld": [
+    "torens#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "boekenwurm",
+   "plaat": "boekenwurm#0",
+   "x": 23.5,
+   "z": 66.5,
+   "y": 0,
+   "d": 52,
+   "ver": false,
+   "beeld": [
+    "boekenwurm#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "hoedje",
+   "plaat": "hoedje#0",
+   "x": 73.5,
+   "z": 37.5,
+   "y": 0,
+   "d": 31,
+   "ver": false,
+   "beeld": [
+    "hoedje#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "stok",
+   "plaat": "stok#0",
+   "x": 15.0,
+   "z": 15.0,
+   "y": 0,
+   "d": 114,
+   "ver": false,
+   "beeld": [
+    "stok#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "nest",
+   "plaat": "nest#0",
+   "x": 112.75,
+   "z": 73.25,
+   "y": 0,
+   "d": -20,
+   "ver": false,
+   "beeld": [
+    "nest#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "luik",
+   "plaat": "luik#dicht",
+   "x": 93.25,
+   "z": 128.75,
+   "y": 0,
+   "d": -34,
+   "ver": false,
+   "beeld": [
+    "luik#dicht"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "stof",
+   "plaat": "stof#0",
+   "x": 57.0,
+   "z": 57.0,
+   "y": 0,
+   "d": 690,
+   "ver": false,
+   "beeld": [
+    "stof#0",
+    "stof#1",
+    "stof#2",
+    "stof#3",
+    "stof#4",
+    "stof#5",
+    "stof#6",
+    "stof#7"
+   ],
+   "ms": 320,
+   "lus": true
+  },
+  {
+   "id": "hang",
+   "plaat": "niets",
+   "x": 22.5,
+   "z": 39.5,
+   "y": 0,
+   "d": 81,
+   "ver": false,
+   "beeld": [
+    "niets"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "straal",
+   "plaat": "straal",
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "d": 143,
+   "ver": false,
+   "beeld": [
+    "straal"
+   ],
+   "ms": 0,
+   "lus": false
+  }
+ ],
+ "grapjes": [
+  {
+   "id": "stok",
+   "ding": "stok",
+   "vlak": [
+    100,
+    100,
+    70,
+    46
+   ],
+   "geluid": "touw",
+   "doet": [
+    {
+     "beeld": "stok#1",
+     "ms": 320
+    },
+    {
+     "beeld": "stok#0",
+     "ms": 160
+    },
+    {
+     "beeld": "stok#2",
+     "ms": 320
+    },
+    {
+     "beeld": "stok#0",
+     "ms": 160
+    },
+    {
+     "geluid": "tinkel"
+    },
+    {
+     "beeld": "stok#1",
+     "ms": 320
+    },
+    {
+     "beeld": "stok#0",
+     "ms": 160
+    },
+    {
+     "beeld": "stok#2",
+     "ms": 320
+    },
+    {
+     "beeld": "stok#0",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "raam",
+   "ding": "raam",
+   "vlak": [
+    96,
+    52,
+    78,
+    44
+   ],
+   "geluid": "wind",
+   "doet": [
+    {
+     "beeld": "raam#open",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#open1",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#open2",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#open3",
+     "ms": 150
+    },
+    {
+     "geluid": "papier"
+    },
+    {
+     "beeld": "raam#open",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#open1",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#open2",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#open3",
+     "ms": 150
+    },
+    {
+     "beeld": "raam#dicht",
+     "ms": 100
+    },
+    {
+     "geluid": "bonk"
+    }
+   ]
+  },
+  {
+   "id": "torens",
+   "ding": "torens",
+   "vlak": [
+    226,
+    104,
+    44,
+    76
+   ],
+   "geluid": "papier",
+   "doet": [
+    {
+     "beeld": "torens#wiebel",
+     "ms": 220
+    },
+    {
+     "beeld": "torens#0",
+     "ms": 160
+    },
+    {
+     "beeld": "torens#wiebel",
+     "ms": 220
+    },
+    {
+     "beeld": "torens#0",
+     "ms": 160
+    },
+    {
+     "deeltjes": "stof"
+    }
+   ]
+  },
+  {
+   "id": "nest",
+   "ding": "nest",
+   "geluid": "papier",
+   "doet": [
+    {
+     "beeld": "nest#1",
+     "ms": 260
+    },
+    {
+     "beeld": "nest#0",
+     "ms": 200
+    },
+    {
+     "beeld": "nest#1",
+     "ms": 260
+    },
+    {
+     "beeld": "nest#2",
+     "ms": 700
+    },
+    {
+     "beeld": "nest#0",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "hoedje",
+   "ding": "hoedje",
+   "vlak": [
+    189,
+    184,
+    36,
+    36
+   ],
+   "geluid": "piep",
+   "doet": [
+    {
+     "beeld": "hoedje#1",
+     "ms": 300
+    },
+    {
+     "beeld": "hoedje#2",
+     "ms": 900
+    },
+    {
+     "beeld": "hoedje#3",
+     "ms": 150
+    },
+    {
+     "beeld": "hoedje#2",
+     "ms": 600
+    },
+    {
+     "beeld": "hoedje#1",
+     "ms": 200
+    },
+    {
+     "beeld": "hoedje#0",
+     "ms": 100
+    }
+   ],
+   "derde": [
+    {
+     "beeld": "hoedje#1",
+     "ms": 300
+    },
+    {
+     "beeld": "hoedje#2",
+     "ms": 700
+    },
+    {
+     "geluid": "plop"
+    },
+    {
+     "beeld": "hoedje#4",
+     "ms": 1000
+    },
+    {
+     "beeld": "hoedje#5",
+     "ms": 150
+    },
+    {
+     "geluid": "piep"
+    },
+    {
+     "beeld": "hoedje#4",
+     "ms": 900
+    },
+    {
+     "beeld": "hoedje#2",
+     "ms": 300
+    },
+    {
+     "beeld": "hoedje#1",
+     "ms": 200
+    },
+    {
+     "beeld": "hoedje#0",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "boekenwurm",
+   "ding": "boekenwurm",
+   "vlak": [
+    36,
+    166,
+    40,
+    40
+   ],
+   "geluid": "plop",
+   "doet": [
+    {
+     "beeld": "boekenwurm#1",
+     "ms": 400
+    },
+    {
+     "beeld": "boekenwurm#2",
+     "ms": 900
+    },
+    {
+     "beeld": "boekenwurm#3",
+     "ms": 150
+    },
+    {
+     "beeld": "boekenwurm#2",
+     "ms": 700
+    },
+    {
+     "beeld": "boekenwurm#1",
+     "ms": 250
+    },
+    {
+     "beeld": "boekenwurm#0",
+     "ms": 100
+    }
+   ]
+  }
+ ],
+ "verstop": [
+  {
+   "id": "in_het_licht",
+   "x": 92.3,
+   "z": 91.8,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "bij_het_nest",
+   "x": 108.8,
+   "z": 87.3,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "bij_de_torens",
+   "x": 70.3,
+   "z": 89.8,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "vooraan",
+   "x": 123.8,
+   "z": 116.3,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "bij_het_luik",
+   "x": 94.3,
+   "z": 141.8,
+   "y": 0,
+   "achter": ""
+  }
+ ],
+ "grond": "hout",
+ "eigen_zit": [
+  "nest",
+  "onder_de_stok"
+ ]
+}

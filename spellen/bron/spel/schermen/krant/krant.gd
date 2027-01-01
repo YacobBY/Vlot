@@ -26,6 +26,7 @@ var drukken := true                     ## de hendel doet het
 var recht := false                      ## rechtzetten: een kader op dezelfde plek, even groot
 var oude: Strook                        ## de oude kop die je rechtzet: doorgestreept, boven je nieuwe
 var uitslag := {}                       ## wat de stad er nu van zou vinden
+var hoek := {}                          ## verhaal 3: rechtsonder is een hoek voor iemand anders, {"titel", "tekst"}
 
 var _plak := PlakBlad.new()
 var _strepen := Control.new()           ## wat je in je hand hebt
@@ -70,6 +71,7 @@ func begin(g: Dictionary) -> void:
 	recht = bool(g.get("recht", false))
 	drukken = bool(g.get("drukken", true))
 	knippen = bool(g.get("knippen", true))
+	hoek = g.get("hoek", {})
 	var hout := TextureRect.new()
 	hout.texture = load("res://beeld/krant/bureau.png")
 	hout.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -860,7 +862,7 @@ func _reken() -> void:
 
 func de_krant() -> Dictionary:
 	return {"dag": dag, "kop": str(uitslag["kop"]), "woorden": lees_kop(), "tekst": tekst.map(func(s: Strook) -> String: return Voorpagina.netjes(s.tekst())), "foto": kader.foto if kader != null else "",
-		"naam": naam.tekst() if naam != null else "", "recht": recht, "oud": str(oude.oud["kop"]) if oude != null else "", "uitslag": uitslag.duplicate(true)}
+		"naam": naam.tekst() if naam != null else "", "recht": recht, "oud": str(oude.oud["kop"]) if oude != null else "", "uitslag": uitslag.duplicate(true), "hoek": hoek}
 
 # ------------------------------------------------------------------ de pers
 

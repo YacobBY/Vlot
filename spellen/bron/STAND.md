@@ -1,6 +1,6 @@
-# Bron: de stand (het kunstje, verhaal 1 en verhaal 2)
+# Bron: de stand (het kunstje, en drie verhalen)
 
-Bijgewerkt op 1 januari 2027, 13:00. De spelletjes staan in `STAND-spelletjes.md` (andere bouwer).
+Bijgewerkt op 1 januari 2027, 14:00. De spelletjes staan in `STAND-spelletjes.md` (andere bouwer).
 
 ## Starten
 - Bouwen: `gereedschap/spel/bouw.sh` (ongeveer een halve minuut), het resultaat staat in `tmp/uit`.
@@ -18,6 +18,14 @@ Bijgewerkt op 1 januari 2027, 13:00. De spelletjes staan in `STAND-spelletjes.md
   - het tramkaartje tegen de lantaarn houden (`schermen/tegenlicht/`);
   - de broers als kartonnen poppetjes in een nacht zetten: de tekening wordt die nacht, en wat niet klopt valt van het bord. En een speld die op allebei de randen van dinsdag past (`schermen/nachten/`);
   - kiezen wat eerst gebeurt, de broers of de krant; een advertentie met iets in de kantlijn waar niemand iets over zegt; en een tweede stiftgedicht.
+- **Verhaal 3, hoofdstuk 11 tot en met 15: Dit heb ik niet geschreven**, met de tekst van de schrijver woord voor woord (`verhalen/uitgeschreven/bron-3.md`) en stemmen. Er ligt een krant op de mat met jouw naam eronder en jouw best verkochte kop erboven, en jij hebt hem niet gemaakt. Nieuw om te doen:
+  - de valse krant nagaan: negen zinnen, bij elke zin de plek waar hij over gaat, en drie bakjes: waar, niet waar, waar geworden (`schermen/nagaan/`). Er is geen goed of fout;
+  - de valse krant naast je eigen oude kranten leggen, zin voor zin: het woord dat anders is wordt rood, en er blijft niets over (`schermen/herkomst/`). Daarna houd je hem tegen de lamp;
+  - drie stempels: WIE ZAG HET? HOE LAAT? WAAR STOND HIJ? Op de valse krant blijft het vakje leeg (`schermen/stempels/`);
+  - op zolder: halve zinnen voor Aanhaal de papegaai, en het stof van het raam vegen tot je de zee ziet (`schermen/stofraam/`);
+  - een zin terug in een fles: woorden van meer dan vijf letters blijven in de hals steken, en er passen er zes op (`schermen/fles/`). Zo schrijft een kind van twaalf iets dat een kind van zes kan lezen;
+  - en in de laatste krant is een hoek vrij, voor de eerste zin die Aanhaal zelf bedacht.
+- **De ochtend in verhaal 3** (`spel/kern/ochtend3.gd`, met `spel/kern/stad3.gd`): de stad gaat doen wat er in de krant staat. Tweeëntwintig taferelen aan de gracht, op de pontkade, bij het stadhuis en op de brug. De eerste drie keer dat er staat dat iets *gemaakt* is, gaat er iemand heen met een ladder; de vierde keer kijkt de stad eerst zelf.
 - **De ochtend in verhaal 2** (`spel/kern/brugochtend.gd`, met `spel/kern/stad2.gd` voor wat de stad en de broers ervan vinden): uit het raam van de redactie zie je de brug. Achter het rode raam en het blauwe raam hangt je krant, of het gordijn gaat dicht; op de brug loopt de stad (rij, paraplu's, tellen, wijzen); op de vensterbank liggen briefjes van de broers en zit iemand die er iets van vindt. Bij elk van de 73 koppen van de schrijver hoort iets eigens, en voor alle andere koppen zijn er ruim 70 berichten.
 - **Rechtzetten**: drukte je eerder iets dat niet klopte, dan ligt die kop in hoofdstuk 5 (en bij "zomaar een krant" de dag erna) nog op je bureau. Leg je hem op het blad, dan komt hij er met een rode streep door te staan, met je nieuwe kop eronder in hetzelfde kader. De volgende dag hangt die krant achter de ramen.
 - **Het stiftgedicht** (`spel/schermen/stift/stift.gd`): woorden zwart vegen; welke er blijven staan bepaalt voor wiens raam het hangt.
@@ -25,7 +33,7 @@ Bijgewerkt op 1 januari 2027, 13:00. De spelletjes staan in `STAND-spelletjes.md
 - **Het beginscherm**: de redactie bij avond, met je laatste kranten aan een lijn (tik erop en je ziet hem groot). Alle kranten blijven bewaard op het toestel.
 
 ## Proeven
-`gereedschap/spel/test.sh`: elk script laadt; `tests/stad.gd` rekent de koppen van de schrijver na en 6000 willekeurige; `tests/stad2.gd` doet dat voor verhaal 2; `tests/koppen.gd` laat zien of je elke kop van de schrijver echt kunt knippen (ja, op een na, en die krijg je als strookje), en wat de stad ermee doet; `tests/vinger.gd` knipt, sleept, plakt en drukt met echte vingerbewegingen; `gereedschap/spel/tik.sh` tikt door het hele venster heen op een onzichtbaar scherm; `tests/speel.gd` speelt elk hoofdstuk vier keer uit (een enge kop, een eerlijke, een lege krant, een kind dat bijna niets doet), en nog een keer met alle beweging. `gereedschap/spel/foto.sh` maakt snel foto's zonder browser, `gereedschap/spel/speel.mjs` speelt in de echte browser.
+`gereedschap/spel/test.sh`: elk script laadt; `tests/stad.gd` rekent de koppen van de schrijver na en 6000 willekeurige; `tests/stad2.gd` en `tests/stad3.gd` doen dat voor verhaal 2 en 3; `tests/koppen.gd` laat zien of je elke kop van de schrijver echt kunt knippen (ja, op een na, en die krijg je als strookje), en wat de stad ermee doet; `tests/vinger.gd` knipt, sleept, plakt en drukt met echte vingerbewegingen; `gereedschap/spel/tik.sh` tikt door het hele venster heen op een onzichtbaar scherm; `tests/speel.gd` speelt elk hoofdstuk vier keer uit (een enge kop, een eerlijke, een lege krant, een kind dat bijna niets doet), en nog een keer met alle beweging. `gereedschap/spel/foto.sh` maakt snel foto's zonder browser, `gereedschap/spel/speel.mjs` speelt in de echte browser.
 
 ## Na het proefverslag van het kind van twaalf (`PROEFVERSLAG-kind.md`)
 - De stad zegt niet meer twee keer hetzelfde: meer berichten, en hij onthoudt de laatste. Een krant zonder kop, met alleen een foto, of met een onaffe kop ("Monster mag!") heeft nu eigen gevolgen.
@@ -42,13 +50,14 @@ Bijgewerkt op 1 januari 2027, 13:00. De spelletjes staan in `STAND-spelletjes.md
 
 ## Wat nog niet goed is
 - Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Een tik op de ballon gaat verder.
-- Verhaal 2 is alleen door een nagedaan kind gespeeld (vlug en op echt tempo, telefoon en tablet, zonder fouten). Zonder te lezen duurt een hoofdstuk anderhalf tot drie minuten; met lezen naar schatting vijf tot acht.
-- De 26 eigen zinnen en de berichten van verhaal 2 (`gereedschap/tekst/zinnen_bouwer.json`, `TEKST` in `spel/kern/stad2.gd`) moet de schrijver nog nalezen.
-- Uit hoofdstuk 5 ontbreekt het schrappen met Reiger (dat is ook een spelletje). De plek `stadhuis`, de ruiten van dichtbij en het raampje van Meeuw zijn getekend maar nog niet gebruikt.
+- Verhaal 2 en 3 zijn alleen door een nagedaan kind gespeeld (vlug en op echt tempo, telefoon en tablet, zonder fouten). Zonder te lezen duurt een hoofdstuk anderhalf tot drie minuten; met lezen naar schatting vijf tot acht.
+- De eigen zinnen en de berichten van verhaal 2 en 3 (`gereedschap/tekst/zinnen_bouwer.json`, `TEKST` in `spel/kern/stad2.gd` en `stad3.gd`) moet de schrijver nog nalezen.
+- Onder de valse krant staat "Gemaakt door: jij." Het spel vraagt nergens een naam.
+- Uit hoofdstuk 5 ontbreekt het schrappen met Reiger (dat is ook een spelletje). De ruiten van dichtbij en het raampje van Meeuw zijn getekend maar nog niet gebruikt.
 - De balans van het rekenwerk is op het oog gedaan. De stad kent ongeveer 600 woorden; een woord dat hij niet kent telt niet mee.
-- Alle vijf de hoofdstukken zijn in de echte browser van begin tot eind uitgespeeld (360 x 640, met een nagedaan kind), zonder fouten. Op een echte telefoon is nog niets geprobeerd, en het geluid heb ik niet kunnen horen.
+- Alle vijftien hoofdstukken zijn in de echte browser van begin tot eind uitgespeeld (360 x 640, met een nagedaan kind), zonder fouten. Op een echte telefoon is nog niets geprobeerd, en het geluid heb ik niet kunnen horen.
 
 ## Wat de eigenaar moet beslissen
-1. **Enzo, Meeuw, Zeehond, Reiger en Otter hebben een stem nodig.** Enzo valt steeds stil en zegt dan "enzo".
+1. **De stemmen zijn voorlopig:** Enzo, Meeuw, Zeehond, Reiger, Otter, Huib, Siem, Aanhaal en de stad. Kiezen kan met het menu. Enzo valt steeds stil en zegt dan "enzo".
 2. Mag er onder een krant staan hoeveel er verkocht zijn? Het is grappig en het hoort bij het verhaal, maar het lijkt een beetje op punten. Nu staat het alleen bij de oude kranten, zoals de schrijver het bedacht.
 3. Ik heb 44 eigen zinnen toegevoegd voor wie er op de kade staat (`gereedschap/tekst/zinnen_bouwer.json`). En zo'n 60 korte berichten voor op het bord (`EIGEN` en `GEWOON` in `spel/kern/stad.gd`). Die moet de schrijver nog nalezen.

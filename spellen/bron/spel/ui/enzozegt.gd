@@ -9,6 +9,10 @@ var _ruimte := Rect2()
 var _beurt := 0
 var zegt := ""                          ## wat hij nu zegt (voor de proef)
 var _verder := false
+var alleen_even := false:                ## dan hangt hij er alleen zolang hij praat, en staat hij niemand in de weg
+	set(v):
+		alleen_even = v
+		_enzo.visible = not v or zegt != ""
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -47,6 +51,7 @@ func zeg(id: String) -> void:
 	zegt = id
 	_verder = false
 	_enzo.praat = true
+	_enzo.show()
 	var er := Geluid.stem("nl/" + id)
 	if Hoofd.rust:
 		_stil()
@@ -67,5 +72,6 @@ func verder() -> void: _verder = true
 func _stil() -> void:
 	zegt = ""
 	_enzo.praat = false
+	_enzo.visible = not alleen_even
 	_ballon.hide()
 func schrik() -> void: _enzo.even("luistert", 1.2)

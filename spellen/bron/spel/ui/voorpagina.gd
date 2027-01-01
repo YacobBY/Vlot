@@ -111,6 +111,19 @@ func _draw() -> void:
 	if str(krant.get("naam", "")) != "": draw_string(Papier.KRANT, (v["bij"] as Rect2).position + Vector2(0, 13) * g, str(krant["naam"]), HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(13 * g), inkt)
 	if kop != "" or str(krant.get("foto", "")) != "": teken_weer(self, size, inkt)
 	var t: Rect2 = v["tekst"]
+	var hk: Dictionary = krant.get("hoek", {})
+	if not hk.is_empty():                                        # de hoek rechtsonder, met een naam erboven
+		var hb := Rect2(t.position.x, t.end.y - t.size.y * 0.36, t.size.x, t.size.y * 0.36)
+		t.size.y -= hb.size.y + 8.0 * g
+		var groen := Color("2c6b4f")
+		draw_rect(hb, groen, false, 1.5 * g)
+		draw_string(Papier.KRANT_VET, hb.position + Vector2(6, 15) * g, str(hk.get("titel", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(12 * g), groen)
+		var f4 := roundi(13.0 * g)
+		while f4 > 7 and breek(str(hk.get("tekst", "")), Papier.KRANT, f4, hb.size.x - 12.0 * g).size() * f4 * 1.2 > hb.size.y - 20.0 * g: f4 -= 1
+		var hy := hb.position.y + 19.0 * g
+		for q: String in breek(str(hk.get("tekst", "")), Papier.KRANT, f4, hb.size.x - 12.0 * g):
+			draw_string(Papier.KRANT, Vector2(hb.position.x + 6.0 * g, hy + f4), q, HORIZONTAL_ALIGNMENT_LEFT, -1, f4, groen)
+			hy += f4 * 1.2
 	var zin := " ".join(PackedStringArray(krant.get("tekst", [])))
 	var y := t.position.y
 	if zin != "":

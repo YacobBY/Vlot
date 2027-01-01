@@ -1,0 +1,625 @@
+{
+ "id": "stadhuis",
+ "naam": "Het stadhuis",
+ "gebied": "monding",
+ "binnen": false,
+ "maat": [
+  270,
+  360
+ ],
+ "oorsprong": [
+  135,
+  276
+ ],
+ "geluid": "stad",
+ "vloer": [
+  [
+   6.75,
+   67.25
+  ],
+  [
+   67.25,
+   6.75
+  ],
+  [
+   29.25,
+   -31.25
+  ],
+  [
+   -18.75,
+   16.75
+  ],
+  [
+   -13.75,
+   21.75
+  ],
+  [
+   -26.25,
+   34.25
+  ]
+ ],
+ "staan": {
+  "speler": [
+   22.25,
+   23.75,
+   1
+  ],
+  "maatje": [
+   -16.5,
+   4.5,
+   0,
+   42.0
+  ],
+  "gast": [
+   12.25,
+   49.75,
+   0
+  ],
+  "reiger": [
+   -5.0,
+   -5.0,
+   0,
+   13.0
+  ],
+  "trede": [
+   3.0,
+   -11.0,
+   3,
+   7.0
+  ],
+  "rij1": [
+   29.25,
+   0.75,
+   2
+  ],
+  "rij2": [
+   43.75,
+   0.25,
+   2
+  ],
+  "rij3": [
+   58.75,
+   3.25,
+   2
+  ],
+  "bord": [
+   -12.25,
+   36.25,
+   1
+  ]
+ },
+ "uitgangen": [],
+ "blok": [
+  [
+   12.25,
+   -8.25,
+   16.25,
+   -4.25
+  ],
+  [
+   13.25,
+   -9.25,
+   17.25,
+   -5.25
+  ],
+  [
+   24.75,
+   -12.75,
+   28.75,
+   -8.75
+  ],
+  [
+   25.75,
+   -13.75,
+   29.75,
+   -9.75
+  ],
+  [
+   37.75,
+   -17.75,
+   41.75,
+   -13.75
+  ],
+  [
+   38.75,
+   -18.75,
+   42.75,
+   -14.75
+  ]
+ ],
+ "dingen": [
+  {
+   "id": "zaal",
+   "plaat": "zaal#dicht",
+   "x": -82.0,
+   "z": -82.0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "zaal#dicht"
+   ],
+   "ms": 200,
+   "lus": false,
+   "avond": "zaal@avond"
+  },
+  {
+   "id": "hoed",
+   "plaat": "niets",
+   "x": -78.75,
+   "z": -100.25,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "niets"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "deur",
+   "plaat": "deur#dicht",
+   "x": -22.0,
+   "z": -22.0,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "deur#dicht"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "brievenbus",
+   "plaat": "brievenbus#0",
+   "x": -14.5,
+   "z": -55.5,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "brievenbus#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "vlag",
+   "plaat": "vlag#0",
+   "x": -99.25,
+   "z": -64.75,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "vlag#0",
+    "vlag#1",
+    "vlag#2",
+    "vlag#3"
+   ],
+   "ms": 300,
+   "lus": true
+  },
+  {
+   "id": "duif",
+   "plaat": "duif#0",
+   "x": -98.25,
+   "z": -141.75,
+   "y": 0,
+   "d": 0,
+   "ver": true,
+   "beeld": [
+    "duif#0",
+    "duif#0",
+    "duif#0",
+    "duif#1",
+    "duif#1",
+    "duif#0",
+    "duif#0",
+    "duif#1"
+   ],
+   "ms": 620,
+   "lus": true
+  },
+  {
+   "id": "lantaarn",
+   "plaat": "lantaarn#uit",
+   "x": 10.25,
+   "z": -40.25,
+   "y": 0,
+   "d": 16,
+   "ver": false,
+   "beeld": [
+    "lantaarn#uit"
+   ],
+   "ms": 200,
+   "lus": false,
+   "avond": "lantaarn@avond"
+  },
+  {
+   "id": "broden",
+   "plaat": "niets",
+   "x": -9.0,
+   "z": -9.0,
+   "y": 0,
+   "d": 6,
+   "ver": false,
+   "beeld": [
+    "niets"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "bloemen",
+   "plaat": "niets",
+   "x": -9.0,
+   "z": -9.0,
+   "y": 0,
+   "d": 6,
+   "ver": false,
+   "beeld": [
+    "niets"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "bord",
+   "plaat": "bord#0",
+   "x": -30.5,
+   "z": 20.5,
+   "y": 0,
+   "d": 0,
+   "ver": false,
+   "beeld": [
+    "bord#0"
+   ],
+   "ms": 200,
+   "lus": false
+  },
+  {
+   "id": "koord",
+   "plaat": "koord#dicht",
+   "x": 26.75,
+   "z": -10.75,
+   "y": 0,
+   "d": 0,
+   "ver": false,
+   "beeld": [
+    "koord#dicht"
+   ],
+   "ms": 200,
+   "lus": false
+  }
+ ],
+ "grapjes": [
+  {
+   "id": "deur",
+   "ding": "deur",
+   "vlak": [
+    114,
+    158,
+    44,
+    62
+   ],
+   "geluid": "deur",
+   "doet": [
+    {
+     "beeld": "deur#kier",
+     "ms": 1300
+    },
+    {
+     "geluid": "klap"
+    },
+    {
+     "beeld": "deur#dicht",
+     "ms": 100
+    }
+   ],
+   "derde": [
+    {
+     "beeld": "deur#kier",
+     "ms": 300
+    },
+    {
+     "beeld": "deur#open",
+     "ms": 1400
+    },
+    {
+     "beeld": "deur#kier",
+     "ms": 200
+    },
+    {
+     "geluid": "klap"
+    },
+    {
+     "beeld": "deur#dicht",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "bord",
+   "ding": "bord",
+   "vlak": [
+    4,
+    198,
+    58,
+    54
+   ],
+   "geluid": "papier",
+   "doet": [
+    {
+     "schud": 1
+    },
+    {
+     "deeltjes": "stof",
+     "aantal": 2
+    }
+   ]
+  },
+  {
+   "id": "brievenbus",
+   "ding": "brievenbus",
+   "vlak": [
+    202,
+    176,
+    30,
+    36
+   ],
+   "geluid": "klik",
+   "doet": [
+    {
+     "beeld": "brievenbus#1",
+     "ms": 260
+    },
+    {
+     "geluid": "papier"
+    },
+    {
+     "beeld": "brievenbus#2",
+     "ms": 1200
+    },
+    {
+     "beeld": "brievenbus#1",
+     "ms": 160
+    },
+    {
+     "beeld": "brievenbus#0",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "zaal",
+   "ding": "zaal",
+   "vlak": [
+    114,
+    52,
+    44,
+    40
+   ],
+   "geluid": "klik",
+   "doet": [
+    {
+     "beeld": "zaal#licht",
+     "ms": 700
+    },
+    {
+     "beeld": "zaal#vol",
+     "ms": 1500
+    },
+    {
+     "beeld": "zaal#licht",
+     "ms": 300
+    },
+    {
+     "beeld": "zaal#dicht",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "duif",
+   "ding": "duif",
+   "vlak": [
+    202,
+    14,
+    40,
+    36
+   ],
+   "geluid": "duif",
+   "doet": [
+    {
+     "beeld": "duif#2",
+     "ms": 130
+    },
+    {
+     "schuif": [
+      6,
+      -12
+     ],
+     "ms": 220
+    },
+    {
+     "beeld": "duif#3",
+     "ms": 130
+    },
+    {
+     "beeld": "duif#2",
+     "ms": 130
+    },
+    {
+     "schuif": [
+      0,
+      0
+     ],
+     "ms": 260
+    },
+    {
+     "beeld": "duif#0",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "vlag",
+   "ding": "vlag",
+   "vlak": [
+    26,
+    58,
+    42,
+    56
+   ],
+   "geluid": "wapper",
+   "doet": [
+    {
+     "schud": 1
+    },
+    {
+     "beeld": "vlag#1",
+     "ms": 120
+    },
+    {
+     "beeld": "vlag#2",
+     "ms": 120
+    },
+    {
+     "beeld": "vlag#3",
+     "ms": 120
+    },
+    {
+     "beeld": "vlag#0",
+     "ms": 120
+    }
+   ]
+  },
+  {
+   "id": "lantaarn",
+   "ding": "lantaarn",
+   "vlak": [
+    214,
+    216,
+    44,
+    36
+   ],
+   "geluid": "klik",
+   "doet": [
+    {
+     "beeld": "lantaarn#aan",
+     "ms": 700
+    },
+    {
+     "geluid": "klik"
+    },
+    {
+     "beeld": "lantaarn#uit",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "id": "koord",
+   "ding": "koord",
+   "vlak": [
+    170,
+    256,
+    40,
+    34
+   ],
+   "geluid": "klik",
+   "doet": [
+    {
+     "beeld": "koord#los",
+     "ms": 1400
+    },
+    {
+     "geluid": "klik"
+    },
+    {
+     "beeld": "koord#dicht",
+     "ms": 100
+    }
+   ]
+  }
+ ],
+ "verstop": [
+  {
+   "id": "naast_het_bord",
+   "x": -7.75,
+   "z": 23.75,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "onder_de_lantaarn",
+   "x": 26.75,
+   "z": -18.75,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "midden_op_het_plein",
+   "x": 38.75,
+   "z": 31.25,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "links_vooraan",
+   "x": 7.75,
+   "z": 60.25,
+   "y": 0,
+   "achter": ""
+  },
+  {
+   "id": "bij_de_trap",
+   "x": -5.75,
+   "z": 11.75,
+   "y": 0,
+   "achter": ""
+  }
+ ],
+ "grond": "steen",
+ "eigen_zit": [
+  "maatje",
+  "reiger",
+  "trede",
+  "bord",
+  "rij1",
+  "rij2",
+  "rij3"
+ ],
+ "avond": {
+  "tint": [
+   0.44,
+   0.5,
+   0.78
+  ],
+  "lichtjes": [
+   [
+    236,
+    191,
+    62
+   ],
+   [
+    33,
+    182,
+    50
+   ],
+   [
+    135,
+    84,
+    66
+   ],
+   [
+    135,
+    150,
+    40
+   ]
+  ]
+ }
+}

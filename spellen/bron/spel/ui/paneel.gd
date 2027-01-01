@@ -64,12 +64,16 @@ func leg(maat: Vector2, lucht := 0.0) -> float:
 func _leg_ballon() -> void:
 	var links := 98.0 if hoofd.visible else 12.0
 	_ballon.position = Vector2(links, 10)
-	var fs := 19 if size.x < 470.0 else 22
+	var groot := 19 if size.x < 470.0 else 22
 	var ruimte := size.y - Hoofd.randen[3] - 24.0                 # zo hoog mag hij zijn: de onderkant blijft in beeld
-	var regels: Array = Voorpagina.breek(_zin, Stijl.LEES, fs, size.x - links - 42.0)
-	while fs > 13 and regels.size() * Stijl.LEES.get_height(fs) + 26.0 > ruimte:
-		fs -= 1
-		regels = Voorpagina.breek(_zin, Stijl.LEES, fs, size.x - links - 42.0)
+	var past := _pas(groot, 13, links, ruimte)
+	_verder.visible = _verder.text != ""
+	if _verder.visible and _ballon.visible:                       # de knop ligt nooit op de woorden: de letters iets kleiner, en anders komt de knop pas als hij uitgepraat is
+		var boven := _pas(groot, 15, links, ruimte - 39.0)
+		if boven[2]: past = boven
+		else: _verder.visible = false
+	var fs: int = past[0]
+	var regels: Array = past[1]
 	_tekst.add_theme_font_size_override("font_size", fs)
 	_tekst.custom_minimum_size = Vector2(size.x - links - 38.0, minf(52.0, ruimte - 26.0))
 	_tekst.text = "\n".join(PackedStringArray(regels))           # zelf afbreken: een Label weet zijn hoogte pas een beeld later
@@ -79,8 +83,16 @@ func _leg_ballon() -> void:
 		_krant.size = Vector2(h / 1.16, h)
 		_krant.position = Vector2(14, 10)
 	_verder.reset_size()
-	_verder.size = Vector2(maxf(_verder.size.x, 130.0), 48.0)
-	_verder.position = Vector2(size.x - 12.0 - _verder.size.x, size.y - Hoofd.randen[3] - 54.0)
+	_verder.size = Vector2(maxf(_verder.size.x, 130.0), 46.0)
+	_verder.position = Vector2(size.x - 12.0 - _verder.size.x, size.y - Hoofd.randen[3] - 51.0)
+
+## De zin in regels, zo groot als past: [lettergrootte, regels, past het?]
+func _pas(fs: int, klein: int, links: float, hoog: float) -> Array:
+	var regels: Array = Voorpagina.breek(_zin, Stijl.LEES, fs, size.x - links - 42.0)
+	while fs > klein and regels.size() * Stijl.LEES.get_height(fs) + 26.0 > hoog:
+		fs -= 1
+		regels = Voorpagina.breek(_zin, Stijl.LEES, fs, size.x - links - 42.0)
+	return [fs, regels, regels.size() * Stijl.LEES.get_height(fs) + 26.0 <= hoog]
 
 func zeg(wie: String, gevoel: String, tekst: String) -> void:
 	hoofd.visible = PratendPortret.portret(wie) != ""
@@ -110,12 +122,12 @@ func opdracht(tekst: String) -> void:
 func stil() -> void:
 	_ballon.hide()
 	hoofd.hide()
+	_verder.visible = _verder.text != ""
 	if _krant != null: _krant.visible = true
 	queue_redraw()
 
 func verder(tekst: String) -> void:
 	_verder.text = tekst
-	_verder.visible = tekst != ""
 	_leg_ballon()
 	if tekst == "" or Hoofd.rust: return
 	_verder.pivot_offset = _verder.size * 0.5

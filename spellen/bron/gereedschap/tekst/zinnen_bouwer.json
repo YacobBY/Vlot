@@ -321,5 +321,153 @@
   "wie": "eend",
   "tekst": "Daar ligt een boot met een strik, en niemand gaat erin. Wij wel.",
   "regie": "Cheerful, practical, already on her way."
+ },
+ "ze_doen_het_weer": {
+  "wie": "enzo",
+  "tekst": "Ze doen het weer. Precies zoals toen, en om precies... enzo.",
+  "regie": "Uneasy, watching the street, the last word dropping."
+ },
+ "in_een_bakje": {
+  "wie": "enzo",
+  "tekst": "Tik op een zin, dan zie je de plek waar hij over gaat. En dan leg je hem in een van de... enzo.",
+  "regie": "Helpful, calm, pointing it out."
+ },
+ "stempel_maar": {
+  "wie": "enzo",
+  "tekst": "Zet er maar een op. Bij een stuk van jou vult hij zich vanzelf, en bij een stuk van iemand anders... enzo.",
+  "regie": "Curious, a little suspicious towards the end."
+ },
+ "pakt_niet": {
+  "wie": "enzo",
+  "tekst": "Hij pakt niet. Drie keer leeg. Er was daar dus helemaal... enzo.",
+  "regie": "Slow, quiet, working it out, a small shock."
+ },
+ "hoek_vrij": {
+  "wie": "enzo",
+  "tekst": "Er is nog een hoek vrij, rechtsonder, en hij kijkt ernaar alsof hij er iets in wil... enzo.",
+  "kijk": "aanhaal",
+  "regie": "Soft, half whispering, kind."
+ },
+ "te_lang": {
+  "wie": "otter",
+  "tekst": "Te lang. Die blijft in de hals steken.",
+  "regie": "Dry, practical, matter-of-fact."
+ },
+ "haas_bescheiden": {
+  "wie": "haas",
+  "tekst": "Bescheiden ook nog. Je naam staat er toch onder?",
+  "regie": "Quick, amused, sure of himself."
+ },
+ "das_hardop": {
+  "wie": "das",
+  "tekst": "Ik lees hem hardop voor. Aan niemand. Hij is goed.",
+  "regie": "Warm, slow, contented."
+ },
+ "geit_geproefd": {
+  "wie": "geit",
+  "tekst": "Ik heb ze allebei geproefd. Die van vijf uur is taaier.",
+  "regie": "Dry and flat, chewing, like a connoisseur."
+ },
+ "haas_verschillen": {
+  "wie": "haas",
+  "tekst": "Ik zoek de verschillen. Ik heb er al nul.",
+  "regie": "Quick, proud, out of breath."
+ },
+ "das_deze": {
+  "wie": "das",
+  "tekst": "Deze is van vandaag. Nee. Deze.",
+  "regie": "Slow, puzzled, comparing two things."
+ },
+ "bever_lijstje": {
+  "wie": "bever",
+  "tekst": "Wie zag het? Hoe laat? Waar stond hij? Ik heb er een lijstje van gemaakt. Dit is lijstje vier.",
+  "regie": "Precise, quick, delighted with her system."
+ },
+ "haas_gebeurd": {
+  "wie": "haas",
+  "tekst": "Is dit gebeurd? En dat? En ik, ben ik gebeurd?",
+  "regie": "Fast, more and more worried, comic."
+ },
+ "reiger_hoed": {
+  "wie": "reiger",
+  "tekst": "Van wie die hoed is, dat is niet aan de orde.",
+  "regie": "Stately, curt, looking the other way."
+ },
+ "eend_hakken": {
+  "wie": "eend",
+  "tekst": "Drie tenen, ja. Wij lopen vandaag op onze hakken.",
+  "regie": "Offended but cheerful, chin up."
+ },
+ "geit_in_de_rij": {
+  "wie": "geit",
+  "tekst": "Ik sta in de rij. Waarvoor, dat zie ik wel als ik er ben.",
+  "regie": "Dry, patient, chewing."
+ },
+ "das_nat": {
+  "wie": "das",
+  "tekst": "Nat, staat er. En dat is zo.",
+  "regie": "Slow, quietly satisfied."
+ },
+ "haas_niet_op": {
+  "wie": "haas",
+  "tekst": "Het houdt echt niet op. Ik heb gewacht.",
+  "regie": "Amazed, almost quiet for once."
+ },
+ "das_hoi": {
+  "wie": "das",
+  "tekst": "Hoi.",
+  "regie": "Warm, shy, one small friendly word."
+ },
+ "haas_hoi": {
+  "wie": "haas",
+  "tekst": "Hoi! Zo. Dat kan dus gewoon.",
+  "regie": "Bright, surprised how easy it is."
+ },
+ "geit_hoi": {
+  "wie": "geit",
+  "tekst": "Hoi. Ik zeg het al de hele dag. Het went.",
+  "regie": "Dry, almost friendly."
+ },
+ "bever_ladder": {
+  "wie": "bever",
+  "tekst": "Er stond dat hij gemaakt was. Dus ik ben maar gegaan.",
+  "kijk": "ladder",
+  "regie": "Matter-of-fact, tools in hand."
+ },
+ "bever_kijkt_zelf": {
+  "wie": "bever",
+  "tekst": "De ladder staat er al. Ik kijk eerst even zelf.",
+  "kijk": "ladder",
+  "regie": "Careful, a little wiser than before."
+ },
+ "reiger_volgt": {
+  "wie": "reiger",
+  "tekst": "Het stadhuis volgt de krant. De krant volgt het stadhuis. Zo raakt niemand achterop.",
+  "regie": "Stately, very pleased with the logic."
+ },
+ "haas_besluit": {
+  "wie": "haas",
+  "tekst": "Ik sta hier voor het besluit. Het is een goed besluit. Ik weet niet welk.",
+  "regie": "Quick, loyal, completely in the dark."
+ },
+ "geit_papegaai": {
+  "wie": "geit",
+  "tekst": "Een papegaai. Kan hij ook het weer?",
+  "regie": "Dry, practical."
+ },
+ "zeehond_lijst": {
+  "wie": "zeehond",
+  "tekst": "Ik heb hem in een lijst gehangen. Naast de bezemkast.",
+  "regie": "Proud, very polite, fluttery."
+ },
+ "meeuw_munten": {
+  "wie": "meeuw",
+  "tekst": "Tweeënveertig. Ik tel ze alleen. Ik raak niets aan.",
+  "regie": "Trying hard to sound innocent, a greedy salesman."
+ },
+ "aanhaal_een_zin": {
+  "wie": "aanhaal",
+  "tekst": "Ik heb er vandaag ook een. Hij is niet mooi. Hij klopt wel.",
+  "regie": "His own small voice, shy, quietly proud."
  }
 }

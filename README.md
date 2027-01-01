@@ -11,7 +11,7 @@ Zes gratis leesspellen in het Nederlands, een per groep van de basisschool. Ze l
 | 4 en 5 | **[Leesspel](https://yacobby.github.io/Leesspel/spel/)** ([eigen map](https://github.com/YacobBY/Leesspel)) | hardop voorlezen: de zin die je kiest en voorleest, gebeurt | af, zes verhalen, online |
 | 6 | **Klopt** (`spellen/klopt`) | begrijpen wat er staat: je loopt rond in wat iemand vertelt, en merkt wat er niet klopt | zaak 1 en vier spelletjes te spelen, met stemmen; nog niet online |
 | 7 | **Tenzij** (`spellen/tenzij`) | precies lezen: elke regel doet wat er staat, ook het kleine woordje *tenzij* | twee verhalen (tien hoofdstukjes), een vrije straat en vier spelletjes te spelen, met stemmen; nog niet online |
-| 8 | **Bron** (`spellen/bron`) | een krant plakken uit echte berichten, en zien wat een kop met een stad doet | twee verhalen (tien hoofdstukken) en vier spelletjes te spelen, met stemmen; nog niet online |
+| 8 | **Bron** (`spellen/bron`) | een krant plakken uit echte berichten, en zien wat een kop met een stad doet | drie verhalen (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; nog niet online |
 
 Elk spel is een probeerversie. Er heeft nog geen kind mee gespeeld. Waar een spel meeluistert, gebeurt dat op het toestel zelf: de stem van een kind gaat nergens heen. Er is geen klok, geen toets en geen reclame, en niemand doet iets fout.
 

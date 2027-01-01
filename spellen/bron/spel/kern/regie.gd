@@ -27,6 +27,7 @@ var _stap := ""
 var _wacht := {"soort": "", "wat": ""}
 var _spreekt := ""
 var _beurt := 0
+var verborgen: Array = []               ## wie praat zonder dat je hem ziet: dan staat er geen gezicht bij (de stem boven het luik)
 var _getikt := ""
 var _vrij := {}                         ## dingen en dieren die altijd iets zeggen of doen als je erop tikt: id -> Callable of zinnen
 var _verder := false
@@ -34,7 +35,7 @@ var _script: RefCounted
 
 func speel(hoofdstuk: int) -> void:
 	nummer = hoofdstuk
-	Stad.verhaal = 2 if hoofdstuk > 5 else 1
+	Stad.verhaal = 3 if hoofdstuk > 10 else 2 if hoofdstuk > 5 else 1
 	_script = (load(Hoofd.hoofdstuk(hoofdstuk)) as GDScript).new()
 	await _script.speel(self)
 
@@ -174,7 +175,7 @@ func _zeg_een(id: String) -> void:
 	var wie := str(z["wie"])
 	_spreekt = id
 	_verder = false
-	paneel.zeg(wie, str(z.get("gevoel", "neutraal")), z["tekst"])
+	paneel.zeg(wie if not wie in verborgen else "krant", str(z.get("gevoel", "neutraal")), z["tekst"])
 	var d: Node2D = wereld.dier(wie)
 	if d != null:
 		d.houding = "praat" if d.houding in ["", "praat"] else d.houding
@@ -284,7 +285,7 @@ func _leg_raak() -> void:
 
 ## Er ligt iets om te pakken: een plaatje in de plek (of alleen een vlak). Wacht tot het kind het pakt; blijft het stil, dan beweegt het, en dan komen de hints.
 const HEET := {"gastenboek": "het gastenboek", "folder": "het foldertje", "vel": "het vel van Reiger", "havenboek": "het havenboek", "kaartje": "het kaartje", "brieven": "de brieven", "brood": "de doek over het brood", "foto": "de foto", "raampje": "het raampje van de boot",
-	"vraagkaart": "het kaartje met de vraag", "schrift": "het schrift van moeder", "knipsel": "het knipsel", "boek": "het havenboek", "zak": "de linkerzak van de jas", "briefje": "het briefje", "trommel": "het trommeltje", "post": "de post", "krant": "de krant op de mat", "map": "de map", "tekening": "de tekening", "papiertje": "het papiertje", "leuning": "de leuning van de brug",
+	"vraagkaart": "het kaartje met de vraag", "schrift": "het schrift van moeder", "knipsel": "het knipsel", "boek": "het havenboek", "zak": "de linkerzak van de jas", "briefje": "het briefje", "trommel": "het trommeltje", "post": "de post", "krant": "de krant", "stapel": "de stapel oude kranten", "stempels": "de stempels", "raam": "het raam", "lijst": "de lijst aan de balk", "fles": "de fles",  "map": "de map", "tekening": "de tekening", "papiertje": "het papiertje", "verklaring": "het vel van Reiger", "leuning": "de leuning van de brug",
 	"nat": "het natte vel", "touw0": "het touw", "touw1": "het touw, nog een keer", "touw2": "het touw, en nog een keer"}
 func pak(id: String, vlak: Rect2, hints: Array = [], plaatje: Node2D = null) -> void:
 	if not op_plek(): return
@@ -497,11 +498,13 @@ func kantlijn(id: String, zin: String, zegt := "", stil := false) -> void:
 # ------------------------------------------------------------------ het bureau
 
 ## Alles wat je tot en met dit hoofdstuk gelezen hebt mag in de krant: het nieuwe vooraan, de rest in de la.
+## In verhaal 3 zijn het er te veel: dan alleen wat er nieuw is, en de oude stukken waar je nog iets aan hebt.
+const OUD3 := ["friet", "siem_blad", "pogingen", "havenboek", "havenboek31"]
 static func stukken_tot(hoofdstuk: int) -> Array:
 	var alle := Vel.stukken()
 	var uit: Array = []
-	for h in range(hoofdstuk, 0, -1): uit += alle.keys().filter(func(id: String) -> bool: return int(alle[id]["hoofdstuk"]) == h)
-	return uit
+	for h in range(hoofdstuk, 10 if hoofdstuk > 10 else 0, -1): uit += alle.keys().filter(func(id: String) -> bool: return int(alle[id]["hoofdstuk"]) == h)
+	return uit + (OUD3 if hoofdstuk > 10 else [])
 
 var _gebeurd: Array = []
 func bureau(gegevens: Dictionary) -> Scherm:
@@ -558,6 +561,9 @@ func ochtend(krant: Dictionary, knop := "verder") -> void:
 	if gestopt: return
 	if int(krant["uitslag"].get("verhaal", 1)) == 2:             # de broers: uit het raam, over de brug
 		await BrugOchtend.speel(self, krant, knop)
+		return
+	if int(krant["uitslag"].get("verhaal", 1)) == 3:
+		await Ochtend3.speel(self, krant, knop)
 		return
 	var t := Tafereel.van(krant, nummer)
 	await begin(t.plek(), t.gegevens(), func() -> void: t.zet_klaar(self))

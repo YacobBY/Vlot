@@ -363,6 +363,14 @@
   "hoeven": [
    "dier",
    1
+  ],
+  "duif": [
+   "dier",
+   1
+  ],
+  "regen": [
+   "natuur",
+   1
   ]
  },
  "sfeer": {
@@ -374,7 +382,9 @@
   "binnen": 11.0,
   "redactie": 11.0,
   "hotelhal": 11.0,
-  "zee": 15.0
+  "zee": 15.0,
+  "stad": 17.0,
+  "zolder": 15.0
  },
  "sfeer_db": -13.0
 }

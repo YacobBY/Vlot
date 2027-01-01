@@ -91,7 +91,7 @@ func zet_klaar(r: Regie) -> void:
 	r.toon("bootjes", not dicht)
 	r.toon("fotos", not dicht)
 	r.toon("kranten", not "krant" in u["op"])
-	if hoofdstuk == 5: r.toon("bult", false)                     # Otter haalde hem eruit
+	if hoofdstuk >= 5: r.toon("bult", false)                     # Otter haalde hem eruit
 	if dicht: _lint()
 	r.zet("enzo", LUIFEL if not wat in ["bang"] else LANTAARN, 0)
 	r.vrij("enzo", "iets_nieuws" if not krant.get("bij", "") == "x" else "iets_nieuws")
@@ -148,7 +148,7 @@ func _pontkade() -> void:
 	_r.toon("fles", false)
 	_r.toon("meeuwtje", false)
 	_r.beeld("luik", "luik#open")
-	var vaart := hoofdstuk == 5
+	var vaart := hoofdstuk >= 5
 	_r.beeld("lichtjes", "lichtjes#aan" if vaart else "lichtjes#uit")
 	if not vaart: _r.spul("touwen#3", Vector2.ZERO).z_index = _r.wereld.laag(Vector2(135, 240))
 	_r.zet("enzo", Vector2(102, 170), 0)                         # aan de luifel van de snackbar
@@ -310,8 +310,13 @@ func _vrij() -> void:
 	_bord("vandaag vrij", Vector2(70, 346), "krijt", 8.0)
 
 func _rustig() -> void:
-	_mens("haas", Vector2(158, 268), 1, "haas_rustig")
-	_mens("das", Vector2(212, 304), 2, "das_rustig")
+	if hoofdstuk >= 5:                                           # de bult is uit het water: dan gaat het over de krant zelf
+		_mens("haas", Vector2(158, 268), 0, "haas_bescheiden")
+		_mens("das", Vector2(212, 304), 3, "das_hardop")
+		_spul("krantje", Vector2(198, 308), 30.0)
+	else:
+		_mens("haas", Vector2(158, 268), 1, "haas_rustig")
+		_mens("das", Vector2(212, 304), 2, "das_rustig")
 	_r.zet("meeuw", Vector2(102, 250), 0, "", 8.0)
 	_r.vrij("meeuw", "meeuw_teleurgesteld")
 

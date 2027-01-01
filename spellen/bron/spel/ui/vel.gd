@@ -56,14 +56,14 @@ func paginas() -> int: return _paginas
 func voorkant() -> bool: return stuk.has("foto") and pagina == 0      ## de foto zelf; omgedraaid staat er tekst
 
 const KOP_HOOG := {"brief": 66.0, "stadhuis": 50.0, "boek": 44.0, "menu": 46.0, "advertentie": 10.0, "krat": 14.0, "foto": 10.0, "briefje": 8.0, "plank": 44.0, "blok": 40.0, "nat": 46.0, "behang": 12.0, "schrift": 10.0, "bon": 22.0, "krant": 46.0,
-	"huib": 12.0, "siem": 12.0, "siemnat": 10.0, "moeder": 12.0, "kaartje": 46.0, "stempel": 20.0, "knipsel": 46.0, "verklaring": 44.0, "gevraagd": 10.0}
+	"huib": 12.0, "siem": 12.0, "siemnat": 10.0, "moeder": 12.0, "kaartje": 46.0, "stempel": 20.0, "knipsel": 46.0, "verklaring": 44.0, "gevraagd": 10.0, "vals": 50.0, "groen": 12.0, "meeuw": 10.0, "krijt": 30.0}
 
 func leg(maat: Vector2) -> void:
 	size = maat
 	_rand = Papier.rand(maat, hash(id) % 1000 + 3, 2 if soort == "krat" else 1, 34.0)
 	var g := clampf(maat.x / 336.0, 1.0, 1.35)
 	_kop_op = float(KOP_HOOG.get(soort, 10.0)) * g
-	if soort == "moeder" and stuk.has("kop"): _kop_op = 44.0 * g
+	if soort in ["moeder", "groen"] and stuk.has("kop"): _kop_op = 44.0 * g
 	var goed := false
 	var q := (hoogst if soort != "stadhuis" else hoogst - 1.5) * g
 	while q >= laagst * g:                                   # eerst proberen of het op een blad past
@@ -397,6 +397,17 @@ func _versier() -> void:
 		"verklaring":
 			for i in int(size.x / 22.0): draw_circle(Vector2(14 + i * 22, 9), 4.0, Color("4a3330"))
 			if bovenaan: _midden(str(stuk.get("kop", "")), 37.0 * g, 19.0 * g, inkt)
+		"vals":
+			if bovenaan:
+				_midden(str(stuk.get("kop", "")), 33.0 * g, 25.0 * g, inkt)
+				draw_rect(Rect2(18, 42.0 * g, size.x - 36, 2), inkt)
+				draw_rect(Rect2(18, 45.5 * g, size.x - 36, 1), inkt)
+		"groen":                                             # groene inkt, en ergens een poot
+			if bovenaan and stuk.has("kop"): _midden(str(stuk["kop"]), 30.0 * g, 21.0 * g, inkt)
+			var poot := Platen.plaat("bron_papier", "inktpoot")
+			if poot != null and size.y > 200.0: draw_texture_rect_region(poot.tex.atlas, Rect2(size.x - 52.0, size.y - 50.0, 39.0, 37.0), poot.tex.region, Color(1, 1, 1, 0.45))
+		"meeuw":                                             # een natte kaart, met een veeg
+			for q: Vector3 in [Vector3(0.8, 0.2, 34), Vector3(0.2, 0.85, 44)]: draw_circle(Vector2(size.x * q.x, size.y * q.y), q.z, Color("b9ad95", 0.4))
 		"gevraagd": draw_rect(Rect2(8, 8, size.x - 16, size.y - 16), inkt, false, 2.0)
 
 func _midden(t: String, y: float, maat: float, kleur: Color) -> void:

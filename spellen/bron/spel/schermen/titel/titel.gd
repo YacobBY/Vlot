@@ -9,7 +9,7 @@ var _toneel := Node2D.new()
 var _lijn := Control.new()
 var _enzo: Node2D
 var _speel := Button.new()
-const VERHAAL := ["Het beest in de gracht", "Twaalf uur op de brug"]
+const VERHAAL := ["Het beest in de gracht", "Twaalf uur op de brug", "Dit heb ik niet geschreven"]
 var _rijen: Array[HBoxContainer] = []    ## een per verhaal
 var _namen: Array[Label] = []
 var _los := Button.new()
@@ -59,7 +59,7 @@ func begin(_g: Dictionary) -> void:
 		b.text = str(nr)
 		b.focus_mode = Control.FOCUS_NONE
 		b.theme_type_variation = "Gekozen" if Staat.is_uit(nr) else "Zacht"
-		b.custom_minimum_size = Vector2(48, 44)
+		b.custom_minimum_size = Vector2(48, 40)
 		b.disabled = not Hoofd.is_er(nr)
 		b.pressed.connect(func() -> void: Hoofd.nu.speel(nr))
 		_rijen[(nr - 1) / 5].add_child(b)
@@ -136,16 +136,16 @@ func _leg() -> void:
 	else:
 		_los.size = Vector2(b, 50)
 		_los.position = Vector2((size.x - b) * 0.5, y)
-	var ry := y - 52.0
+	var ry := y - 48.0
 	for i in range(_rijen.size() - 1, -1, -1):
 		_rijen[i].reset_size()
 		_rijen[i].position = Vector2((size.x - _rijen[i].size.x) * 0.5, ry)
 		_namen[i].reset_size()
-		_namen[i].position = Vector2((size.x - _namen[i].size.x) * 0.5, ry - 27.0)
-		ry -= 74.0
+		_namen[i].position = Vector2((size.x - _namen[i].size.x) * 0.5, ry - 25.0)
+		ry -= 68.0
 	_speel.text = "begin" if Staat.gegevens["uit"].is_empty() else "verder"
-	_speel.size = Vector2(b, 58)
-	_speel.position = Vector2((size.x - b) * 0.5, ry - 18.0)
+	_speel.size = Vector2(b, 54)
+	_speel.position = Vector2((size.x - b) * 0.5, ry - 14.0)
 	_leg_lijn()
 	_lijn.queue_redraw()
 

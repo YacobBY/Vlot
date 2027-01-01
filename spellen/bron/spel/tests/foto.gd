@@ -357,3 +357,26 @@ func _balk(_a: Array) -> void:
 	await wacht(3.0)
 	await foto("gloed")
 	r.stop()
+
+## De ochtenden van verhaal 3:   foto.sh 360x640 <uit> ochtend3 11 gracht:munten gracht:hoed ...      (het getal is het hoofdstuk)
+func _ochtend3(a: Array) -> void:
+	root.get_node("Staat").onthoud("hoek_zin", true)
+	for q: String in a.slice(1):
+		var r: Node = load("res://kern/regie.gd").new()
+		r.nummer = int(a[0])
+		_h.regie = r
+		_h.add_child(r)
+		var S: GDScript = load("res://kern/stad.gd")
+		S.verhaal = 3
+		var o: RefCounted = load("res://kern/ochtend3.gd").new()
+		o.r = r
+		o.krant = {"dag": "woensdag", "kop": "Zie de krant", "tekst": [], "foto": "", "naam": "", "uitslag": S.lees_tekst("Zie de krant")}
+		o.u = o.krant["uitslag"]
+		o.u["toneel"] = q
+		o.waar = q.get_slice(":", 0)
+		o.wat = q.get_slice(":", 1)
+		await r.begin(o.PLEK[o.waar], {}, o._zet)
+		r._wacht = {"soort": "kijk", "wat": ""}
+		await wacht(0.6)
+		await foto("%s_%s" % [a[0], q.replace(":", "_")])
+		r.stop()

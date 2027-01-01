@@ -464,6 +464,205 @@
     "En met twee knopen. En men kijkt het na. H.",
     "Niet bellen. Brieven naar de brug. Het maakt niet uit welk huis."
    ]
+  },
+  "zeehond3": {
+   "soort": "brief",
+   "tab": "hotel",
+   "hoofdstuk": 11,
+   "kop": "Hotel De Luifel",
+   "tekst": [
+    "Geachte redactie,",
+    "Staat u mij toe: dit is uw beste krant tot nu toe. Hij lag er om vijf uur al. De gasten lazen hem aan het ontbijt, en er is om gelachen, op de goede manier.",
+    "Ik sta morgen vanzelfsprekend klaar met brood.",
+    "Zeehond, portier"
+   ]
+  },
+  "school3": {
+   "soort": "schrift",
+   "tab": "school",
+   "hoofdstuk": 11,
+   "tekst": [
+    "Aan de krant,",
+    "Wie heeft dit geschreven? Jij schrijft anders nooit zo vroeg.",
+    "Het is wel een goeie. Joris heeft hem twee keer gelezen en Joris leest nooit iets twee keer.",
+    "Is de burgemeester erg nat geworden?",
+    "De kinderen van de school"
+   ]
+  },
+  "meeuw3": {
+   "soort": "meeuw",
+   "tab": "Meeuw",
+   "hoofdstuk": 11,
+   "tekst": [
+    "Dit is mijn foto van dinsdag. Die heb ik al verkocht. Eén keer.",
+    "Vandaag heb ik niets geschoten. Ik was te laat, en dat weet ik zeker, want dat ben ik altijd.",
+    "Wie heeft hem dan gedrukt? En waar zijn mijn acht munten?",
+    "Meeuw"
+   ]
+  },
+  "zeehond4": {
+   "soort": "brief",
+   "tab": "hotel",
+   "hoofdstuk": 12,
+   "kop": "Hotel De Luifel",
+   "tekst": [
+    "Geachte redactie,",
+    "Vanochtend om zes uur stond ik op de kade, klaar met brood, zoals u schreef.",
+    "Ik heb er twee uur gestaan. Het was fris. Niemand kwam het halen, behalve de meeuwen.",
+    "Mag ik, met de meeste eerbied, vragen waarvoor ik klaarstond? Dan sta ik er morgen beter.",
+    "Zeehond, portier"
+   ]
+  },
+  "stadhuis5": {
+   "soort": "stadhuis",
+   "tab": "stadhuis",
+   "hoofdstuk": 12,
+   "kop": "VERKLARING VAN HET STADHUIS",
+   "tekst": [
+    "Het stadhuis leest De Bron met instemming.",
+    "Zoals de krant terecht schrijft, haalde de woordvoerder zelf de burgemeester uit de gracht. Hij deed dat gisteren, en zonder aarzelen.",
+    "„Ik was bang,\" zegt hij, „en nu niet meer.\" Het stadhuis heeft daar niets aan toe te voegen, behalve een lintje.",
+    "De burgemeester is droog en maakt het goed. Hij was ook niet nat.",
+    "Wie beweert dat dit niet gebeurd is, spreekt de krant tegen.",
+    "Reiger, woordvoerder"
+   ]
+  },
+  "notulen": {
+   "soort": "stadhuis",
+   "tab": "notulen",
+   "hoofdstuk": 12,
+   "kop": "NOTULEN VAN DE VERGADERING VAN DINSDAG",
+   "tekst": [
+    "Aanwezig: iedereen. Dat is nog nooit gebeurd.",
+    "Reden van de vergadering: stond in de krant.",
+    "Onderwerp: geen. Er is lang naar gezocht.",
+    "Besloten: dat er vergaderd is.",
+    "Volgende vergadering: zie de krant."
+   ]
+  },
+  "opsteker": {
+   "soort": "bon",
+   "tab": "lantaarn",
+   "hoofdstuk": 12,
+   "tekst": [
+    "Ik las dat de lantaarn op de brug gemaakt was. Dat was hij niet. Hij flikkerde.",
+    "Ik ben toen maar gegaan. Nu is hij gemaakt.",
+    "De lantaarnopsteker"
+   ]
+  },
+  "huib3": {
+   "soort": "huib",
+   "tab": "Huib",
+   "hoofdstuk": 12,
+   "tekst": [
+    "Ik heb uw krant nageteld.",
+    "Negen zinnen. Vier waren waar toen u ze drukte. Vier zijn het daarna geworden, omdat het er stond. Eén niet: de burgemeester is droog.",
+    "Bijna de helft is waar, en de stad doet de rest. Welke helft, zegt u er niet bij.",
+    "Dat is nieuw. Vroeger stond erbij wie het zag.",
+    "Huib Schildpad"
+   ]
+  },
+  "marge": {
+   "soort": "groen",
+   "tab": "de marge",
+   "hoofdstuk": 13,
+   "tekst": [
+    "oude zin + nieuwe naam + nieuwe datum = nieuws"
+   ]
+  },
+  "stempels": {
+   "soort": "stempel",
+   "tab": "stempels",
+   "hoofdstuk": 13,
+   "tekst": [
+    "WIE ZAG HET?",
+    "HOE LAAT?",
+    "WAAR STOND HIJ?"
+   ]
+  },
+  "jongen": {
+   "soort": "bon",
+   "tab": "jongen",
+   "hoofdstuk": 13,
+   "tekst": [
+    "Ze lagen om vijf uur al onder aan de trap, voor de deur. In een bundel, met een lintje van krantenpapier.",
+    "Ik dacht: die is vroeg. Er zat inkt op de bovenste. Drie streepjes, als van een poot.",
+    "Ik heb ze rondgebracht. Daar ben ik voor.",
+    "De krantenjongen"
+   ]
+  },
+  "trapvel": {
+   "soort": "groen",
+   "tab": "de trap",
+   "hoofdstuk": 13,
+   "tekst": [
+    "Geachte redactie, pont niet gevaren.",
+    "Tien munten, voor zover van gevaar sprake kan zijn.",
+    "Men heeft een boomstam gehad, en men was daar niet trots op.",
+    "Ik heb twee zonen en nul kruimels.",
+    "Het is een tak, met de meeste hoogachting.",
+    "Kom snel. Alleen vandaag. Afblijven met natte handen.",
+    "Dit is geen eend. Een eend ken ik. Hij ligt er mooi bij.",
+    "Wie iets anders zegt, weet meer dan ik."
+   ]
+  },
+  "halven": {
+   "soort": "groen",
+   "tab": "strookjes",
+   "hoofdstuk": 14,
+   "tekst": [
+    "De burgemeester is vandaag een tak aan een stam.",
+    "Ik wil niemand bang maken. Ik weet wie je bent, meeuwen.",
+    "Het hotel was vol, dus dit is geen eend.",
+    "Wie durft te kijken, wil iets verkopen.",
+    "De laatste tram knipoogde.",
+    "Er is geen terugreis: dat is mayonaise, maar dan eng."
+   ]
+  },
+  "buiten": {
+   "soort": "groen",
+   "tab": "buiten",
+   "hoofdstuk": 14,
+   "kop": "BUITEN",
+   "tekst": [
+    "door Aanhaal, papegaai. Alles uit de krant. Ik ben er zelf nooit geweest.",
+    "Er is een gracht. Er ligt iets in, of niets.",
+    "Er is een overkant. Daar is het brood op.",
+    "Het weer is wisselvallig en blijft dat.",
+    "Er is een burgemeester. Hij is in de buurt.",
+    "Water is donker.",
+    "Dinsdag komt twee keer.",
+    "Buiten is alles al een keer gebeurd.",
+    "Klinkt het goed, dan is het goed."
+   ]
+  },
+  "eerste_zin": {
+   "soort": "groen",
+   "tab": "Aanhaal",
+   "hoofdstuk": 15,
+   "tekst": [
+    "Het is nat en het houdt niet op en ik zit erbij."
+   ]
+  },
+  "hoi": {
+   "soort": "krijt",
+   "tab": "fles",
+   "hoofdstuk": 15,
+   "tekst": [
+    "HOI"
+   ]
+  },
+  "havenboek4": {
+   "soort": "boek",
+   "tab": "haven",
+   "hoofdstuk": 15,
+   "kop": "HAVENBOEK VAN MONDING",
+   "tekst": [
+    "Fles aangespoeld bij de steiger. Van boven. Eén woord erin.",
+    "Papegaai op de kade. Voor het eerst buiten. Zat erbij.",
+    "Reiger vliegt de rivier op, tegen de stroom in. Met een sok. Zal wel.",
+    "Wind oost."
+   ]
   }
  },
  "los": {
@@ -518,6 +717,52 @@
    "Otter gooide het touw met [links / rechts].",
    "Achter de vuurtoren zag ik [niets / een hoed / een mast].",
    "Dit is wat ik gezien heb, en ik weet het zeker."
+  ],
+  "vals": [
+   "DE BRON",
+   "[jouw best verkochte kop uit verhaal 1; anders: Beest in gracht!]",
+   "MONDING - De pont naar de overkant vaart sinds vanochtend weer. Reiger bleef vier dagen aan wal, want niemand wist wat er in het donkere water lag. Gisteren haalde hij zelf de burgemeester uit de gracht. „Ik was bang,\" zegt hij, „en nu niet meer.\" Zeehond stond al klaar met brood. Wie wil oversteken, kan dat de hele dag, tot het licht uitgaat.",
+   "KORT NIEUWS",
+   "Weer blijft wisselvallig.",
+   "Vergadering verplaatst naar dinsdag.",
+   "Lantaarn op de brug gemaakt.",
+   "[jouw naam]"
+  ],
+  "halven": [
+   [
+    "De burgemeester is vandaag",
+    "een tak aan een stam."
+   ],
+   [
+    "Ik wil niemand bang maken.",
+    "Ik weet wie je bent, meeuwen."
+   ],
+   [
+    "Het hotel was vol, dus",
+    "dit is geen eend."
+   ],
+   [
+    "Wie durft te kijken,",
+    "wil iets verkopen."
+   ],
+   [
+    "De laatste tram",
+    "knipoogde."
+   ],
+   [
+    "Er is geen terugreis:",
+    "dat is mayonaise, maar dan eng."
+   ]
+  ],
+  "terug": [
+   "hoi. ik was erbij.",
+   "hoi. wie ben jij?",
+   "ik was ook zes.",
+   "het is niet weg.",
+   "de pont vaart weer.",
+   "het is een tak.",
+   "ik heb een boot. kom je?",
+   "ik ben er ook."
   ]
  }
 }

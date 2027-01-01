@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
 ## Een stuk lezen, over de plek heen: het papier komt naar je toe, je slaat het om, en je legt het weer weg.   await Hoofd.nu.vraag("lees", {"id": "gastenboek"})
-const KLEIN := ["huib", "siem", "siemnat", "moeder", "kaartje", "stempel", "bon", "krant", "briefje"]
+const KLEIN := ["huib", "siem", "siemnat", "moeder", "kaartje", "stempel", "bon", "krant", "briefje", "groen", "meeuw", "krijt"]
 var _vel: Vel
 var _doek := ColorRect.new()
 var _weg := Button.new()

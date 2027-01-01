@@ -603,6 +603,282 @@
    "kijk": "krant",
    "regie": "Sleepy, then puzzled, waking up halfway through the sentence."
   },
+  "pers_koud": {
+   "wie": "enzo",
+   "tekst": "De pers is koud. Ik heb hem de hele nacht niet horen... enzo.",
+   "kijk": "pers",
+   "regie": "Sleepy and puzzled, just woken up, trailing off into a yawn."
+  },
+  "niet_van_jou": {
+   "wie": "enzo",
+   "tekst": "Dat is jouw naam, en jouw kop, en toch heb jij vannacht niet aan de... enzo.",
+   "kijk": "krant",
+   "regie": "Slowly waking up to the problem, each part a little more worried."
+  },
+  "dat_weet_ik": {
+   "wie": "otter",
+   "tekst": "Dat weet ik. Ik sta erop.",
+   "kijk": "otter",
+   "regie": "Dry, flat, busy with his ropes."
+  },
+  "ze_vinden_hem_goed": {
+   "wie": "enzo",
+   "tekst": "Ze vinden hem goed. Ik hoor het overal. En bij het stadhuis leest iemand hem voor aan een zaal vol... enzo.",
+   "kijk": "",
+   "regie": "Uneasy, listening with one ear, not sure if this is good news."
+  },
+  "ik_sta_klaar": {
+   "wie": "zeehond",
+   "tekst": "Goedemorgen. Ik sta klaar, zoals u ziet. Met brood.",
+   "kijk": "zeehond",
+   "regie": "Dutiful and cheerful in the cold, a little unsure underneath."
+  },
+  "het_stond_er": {
+   "wie": "reiger",
+   "tekst": "Het stond in de krant. Het stadhuis spreekt de krant niet tegen, zeker niet als de krant zo goed geschreven is.",
+   "kijk": "vel",
+   "regie": "Smug and stately, savouring every word."
+  },
+  "nog_twee": {
+   "wie": "enzo",
+   "tekst": "Deze lagen bij het stadhuis, en deze hing aan de lantaarn, en ze gaan allebei over jouw... enzo.",
+   "kijk": "post",
+   "regie": "Out of breath, handing things over quickly."
+  },
+  "helft": {
+   "wie": "enzo",
+   "tekst": "De ene helft was waar, en van de andere helft is nu ook al een stuk... enzo.",
+   "kijk": "",
+   "regie": "Counting it out, slow, a little alarmed at where it is going."
+  },
+  "neemt_u": {
+   "wie": "zeehond",
+   "tekst": "Neemt u gerust.",
+   "kijk": "zeehond",
+   "regie": "Polite to a seagull, without irony."
+  },
+  "daar_stond_ik_voor": {
+   "wie": "zeehond",
+   "tekst": "Kijk. Daar stond ik dus voor.",
+   "kijk": "zeehond",
+   "regie": "Relieved and content, a small discovery."
+  },
+  "stapel_oude": {
+   "wie": "enzo",
+   "tekst": "Jouw oude kranten liggen er nog, de hele stapel, en als je die ernaast legt dan... enzo.",
+   "kijk": "",
+   "regie": "An idea arriving, speeding up, then leaving it to you."
+  },
+  "ken_ik": {
+   "wie": "enzo",
+   "tekst": "Die zin ken ik. Die heb jij zelf geplakt, alleen stond er toen een andere... enzo.",
+   "kijk": "",
+   "regie": "Recognition, pointing, eager."
+  },
+  "klinkt_bekend": {
+   "wie": "enzo",
+   "tekst": "Dat klinkt allemaal alsof ik het al eens... enzo.",
+   "kijk": "",
+   "regie": "Reading upside down, uneasy, half laughing."
+  },
+  "ik_hoorde_boven": {
+   "wie": "enzo",
+   "tekst": "Ik hoor daarboven iemand, en hij zegt heel zachtjes, steeds opnieuw, dat de burgemeester...",
+   "kijk": "luik",
+   "regie": "Whispering, ear to the hatch, cut off mid-sentence by another voice."
+  },
+  "bijna_gevallen": {
+   "wie": "aanhaal",
+   "tekst": "...bijna in het water gevallen.",
+   "kijk": "luik",
+   "regie": "From above, muffled, a parrot reading a headline aloud: clear, bright, confident, like a newsreader."
+  },
+  "geachte_redactie": {
+   "wie": "aanhaal",
+   "tekst": "Geachte redactie. Vergeeft u mij dat ik u stoor.",
+   "kijk": "",
+   "regie": "Two quoted sentences in a polite read-aloud voice, slightly too smooth, borrowed from a letter."
+  },
+  "ik": {
+   "wie": "aanhaal",
+   "tekst": "Ik. Mijn naam doet er niet toe.",
+   "kijk": "aanhaal",
+   "regie": "First word small and flat in his own voice, then a quoted sentence in an old fisherman's gruff borrowed tone."
+  },
+  "waarom": {
+   "wie": "aanhaal",
+   "tekst": "Ik oefen al heel lang. Deze klonk goed. Schrijf iets waar ik wat aan heb. Dus heb ik hem voor de deur gelegd.",
+   "kijk": "handpers",
+   "regie": "Two plain facts in a small voice, the third sentence quoted in a market seller's tone, the last one simple and a little proud."
+  },
+  "alles_gelezen": {
+   "wie": "aanhaal",
+   "tekst": "Ik heb ze allemaal. Alle kranten. Ik kan ze ook allemaal.",
+   "kijk": "torens",
+   "regie": "Quietly proud, no boasting, stating what he is."
+  },
+  "enzo_1": {
+   "wie": "enzo",
+   "tekst": "Ik wou alleen maar vragen of jij...",
+   "kijk": "aanhaal",
+   "regie": "Polite and hesitant, cut off."
+  },
+  "aanhaal_1": {
+   "wie": "aanhaal",
+   "tekst": "...bang bent. Ik zeg alleen dat ik honger heb.",
+   "kijk": "enzo",
+   "regie": "Instant, smooth, in an old lady's letter voice, perfectly confident."
+  },
+  "enzo_2": {
+   "wie": "enzo",
+   "tekst": "Nee, ik bedoel, buiten is er een...",
+   "kijk": "aanhaal",
+   "regie": "Flustered, trying again, cut off."
+  },
+  "aanhaal_2": {
+   "wie": "aanhaal",
+   "tekst": "...bult in het water.",
+   "kijk": "enzo",
+   "regie": "Instant, helpful, pleased to be of service."
+  },
+  "enzo_3": {
+   "wie": "enzo",
+   "tekst": "Hij doet het steeds, hij maakt mijn zinnen...",
+   "kijk": "aanhaal",
+   "regie": "Indignant, to the child, cut off for the third time."
+  },
+  "aanhaal_3": {
+   "wie": "aanhaal",
+   "tekst": "...en dat gaat er niet meer uit.",
+   "kijk": "enzo",
+   "regie": "Instant, cheerful, in a dry household-ledger tone."
+  },
+  "klinkt_goed": {
+   "wie": "aanhaal",
+   "tekst": "Het klinkt toch goed?",
+   "kijk": "",
+   "regie": "Sincere, hopeful, really asking, no slyness at all."
+  },
+  "wat_is_daar": {
+   "wie": "aanhaal",
+   "tekst": "Dat is de muur waar het licht zit.",
+   "kijk": "raam",
+   "regie": "Explaining kindly, certain, in his own small voice."
+  },
+  "wind_west": {
+   "wie": "aanhaal",
+   "tekst": "Wind west, hard.",
+   "kijk": "raam",
+   "regie": "Quoted, terse harbour-log tone, loud over the wind, very sure."
+  },
+  "klopt_niet": {
+   "wie": "aanhaal",
+   "tekst": "Het klinkt goed. Hij waait verkeerd.",
+   "kijk": "",
+   "regie": "First sentence defensive, a long pause, second sentence small and astonished."
+  },
+  "wat_is_dat": {
+   "wie": "aanhaal",
+   "tekst": "Daar beweegt iets. Het is groot en het houdt niet op. Daar heb ik geen krant van.",
+   "kijk": "raam",
+   "regie": "Own voice, slow, searching for words, the last sentence almost frightened."
+  },
+  "aanhaal_zee": {
+   "wie": "aanhaal",
+   "tekst": "Iets donkers. Iets groots. Het bewoog. Het is niet donker.",
+   "kijk": "zee",
+   "regie": "Three quoted fragments in a breathless salesman's tone, then his own flat voice correcting himself."
+  },
+  "aanhaal_pont": {
+   "wie": "aanhaal",
+   "tekst": "Pont niet gevaren.",
+   "kijk": "pont",
+   "regie": "Quoted, terse log tone, confident, a moment before he is proven wrong."
+  },
+  "aanhaal_meeuw": {
+   "wie": "aanhaal",
+   "tekst": "Dit is geen eend. Een eend ken ik.",
+   "kijk": "meeuwtje",
+   "regie": "Quoted with great authority, though he has never seen a duck."
+  },
+  "aanhaal_wind": {
+   "wie": "aanhaal",
+   "tekst": "Wind west. Nee. Die kant.",
+   "kijk": "vlag",
+   "regie": "Starts the quote, stops himself, then two tiny words of his own, surprised that he knows."
+  },
+  "eerste_zin": {
+   "wie": "aanhaal",
+   "tekst": "Het is nat en het houdt niet op en ik zit erbij.",
+   "kijk": "zee",
+   "regie": "His own voice, halting, clumsy rhythm, every word found one at a time, no reading-aloud tone."
+  },
+  "klinkt_het": {
+   "wie": "aanhaal",
+   "tekst": "Het klinkt niet.",
+   "kijk": "",
+   "regie": "Small, disappointed, honest."
+  },
+  "maar_het_is": {
+   "wie": "enzo",
+   "tekst": "Nee. Maar het is wel...",
+   "kijk": "zee",
+   "regie": "Gentle, and he simply stops; warm silence, no 'enzo'."
+  },
+  "daar_ligt": {
+   "wie": "aanhaal",
+   "tekst": "Daar ligt iets waar ik ook geen krant van heb.",
+   "kijk": "fles",
+   "regie": "Curious now rather than afraid, own voice."
+  },
+  "van_boven": {
+   "wie": "otter",
+   "tekst": "Die komt van boven. Van waar het nog een beek is. Zulke kurken snijden ze daar zelf.",
+   "kijk": "fles",
+   "regie": "Calm expert, short sentences, looking at the object not the note."
+  },
+  "zo_schrijf_je": {
+   "wie": "otter",
+   "tekst": "Zo schrijf je als je zes bent. Groot. Dan past er maar één woord op.",
+   "kijk": "briefje",
+   "regie": "Matter-of-fact, a hint of warmth he would deny."
+  },
+  "geen_datum": {
+   "wie": "aanhaal",
+   "tekst": "Geen datum. Geen naam. En het is toch van vandaag.",
+   "kijk": "briefje",
+   "regie": "Own voice, slow, working something out for the first time."
+  },
+  "schrijf_terug": {
+   "wie": "otter",
+   "tekst": "Hij drijft niet terug. Maar schrijven kan.",
+   "kijk": "fles",
+   "regie": "Practical, brief, almost an order."
+  },
+  "toevallig": {
+   "wie": "reiger",
+   "tekst": "Ik moet toevallig die kant op. Stroomopwaarts. Voor het stadhuis. Het heeft niets met uw fles te maken, en ik neem hem alleen mee omdat hij op mijn weg ligt.",
+   "kijk": "reiger",
+   "regie": "Stately and offhand, explaining far too much, not looking at anyone."
+  },
+  "klopt_het": {
+   "wie": "otter",
+   "tekst": "Kijk of het klopt. Jij was erbij.",
+   "kijk": "boek",
+   "regie": "Gruff and trusting, holding the book out."
+  },
+  "tegen_de_stroom": {
+   "wie": "enzo",
+   "tekst": "Hij vliegt tegen de stroom in. Dat doet hier verder nooit... enzo.",
+   "kijk": "",
+   "regie": "Quiet, watching him go, a small smile in 'enzo'."
+  },
+  "nog_leeg_2": {
+   "wie": "enzo",
+   "tekst": "De voorpagina is nog... enzo.",
+   "kijk": "",
+   "regie": "Exactly as the very first line of the game, but softer and content."
+  },
   "knip_veeg": {
    "wie": "enzo",
    "tekst": "Veeg over een paar woorden, of tik op de punt, dan heb je de hele... enzo.",
@@ -925,6 +1201,154 @@
    "wie": "eend",
    "tekst": "Daar ligt een boot met een strik, en niemand gaat erin. Wij wel.",
    "regie": "Cheerful, practical, already on her way."
+  },
+  "ze_doen_het_weer": {
+   "wie": "enzo",
+   "tekst": "Ze doen het weer. Precies zoals toen, en om precies... enzo.",
+   "regie": "Uneasy, watching the street, the last word dropping."
+  },
+  "in_een_bakje": {
+   "wie": "enzo",
+   "tekst": "Tik op een zin, dan zie je de plek waar hij over gaat. En dan leg je hem in een van de... enzo.",
+   "regie": "Helpful, calm, pointing it out."
+  },
+  "stempel_maar": {
+   "wie": "enzo",
+   "tekst": "Zet er maar een op. Bij een stuk van jou vult hij zich vanzelf, en bij een stuk van iemand anders... enzo.",
+   "regie": "Curious, a little suspicious towards the end."
+  },
+  "pakt_niet": {
+   "wie": "enzo",
+   "tekst": "Hij pakt niet. Drie keer leeg. Er was daar dus helemaal... enzo.",
+   "regie": "Slow, quiet, working it out, a small shock."
+  },
+  "hoek_vrij": {
+   "wie": "enzo",
+   "tekst": "Er is nog een hoek vrij, rechtsonder, en hij kijkt ernaar alsof hij er iets in wil... enzo.",
+   "kijk": "aanhaal",
+   "regie": "Soft, half whispering, kind."
+  },
+  "te_lang": {
+   "wie": "otter",
+   "tekst": "Te lang. Die blijft in de hals steken.",
+   "regie": "Dry, practical, matter-of-fact."
+  },
+  "haas_bescheiden": {
+   "wie": "haas",
+   "tekst": "Bescheiden ook nog. Je naam staat er toch onder?",
+   "regie": "Quick, amused, sure of himself."
+  },
+  "das_hardop": {
+   "wie": "das",
+   "tekst": "Ik lees hem hardop voor. Aan niemand. Hij is goed.",
+   "regie": "Warm, slow, contented."
+  },
+  "geit_geproefd": {
+   "wie": "geit",
+   "tekst": "Ik heb ze allebei geproefd. Die van vijf uur is taaier.",
+   "regie": "Dry and flat, chewing, like a connoisseur."
+  },
+  "haas_verschillen": {
+   "wie": "haas",
+   "tekst": "Ik zoek de verschillen. Ik heb er al nul.",
+   "regie": "Quick, proud, out of breath."
+  },
+  "das_deze": {
+   "wie": "das",
+   "tekst": "Deze is van vandaag. Nee. Deze.",
+   "regie": "Slow, puzzled, comparing two things."
+  },
+  "bever_lijstje": {
+   "wie": "bever",
+   "tekst": "Wie zag het? Hoe laat? Waar stond hij? Ik heb er een lijstje van gemaakt. Dit is lijstje vier.",
+   "regie": "Precise, quick, delighted with her system."
+  },
+  "haas_gebeurd": {
+   "wie": "haas",
+   "tekst": "Is dit gebeurd? En dat? En ik, ben ik gebeurd?",
+   "regie": "Fast, more and more worried, comic."
+  },
+  "reiger_hoed": {
+   "wie": "reiger",
+   "tekst": "Van wie die hoed is, dat is niet aan de orde.",
+   "regie": "Stately, curt, looking the other way."
+  },
+  "eend_hakken": {
+   "wie": "eend",
+   "tekst": "Drie tenen, ja. Wij lopen vandaag op onze hakken.",
+   "regie": "Offended but cheerful, chin up."
+  },
+  "geit_in_de_rij": {
+   "wie": "geit",
+   "tekst": "Ik sta in de rij. Waarvoor, dat zie ik wel als ik er ben.",
+   "regie": "Dry, patient, chewing."
+  },
+  "das_nat": {
+   "wie": "das",
+   "tekst": "Nat, staat er. En dat is zo.",
+   "regie": "Slow, quietly satisfied."
+  },
+  "haas_niet_op": {
+   "wie": "haas",
+   "tekst": "Het houdt echt niet op. Ik heb gewacht.",
+   "regie": "Amazed, almost quiet for once."
+  },
+  "das_hoi": {
+   "wie": "das",
+   "tekst": "Hoi.",
+   "regie": "Warm, shy, one small friendly word."
+  },
+  "haas_hoi": {
+   "wie": "haas",
+   "tekst": "Hoi! Zo. Dat kan dus gewoon.",
+   "regie": "Bright, surprised how easy it is."
+  },
+  "geit_hoi": {
+   "wie": "geit",
+   "tekst": "Hoi. Ik zeg het al de hele dag. Het went.",
+   "regie": "Dry, almost friendly."
+  },
+  "bever_ladder": {
+   "wie": "bever",
+   "tekst": "Er stond dat hij gemaakt was. Dus ik ben maar gegaan.",
+   "kijk": "ladder",
+   "regie": "Matter-of-fact, tools in hand."
+  },
+  "bever_kijkt_zelf": {
+   "wie": "bever",
+   "tekst": "De ladder staat er al. Ik kijk eerst even zelf.",
+   "kijk": "ladder",
+   "regie": "Careful, a little wiser than before."
+  },
+  "reiger_volgt": {
+   "wie": "reiger",
+   "tekst": "Het stadhuis volgt de krant. De krant volgt het stadhuis. Zo raakt niemand achterop.",
+   "regie": "Stately, very pleased with the logic."
+  },
+  "haas_besluit": {
+   "wie": "haas",
+   "tekst": "Ik sta hier voor het besluit. Het is een goed besluit. Ik weet niet welk.",
+   "regie": "Quick, loyal, completely in the dark."
+  },
+  "geit_papegaai": {
+   "wie": "geit",
+   "tekst": "Een papegaai. Kan hij ook het weer?",
+   "regie": "Dry, practical."
+  },
+  "zeehond_lijst": {
+   "wie": "zeehond",
+   "tekst": "Ik heb hem in een lijst gehangen. Naast de bezemkast.",
+   "regie": "Proud, very polite, fluttery."
+  },
+  "meeuw_munten": {
+   "wie": "meeuw",
+   "tekst": "Tweeënveertig. Ik tel ze alleen. Ik raak niets aan.",
+   "regie": "Trying hard to sound innocent, a greedy salesman."
+  },
+  "aanhaal_een_zin": {
+   "wie": "aanhaal",
+   "tekst": "Ik heb er vandaag ook een. Hij is niet mooi. Hij klopt wel.",
+   "regie": "His own small voice, shy, quietly proud."
   }
  }
 }

@@ -96,6 +96,7 @@ static var sjabloon := ""                ## welk bericht het laatst gekozen is, 
 static func gevolg(u: Dictionary, hoofdstuk := 0, eerder: Array = []) -> String:
 	sjabloon = ""
 	if int(u.get("verhaal", 1)) == 2: return Stad2.gevolg(u, hoofdstuk, eerder)
+	if int(u.get("verhaal", 1)) == 3: return Stad3.gevolg(u, hoofdstuk, eerder)
 	gevolgen()
 	var k := sleutel(str(u["kop"]))
 	var eerst := [str(hoofdstuk)] if _gevolgen.has(str(hoofdstuk)) else []
@@ -107,7 +108,7 @@ static func gevolg(u: Dictionary, hoofdstuk := 0, eerder: Array = []) -> String:
 	rij = rij.filter(func(t: String) -> bool: return t != "")
 	if rij.is_empty(): return ""
 	var nieuw := rij.filter(func(t: String) -> bool: return not t in eerder)
-	if nieuw.is_empty(): nieuw = rij
+	if nieuw.is_empty(): nieuw = rij.filter(func(t: String) -> bool: return rij.size() == 1 or eerder.is_empty() or t != eerder[-1])      # alles stond er al eens: dan in elk geval niet wat er net stond
 	var eigen: int = EIGEN.get(u["grap"], []).size() + int(GEWOON.has(u["grap"])) if str(u.get("kade", "")) == "" else 1
 	sjabloon = nieuw[0] if eigen > 0 else nieuw[absi(hash(k)) % nieuw.size()]      # een grap die bij deze kop hoort gaat voor
 	return _vul(sjabloon, u)
@@ -250,8 +251,8 @@ static func _heeft(d: Dictionary, w: String) -> bool: return w in d["woorden"]
 # ------------------------------------------------------------------ wat de stad ervan vindt
 
 ## `rest`: {"zin": de zinnen eronder (tekst), "foto": "bult" | "heel" | "", "naam": staat Meeuw erbij}. De kop telt het zwaarst; een foto maakt dat je het eerder gelooft.
-static var verhaal := 1                  ## 1 = het beest in de gracht; 2 = de twee broers op de brug (kern/stad2.gd); 0 = allebei door elkaar (zomaar een krant)
-static func lees(kop: Array, rest := {}) -> Dictionary: return Stad2.lees(kop, rest) if verhaal == 2 or verhaal == 0 and Stad2.gaat_erover(kop) else lees1(kop, rest)
+static var verhaal := 1                  ## 1 = het beest in de gracht; 2 = de twee broers op de brug (kern/stad2.gd); 3 = de valse krant (kern/stad3.gd), en daar kan een kop overal over gaan; 0 = zomaar een krant, als het kind de broers al kent
+static func lees(kop: Array, rest := {}) -> Dictionary: return Stad3.lees(kop, rest) if verhaal == 3 else Stad2.lees(kop, rest) if verhaal == 2 or verhaal == 0 and Stad2.gaat_erover(kop) else lees1(kop, rest)
 
 static func lees1(kop: Array, rest := {}) -> Dictionary:
 	var d := ontleed(kop)
