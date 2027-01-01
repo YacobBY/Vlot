@@ -226,9 +226,10 @@ func _maan() -> void:
 		t.tween_method(func(g: float) -> void:
 			maan_op = Vector2(212, 100).lerp(MAAN, g).round()
 			m.position = maan_op
-			if g > 0.6 and is_instance_valid(voor): voor.queue_free()     # ze is boven het dak: nu mag het spoor tot aan de deur te zien zijn
+			if g > 0.6: voor.hide()                            # ze is boven het dak: nu mag het spoor tot aan de deur te zien zijn
 			open_ = maxf(0.02, g * g), 0.0, 1.0, 3.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		await t.finished
+		if is_instance_valid(voor): voor.queue_free()
 	if r.dier("krul") != null: r.dier("krul").houding = ""
 	await r.pauze(0.6)
 	r.hoor("glinster")

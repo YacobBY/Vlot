@@ -26,6 +26,8 @@ func _initialize() -> void:
 		geplakt = r.geplakt
 		var m: Control = r.harm
 		if r._wacht["soort"] == "tik": r._op_tik(r._wacht["wat"])
+		elif r._wacht["soort"] == "hou": r._hou_s = 0.35
+		elif r._wacht["soort"] == "sleep": r._ver += 12.0
 		elif m != null and m.visible and not m.bollen.is_empty() and r._wacht["soort"] in ["plak", "trek"]:
 			m.pak(m.bollen.pick_random().p)
 			await create_timer(0.08).timeout

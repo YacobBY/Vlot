@@ -235,6 +235,8 @@ func _versje() -> void:
 	await _zeg_versje()
 	r.doe("eend", "juich", 900)
 	await r.zeg_los("stoel", 1.5)                            # boven haar kop komt een stoel. Hij valt om. Niemand anders zag hem
+	r.wil("soep")
+	r.toon_volgorde("soep")                                  # hier moet het voor het eerst andersom: de mondjes in zijn denkballon laten zien hoe
 	await r.tot_geplakt(["soep"], [func() -> void:
 		await _zeg_versje()
 		await r.hint_klanken(), r.hint_handje, func() -> void:

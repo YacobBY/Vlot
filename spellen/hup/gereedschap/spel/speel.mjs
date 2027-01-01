@@ -25,9 +25,11 @@ const recht = (v, n, k = 14) => Array.from({ length: k + 1 }, (_, i) => [v[0] + 
 while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {}, hier = `${s.scherm}-${r?.stap ?? ''}-${w.soort ?? ''}-${r?.zin ?? ''}-${r?.geplakt?.length ?? ''}`;
   if (s.scherm && hier !== was) { was = hier; await slaap(350); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); if (vlag('titel')) break; continue; }
-  if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } const v = nr_h === '0' ? k.bollen : nr_h === '1' ? k.speel : k['hoofdstuk' + nr_h]; if (v) await tik(v); await slaap(900); continue; }
+  if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } const v = nr_h === '0' ? k.bollen : nr_h === '1' ? k.speel : k['hoofdstuk' + nr_h]; if (v) await tik(v); else if (k.verder) await tik(k.verder); await slaap(900); continue; }
   if (r) speelt = true;
   if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(350); }
+  if (w.soort === 'hou' && k.doel) { await p.mouse.move(...mid(k.doel)); await p.mouse.down(); await slaap(900); await maakFoto('houdt'); await p.mouse.up(); await slaap(400); }
+  if (w.soort === 'sleep' && k.doel && k.naar) { await sleep(recht(mid(k.doel), mid(k.naar)), 900); await slaap(400); }
   const l = Object.entries(k).filter(([n]) => n.startsWith('bol:')).sort(([x], [y]) => +x.split(':')[1] - +y.split(':')[1]).map(([n, v]) => [n.split(':')[2], mid(v), v[2]]);
   if (w.soort === 'plak' && l.length && !r.bezig && !r.zin) {
     if (r.vast && r.bollen.join('') !== w.wat) {                                  // omdraaien: aan het linkereind pakken en over de top naar rechts

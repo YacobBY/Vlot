@@ -3,8 +3,8 @@ class_name Plaatje
 extends RefCounted
 ## Een klein plaatje bij een woord, want een kind in groep 2 leest niet: voor in een ballon, en voor het ding dat uit de bollen komt.   Plaatje.tex("soep")
 ## Het komt uit het vel van de tekenaar (beeld/woorden1), anders uit een dier, en anders tekent dit bestand het zelf: simpele vormen met een randje, in dezelfde kunstpixels.
-const VELLEN: Array[String] = ["hup_woord", "hup_woord2", "woorden1", "woorden1b", "woorden1c"]
-const DIER := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes"}
+const VELLEN: Array[String] = ["hup_woord", "hup_woord2", "hup_woord3", "woorden1", "woorden1b"]
+const DIER := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes", "mier": "mier", "muis": "hup_muis", "pissebed": "pissebed", "rups": "rups"}
 const RAND := Color("4f3a4c")
 static var _kas := {}
 

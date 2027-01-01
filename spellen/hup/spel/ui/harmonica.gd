@@ -376,6 +376,15 @@ func los(goed: Array = []) -> void:
 			b.veer_t = 0.0
 			create_tween().tween_property(b, "p", naar, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
+## Het kind moet even loslaten: de klont gaat iets doen. Tot `slot` weer uit is pakt het niets.
+func laat_alles() -> void:
+	slot = true
+	_balg_vingers.clear()
+	for b in bollen:
+		b.vinger = -2
+		b.v = Vector2.ZERO
+		b.raakt = 0.0
+
 func volgorde() -> Array[Bol]:
 	var l := bollen.duplicate()
 	l.sort_custom(func(a: Bol, b: Bol) -> bool: return a.p.x < b.p.x)
@@ -1028,8 +1037,8 @@ func wijs_om(goed: Array, blijft := false) -> void:
 	_stil = 0.0
 	bezig = false
 
-## De allereerste keer: het handje schuift de eerste twee echt tegen elkaar. Plop. De laatste is voor het kind.
-func doe_voor() -> void:
+## De allereerste keer: het handje schuift de eerste twee echt tegen elkaar. Plop. De laatste is voor het kind. `tot` = zoveel bollen plakt het (bij vier klanken soms drie).
+func doe_voor(tot := 2) -> void:
 	if bezig or bollen.size() < 2 or Hoofd.rust or bollen.any(_vast) or not _groepen.is_empty(): return
 	bezig = true
 	var l := volgorde()
@@ -1052,6 +1061,25 @@ func doe_voor() -> void:
 	await t.finished
 	if not is_inside_tree(): await _nooit
 	_plak(b, l[1])
+	for i in range(2, mini(tot, l.size())):
+		var c := l[i]
+		if b.bij == null or c.bij != null: break
+		var was := c.p
+		_hand_neer = false
+		t = create_tween()
+		t.tween_property(self, "_hand", was, 0.4).set_trans(Tween.TRANS_SINE)
+		await t.finished
+		if not is_inside_tree(): await _nooit
+		if b.bij == null: break
+		_hand_neer = true
+		var eind: Vector2 = _plek_in(b.bij, b.bij.l.size() - 1) + Vector2.from_angle(b.bij.hoek) * straal * 1.56
+		t = create_tween()
+		t.tween_method(func(q: float) -> void:
+			c.p = was.lerp(eind, q)
+			_hand = c.p, 0.0, 1.0, 1.0).set_trans(Tween.TRANS_SINE)
+		await t.finished
+		if not is_inside_tree(): await _nooit
+		_plak(l[i - 1], c)
 	_hand_neer = false
 	_rondes = 0
 	t = create_tween()

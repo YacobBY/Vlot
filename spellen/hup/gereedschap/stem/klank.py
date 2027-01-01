@@ -35,7 +35,7 @@ def rand(x, op=3, neer=12):
     return x
 ms = lambda t: int(SR * t / 1000)
 
-ERBIJ = ['tak', 'kat', 'boom', 'pop', 'riem', 'zee', 'mier']      # ook te maken of aan te tikken: achterstevoren, of in het gras
+ERBIJ = ['tak', 'kat', 'boom', 'pop', 'riem', 'zee', 'mier', 'mat', 'tam', 'maan', 'zwaar', 'lamp', 'palm', 'bus', 'toet', 'tuis', 'eez']      # ook te maken of aan te tikken: achterstevoren, of in het gras
 KLANKEN = {k[:-4]: knip(lees(f'{LOS}/klank/{k}')) for k in sorted(os.listdir(f'{LOS}/klank')) if k.endswith('.ogg')}
 PLOF = {'p', 't', 'k', 'b', 'd'}
 LANG = {'s': 150, 'z': 110, 'f': 130, 'm': 110, 'n': 120, 'l': 90, 'r': 90, 'v': 100, 'w': 80, 'h': 70, 'j': 80,
@@ -71,7 +71,9 @@ def plak(klanken, duren={}):
         over = 0 if k in PLOF or i == 0 or klanken[i - 1] in PLOF else min(ms(28), len(uit), len(x))
         y = np.zeros(len(uit) + len(x) - over); y[:len(uit)] += uit; y[len(uit) - over:] += x; uit = y
     return uit
-KLANKEN['g'] = ge() * .8; KLANKEN['f'] = KLANKEN['s'][:ms(260)] * .6; KLANKEN['uh'] = KLANKEN['u'][:ms(140)]
+if 'g' not in KLANKEN: KLANKEN['g'] = ge() * .8
+if 'f' not in KLANKEN: KLANKEN['f'] = KLANKEN['s'][:ms(260)] * .6
+KLANKEN['uh'] = KLANKEN['u'][:ms(140)]
 PLAK = {'soep': ['s', 'oe', 'p'], 'poes': ['p', 'oe', 's'], 'pet': ['p', 'e', 't'], 'pen': ['p', 'e', 'n'], 'pan': ['p', 'a', 'n'], 'sok': ['s', 'o', 'k'],
         'maan': ['m', 'aa', 'n'], 'naam': ['n', 'aa', 'm'], 'pot': ['p', 'o', 't'], 'top': ['t', 'o', 'p'], 'lip': ['l', 'i', 'p'], 'pil': ['p', 'i', 'l'],
         'nep': ['n', 'e', 'p'], 'nap': ['n', 'a', 'p'], 'oeps': ['oe', 'p', 's'], 'mier': ['m', 'i', 'r'], 'zee': ['z', 'ee'], 'weg': ['w', 'e', 'g'], 'sad': ['s', 'a', 't'], 'pe': ['p', 'e'], 'tep': ['t', 'e', 'p'], 'toob': ['t', 'oo', 'p'], 'oep': ['oe', 'p']}
@@ -83,7 +85,7 @@ if __name__ == '__main__':
     for w, k in PLAK.items():
         if w not in woorden and w not in echt: schrijf(even_hard(voor(*ECHTER[w]) if w in ECHTER else plak(k)), f'{SPEL}/stem/woord/{w}.ogg')
     maten = {}
-    KLANKEN.pop('uh'); KLANKEN.pop('f')
+    KLANKEN.pop('uh')
     for k, x in KLANKEN.items():
         schrijf(x if k != 'g' else even_hard(x, -18), f'{SPEL}/stem/klank/{k}.ogg'); maten[k] = round(len(x) / SR * 1000)
     json.dump({'ms': maten, 'geplakt': sorted(w for w in PLAK if w not in woorden and w not in echt)}, open(f'{SPEL}/stem/klanken.json', 'w'), indent=1)

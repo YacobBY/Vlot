@@ -6,6 +6,7 @@
                                             (niet: een zin met "van": die is dezelfde opname, vlugger; en een zin met "brok": die zegt brok.py in stukjes)
   neem.py vlug <spel>                       zinnen met "van" en "vlug": dezelfde opname, zoveel keer zo vlug
   neem.py zet <spel> <map>                  per zin de beste opname -> spellen/<spel>/spel/stem/nl/<id>.ogg; wat twijfelachtig is staat erbij met KIJK
+                                            Klopt elke klank (uitspraak), dan telt niet wat Whisper ervan maakt: een kort woord hoort hij vaak als Engels
 Een andere stem gekozen? Dan gaan de oude opnamen van dat figuur vanzelf weg."""
 import sys, os, re, json, glob, subprocess
 sys.dont_write_bytecode = True; HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); SPEL = os.environ.get("SPELLEN", os.path.dirname(HIER) + "/spellen")
@@ -25,7 +26,7 @@ def plan(spel, uit):
     json.dump(P, open(uit, "w"), ensure_ascii=False, indent=1); print(len({q["naam"] for q in P}), "zinnen,", len(P), "opnamen")
 def zet(spel, *mappen):
     import numpy as np, soundfile as sf; from kies import cijfer, even_hard; from oor import kaal, fout; K, G, H = lees(HIER + "/keuze.json", {}), lees(HIER + "/gekozen.json"), {}; Z = zinnen(spel); d = f"{SPEL}/{spel}/spel/stem/nl"; os.makedirs(d, exist_ok=True)
-    for q in [q for m in mappen for q in lees(m + "/luister.json")]: H.setdefault(q["naam"], []).append(q | {"wer": round(fout(kaal(q["doel"]), kaal(q["hoor"])), 2)})
+    for q in [q for m in mappen for q in lees(m + "/luister.json")]: H.setdefault(q["naam"], []).append(q | {"wer": 0 if q["uitspraak"] <= .6 else round(fout(kaal(q["doel"]), kaal(q["hoor"])), 2)})
     for i, L in H.items():
         if i not in Z: continue
         v = np.array(G[K[Z[i]["wie"]]]["stem"]); q = max(L, key=lambda q: cijfer(q) + 2.5 * float(np.array(q["stem"]) @ v)); w, sr = sf.read(q["pad"], dtype="float64"); w = even_hard(w, sr)
@@ -42,7 +43,7 @@ def weg(wie):
     """Dit figuur krijgt een andere stem: wat het met de oude zei gaat weg, dan wordt het opnieuw ingesproken."""
     for s in sorted(glob.glob(f"{SPEL}/*/spel")):
         W = [f"stem/nl/{i}" for p in glob.glob(f"{s}/*/zinnen.json") for i, z in lees(p).get("zinnen", {}).items() if isinstance(z, dict) and z.get("wie") == wie]; B = [b for b in lees(f"{s}/stem/brokken.json", {}).get("brokken", {}).values() if b["wie"] == wie]
-        W += [p for b in B for p in [q for q, _ in b["stukken"] if q] + [b["heel"]] * bool(b.get("heel")) + list(b.get("meng", {}))]; n = [p for p in W if os.path.exists(f"{s}/{p}.ogg")]; [os.remove(f"{s}/{p}.ogg") for p in n]
+        W += [p for b in B for p in [q[0] for q in b["stukken"] if q[0]] + [b["heel"]] * bool(b.get("heel")) + list(b.get("meng", {}))]; n = [p for p in W if os.path.exists(f"{s}/{p}.ogg")]; [os.remove(f"{s}/{p}.ogg") for p in n]
         if n: print(wie, len(n), "oude opnamen weg uit", os.path.basename(os.path.dirname(s)))
         if os.path.exists(f"{s}/stem/echt.json"): json.dump([p for p in lees(f"{s}/stem/echt.json") if p not in W], open(f"{s}/stem/echt.json", "w"), indent=0)
 def keuze(regel_):

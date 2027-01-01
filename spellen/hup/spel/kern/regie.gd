@@ -17,11 +17,13 @@ signal _nooit()                         ## komt nooit: wie hierop wacht staat st
 const HINT_S := 5.0
 const ADEM_S := 0.28
 const LETTER_S := 0.06                  ## een zin zonder opname duurt minstens zo lang per letter
-const TEMPO := {"krul": 0.36, "eend": 0.15, "haas": 0.07, "das": 0.17, "geit": 0.30}      ## s per lettergreep
+const TEMPO := {"krul": 0.36, "eend": 0.15, "haas": 0.07, "das": 0.17, "geit": 0.30, "mier": 0.14}      ## s per lettergreep
 const KLINKER := "aeiouy"
 const VAK := Rect2(0, 112, 270, 100)    ## hier hangen de bollen, in kunstpixels van de plek: boven het weggetje, onder het huis van Das
 const WIL := {"soep": "soep", "pen": "pen", "pan": "pan", "pet": "pet", "boot": "papierboot", "weg": "hup", "maan": "volle_maan", "das": "das"}      ## wat er in de denkballon staat als dit woord gemaakt moet worden
-const PLAAT := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes"}
+## Vanaf verhaal 2 staat het er niet meteen: eerst luisteren. Werd het iets anders, dan laat de ballon het toch zien.
+const HELPT := {"mat": "mat", "maan": "volle_maan", "zwaar": "krul", "lamp": "lamp", "mier": "mier", "zee": "water", "bus": "bus", "toet": "muziek", "tuis": "huis"}
+const PLAAT := {"krul": "krul", "eend": "eend", "haas": "haas", "das": "das", "poes": "hup_poes", "muis": "hup_muis"}
 
 var gestopt := false
 var nummer := 1
@@ -53,6 +55,7 @@ var _script: RefCounted
 
 func speel(hoofdstuk: int) -> void:
 	nummer = hoofdstuk                                      # 0 = los spelen met de bollen
+	if not Platen._mee.has("geen"): Platen.zet_mee(["geen"])      # geen pijlen: in Hup loopt er niemand weg. Hier, en niet in begin(): het vergeet wat een hoofdstukje op zijn plek erbij zette
 	_script = (load(Hoofd.hoofdstuk(hoofdstuk)) as GDScript).new()
 	await _script.speel(self)
 
@@ -71,7 +74,8 @@ func _harm_er() -> bool: return harm != null and is_instance_valid(harm) and har
 func vlakken() -> Dictionary:
 	var uit := {}
 	if not op_plek(): return uit
-	if _wacht["soort"] == "tik": uit["doel"] = _vlak_van(_wacht["wat"])
+	if _wacht["soort"] in ["tik", "hou", "sleep"]: uit["doel"] = _vlak_van(_wacht["wat"])
+	if _wacht["soort"] == "sleep": uit["naar"] = Rect2(uit["doel"].position + Vector2(-60, 24) * wereld.maat(), uit["doel"].size)
 	if harm != null: uit.merge(harm.vlakken())
 	return uit
 
@@ -133,7 +137,6 @@ func met_hints(klaar: Callable, hints: Array, vlug := HINT_S) -> bool:
 func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
 	if gestopt: return
 	Staat.plek = plek
-	Platen.zet_mee(["geen"])                                 # geen pijlen: in Hup loopt er niemand weg
 	wereld = await Hoofd.nu.ga("wereld", {"plek": plek, "speler": "", "maatje": ""}.merged(gegevens, true))
 	if gestopt: await _nooit
 	_laag = Control.new()
@@ -331,6 +334,7 @@ func wil(naam: String, wie := "krul") -> void:
 	if naam == _wil and wie == _wil_wie or not op_plek(): return
 	_wil = naam
 	_wil_wie = wie
+	toon_volgorde("")
 	if naam == "": denk.stil()
 	else:
 		denk.zeg(func() -> Vector2: return _kop(wie), [naam], 0.0)
@@ -359,7 +363,9 @@ func _zeg_een(id: String) -> void:
 	_zet_onderschrift(z["tekst"], wie)
 	if str(z.get("kijk", "")) != "": wijs(z["kijk"])
 	if Hoofd.vlug or Hoofd.rust: await pauze(0.5)
-	elif er: await _klink("nl/" + id, func() -> bool: return b != _beurt)
+	elif er:
+		if hol and wie in ["krul", "eend"]: _galm(id)
+		await _klink("nl/" + id, func() -> bool: return b != _beurt)
 	else: await _mompel(wie, z["tekst"], b)
 	if gestopt or b != _beurt: return
 	await pauze(ADEM_S * (1.6 if wie == "krul" else 1.0))
@@ -423,6 +429,25 @@ func _klink(id: String, weg := Callable()) -> void:
 	await tot(func() -> bool: return klaar[0] or weg.is_valid() and weg.call(), 12.0)
 	Geluid.stem_klaar.disconnect(af)
 
+var hol := false                        ## we zijn in het huisje: de stemmen van buiten galmen
+func _galm(id: String) -> void:
+	for q: Array in [[0.17, -9.0], [0.34, -14.0], [0.52, -19.0]]:
+		get_tree().create_timer(q[0]).timeout.connect(func() -> void: if not gestopt: echo(id, 0.0, q[1]))
+
+## Een zin die nog eens klinkt, lager en zachter: van heel diep, of van heel ver.
+func echo(id: String, halve := -3.0, db := -8.0) -> void:
+	if gestopt or Hoofd.rust or Hoofd.vlug: return
+	var pad := "res://stem/nl/%s.ogg" % id
+	if not ResourceLoader.exists(pad): return
+	var p := AudioStreamPlayer.new()
+	p.stream = load(pad)
+	p.pitch_scale = pow(2.0, halve / 12.0)
+	p.volume_db = db
+	add_child(p)
+	p.play()
+	await pauze(p.stream.get_length() / p.pitch_scale)
+	if is_instance_valid(p): p.queue_free()
+
 ## Hier gaat het over: een ring om het ding of het dier, en iedereen kijkt erheen.
 func wijs(wat: String) -> void:
 	if not op_plek(): return
@@ -432,11 +457,11 @@ func wijs(wat: String) -> void:
 		"dashuis": waar = Vector2(207, 95)
 		"damp": waar = Vector2(192, 52)
 		"beek", "plas": waar = Vector2(160, 226)
-		"bollen", "harmonica": waar = VAK.get_center()
+		"bollen", "harmonica": waar = vak.get_center()
 		"spoor": waar = spoor.plek(maxf(0.0, spoor.ver - 16.0)) if spoor != null else Vector2.INF
 		_:
 			if wereld.dier(wat) != null: waar = wereld.dier(wat).vlak().get_center()
-			elif not wereld.ding(wat).is_empty(): waar = wereld.vlak_van(wat).get_center()
+			elif wereld.vlak_van(wat).size.x > 0.0: waar = wereld.vlak_van(wat).get_center()
 	if waar == Vector2.INF: return
 	if not wat in ["bollen", "harmonica"] and not (wereld.dier(wat) != null and wat == str(Zinnen.van(_spreekt).get("wie", "")) if _spreekt != "" else false): KijkRing.op(wereld, waar, straal)
 	for id: String in wereld.dieren(): if id != wat and id != "krul" and not wereld.dier(id).loopt(): wereld.dier(id).kijk_naar(waar)
@@ -457,19 +482,142 @@ func tik(wat: String, hints: Array = [], vlug := HINT_S) -> void:
 	if dier(wat) == null:
 		wereld.gegevens["tikbaar"] = [wat]
 		wereld.maak_tikbaar()
+	_klop_ring([wat])
 	await met_hints(func() -> bool: return _getikt == wat, hints, vlug)
 	if gestopt: return
 	wereld.gegevens["tikbaar"] = []
 	_wacht = {"soort": "", "wat": ""}
+
+## Zolang het spel op een tik wacht klopt er een ring om wat je mag aantikken. Zijn het er meer, dan om de beurt.
+func _klop_ring(wie: Array, soort := "tik") -> void:
+	var nr := _klop_nr + 1
+	_klop_nr = nr
+	var i := 0
+	await pauze(0.5)
+	while nr == _klop_nr and op_plek() and _wacht["soort"] in [soort, "hou"] and not Hoofd.rust:
+		var w: String = wie[i % wie.size()]
+		i += 1
+		var d := dier(w)
+		if d != null and not _hupt: KijkRing.op(wereld, d.vlak().get_center(), maxf(20.0, d.vlak().size.x * 0.5))
+		elif d == null and wereld.vlak_van(w).size.x > 0.0: KijkRing.op(wereld, wereld.vlak_van(w).get_center(), 24.0)
+		await get_tree().create_timer(1.3 if wie.size() == 1 else 0.9).timeout
+var _klop_nr := 0
 
 ## Wacht op een tik op een van deze dieren, en geeft wie.
 func tik_een(wie: Array, hints: Array = [], voor_de_proef := 0) -> String:
 	if gestopt: return ""
 	_wacht = {"soort": "tik", "wat": wie[voor_de_proef % wie.size()]}
 	_getikt = ""
+	_klop_ring(wie)
 	await met_hints(func() -> bool: return _getikt in wie, hints)
 	_wacht = {"soort": "", "wat": ""}
 	return _getikt
+
+## Leg je vinger op dit dier en hou hem daar: zolang je dat doet bromt het mee. Geeft hoe lang, in tellen. Een tikje telt ook, als een korte: niemand hoeft te kunnen vasthouden.
+func hou(wat: String, hints: Array, vlug := HINT_S) -> float:
+	if gestopt: return 0.0
+	_wacht = {"soort": "hou", "wat": wat}
+	_hou_s = -1.0
+	var v := Control.new()
+	v.name = "hou"
+	_laag.add_child(v)
+	var d := dier(wat)
+	if d != null:
+		var k: Rect2 = Rect2(wereld.op_scherm(d.vlak().position), d.vlak().size * wereld.maat()).grow(14.0 * wereld.maat())
+		v.position = k.position
+		v.size = k.size
+	var mee: Node = preload("res://spelletjes/gemeen/stem.gd").new()
+	v.add_child(mee)
+	mee.lus("lang_m")
+	var sinds := [-1.0]
+	v.gui_input.connect(func(e: InputEvent) -> void:
+		if e.device == InputEvent.DEVICE_ID_EMULATION or not (e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT): return
+		v.accept_event()
+		_stil = 0.0
+		if e.pressed:
+			sinds[0] = Time.get_ticks_msec()
+			mee.lus_wil = 1.0
+			if is_instance_valid(d): d.doe("blij", 400)
+		elif sinds[0] >= 0.0:
+			mee.lus_wil = 0.0
+			_hou_s = maxf(0.35, (Time.get_ticks_msec() - sinds[0]) / 1000.0))
+	_klop_ring([wat])
+	await met_hints(func() -> bool:
+		if sinds[0] >= 0.0 and _hou_s < 0.0:                       # hij bromt: het huisje trilt mee, en na vier tellen is het wel genoeg
+			_stil = 0.0
+			if is_instance_valid(d): d.lijf().rotation = sin(Time.get_ticks_msec() * 0.05) * 0.035
+			if Time.get_ticks_msec() - sinds[0] > 4000.0: _hou_s = 4.0
+		return _hou_s >= 0.0, hints, vlug)
+	if is_instance_valid(d): d.lijf().rotation = 0.0
+	if is_instance_valid(v): v.queue_free()
+	_wacht = {"soort": "", "wat": ""}
+	return _hou_s
+var _hou_s := -1.0
+
+## Sleep een ding een eindje. Het is zwaar: het komt maar half zo vlug mee als je vinger. Een tikje geeft het een duwtje, dus ook wie alleen maar tikt krijgt het weg.
+##   ver = zoveel kunstpixels moet het weg zijn        mee(hoe ver, 0 tot 1) = wat je ziet
+func sleep(wat: String, ver: float, mee: Callable, hints: Array, vlug := HINT_S) -> void:
+	if gestopt: return
+	_wacht = {"soort": "sleep", "wat": wat}
+	_ver = 0.0
+	var v := Control.new()
+	v.name = "sleep"
+	_laag.add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_laag.move_child(v, 0)
+	var vast := [false, Vector2.ZERO, 0.0]
+	v.gui_input.connect(func(e: InputEvent) -> void:
+		if e.device == InputEvent.DEVICE_ID_EMULATION: return
+		if e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			v.accept_event()
+			if e.pressed:
+				var k: Rect2 = wereld.ding_vlak(wat).grow(18.0)
+				vast[0] = k.has_point(e.position)                   # niet `vast = [...]`: een lambda houdt dan zijn eigen kopie
+				vast[1] = e.position
+				vast[2] = 0.0
+				if vast[0]: hoor("tik", -6.0)
+			elif vast[0]:
+				if vast[2] < 8.0:
+					_ver += ver * 0.26
+					hoor("schuif", -4.0)
+				vast[0] = false
+			_stil = 0.0
+		elif (e is InputEventScreenDrag or e is InputEventMouseMotion) and vast[0]:
+			var d: float = (e.position - vast[1]).length()
+			vast[1] = e.position
+			vast[2] += d
+			_ver += d / wereld.maat() * 0.5
+			_stil = 0.0
+			if int(_ver / 9.0) != int((_ver - d / wereld.maat() * 0.5) / 9.0): hoor("schuif", -6.0))
+	_klop_ring([wat], "sleep")
+	await met_hints(func() -> bool:
+		if mee.is_valid(): mee.call(minf(1.0, _ver / ver))
+		return _ver >= ver, hints, vlug)
+	if is_instance_valid(v): v.queue_free()
+	_wacht = {"soort": "", "wat": ""}
+var _ver := 0.0
+
+## Een handje dat ergens op gaat liggen, en blijft liggen.
+func wijs_hou(wat: String) -> void:
+	if Hoofd.rust or not op_plek() or dier(wat) == null: return
+	var k: float = wereld.maat()
+	var h := TextureRect.new()
+	h.texture = Harmonica.hand()
+	h.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	h.size = h.texture.get_size() * k
+	_laag.add_child(h)
+	var d := dier(wat)
+	var naar: Vector2 = wereld.op_scherm(d.vlak().get_center()) - Vector2(8, 2) * k
+	h.position = naar + Vector2(40, 70) * k
+	var t := h.create_tween()
+	t.tween_property(h, "position", naar, 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_callback(func() -> void: Geluid.stem("klank/m"))
+	t.tween_method(func(g: float) -> void: if is_instance_valid(d): d.lijf().rotation = sin(g * 50.0) * 0.035 * (1.0 - g), 0.0, 1.0, 1.1)
+	t.tween_property(h, "modulate:a", 0.0, 0.3)
+	await t.finished
+	if is_instance_valid(h): h.queue_free()
 
 ## Een handje dat op iets in de plek tikt: zo ziet een kind dat het mag.
 func wijs_tik(wat: String) -> void:
@@ -501,7 +649,7 @@ func wijs_tik(wat: String) -> void:
 # ------------------------------------------------------------------ de bollen
 
 ## De klanken van een woord komen uit iemands mond en blijven hangen.
-func bollen(klanken: Array, wie := "krul") -> void:
+func bollen(klanken: Array, wie := "krul", uit := Callable()) -> void:      # uit = waar ze vandaan komen, als het niet zijn mond is
 	if not op_plek(): return
 	harm.hoogte = 1.0
 	harm.traag = 1.0
@@ -510,7 +658,7 @@ func bollen(klanken: Array, wie := "krul") -> void:
 	var mee := func(_k: String) -> void: _mond_mee(wie)
 	harm.klinkt.connect(mee)
 	_zeg_niets()
-	await harm.komt_uit(klanken, func() -> Vector2: return bek(wie))
+	await harm.komt_uit(klanken, uit if uit.is_valid() else func() -> Vector2: return bek(wie))
 	if harm.klinkt.is_connected(mee): harm.klinkt.disconnect(mee)
 	if not harm.klinkt.is_connected(_krul_mee): harm.klinkt.connect(_krul_mee)
 
@@ -534,7 +682,8 @@ func tot_geplakt(goed: Array, hints: Array, anders := Callable(), vlug := HINT_S
 	harm.geplakt.connect(op)
 	_wacht = {"soort": "plak", "wat": goed[0]}
 	_wees = 0
-	if WIL.has(goed[0]): wil(WIL[goed[0]], wil_van)
+	_mis = 0
+	if WIL.has(goed[0]) and nummer <= 5: wil(WIL[goed[0]], wil_van)
 	var uit := ""
 	while not gestopt and uit == "":
 		await met_hints(func() -> bool: return wat[0] != "", hints, vlug)
@@ -544,10 +693,13 @@ func tot_geplakt(goed: Array, hints: Array, anders := Callable(), vlug := HINT_S
 		geplakt.append(w)
 		if w in goed: uit = w
 		elif anders.is_valid() and await anders.call(w):         # het werd iets anders. Dan hangt hij zijn bollen nog eens op zoals hij het zei: nu is het alleen maar schuiven
-			await pauze(0.5)
-			if _harm_er() and not harm.bollen.any(func(b: Variant) -> bool: return b.vinger > -2): harm.los(Array(Klanken.van(goed[0])))
-			await pauze(0.3)
-		else: await _onzin(w)
+			await _hang_goed(goed[0], 0.5)
+			await _help_mee(goed[0])
+			wat[0] = ""
+		else:
+			await _onzin(w)
+			await _help_mee(goed[0])
+			wat[0] = ""
 	if is_instance_valid(harm) and harm.geplakt.is_connected(op): harm.geplakt.disconnect(op)
 	_wacht = {"soort": "", "wat": ""}
 	wil("")
@@ -565,9 +717,34 @@ func _onzin(w: String) -> void:
 		hoor("klik", 3.0)
 		await pauze(0.9)
 		await zeg("oeps_krul")
-	await pauze(0.45)
-	if _harm_er(): harm.los(Array(Klanken.van(_wacht["wat"])) if _wacht["soort"] == "plak" and nummer > 0 else [])
-	await pauze(0.3)
+	if _wacht["soort"] == "plak" and nummer > 0: await _hang_goed(_wacht["wat"], 0.45)
+	else:
+		await pauze(0.45)
+		if _harm_er(): harm.los()
+		await pauze(0.3)
+
+## De klont drijft uit elkaar, en de bollen hangen weer zoals hij het zei: dan is het alleen nog schuiven. Wie nog vast heeft laat even los, anders blijft de klont wat hij was.
+func _hang_goed(woord: String, na: float) -> void:
+	if not _harm_er():
+		await pauze(na)
+		return
+	harm.laat_alles()
+	await pauze(na)
+	if _harm_er(): harm.los(Array(Klanken.van(woord)))
+	await pauze(0.6)
+	if is_instance_valid(harm): harm.slot = false
+
+## Het werd iets anders. Eerst laat de denkballon de volgorde zien, in gekleurde mondjes. Daarna schuift het handje mee, en nog later plakt het de eerste twee: de laatste is altijd voor het kind.
+func _help_mee(woord: String) -> void:
+	_mis += 1
+	if gestopt or nummer == 0 or Hoofd.rust: return
+	if _wil == "" and HELPT.has(woord) and dier(wil_van) != null: wil(HELPT[woord], wil_van)
+	toon_volgorde(woord)
+	if not _harm_er() or harm.bezig: return
+	if _mis == 2: await harm.wijs()
+	elif _mis > 2: await harm.doe_voor(clampi(_mis - 1, 2, harm.bollen.size() - 1))
+var _mis := 0                           ## zo vaak werd het dit keer iets anders
+func toon_volgorde(woord: String) -> void: if is_instance_valid(denk): denk.volgorde(Array(Klanken.van(woord)) if woord != "" else [])
 
 ## Het woord wordt het ding, en dat vliegt naar een punt van de plek.
 func wordt(naam: String, naar := Vector2.INF, groot := 1.0) -> void:

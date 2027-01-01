@@ -17,13 +17,13 @@ def stellen(spel):
     for plek, W in B.get("lettergrepen", {}).items():
         for w, L in W.items(): U[f"greep-{plek.replace('/', '_')}-{w}"] = dict(wie="lees", regie="saying one word slowly, clapping its syllables one by one, clear and friendly", keer=.75, rust=.5, stukken=[[f"{plek}/{w}_{i + 1}", t + ("." if i == len(L) - 1 else ",")] for i, t in enumerate(L)])
     return U
-plekken = lambda b: [p for p, _ in b["stukken"] if p] + ([b["heel"]] if b.get("heel") else []) + list(b.get("meng", {}))
+plekken = lambda b: [q[0] for q in b["stukken"] if q[0]] + ([b["heel"]] if b.get("heel") else []) + list(b.get("meng", {}))
 def plan(spel, uit):
     from plan import regel, spellingen; K, W, P = lees(HIER + "/keuze.json", {}), lees(HIER + "/wie.json"), []; echt = lees(f"{SPEL}/{spel}/spel/stem/echt.json", [])      # wat er al ligt kan ook geplakt zijn
     for naam, b in stellen(spel).items():
         if b["wie"] not in K or all(p in echt and os.path.exists(f"{SPEL}/{spel}/spel/{p}.ogg") for p in plekken(b)): continue
         n = K[b["wie"]]; k, nr = n.split("-"); s = R[k]["stemmen"][int(nr) - 1]; st = []
-        for i, (_, t) in enumerate(b["stukken"]): st += ([b.get("rust", .5)] if i else []) + [["calm, clear and warm, announcing" if b.get("los") and i == 0 else f"{s['toon']}; {b['regie']}", t, 1.0 if b.get("los") and i == 0 else b.get("keer", 1.0)]]
+        for i, (_, t, *kk) in enumerate(b["stukken"]): st += ([b.get("rust", .5)] if i else []) + [["calm, clear and warm, announcing" if b.get("los") and i == 0 else f"{s['toon']}; {b['regie']}", t, 1.0 if b.get("los") and i == 0 else kk[0] if kk else b.get("keer", 1.0)]]
         S = spellingen(regel(naam, 0, W[n]["wie"], st, W[n]["cfg"], f"{HIER}/{W[n]['voorbeeld']}", 1.0)); aantal = 4 if len(S) > 1 else 12
         P += [v | {"zaad": 100 * j + q} for j, v in enumerate(S) for q in range(1, aantal + 1)]
     json.dump(P, open(uit, "w"), ensure_ascii=False, indent=1); print(len({q["naam"] for q in P}), "stellen,", len(P), "opnamen")
@@ -42,7 +42,7 @@ def klank(pad, sr):
     import numpy as np; return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", pad, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True, check=True).stdout, "<f4").astype("float64")
 def zet(spel, map_):
     import numpy as np, soundfile as sf; from kies import cijfer, even_hard; from oor import kaal, fout; K, G, H = lees(HIER + "/keuze.json", {}), lees(HIER + "/gekozen.json"), {}; T = stellen(spel); d = f"{SPEL}/{spel}/spel"; echt = lees(d + "/stem/echt.json", []); mis = []
-    for q in lees(map_ + "/luister.json"): H.setdefault(q["naam"], []).append(q | {"wer": round(fout(kaal(q["doel"]), kaal(q["hoor"])), 2)})
+    for q in lees(map_ + "/luister.json"): H.setdefault(q["naam"], []).append(q | {"wer": 0 if q["uitspraak"] <= .6 else round(fout(kaal(q["doel"]), kaal(q["hoor"])), 2)})
     for naam, L in H.items():
         b = T.get(naam)
         if not b: continue
@@ -54,7 +54,7 @@ def zet(spel, map_):
             if goed: break
         if not goed: mis.append(naam); print("NIET TE KNIPPEN", naam); continue
         q, w, sr, S = goed
-        for (p, _), (a, z) in zip(b["stukken"], S):
+        for (p, *_), (a, z) in zip(b["stukken"], S):
             if p: x = w[a:z]; ogg(even_hard(x, sr) if b.get("los") else x, sr, f"{d}/{p}.ogg"); echt.append(p)
         if b.get("heel"): ogg(w, sr, f"{d}/{b['heel']}.ogg"); echt.append(b["heel"])
         for p, delen in b.get("meng", {}).items():               # [0, "stem/klank/s", 1]: stukje 0, dan die klank, dan stukje 1. Een losse klank kan de stem zelf niet zeggen
