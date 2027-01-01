@@ -7,7 +7,7 @@ from collections import Counter
 from PIL import Image
 hier = os.path.dirname(os.path.abspath(__file__)); spel = os.path.join(hier, "..", "..", "..", "spel", "beeld"); kast = os.path.join(hier, "..", "..", "..", "..", "..", "kast", "beeld")
 GEWOON = {"rust", "knipper", "kijk", "sip", "loopA", "loopB", "loopM"} | {h + k for h in ("praat", "blij", "schrik", "wuif", "juich") for k in ("", "A", "B")}
-ERBIJ = {"hamster": ["slikt", "kauwt"], "hamster@blad": ["slikt", "kauwt", "omhoog", "omhoog_praat"], "wolf": ["breit", "breit_praat", "breit_knipper", "wijs"], "wolf@blad": ["geeft"],
+ERBIJ = {"hamster": ["slikt", "kauwt", "slaapt"], "hamster@blad": ["slikt", "kauwt", "omhoog", "omhoog_praat"], "wolf": ["breit", "breit_praat", "breit_knipper", "wijs"], "wolf@blad": ["geeft"],
          "specht": ["hamert", "roffel", "wijs"], "specht@blad": ["geeft", "tikt"], "luiaard": ["hangt", "hangt_praat", "hangt_slaapt", "hangt_kijk", "hangt_knipper", "ligt", "ligt_praat", "ligt_knipper", "lig", "zit", "slaapt", "wijs"]}
 def klein(im, pad):
     """Met een palet van 256 kleuren: een kleur die bijna niet voorkomt wordt de kleur die er het dichtst bij ligt."""

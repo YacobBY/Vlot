@@ -1,0 +1,28 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij gisteren",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": "Gisteren is er niets ge gebeurd."
+  },
+  {
+   "t": "Ik ben nergens geweest."
+  },
+  {
+   "t": "Ik heb niemand gezien."
+  },
+  {
+   "t": "Mijn voeten zijn droog. Allebei."
+  },
+  {
+   "t": "Dit heb ik helemaal zelf bedacht."
+  },
+  {
+   "t": "Vraag je door, zeg dan stap 1 nog een keer."
+  }
+ ],
+ "naam": "Uitleg bij gisteren (vijf keer)",
+ "knop": "Hm.",
+ "vlek_hoek": true
+}

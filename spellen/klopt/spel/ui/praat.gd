@@ -32,7 +32,8 @@ func _init() -> void:
 	add_child(_tekst)
 	gui_input.connect(func(e: InputEvent) -> void: if Scherm.is_tik(e): verder.emit())
 
-func haakjes() -> bool: return wie == "haak"
+func haakjes() -> bool: return wie == "haak" and not _hardop
+var _hardop := false                     ## een keer zegt Haak iets zonder haakjes: dan krijgt hij een ballon, zoals iedereen
 
 func _ballon() -> Rect2: return Rect2(96, 10, size.x - 106, size.y - Hoofd.randen[3] - 20.0)
 
@@ -47,6 +48,7 @@ func _vak_tekst() -> Rect2: return _ballon().grow_individual(-24.0 if haakjes() 
 
 func zeg(wie_: String, gevoel: String, tekst: String) -> void:
 	wie = wie_
+	_hardop = wie_ == "haak" and not tekst.begins_with("(")
 	hoofd.zet(wie_, gevoel)
 	hoofd.hop(4.0)
 	var t := tekst

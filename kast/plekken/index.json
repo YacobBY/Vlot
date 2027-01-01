@@ -51,6 +51,7 @@
  "regenbrug":{"naam":"De regenbrug","gebied":"monding","binnen":false,"maat":[270,360],"uitgangen":["gracht"],"avond":true,"voor":false,"dingen":true},
  "remise":{"naam":"De remise","gebied":"praatum","binnen":true,"maat":[270,360],"uitgangen":["praatstraat","praatplein"],"avond":false,"voor":false,"dingen":true},
  "schoolplein":{"naam":"Het schoolplein","gebied":"school","binnen":false,"maat":[270,360],"uitgangen":["klaslokaal"],"avond":false,"voor":false,"dingen":true},
+ "schuur":{"naam":"De schuur","gebied":"praatum","binnen":false,"maat":[270,360],"uitgangen":["praatstraat","remise"],"avond":true,"voor":false,"dingen":true},
  "slakkenbocht":{"naam":"Een bocht verder","gebied":"dorp","binnen":true,"maat":[270,360],"uitgangen":["slakkenhuis","mierkamer"],"avond":true,"voor":false,"dingen":true},
  "slakkenhuis":{"naam":"Het huisje van Krul","gebied":"dorp","binnen":true,"maat":[270,360],"uitgangen":["beekweg"],"avond":false,"voor":false,"dingen":true},
  "sluisdeur":{"naam":"De sluisdeur","gebied":"regelrecht","binnen":false,"maat":[270,360],"uitgangen":["sluiskade"],"avond":true,"voor":false,"dingen":true},

@@ -1,5 +1,5 @@
 {
- "uitleg": "Overgenomen uit verhalen/uitgeschreven/klopt-1.md en klopt-2.md met gereedschap/tekst/neem_over.py; verander het daar.",
+ "uitleg": "Overgenomen uit verhalen/uitgeschreven/klopt-1.md, klopt-2.md en klopt-3.md met gereedschap/tekst/neem_over.py; verander het daar.",
  "zinnen": {
   "kwart_over_drie": {
    "wie": "haak",
@@ -1989,6 +1989,983 @@
    "regie": "Hushed, unsettled.",
    "gevoel": "sip"
   },
+  "geen_rij": {
+   "wie": "haak",
+   "tekst": "(Geen rij. Geen telefoon. Niemand heeft iets gedaan.)",
+   "kijk": "telefoon",
+   "regie": "Slow and suspicious, looking around the quiet office.",
+   "gevoel": "denkt"
+  },
+  "in_praatum": {
+   "wie": "haak",
+   "tekst": "(In Praatum. Daar geloof ik niets van.)",
+   "kijk": "raampje",
+   "regie": "Flat certainty.",
+   "gevoel": "boos"
+  },
+  "hint_wat_er_niet_gebeurt": {
+   "wie": "haak",
+   "tekst": "(Kom. We gaan kijken wat er niet gebeurt.)",
+   "kijk": "deur",
+   "regie": "Brisk, dry.",
+   "gevoel": "denkt"
+  },
+  "geit_gisteren": {
+   "wie": "geit",
+   "tekst": "Gisteren? Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "geit",
+   "regie": "Chewing, far too casual; 'hik' is a real small hiccup, not the word."
+  },
+  "bakker_gisteren": {
+   "wie": "hamster",
+   "tekst": "Gisteren? Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "hamster",
+   "regie": "Cheeks full, far too casual; exactly the same melody and the same small hiccup as Geit."
+  },
+  "meeuw_gisteren_1": {
+   "wie": "meeuw1",
+   "tekst": "Gisteren? Gisteren is er",
+   "kijk": "meeuwen",
+   "regie": "Shrill but oddly rehearsed, same melody as the others."
+  },
+  "meeuw_gisteren_2": {
+   "wie": "meeuw2",
+   "tekst": "niets ge, hik,",
+   "kijk": "meeuwen",
+   "regie": "Carrying on at once; the hiccup exactly like everyone else's."
+  },
+  "meeuw_gisteren_3": {
+   "wie": "meeuw3",
+   "tekst": "gebeurd.",
+   "kijk": "meeuwen",
+   "regie": "Finishing it, satisfied."
+  },
+  "wolf_gisteren": {
+   "wie": "wolf",
+   "tekst": "Gisteren? Gisteren is er niets ge, hik, gebeurd, hoor.",
+   "kijk": "wolf",
+   "regie": "Soft and kind, same melody and hiccup, his own little 'hoor' at the end."
+  },
+  "reiger_gisteren": {
+   "wie": "reiger",
+   "tekst": "Gisteren? Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "reiger",
+   "regie": "Stiff and careful, same melody and hiccup; for once not a denial."
+  },
+  "dat_zei_de_vorige_ook": {
+   "wie": "haak",
+   "tekst": "(Dat zei de vorige ook.)",
+   "kijk": "",
+   "regie": "Slow, noticing.",
+   "gevoel": "denkt"
+  },
+  "dezelfde_hik": {
+   "wie": "haak",
+   "tekst": "(Met dezelfde hik. Niemand hikt hetzelfde.)",
+   "kijk": "",
+   "regie": "Low and sharp.",
+   "gevoel": "schrik"
+  },
+  "geen_ik_was_het_niet": {
+   "wie": "haak",
+   "tekst": "(Geen ik was het niet? De fontein niet? De tram niet?)",
+   "kijk": "reiger",
+   "regie": "Prompting him, almost pleading, a pause after each question.",
+   "gevoel": "boos"
+  },
+  "nu_maak_ik_me_zorgen": {
+   "wie": "haak",
+   "tekst": "(Nu maak ik me zorgen.)",
+   "kijk": "reiger",
+   "regie": "Quiet and sincere.",
+   "gevoel": "sip"
+  },
+  "hint_vraag_hoe_het_was": {
+   "wie": "haak",
+   "tekst": "(Vraag maar iemand hoe het gisteren was.)",
+   "kijk": "",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "vijf_keer_hetzelfde_blad": {
+   "wie": "haak",
+   "tekst": "(Vijf keer hetzelfde blad. Tot en met de hik.)",
+   "kijk": "bladen",
+   "regie": "Dry, counting.",
+   "gevoel": "lacht"
+  },
+  "hint_leg_ze_op_elkaar": {
+   "wie": "haak",
+   "tekst": "(Je hebt er vijf. Leg ze eens op elkaar.)",
+   "kijk": "bladen",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "geit_niets": {
+   "wie": "geit",
+   "tekst": "Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "geit",
+   "regie": "Looking you straight in the eye, chewing, unshakeable; real small hiccup."
+  },
+  "stap_zes": {
+   "wie": "haak",
+   "tekst": "(Stap zes. Ze doet gewoon stap zes.)",
+   "kijk": "geit",
+   "regie": "Outraged and impressed.",
+   "gevoel": "lacht"
+  },
+  "daar_kom_ik_niet_doorheen": {
+   "wie": "haak",
+   "tekst": "(Dat zeggen ze alle vijf. Daar kom ik zo niet doorheen.)",
+   "kijk": "",
+   "regie": "Frustrated mutter.",
+   "gevoel": "denkt"
+  },
+  "dat_is_een_plan": {
+   "wie": "haak",
+   "tekst": "(Dat is geen leugen. Dat is een plan.)",
+   "kijk": "",
+   "regie": "Dry.",
+   "gevoel": "boos"
+  },
+  "hint_kijk_achter_haar": {
+   "wie": "haak",
+   "tekst": "(Droog, zegt ze. Allebei. Kijk eens achter haar.)",
+   "kijk": "afdruk",
+   "regie": "Nudging, pointed on 'Allebei'.",
+   "gevoel": "denkt"
+  },
+  "wat_ze_niet_zegt": {
+   "wie": "haak",
+   "tekst": "(Ze zegt niets. Dan kijken we naar wat ze niet zegt.)",
+   "kijk": "baan",
+   "regie": "Slow, a plan forming.",
+   "gevoel": "denkt"
+  },
+  "hint_dat_witte": {
+   "wie": "haak",
+   "tekst": "(Dat witte. Dat ligt er nog.)",
+   "kijk": "baan",
+   "regie": "Short whisper.",
+   "gevoel": "denkt"
+  },
+  "twee_toetsen_tegelijk": {
+   "wie": "haak",
+   "tekst": "(Twee toetsen tegelijk. Dat doe je niet met een vinger.)",
+   "kijk": "toetsen",
+   "regie": "Thinking aloud, glancing at the hoofprint.",
+   "gevoel": "denkt"
+  },
+  "geit_niets_van_ver": {
+   "wie": "geit",
+   "tekst": "Gisteren is er niets ge, hik, gebeurd!",
+   "kijk": "geit",
+   "regie": "Shouted from across the square, same melody, same hiccup."
+  },
+  "die_is_af": {
+   "wie": "haak",
+   "tekst": "(Die is af.)",
+   "kijk": "rol",
+   "regie": "Dry.",
+   "gevoel": "lacht"
+  },
+  "schildpad_die_van_gisteren_ook_niet": {
+   "wie": "schildpad",
+   "tekst": "Met de tram. De tram van tien over negen vertrekt niet. Die van gisteren ook niet.",
+   "kijk": "telefoon",
+   "regie": "Calm and dutiful over a crackling line; no hiccup.",
+   "gevoel": "sip"
+  },
+  "zij_zegt_iets_anders": {
+   "wie": "haak",
+   "tekst": "(Zij zegt iets anders. Zij heeft het over gisteren, en ze hikt niet.)",
+   "kijk": "telefoon",
+   "regie": "Slow, ears pricked.",
+   "gevoel": "denkt"
+  },
+  "het_gaat_verder": {
+   "wie": "haak",
+   "tekst": "(Dit is maar een stuk. Het gaat verder. De straat in.)",
+   "kijk": "knipsel",
+   "regie": "Measuring the torn edge with his eye, then pointing.",
+   "gevoel": "denkt"
+  },
+  "bakker_niets": {
+   "wie": "hamster",
+   "tekst": "Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "hamster",
+   "regie": "Cheeks full, unshakeable; real small hiccup."
+  },
+  "reiger_niets": {
+   "wie": "reiger",
+   "tekst": "Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "reiger",
+   "regie": "Stiff, eyes front; real small hiccup."
+  },
+  "meeuw_niets": {
+   "wie": "meeuw1",
+   "tekst": "Gisteren is er niets ge, hik, gebeurd.",
+   "kijk": "meeuwen",
+   "regie": "Shrill and rehearsed; real small hiccup."
+  },
+  "ik_zeg_het_niet_meer": {
+   "wie": "haak",
+   "tekst": "(Stap zes. Ik zeg het niet meer.)",
+   "kijk": "",
+   "regie": "Weary.",
+   "gevoel": "boos"
+  },
+  "hint_zou_het_hier_ook_liggen": {
+   "wie": "haak",
+   "tekst": "(Bij Geit lag er wit voor de deur. Zou het hier ook liggen?)",
+   "kijk": "straat",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "luiaard_zo_kon_ik_het_niet_geven": {
+   "wie": "luiaard",
+   "tekst": "Hallo. Ik heb dat blad ook gekregen. Maar zo kon ik het niet geven.",
+   "kijk": "blad_luiaard",
+   "regie": "Very slow, honest, a little apologetic.",
+   "gevoel": "blij"
+  },
+  "haakjes_daar_weet_ik_alles_van": {
+   "wie": "haak",
+   "tekst": "(Haakjes. Daar weet ik alles van.)",
+   "kijk": "blad_luiaard",
+   "regie": "Delighted, professional pride.",
+   "gevoel": "blij"
+  },
+  "tussen_haakjes_nooit_gezegd": {
+   "wie": "haak",
+   "tekst": "(Wat tussen haakjes staat, heb je nooit gezegd. Tik er maar op.)",
+   "kijk": "blad_luiaard",
+   "regie": "Confiding, his own rule handed over like a tool."
+  },
+  "luiaard_wat_ik_kan_zeggen": {
+   "wie": "luiaard",
+   "tekst": "Nu staat er wat ik kan zeggen.",
+   "kijk": "blad_luiaard",
+   "regie": "Slow and relieved.",
+   "gevoel": "blij"
+  },
+  "hij_zegt_niet_wie": {
+   "wie": "haak",
+   "tekst": "(Wit. Hij zag ze, en hij zegt niet wie.)",
+   "kijk": "rij",
+   "regie": "Low, watching the white row pass.",
+   "gevoel": "denkt"
+  },
+  "luiaard_staat_niet_op_het_blad": {
+   "wie": "luiaard",
+   "tekst": "Dat staat niet op het blad. Dan zeg ik het niet.",
+   "kijk": "luiaard",
+   "regie": "Slow, mild and immovable."
+  },
+  "hint_haakjes_om_een_letter": {
+   "wie": "haak",
+   "tekst": "(Hij heeft haakjes gezet. Om een letter.)",
+   "kijk": "blad_luiaard",
+   "regie": "Nudging, intrigued.",
+   "gevoel": "denkt"
+  },
+  "waar_gingen_ze_naartoe": {
+   "wie": "haak",
+   "tekst": "(Waar gingen ze naartoe?)",
+   "kijk": "rij",
+   "regie": "Quick.",
+   "gevoel": "denkt"
+  },
+  "luiaard_die_kant_op": {
+   "wie": "luiaard",
+   "tekst": "Die kant op.",
+   "kijk": "luiaard",
+   "regie": "Slow; the arm takes longer than the words."
+  },
+  "luiaard_ik_ga_ook": {
+   "wie": "luiaard",
+   "tekst": "Ik ga ook. Ik ben onderweg.",
+   "kijk": "luiaard",
+   "regie": "Slow and content.",
+   "gevoel": "blij"
+  },
+  "waarheen": {
+   "wie": "haak",
+   "tekst": "(Waarheen?)",
+   "kijk": "luiaard",
+   "regie": "Sharp.",
+   "gevoel": "denkt"
+  },
+  "luiaard_waar_zij_heen_gingen": {
+   "wie": "luiaard",
+   "tekst": "Waar zij heen gingen.",
+   "kijk": "luiaard",
+   "regie": "Slow, completely honest and no help at all."
+  },
+  "rails": {
+   "wie": "haak",
+   "tekst": "(Rails.)",
+   "kijk": "rails",
+   "regie": "One hushed word.",
+   "gevoel": "schrik"
+  },
+  "hier_reed_iets": {
+   "wie": "haak",
+   "tekst": "(Hier reed iets. Langs alle vijf de deuren. En niemand zegt er een woord over.)",
+   "kijk": "rails",
+   "regie": "Slow, each sentence heavier.",
+   "gevoel": "schrik"
+  },
+  "hint_kijk_naar_de_randen": {
+   "wie": "haak",
+   "tekst": "(Vijf stukken. Kijk naar de randen. Ze zijn van elkaar afgescheurd.)",
+   "kijk": "bakje",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "op_slot": {
+   "wie": "haak",
+   "tekst": "(Op slot.)",
+   "kijk": "slot",
+   "regie": "Flat.",
+   "gevoel": "boos"
+  },
+  "bakker_gebakken": {
+   "wie": "hamster",
+   "tekst": "Gisteren is er niets ge, hik, gebakken. Dit is van eergisteren.",
+   "kijk": "brood",
+   "regie": "The rehearsed melody going wrong at the last word, then a quick cover-up.",
+   "gevoel": "blij"
+  },
+  "het_lekt_hier_overal": {
+   "wie": "haak",
+   "tekst": "(Het lekt hier overal.)",
+   "kijk": "goot",
+   "regie": "Dry, looking from the gutter to the mayor.",
+   "gevoel": "lacht"
+  },
+  "het_kijkt": {
+   "wie": "haak",
+   "tekst": "(Er zit daar iets. Het kijkt.)",
+   "kijk": "kier",
+   "regie": "Almost soundless, frozen.",
+   "gevoel": "schrik"
+  },
+  "de_andere_kant": {
+   "wie": "haak",
+   "tekst": "(De lijn houdt op bij een slot. Dan de andere kant. Waar kwamen ze vandaan met die natte voet?)",
+   "kijk": "sporen",
+   "regie": "Thinking aloud, turning round.",
+   "gevoel": "denkt"
+  },
+  "hint_hetzelfde_pad": {
+   "wie": "haak",
+   "tekst": "(Kijk naar de keien. Ze hebben allemaal hetzelfde pad gelopen.)",
+   "kijk": "sporen",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "zeven_allemaal_links": {
+   "wie": "haak",
+   "tekst": "(Zeven. Allemaal links. Hier hebben ze gestaan. Op een been.)",
+   "kijk": "afdrukken",
+   "regie": "Counting, then slow.",
+   "gevoel": "schrik"
+  },
+  "dat_kan_er_maar_een_goed": {
+   "wie": "haak",
+   "tekst": "(Dat kan er maar een goed.)",
+   "kijk": "steegje",
+   "regie": "Dry, amused.",
+   "gevoel": "lacht"
+  },
+  "met_links_in_het_water": {
+   "wie": "haak",
+   "tekst": "(Met links in het water.)",
+   "kijk": "afdrukken",
+   "regie": "Hushed.",
+   "gevoel": "denkt"
+  },
+  "en_zwijgt": {
+   "wie": "haak",
+   "tekst": "(En zwijgt. Vijf keer hetzelfde blad.)",
+   "kijk": "rand",
+   "regie": "Hushed, it is falling into place.",
+   "gevoel": "denkt"
+  },
+  "hint_onder_het_groen": {
+   "wie": "haak",
+   "tekst": "(Er staat iets op de rand. Onder het groen.)",
+   "kijk": "mos",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "kaartjes": {
+   "wie": "haak",
+   "tekst": "(Kaartjes. Een ding waar je wens bij behoort.)",
+   "kijk": "kaartjes",
+   "regie": "Slow, repeating the line from the rim.",
+   "gevoel": "denkt"
+  },
+  "o": {
+   "wie": "haak",
+   "tekst": "(O.)",
+   "kijk": "kaartjes",
+   "regie": "After a long silence: one small syllable, he has got it.",
+   "gevoel": "sip"
+  },
+  "niet_zeggen": {
+   "wie": "haak",
+   "tekst": "(Niet zeggen. Jij ook niet. Ik geloof er niets van. Maar ik ga het niet proberen.)",
+   "kijk": "",
+   "regie": "Fast and urgent, then his old line, then very honest.",
+   "gevoel": "boos"
+  },
+  "hint_wat_gooiden_ze_dan": {
+   "wie": "haak",
+   "tekst": "(Gooi geen munt, staat er. Wat gooiden ze dan?)",
+   "kijk": "water",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "dit_is_bewijs": {
+   "wie": "haak",
+   "tekst": "(Dit is bewijs. Zeven stuks. Bij elke andere zaak zei ik: pak mee.)",
+   "kijk": "kaartjes",
+   "regie": "Tempted, arguing with himself.",
+   "gevoel": "sip"
+  },
+  "laat_ze_maar_liggen": {
+   "wie": "haak",
+   "tekst": "(Laat ze maar liggen. Ze zijn van de fontein.)",
+   "kijk": "kaartjes",
+   "regie": "Quiet, decided.",
+   "gevoel": "sip"
+  },
+  "hier_stopte_hij": {
+   "wie": "haak",
+   "tekst": "(Hier stopte hij dus.)",
+   "kijk": "bordje",
+   "regie": "Low.",
+   "gevoel": "denkt"
+  },
+  "nee": {
+   "wie": "haak",
+   "tekst": "(Nee.)",
+   "kijk": "water",
+   "regie": "Short, to himself.",
+   "gevoel": "boos"
+  },
+  "ik_wens_niets": {
+   "wie": "haak",
+   "tekst": "(Ik wens niets. Ik geloof er niets van.)",
+   "kijk": "water",
+   "regie": "Too quick to be convincing.",
+   "gevoel": "boos"
+  },
+  "wolf_laat_overal_iets_liggen": {
+   "wie": "haak",
+   "tekst": "(Wolf. Die laat overal iets liggen.)",
+   "kijk": "breinaald",
+   "regie": "Dry.",
+   "gevoel": "lacht"
+  },
+  "ze_knipperden_niet": {
+   "wie": "haak",
+   "tekst": "(Die ogen in de schuur. Groot, rond, en ze knipperden niet.)",
+   "kijk": "",
+   "regie": "Thinking back, slow.",
+   "gevoel": "denkt"
+  },
+  "dat_waren_geen_ogen": {
+   "wie": "haak",
+   "tekst": "(Dat waren geen ogen.)",
+   "kijk": "",
+   "regie": "Quiet, certain.",
+   "gevoel": "denkt"
+  },
+  "schildpad_goedenavond": {
+   "wie": "schildpad",
+   "tekst": "Goedenavond. De tram van kwart over zes wordt klaargezet. U mag meekijken.",
+   "kijk": "schildpad",
+   "regie": "Formal, calm and kind, as to a passenger.",
+   "gevoel": "blij"
+  },
+  "lampen_ik_zei_het": {
+   "wie": "haak",
+   "tekst": "(Lampen. Ik zei het.)",
+   "kijk": "lampen",
+   "regie": "Smug.",
+   "gevoel": "lacht"
+  },
+  "schildpad_vertrekt_niet": {
+   "wie": "schildpad",
+   "tekst": "De tram van kwart over zes vertrekt niet.",
+   "kijk": "tram",
+   "regie": "The daily announcement, level and without complaint.",
+   "gevoel": "sip"
+  },
+  "schildpad_gisteren_lezen": {
+   "wie": "schildpad",
+   "tekst": "U bent van het onderzoek. Dan wilt u gisteren lezen.",
+   "kijk": "dienstboek",
+   "regie": "Matter-of-fact, helpful."
+  },
+  "geen_wit": {
+   "wie": "haak",
+   "tekst": "(Geen wit. Nergens.)",
+   "kijk": "straat",
+   "regie": "Searching, surprised.",
+   "gevoel": "denkt"
+  },
+  "en_droge_voeten": {
+   "wie": "haak",
+   "tekst": "(En droge voeten.)",
+   "kijk": "schildpad",
+   "regie": "Very quiet.",
+   "gevoel": "denkt"
+  },
+  "er_was_g": {
+   "wie": "haak",
+   "tekst": "(Er was g...)",
+   "kijk": "schildpad",
+   "regie": "Starting warmly and cutting himself off mid-word.",
+   "gevoel": "sip"
+  },
+  "ik_zei_niets": {
+   "wie": "haak",
+   "tekst": "(Niets. Ik zei niets.)",
+   "kijk": "",
+   "regie": "Quick, swallowing it.",
+   "gevoel": "sip"
+  },
+  "schildpad_dat_geeft_niet": {
+   "wie": "schildpad",
+   "tekst": "Dat geeft niet.",
+   "kijk": "schildpad",
+   "regie": "Level and brave, small.",
+   "gevoel": "sip"
+  },
+  "schildpad_de_draad_kwijt": {
+   "wie": "schildpad",
+   "tekst": "Ik ben de draad kwijt. Al elf jaar. Zonder draad geen stroom.",
+   "kijk": "haken",
+   "regie": "Plain report, no self-pity.",
+   "gevoel": "sip"
+  },
+  "dat_zeg_je_zo": {
+   "wie": "haak",
+   "tekst": "(Dat zeg je zo.)",
+   "kijk": "schildpad",
+   "regie": "Knowing, a little tired of sayings."
+  },
+  "schildpad_die_draad": {
+   "wie": "schildpad",
+   "tekst": "Nee. Die draad. Hij hing daar.",
+   "kijk": "haken",
+   "regie": "Patient and exact.",
+   "gevoel": "sip"
+  },
+  "deze_keer_niet": {
+   "wie": "haak",
+   "tekst": "(O. Deze keer zeg je dat niet zo.)",
+   "kijk": "haken",
+   "regie": "Caught out, looking up.",
+   "gevoel": "denkt"
+  },
+  "hint_boven_de_tram": {
+   "wie": "haak",
+   "tekst": "(Kijk eens boven de tram.)",
+   "kijk": "haken",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "schildpad_die_doet_het_nog": {
+   "wie": "schildpad",
+   "tekst": "Die doet het nog.",
+   "kijk": "bel",
+   "regie": "Quiet pride.",
+   "gevoel": "blij"
+  },
+  "schildpad_zodra_er_een_rit_is": {
+   "wie": "schildpad",
+   "tekst": "Goed voor een rit. Zodra er een rit is.",
+   "kijk": "kaartjesrol",
+   "regie": "Level, dutiful.",
+   "gevoel": "sip"
+  },
+  "zij_heeft_wel_een_draad": {
+   "wie": "haak",
+   "tekst": "(Zij heeft wel een draad.)",
+   "kijk": "spin",
+   "regie": "Dry.",
+   "gevoel": "lacht"
+  },
+  "schildpad_dat_hoort_zo": {
+   "wie": "schildpad",
+   "tekst": "Ik schrijf het elke dag op. Dat hoort zo.",
+   "kijk": "dienstboek",
+   "regie": "Level and dutiful, no self-pity at all.",
+   "gevoel": "sip"
+  },
+  "een_draad_loopt_niet_weg": {
+   "wie": "haak",
+   "tekst": "(Die draad kan niet weg zijn. Een draad loopt niet weg.)",
+   "kijk": "schuur",
+   "regie": "Thinking aloud, stubborn.",
+   "gevoel": "denkt"
+  },
+  "overdag": {
+   "wie": "haak",
+   "tekst": "(We kunnen het morgen doen. Overdag. Dan ziet iedereen dat wij het weten.)",
+   "kijk": "",
+   "regie": "Slow, trying the idea and not liking it.",
+   "gevoel": "denkt"
+  },
+  "dan_is_het_een_klus": {
+   "wie": "haak",
+   "tekst": "(Dan is het geen wens meer. Dan is het een klus.)",
+   "kijk": "",
+   "regie": "Quiet and sure; the heart of it.",
+   "gevoel": "sip"
+  },
+  "vannacht_dus": {
+   "wie": "haak",
+   "tekst": "(Vannacht dus. Heel zacht. En die haken zitten hoog. Dat lukt ons niet met zijn tweeën.)",
+   "kijk": "schuur",
+   "regie": "Low, planning, a glance toward Bever's window at the end.",
+   "gevoel": "sip"
+  },
+  "schrijf_het_in_stappen": {
+   "wie": "haak",
+   "tekst": "(Zij praat alleen in stappen. Schrijf het dan in stappen.)",
+   "kijk": "briefje",
+   "regie": "Practical.",
+   "gevoel": "denkt"
+  },
+  "als_het_er_staat": {
+   "wie": "haak",
+   "tekst": "(Die niet. Als het er staat, is het gezegd.)",
+   "kijk": "strook",
+   "regie": "Quick and firm, sitting on it.",
+   "gevoel": "boos"
+  },
+  "wanneer": {
+   "wie": "haak",
+   "tekst": "(Wanneer? Ze is er anders om half vier 's middags.)",
+   "kijk": "briefje",
+   "regie": "Dry.",
+   "gevoel": "denkt"
+  },
+  "bever_waarom": {
+   "wie": "bever",
+   "tekst": "Stap een: waarom?",
+   "kijk": "bever",
+   "regie": "Whispered, orderly, genuinely needing to know.",
+   "gevoel": "denkt"
+  },
+  "stap_twee_vraag_niets": {
+   "wie": "haak",
+   "tekst": "(Stap twee: vraag niets.)",
+   "kijk": "bever",
+   "regie": "Whispered in her own rhythm, wings spread.",
+   "gevoel": "boos"
+  },
+  "bever_twee_stappen": {
+   "wie": "bever",
+   "tekst": "Twee stappen.",
+   "kijk": "briefje",
+   "regie": "Flat disbelief.",
+   "gevoel": "denkt"
+  },
+  "bever_twee_is_weinig": {
+   "wie": "bever",
+   "tekst": "Twee is weinig.",
+   "kijk": "briefje",
+   "regie": "Reproachful, then giving in.",
+   "gevoel": "sip"
+  },
+  "hint_wat_zij_moet_weten": {
+   "wie": "haak",
+   "tekst": "(Leg neer wat zij moet weten. En niets wat zij niet mag weten.)",
+   "kijk": "bakje",
+   "regie": "Nudging.",
+   "gevoel": "denkt"
+  },
+  "hint_het_stond_in_haar_boek": {
+   "wie": "haak",
+   "tekst": "(Zij haalt die sleutel elke dag ergens vandaan. Het stond in haar boek.)",
+   "kijk": "emmer",
+   "regie": "Whispered nudge.",
+   "gevoel": "denkt"
+  },
+  "bever_kijken_zacht": {
+   "wie": "bever",
+   "tekst": "Stap een: kijken. Stap twee: zacht.",
+   "kijk": "tram",
+   "regie": "Whispered, orderly.",
+   "gevoel": "blij"
+  },
+  "ik_fluister_altijd_al": {
+   "wie": "haak",
+   "tekst": "(Ik fluister altijd al.)",
+   "kijk": "",
+   "regie": "Whispered, dry.",
+   "gevoel": "lacht"
+  },
+  "op_haar_eigen_dak": {
+   "wie": "haak",
+   "tekst": "(Hij ligt hier. Op haar eigen dak.)",
+   "kijk": "draad",
+   "regie": "Whispered from above, astonished.",
+   "gevoel": "schrik"
+  },
+  "zeker_terugvind": {
+   "wie": "haak",
+   "tekst": "(Waar ik hem zeker terugvind.)",
+   "kijk": "kaartje_draad",
+   "regie": "Whispered, reading her words back flat and slow; no mockery, it hurts a little.",
+   "gevoel": "denkt"
+  },
+  "behalve_boven_haar_hoofd": {
+   "wie": "haak",
+   "tekst": "(Elf jaar. Ze heeft overal gezocht, behalve boven haar hoofd.)",
+   "kijk": "draad",
+   "regie": "Whispered, soft for once.",
+   "gevoel": "sip"
+  },
+  "bever_kijkt_niet_omhoog": {
+   "wie": "bever",
+   "tekst": "Stap drie: een schildpad kijkt niet omhoog.",
+   "kijk": "tram",
+   "regie": "Whispered, a plain fact."
+  },
+  "hint_de_haken": {
+   "wie": "haak",
+   "tekst": "(De haken. Van achter naar de deur.)",
+   "kijk": "haken",
+   "regie": "Whispered nudge.",
+   "gevoel": "denkt"
+  },
+  "bever_waarom_doen_wij_d": {
+   "wie": "bever",
+   "tekst": "Stap zeven: waarom doen wij d...",
+   "kijk": "bever",
+   "regie": "Whispered, it slips out, cut off mid-word.",
+   "gevoel": "sip"
+  },
+  "bever_stap_twee": {
+   "wie": "bever",
+   "tekst": "Stap twee.",
+   "kijk": "briefje",
+   "regie": "Whispered to herself, a sigh of discipline.",
+   "gevoel": "sip"
+  },
+  "wolf_niets_fluistert": {
+   "wie": "wolf",
+   "tekst": "Gisteren is er niets ge, hik, gebeurd, hoor.",
+   "kijk": "wolf",
+   "regie": "Whispered from a window, warm and conspiratorial; tiny real hiccup."
+  },
+  "deze_keer_voor_ons": {
+   "wie": "haak",
+   "tekst": "(Stap zes. Deze keer voor ons.)",
+   "kijk": "wolf",
+   "regie": "Whispered, touched.",
+   "gevoel": "lacht"
+  },
+  "schildpad_vertrekt_1": {
+   "wie": "schildpad",
+   "tekst": "De tram van kwart over zes vertrekt",
+   "kijk": "tram",
+   "regie": "The daily announcement, automatic, breaking off before the last word because the lamps come on."
+  },
+  "schildpad_vertrekt_2": {
+   "wie": "schildpad",
+   "tekst": "vertrekt.",
+   "kijk": "tram",
+   "regie": "After a long silence: one word, very quiet, full.",
+   "gevoel": "blij"
+  },
+  "schildpad_instappen": {
+   "wie": "schildpad",
+   "tekst": "Instappen.",
+   "kijk": "tram",
+   "regie": "Clear and official, eleven years of waiting in it.",
+   "gevoel": "blij"
+  },
+  "reiger_niets_gewenst": {
+   "wie": "reiger",
+   "tekst": "Ik heb niets gewenst! En het is ook niet uitgekomen!",
+   "kijk": "reiger",
+   "regie": "Loud, stiff and offended, his old self again.",
+   "gevoel": "boos"
+  },
+  "hij_ontkent_weer": {
+   "wie": "haak",
+   "tekst": "(Hij ontkent weer. Gelukkig.)",
+   "kijk": "reiger",
+   "regie": "Relieved.",
+   "gevoel": "lacht"
+  },
+  "luiaard_o_tram": {
+   "wie": "luiaard",
+   "tekst": "O.",
+   "kijk": "luiaard",
+   "regie": "Slow, surprised, one foot in the water.",
+   "gevoel": "schrik"
+  },
+  "luiaard_dat_was_snel": {
+   "wie": "luiaard",
+   "tekst": "Dat was snel.",
+   "kijk": "luiaard",
+   "regie": "After thinking: slow and pleased.",
+   "gevoel": "denkt"
+  },
+  "als_het_er_staat_2": {
+   "wie": "haak",
+   "tekst": "(Als het er staat, is het gezegd.)",
+   "kijk": "rapport",
+   "regie": "Firm and quick.",
+   "gevoel": "boos"
+  },
+  "die_ook_niet": {
+   "wie": "haak",
+   "tekst": "(Die ook niet.)",
+   "kijk": "rapport",
+   "regie": "Short.",
+   "gevoel": "boos"
+  },
+  "niet_schrijven": {
+   "wie": "haak",
+   "tekst": "(Dat mag je weten. Niet schrijven.)",
+   "kijk": "rapport",
+   "regie": "Gentle.",
+   "gevoel": "boos"
+  },
+  "klopt": {
+   "wie": "haak",
+   "tekst": "Klopt.",
+   "kijk": "rapport",
+   "regie": "For the first time without brackets: his real voice, clear, warm and not loud. A beat of silence before it.",
+   "gevoel": "blij"
+  },
+  "dank_je_burgemeester": {
+   "wie": "haak",
+   "tekst": "(Dank je, burgemeester.)",
+   "kijk": "toren",
+   "regie": "Whispered.",
+   "gevoel": "lacht"
+  },
+  "bever_een_stokje": {
+   "wie": "bever",
+   "tekst": "Stap een: daar heb ik een stokje voor gestoken. Stap twee: anders begint hij zonder mij.",
+   "kijk": "machine",
+   "regie": "Orderly and proud of the precaution.",
+   "gevoel": "blij"
+  },
+  "schildpad_half_zeven": {
+   "wie": "schildpad",
+   "tekst": "De tram van half zeven vertrekt ook.",
+   "kijk": "tram",
+   "regie": "The announcement, quietly amazed at the last word.",
+   "gevoel": "blij"
+  },
+  "regelrecht_geen_regel": {
+   "wie": "regelrecht",
+   "tekst": "Goedemiddag. U spreekt met Regelrecht. Daar hebben wij nog geen regel voor.",
+   "kijk": "telefoon",
+   "regie": "A new voice over a long-distance line: dry, exact and polite."
+  },
+  "even_weg_vrijdag_zes_uur": {
+   "wie": "haak",
+   "tekst": "(Even weg. Vrijdag, zes uur. En op zijn blad staat: ik ben nergens geweest.)",
+   "kijk": "briefje",
+   "regie": "Reading along, slow, laying the two side by side.",
+   "gevoel": "denkt"
+  },
+  "wolf_dat_hing_er_nog": {
+   "wie": "wolf",
+   "tekst": "O. Dat hing er nog, hoor.",
+   "kijk": "briefje",
+   "regie": "Soft, mildly surprised, not the least bit rattled.",
+   "gevoel": "sip"
+  },
+  "van_wie_niet": {
+   "wie": "haak",
+   "tekst": "(Dat mag niet, schrijft hij. Van wie niet?)",
+   "kijk": "briefje",
+   "regie": "Sharp, then wondering.",
+   "gevoel": "denkt"
+  },
+  "hint_wolf_laat_iets_hangen": {
+   "wie": "haak",
+   "tekst": "(Wolf laat altijd iets hangen. Kijk eens in zijn etalage.)",
+   "kijk": "etalage",
+   "regie": "Nudging, dry.",
+   "gevoel": "denkt"
+  },
+  "krijt_ouder_dan_ik": {
+   "wie": "haak",
+   "tekst": "(Vandaag geen tram. Dat krijt is ouder dan ik.)",
+   "kijk": "bord",
+   "regie": "Reading it out flat, then quieter.",
+   "gevoel": "denkt"
+  },
+  "hint_ijzer_in_zijn_bast": {
+   "wie": "haak",
+   "tekst": "(Die boom heeft iets van ijzer in zijn bast.)",
+   "kijk": "boom",
+   "regie": "Nudging, curious.",
+   "gevoel": "denkt"
+  },
+  "lang_niemand_mee_geschreven": {
+   "wie": "haak",
+   "tekst": "(Daar heeft lang niemand mee geschreven.)",
+   "kijk": "blikje",
+   "regie": "Low, almost gentle.",
+   "gevoel": "denkt"
+  },
+  "de_anderen_zeggen_hetzelfde": {
+   "wie": "haak",
+   "tekst": "(De anderen zeggen hetzelfde. Wedden?)",
+   "kijk": "",
+   "regie": "Dry, bored, offering a way out.",
+   "gevoel": "lacht"
+  },
+  "dat_is_mijn_zin": {
+   "wie": "haak",
+   "tekst": "(Ik geloof er niets van. Dat is mijn zin.)",
+   "kijk": "dienstboek",
+   "regie": "Reading her last line aloud, then quietly indignant and a little proud.",
+   "gevoel": "sip"
+  },
+  "specht_ik_keek_naar_mijn_spijker": {
+   "wie": "specht",
+   "tekst": "Gisteren? Ik zat op het dak. Ik keek naar mijn spijker. Ja ja.",
+   "kijk": "specht",
+   "regie": "Quick and honest between two hammer taps; no hiccup."
+  },
+  "die_heeft_echt_niets_gezien": {
+   "wie": "haak",
+   "tekst": "(Die heeft echt niets gezien.)",
+   "kijk": "specht",
+   "regie": "Dry, almost disappointed.",
+   "gevoel": "lacht"
+  },
+  "nachtegaal_daar_rijmt_niets_op": {
+   "wie": "nachtegaal",
+   "tekst": "Ik zag vannacht wel wat ik zag, maar daar rijmt niets op. Goedendag.",
+   "kijk": "nachtegaal",
+   "regie": "Sung very softly in strict rhythm, two lines of four beats, rhyming zag and dag; then he looks away."
+  },
+  "zwijger_bedankt": {
+   "wie": "haak",
+   "tekst": "(Zwijger.)",
+   "kijk": "nachtegaal",
+   "regie": "Whispered; the same word as in case 1, but this time it is a thank-you.",
+   "gevoel": "lacht"
+  },
   "haak_hint_wet": {
    "wie": "haak",
    "tekst": "(Er hangt een bord naast de deur. Van koper. Hij is er trots op.)",
@@ -2081,6 +3058,34 @@
    "tekst": "(Leg ze eens anders. Sleep er maar een omhoog, of omlaag.)",
    "kijk": "",
    "regie": "Encouraging whisper, curious.",
+   "gevoel": "denkt"
+  },
+  "hint_waar_past_het_op": {
+   "wie": "haak",
+   "tekst": "(Lang, en smal. Op wie past dat?)",
+   "kijk": "",
+   "regie": "Light, innocent little question.",
+   "gevoel": "denkt"
+  },
+  "bever_een_stap": {
+   "wie": "bever",
+   "tekst": "Een stap. Een stap is geen plan.",
+   "kijk": "brief",
+   "regie": "Dry and disapproving, but tempted.",
+   "gevoel": "sip"
+  },
+  "bever_drie_stappen": {
+   "wie": "bever",
+   "tekst": "Drie stappen. Netjes.",
+   "kijk": "brief",
+   "regie": "Brisk, quietly impressed.",
+   "gevoel": "blij"
+  },
+  "hint_wat_schrijf_je_op": {
+   "wie": "haak",
+   "tekst": "(Het rapport. Wat schrijf je op?)",
+   "kijk": "",
+   "regie": "Very quiet, a real question.",
    "gevoel": "denkt"
   }
  }

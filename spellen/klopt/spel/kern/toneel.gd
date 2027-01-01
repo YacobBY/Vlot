@@ -143,6 +143,16 @@ func zet_ding(id: String, vel: String, naam: String, waar: Vector2, laag := -1) 
 	s.material = _licht_dier if avond else null
 	dingen[id] = {"g": {}, "s": s, "px": waar, "lus": [naam], "ms": 200.0, "naam": naam, "bezig": true, "los": true, "vel": vel}
 	return s
+## Hetzelfde, met een plaat die al in de hand ligt (een knipsel dat op de keien blijft liggen).
+func zet_plaat(id: String, q: Platen.Plaat, waar: Vector2, laag: int) -> Sprite2D:
+	weg_ding(id)
+	var s := _plaat(laag)
+	s.texture = q.tex
+	s.offset = q.schuif
+	s.position = waar
+	s.material = _licht_dier if avond else null
+	dingen[id] = {"g": {}, "s": s, "px": waar, "lus": [id], "ms": 200.0, "naam": id, "bezig": true, "los": true, "vel": ""}
+	return s
 func weg_ding(id: String) -> void:
 	if not dingen.has(id): return
 	dingen[id]["s"].queue_free()

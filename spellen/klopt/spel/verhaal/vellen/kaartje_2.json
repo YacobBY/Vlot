@@ -1,0 +1,13 @@
+{
+ "soort": "kaartje",
+ "naam": "Een tramkaartje, bekrast door een snavel",
+ "titel": "TRAM VAN PRAATUM",
+ "regels": [
+  "Plein - Straat - Rivier",
+  "Goed voor een rit.",
+  "Geldig tot de laatste halte."
+ ],
+ "spoor": "snavel",
+ "knop": "Laat zakken",
+ "leeg": 44
+}

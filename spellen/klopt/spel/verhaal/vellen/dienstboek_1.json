@@ -1,0 +1,21 @@
+{
+ "titel": "Dienstboek van de tram",
+ "naam": "Het dienstboek van vrijdag",
+ "kop": "Vrijdag",
+ "wie": "schildpad",
+ "knop": "Draai om",
+ "zinnen": [
+  {
+   "t": "Om zes uur haalde ik de sleutel onder de emmer vandaan, zoals elke dag."
+  },
+  {
+   "t": "Ik heb de tram van kwart over zes klaargezet. Hij is niet vertrokken."
+  },
+  {
+   "t": "Daarna heb ik de lampen gepoetst en de bel een keer geprobeerd. Die doet het nog."
+  },
+  {
+   "t": "Om zeven uur deed ik de deuren op slot en liep ik door de straat naar huis."
+  }
+ ]
+}

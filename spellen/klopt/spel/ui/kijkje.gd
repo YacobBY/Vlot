@@ -8,6 +8,7 @@ var toneel := Toneel.new()
 var _raam := SubViewport.new()
 var _beeld := TextureRect.new()
 var _plek := ""
+var kier := false                        ## geen raam, maar een kier tussen twee deuren
 var _boven := 8.0                        ## vanaf deze rij van de plaat zie je het
 var _klaarzet := Callable()
 var _vak := Rect2()
@@ -68,6 +69,16 @@ func _leg() -> void:
 func _draw() -> void: draw_rect(Rect2(0.0, 0.0, size.x, minf(tot, size.y)), Color(0.10, 0.09, 0.2, 0.45))
 
 func _teken(c: Control) -> void:
+	if kier:
+		for kant: float in [-1.0, 1.0]:                        # links en rechts een deur, vlak voor je neus
+			var b := _vak.size.x * 0.27
+			var x := _vak.position.x if kant < 0.0 else _vak.end.x - b
+			c.draw_rect(Rect2(x, _vak.position.y, b, _vak.size.y), Color("a9744c"))
+			for i in 4: c.draw_rect(Rect2(x + b * i / 4.0, _vak.position.y, 2.5, _vak.size.y), Color("70473a"))
+			for i in 9: c.draw_rect(Rect2(x + fmod(i * 37.0, b - 16.0), _vak.position.y + fmod(i * 61.0, _vak.size.y - 6.0), 14.0, 2.0), Color("93623f"))
+			c.draw_rect(Rect2(x + b - 7.0 if kant < 0.0 else x, _vak.position.y, 7.0, _vak.size.y), Color("5a3830"))
+		c.draw_rect(_vak, Color("5a3830"), false, 5.0)
+		return
 	var groen := Color("2f7a5c")
 	for q: Array in [[12.0, Color("1f4a3c")], [9.0, groen], [3.0, Color("1f4a3c")]]: c.draw_rect(_vak.grow(q[0] * 0.5), q[1], false, q[0])
 	c.draw_line(Vector2(_vak.get_center().x, _vak.position.y), Vector2(_vak.get_center().x, _vak.end.y), Color("1f4a3c"), 9.0)

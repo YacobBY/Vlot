@@ -10,7 +10,7 @@ signal gewisseld(naam: String)
 signal randen_veranderd()
 
 const OVERGANG := 0.16
-const LAATSTE := 10                     ## zoveel hoofdstukjes zijn er: vijf per zaak
+const LAATSTE := 15                     ## zoveel hoofdstukjes zijn er: vijf per zaak
 const PER_ZAAK := 5
 
 static var nu: Hoofd

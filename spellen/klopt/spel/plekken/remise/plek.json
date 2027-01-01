@@ -1,0 +1,44 @@
+{
+ "id":"remise",
+ "naam":"De remise",
+ "gebied":"praatum",
+ "binnen":true,
+ "maat":[270,360],
+ "oorsprong":[135,240],
+ "geluid":"binnen",
+ "vloer":[[17.25,48.75],[58.25,7.75],[71.25,18.75],[86.75,23.25],[23.25,86.75],[7.25,70.75],[23.25,54.75]],
+ "staan":{"speler":[59.75,38.25,2],"maatje":[48.25,55.75,0],"bever":[25.25,66.75,0],"schildpad":[54.75,11.25,3],"voor_tram":[39.25,38.75,1],"bestuurder":[-22.5,-22.5,0]},
+ "uitgangen":[
+  {"id":"straat","naar":"praatstraat","vlak":[0,312,40,48],"loop":[20.25,75.75],"richting":"links"},
+  {"id":"plein","naar":"praatplein","vlak":[230,312,40,48],"loop":[77.25,24.75],"richting":"rechts"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"deuren","plaat":"deuren#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["deuren#0"],"ms":300,"lus":false},
+  {"id":"tram_binnen","plaat":"tram_binnen#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["tram_binnen#0"],"ms":300,"lus":false},
+  {"id":"pet","plaat":"pet#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["pet#0"],"ms":300,"lus":false},
+  {"id":"werkbank","plaat":"werkbank#0","x":0.0,"z":0.0,"y":0,"d":0,"ver":true,"beeld":["werkbank#0"],"ms":300,"lus":false},
+  {"id":"ladder","plaat":"ladder#0","x":46.0,"z":46.0,"y":0,"d":0,"ver":false,"beeld":["ladder#0"],"ms":300,"lus":false},
+  {"id":"tram_oud","plaat":"tram_oud#0","x":29.0,"z":29.0,"y":0,"d":0,"ver":false,"beeld":["tram_oud#0"],"ms":300,"lus":false},
+  {"id":"tram_mooi","plaat":"niets","x":29.0,"z":29.0,"y":0,"d":0,"ver":false,"beeld":["niets"],"ms":300,"lus":false},
+  {"id":"emmer","plaat":"emmer#0","x":50.5,"z":50.5,"y":0,"d":0,"ver":false,"beeld":["emmer#0"],"ms":300,"lus":false},
+  {"id":"lantaarn","plaat":"lantaarn#1","x":60.0,"z":60.0,"y":0,"d":900,"ver":false,"beeld":["lantaarn#1"],"ms":300,"lus":false},
+  {"id":"stof","plaat":"stof#0","x":60.0,"z":60.0,"y":0,"d":901,"ver":false,"beeld":["stof#0","stof#1","stof#2","stof#3"],"ms":480,"lus":true},
+  {"id":"donker","plaat":"niets","x":60.0,"z":60.0,"y":0,"d":902,"ver":false,"beeld":["niets"],"ms":300,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"tram","ding":"tram_oud","vlak":[78,196,114,84],"geluid":"krak","doet":[{"schud":1},{"deeltjes":"stof"},{"beeld":"tram_oud#1","ms":700},{"beeld":"tram_oud#0","ms":100}]},
+  {"id":"lantaarn","ding":"lantaarn","vlak":[202,60,42,48],"geluid":"tik","doet":[{"beeld":"lantaarn#0","ms":200},{"beeld":"lantaarn#1","ms":100},{"beeld":"lantaarn#0","ms":120},{"beeld":"lantaarn#1","ms":100}]},
+  {"id":"emmer","ding":"emmer","geluid":"plons","doet":[{"schud":2},{"deeltjes":"druppel"}]},
+  {"id":"pet","ding":"pet","geluid":"zwiep","doet":[{"schud":2},{"deeltjes":"stof"}]},
+  {"id":"werkbank","ding":"werkbank","vlak":[0,212,72,52],"geluid":"ratel","doet":[{"schud":1},{"deeltjes":"ster"}]},
+  {"id":"ladder","ding":"ladder","vlak":[232,130,38,120],"geluid":"krak","doet":[{"schud":1},{"deeltjes":"stof"}]}
+ ],
+ "verstop":[
+  {"id":"bij_tram","x":23.25,"z":48.75,"y":0,"achter":""},
+  {"id":"onder_werkbank","x":17.25,"z":64.75,"y":0,"achter":""},
+  {"id":"bij_ladder","x":73.25,"z":22.75,"y":0,"achter":""},
+  {"id":"op_rails","x":53.75,"z":46.25,"y":0,"achter":""}
+ ],
+ "eigen_zit":["bever","schildpad","voor_tram","bestuurder"]
+}

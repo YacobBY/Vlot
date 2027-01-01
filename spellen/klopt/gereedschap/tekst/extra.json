@@ -11,4 +11,8 @@
  "hint_kijk_naar_de_keien": {"wie": "haak", "tekst": "(Rails, dwars over het plein. Kijk eens naar de keien.)", "kijk": "keien", "regie": "Slow nudge, looking down."},
  "hint_begin_dan_pas": {"wie": "haak", "tekst": "(Wacht tot hij zoemt, en begin dan pas. Dat klinkt als het begin.)", "kijk": "", "regie": "Reading it out, then a slow thought."},
  "hint_zit_alles_erin": {"wie": "haak", "tekst": "(Zit alles erin, staat er. Wat moest er dan eerst nog in?)", "kijk": "", "regie": "Reading it out, then a light little question."},
- "hint_sleep_ze": {"wie": "haak", "tekst": "(Leg ze eens anders. Sleep er maar een omhoog, of omlaag.)", "kijk": "", "regie": "Encouraging whisper, curious."}}
+ "hint_sleep_ze": {"wie": "haak", "tekst": "(Leg ze eens anders. Sleep er maar een omhoog, of omlaag.)", "kijk": "", "regie": "Encouraging whisper, curious."},
+ "hint_waar_past_het_op": {"wie": "haak", "tekst": "(Lang, en smal. Op wie past dat?)", "kijk": "", "regie": "Light, innocent little question."},
+ "bever_een_stap": {"wie": "bever", "tekst": "Een stap. Een stap is geen plan.", "kijk": "brief", "regie": "Dry and disapproving, but tempted."},
+ "bever_drie_stappen": {"wie": "bever", "tekst": "Drie stappen. Netjes.", "kijk": "brief", "regie": "Brisk, quietly impressed."},
+ "hint_wat_schrijf_je_op": {"wie": "haak", "tekst": "(Het rapport. Wat schrijf je op?)", "kijk": "", "regie": "Very quiet, a real question."}}

@@ -1,0 +1,28 @@
+{
+ "titel": "Uitleg bij gisteren",
+ "naam": "Het blad van Luiaard",
+ "wie": "luiaard",
+ "soort": "getypt",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": "Gisteren is er iets ge gebeurd."
+  },
+  {
+   "t": "Ik ben ergens geweest."
+  },
+  {
+   "t": "Ik heb iemand gezien."
+  },
+  {
+   "t": "Mijn voeten zijn droog. Allebei."
+  }
+ ],
+ "versie": {
+  "avond": true,
+  "dingen": {
+   "kar": false,
+   "vast_8": "lantaarn~8"
+  }
+ }
+}

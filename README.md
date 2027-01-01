@@ -9,7 +9,7 @@ Zes gratis leesspellen in het Nederlands, een per groep van de basisschool. Ze l
 | 2 | **Hup** (`spellen/hup`) | losse klanken tegen elkaar schuiven tot het een woord is: s, oe, p wordt soep. Er staat nergens een letter | drie verhalen (vijftien hoofdstukjes) en vijf spelletjes te spelen, met stemmen; nog niet online |
 | 3 | **[Los](https://yacobby.github.io/Los/)** ([eigen map](https://github.com/YacobBY/Los)) | een letter verandert het ding: van boom maak je boot. Lezen, vangen en schrijven | hoofdstukje 1 tot en met 5 en vier spelletjes staan online |
 | 4 en 5 | **[Leesspel](https://yacobby.github.io/Leesspel/spel/)** ([eigen map](https://github.com/YacobBY/Leesspel)) | hardop voorlezen: de zin die je kiest en voorleest, gebeurt | af, zes verhalen, online |
-| 6 | **Klopt** (`spellen/klopt`) | begrijpen wat er staat: je loopt rond in wat iemand vertelt, en merkt wat er niet klopt | zaak 1 en 2 en vier spelletjes te spelen, met stemmen; nog niet online |
+| 6 | **Klopt** (`spellen/klopt`) | begrijpen wat er staat: je loopt rond in wat iemand vertelt, en merkt wat er niet klopt | zaak 1, 2 en 3 (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; nog niet online |
 | 7 | **Tenzij** (`spellen/tenzij`) | precies lezen: elke regel doet wat er staat, ook het kleine woordje *tenzij* | drie verhalen (vijftien hoofdstukjes), een vrije straat en vier spelletjes te spelen, met stemmen; nog niet online |
 | 8 | **Bron** (`spellen/bron`) | een krant plakken uit echte berichten, en zien wat een kop met een stad doet | drie verhalen (vijftien hoofdstukken) en vier spelletjes te spelen, met stemmen; nog niet online |
 

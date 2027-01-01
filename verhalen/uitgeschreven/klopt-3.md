@@ -3,6 +3,7 @@
 Uitgeschreven uit `verhalen/6-klopt.md`. Wat het kind leest staat in een eigen blok. Haak zegt alles tussen haakjes, op een woord na.
 
 ## Wat ik aan het verhaal veranderde, en waarom
+- **Bij het bouwen veranderd** (1 januari 2027): de vijf witte stukken legt het kind eerst op volgorde aan hun gescheurde randen, en pas dan liggen ze in de straat. De tram haalt iedereen op aan het eind van de straat, niet op het plein. Bever heeft twee zinnen erbij, voor een briefje met een of met drie stappen (*Twee stappen* klopt dan niet). De vier bladen in hoofdstukje 2 leest het kind niet nog een keer: ze zijn toch hetzelfde.
 - **De vijf getuigen zeggen niet alleen hetzelfde, ze hebben ook hetzelfde blad**: een *Uitleg bij gisteren*, getypt op de machine van zaak 2, met dezelfde hapering erin. Zo valt er iets te lezen, en zie je zwart op wit dat het afgesproken is. De hik die ze zeggen is de hapering die op het blad staat.
 - **Het witte stuk straat is de oude trambaan.** Ze verzwijgen allemaal hetzelfde, dus is in elke versie hetzelfde wit: het stuk rails voor hun eigen deur. Naast elkaar gelegd is het de lijn van de tram, en die eindigt bij de remise.
 - **Scheuren levert hier geen bekentenis op.** De versie scheurt wel (natte voet), maar de getuige zegt daarna gewoon stap 1 nog een keer. Het kind moet het dus doen met wat wit is. Dat is nieuw na zaak 1 en 2.

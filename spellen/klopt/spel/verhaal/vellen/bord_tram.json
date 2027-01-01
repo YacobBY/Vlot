@@ -1,0 +1,12 @@
+{
+ "soort": "bord",
+ "kleur": "blauw",
+ "naam": "Het bord in de boom, en nu klopt het",
+ "titel": "HALTE FONTEIN",
+ "regels": [
+  "De tram vertrekt elk kwartier, als de klok slaat.",
+  "De tram wacht op niemand, behalve op wie eraan komt lopen."
+ ],
+ "krijt": "Vandaag tram.",
+ "knop": "Instappen"
+}

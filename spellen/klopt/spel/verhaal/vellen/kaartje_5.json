@@ -1,0 +1,13 @@
+{
+ "soort": "kaartje",
+ "naam": "Een tramkaartje, met een stempel",
+ "titel": "TRAM VAN PRAATUM",
+ "regels": [
+  "Plein - Straat - Rivier",
+  "Goed voor een rit.",
+  "Geldig tot de laatste halte."
+ ],
+ "spoor": "stempel",
+ "knop": "Laat zakken",
+ "leeg": 44
+}

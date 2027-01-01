@@ -41,7 +41,7 @@ func _telefoon() -> void:
 		r.vak("raam", Rect2(188, 72, 34, 54)))
 	if r.gestopt: return
 	await r.pauze(0.4)
-	r.bordje("Vrijdag")
+	r.bordje("Vrijdag", 1.5, 0.66)
 	await r.pauze(1.5)
 	await _neem_op(["bakker_aan_de_telefoon"])
 	await r.pauze(0.5)

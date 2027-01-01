@@ -63,6 +63,7 @@ func _pas() -> void:
 
 func _bord() -> bool: return gegevens.get("soort", "") == "bord"
 func _getypt() -> bool: return gegevens.get("soort", "") == "getypt"
+func _kaartje() -> bool: return gegevens.get("soort", "") == "kaartje"
 
 func _bouw() -> void:
 	for k in _kolom.get_children(): _kolom.remove_child(k); k.free()
@@ -89,6 +90,7 @@ func _bouw() -> void:
 		rij.add_child(l)
 		_kolom.add_child(rij)
 	if gegevens.has("slot"): _regel(str(gegevens["slot"]), _maat, false, "bruin")
+	if gegevens.has("krijt"): _regel(str(gegevens["krijt"]), _maat + 5, false, "").add_theme_color_override("font_color", Color("f2efe6", 0.72))      # met krijt, bijna weggeregend
 	if gegevens.has("ps"): _regel(str(gegevens["ps"]), _maat, false, "blauw")
 
 ## Zo breed is de kolom met "1." of "Stap 1".
@@ -103,12 +105,12 @@ func _label(t: String, maat: int, vet: bool, inkt: String) -> Label:
 	if _getypt():
 		l.add_theme_font_override("font", Stijl.TYP)
 		inkt = "typ"
-	l.add_theme_color_override("font_color", Color(INKT.get(inkt, INKT[""])) if not _bord() else Color("4a2418"))
+	l.add_theme_color_override("font_color", Color(INKT.get(inkt, INKT[""])) if not _bord() else Color("fff4dc") if gegevens.get("kleur", "") == "blauw" else Color("4a2418"))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 func _regel(t: String, maat: int, vet: bool, inkt: String) -> Label:
 	var l := _label(t, maat, vet, inkt)
-	if _bord(): l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if _bord() or _kaartje(): l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_kolom.add_child(l)
 	return l
 
@@ -192,8 +194,12 @@ func _teken() -> void:
 	if _getypt():
 		_teken_getypt(m)
 		return
-	var papier := Color("fbefd2") if not _bord() else Color("d9965a")
-	var rand := Color("8a6a48") if not _bord() else Color("7a3f26")
+	if _kaartje():
+		_teken_kaartje(m)
+		return
+	var blauw: bool = gegevens.get("kleur", "") == "blauw"
+	var papier := Color("fbefd2") if not _bord() else Color("3f6490") if blauw else Color("d9965a")
+	var rand := Color("8a6a48") if not _bord() else Color("22344f") if blauw else Color("7a3f26")
 	_papier.draw_rect(Rect2(Vector2(6, 8), m), Color(0.1, 0.06, 0.1, 0.30))
 	var n := int(m.y / PX)
 	for i in n:
@@ -209,7 +215,7 @@ func _teken() -> void:
 		for q: Vector2 in [Vector2(12, 12), Vector2(m.x - 16, 12), Vector2(12, m.y - 16), Vector2(m.x - 16, m.y - 16)]:
 			_papier.draw_rect(Rect2(q, Vector2(6, 6)), Color("7a3f26"))
 			_papier.draw_rect(Rect2(q, Vector2(3, 3)), Color("ffd9a0"))
-		_papier.draw_rect(Rect2(9, 9, m.x - 18, m.y - 18), Color("b87443"), false, PX)
+		_papier.draw_rect(Rect2(9, 9, m.x - 18, m.y - 18), Color("b87443") if not blauw else Color("cfd8e6"), false, PX)
 		return
 	_papier.draw_rect(Rect2(6, m.y * 0.5, m.x - 12, PX), Color("e6d2a4"))
 	_papier.draw_rect(Rect2(6, m.y * 0.5 + PX, m.x - 12, PX), Color("fffaee"))
@@ -230,6 +236,9 @@ func _teken_getypt(m: Vector2) -> void:
 	_papier.draw_rect(Rect2(Vector2.ZERO, m), Color("8d8798"))
 	_papier.draw_rect(Rect2(PX, PX, m.x - 2.0 * PX, m.y - 2.0 * PX), Color("fdfcf5"))
 	for i in int(m.y / 34.0): _papier.draw_circle(Vector2(9.0, 20.0 + i * 34.0), 2.6, Color("b9b3c4"))
+	if gegevens.get("vlek_hoek", false):                     # een hap uit de hoek, en een vlek die eruitziet als een hoef
+		_papier.draw_colored_polygon(PackedVector2Array([Vector2(m.x - 30, 0), Vector2(m.x, 0), Vector2(m.x, 26), Vector2(m.x - 8, 20), Vector2(m.x - 14, 22), Vector2(m.x - 20, 12), Vector2(m.x - 28, 10)]), Color(0.10, 0.09, 0.2, 1.0))
+		for k: float in [-7.0, 7.0]: _papier.draw_arc(Vector2(m.x - 52.0 + k, 24.0), 8.0, PI * 0.95, PI * 2.05, 12, Color("3a3550", 0.5), 5.0)
 	if not gegevens.get("veeg", false): return
 	var c := Vector2(m.x - 74.0, 20.0)
 	for i in 15:                                             # de veeg: van links donker naar rechts dun
@@ -257,4 +266,22 @@ func _vlek(wat: String, m: Vector2) -> void:
 			_papier.draw_arc(Vector2.ZERO, 27.0, 0.0, TAU, 32, Color("3f6fa8", 0.55), 2.6)
 			_papier.draw_arc(Vector2.ZERO, 21.0, 0.0, TAU, 32, Color("3f6fa8", 0.45), 1.4)
 			_papier.draw_string(Stijl.KNOP, Vector2(-17, 5), "TRAM", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("3f6fa8", 0.65))
+			_papier.draw_set_transform(Vector2.ZERO)
+
+## Een tramkaartje: een vierkant stukje karton met gaatjes langs de rand, en wat de eigenaar erop achterliet.
+func _teken_kaartje(m: Vector2) -> void:
+	_papier.draw_rect(Rect2(Vector2(5, 7), m), Color(0.1, 0.06, 0.1, 0.30))
+	_papier.draw_rect(Rect2(Vector2.ZERO, m), Color("8a5a3c"))
+	_papier.draw_rect(Rect2(PX, PX, m.x - 2.0 * PX, m.y - 2.0 * PX), Color("f0d9a4"))
+	_papier.draw_rect(Rect2(12, 12, m.x - 24, m.y - 24), Color("b9763f"), false, 2.0)
+	for i in int(m.x / 18.0): for y: float in [0.0, m.y]: _papier.draw_circle(Vector2(9.0 + i * 18.0, y), 5.0, Color(0.14, 0.12, 0.22))
+	match str(gegevens.get("spoor", "")):
+		"hap": for q: Array in [[0.0, -14.0, 24.0], [-24.0, -10.0, 17.0], [4.0, 16.0, 18.0]]: _papier.draw_circle(Vector2(m.x + q[0], 30.0 + q[1]), q[2], Color(0.14, 0.12, 0.22))
+		"snavel": for i in 7: _papier.draw_line(Vector2(m.x - 86.0 + i * 11.0, m.y - 92.0 + (i % 3) * 5.0), Vector2(m.x - 74.0 + i * 11.0, m.y - 76.0 + (i % 2) * 6.0), Color("8a5a3c"), 2.5)
+		"meel": _vlek("meel", m)
+		"wol": _vlek("wol", m)
+		"stempel":
+			_papier.draw_set_transform(Vector2(m.x * 0.5, m.y - 96.0), -0.12)
+			_papier.draw_rect(Rect2(-84, -17, 168, 32), Color("b9382e", 0.8), false, 3.0)
+			_papier.draw_string(Stijl.KNOP, Vector2(-74, 7), "NIET VAN MIJ", HORIZONTAL_ALIGNMENT_CENTER, 148, 19, Color("b9382e", 0.85))
 			_papier.draw_set_transform(Vector2.ZERO)

@@ -1,0 +1,42 @@
+{
+ "naam": "Het dienstboek van vrijdag (de achterkant)",
+ "vanaf": 5,
+ "knop": "Loop met haar mee",
+ "zinnen": [
+  {
+   "t": "Overal stond de deur open, en er was niemand thuis."
+  },
+  {
+   "t": "Ook het plein was leeg. Alleen Luiaard lag er, en die sliep."
+  },
+  {
+   "t": "Ik dacht: er is ergens een feest, en ik ben niet gevraagd."
+  },
+  {
+   "t": "Dat geeft niet. Ik ben vroeg gaan slapen, want de eerste tram staat om kwart over zes weer klaar."
+  }
+ ],
+ "versie": {
+  "plek": "praatstraat",
+  "avond": true,
+  "dingen": {
+   "kar": false,
+   "deur1": "deur1#open",
+   "deur2": "deur2#open",
+   "deur3": "deur3#open",
+   "deur4": "deur4#open",
+   "deur5": "deur5#open"
+  },
+  "dieren": [
+   {
+    "id": "schildpad",
+    "plaat": "schildpad@tram",
+    "px": [
+     30,
+     300
+    ],
+    "kijkt": 0
+   }
+  ]
+ }
+}

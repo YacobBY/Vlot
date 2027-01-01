@@ -1,6 +1,12 @@
-# Klopt: waar het staat (zaak 1 en zaak 2)
+# Klopt: waar het staat (alle drie de zaken)
 
 1 januari 2027. Gemaakt door de bouwer van het kunstje. De spelletjes staan in `STAND-spelletjes.md`.
+
+## Gepauzeerd op 1 januari 2027, 16:10: wat er aan zaak 3 nog moet
+Zaak 3 is gebouwd en speelt van begin tot eind (`test.sh` en `test_begin.sh` goed, en hoofdstuk 11 tot en met 15 in de browser met een nagedaan kind). Nog te doen, in deze volgorde:
+1. **Stemmen**: de 147 zinnen van zaak 3 worden ingesproken (`lokaal/stemmen/zeil2.sh ""`, log in `tmp/stemmen/tram.log`). Daarna `grep KIJK tmp/stemmen/tram.log`, en wat raar klinkt opnieuw met `lokaal/stemmen/over.sh`, `anders.sh` of `twee.sh`.
+2. **Op echt tempo spelen**, met stemmen: `gereedschap/spel/bouw.sh $PWD/tmp/uit-echt debug`, dan per hoofdstuk `node gereedschap/spel/speel.mjs --map tmp/uit-echt --echt --hoofdstuk 11 --max 330 --foto tmp/foto/e11`.
+3. `gereedschap/speelhoek.sh klopt` (de speelpagina heeft nu zaak 1 en 2), en dan pushen: de commit met zaak 3 staat alleen hier.
 
 ## Wat er te spelen is
 Zaak 1, alle vijf de hoofdstukken, van begin tot eind, met de tekst uit `verhalen/uitgeschreven/klopt-1.md`:
@@ -19,7 +25,14 @@ Zaak 2, **Zet hem nooit uit**, ook vijf hoofdstukken (`hoofdstuk6.gd` tot en met
 4. **De laatste bladzij**: het witte lijntje dat in elke versie zat is een snoer. De stekker ligt eruit, in het stof staan sporen, en aan het eind daarvan ligt Luiaard. Zijn versie speelt als een film, en scheurt niet: hij zegt erbij wat hij niet weet. Op zijn buik plakt het zesde blad.
 5. **Aan**: de stekker erin, de zin komt af, het zeil valt op Haak. De machine schrijft voor iedereen een uitleg, en het kind mag zelf typen (dat blad gaat in het dossier). Voor Schildpad is er alleen een kop: dat is het begin van zaak 3.
 
-Zaak 1 en 2 staan allebei op het beginscherm; een tik op het oor van een map haalt die naar voren.
+Zaak 3, **Gisteren is er niets gebeurd**, het slot (`hoofdstuk11.gd` tot en met `hoofdstuk15.gd`, tekst uit `verhalen/uitgeschreven/klopt-3.md`):
+1. **Precies hetzelfde**: iedereen zegt hetzelfde, met dezelfde hik, en heeft hetzelfde blad. Het kind legt de vijf bladen op elkaar. De versie van Geit scheurt, en ze doet gewoon stap zes. Wat blijft liggen is wit: een recht stuk straat.
+2. **Het gat**: in elke versie ligt zo'n wit stuk voor de eigen deur. Wolf liet een briefje hangen. Luiaard kan niet liegen, en zette haakjes om wat niet waar is: tik erop, en ze klappen dicht. De vijf witte stukken passen met hun gescheurde randen aan elkaar: er lopen rails door de straat, tot onder de deuren van een schuur op slot.
+3. **De fontein**: de natte sporen komen uit een steegje. Onder het mos staat een versje (het kind veegt het schoon), en op de bodem liggen tramkaartjes.
+4. **De schuur**: Schildpad verzwijgt niets, en haar voeten zijn droog. Het kind leest haar dienstboek. Ze is de draad kwijt, al elf jaar.
+5. **Klopt**: een briefje aan Bever (wat mag erop, en wat niet?), 's nachts de draad van haak naar haak, de tram poetsen, het zand uit de rails vegen, en 's ochtends vertrekt de tram van kwart over zes. In het rapport komt een zin. Dan zegt Haak zijn ene woord zonder haakjes.
+
+De drie zaken staan op het beginscherm; een tik op het oor van een map haalt die naar voren.
 
 ## Starten
 - In de browser: `gereedschap/spel/bouw.sh`, dan `node gereedschap/spel/serveer.js` en http://localhost:8655/ openen. Met `--lan` erachter ook op een telefoon.
@@ -35,6 +48,10 @@ Zaak 1 en 2 staan allebei op het beginscherm; een tik op het oor van een map haa
 | `spel/verhaal/zaak2.gd`, `plein2.gd` | wat de hoofdstukken van zaak 2 delen: hoe het met een getuige gaat (`getuige({...})`), en het plein met het ding onder het zeil |
 | `Regie.knip_delen`, `verkreukel`, `leg`, `leg_bladen`, `sleep_ding`, `typ` | zaak 2: uitknippen wat er staat, knipsels ergens op leggen, de bladen op volgorde, een ding verslepen, zelf typen |
 | `spel/ui/onderblad.gd`, `bladen.gd`, `typen.gd`, `buik.gd` | het getypte blad onder de tekening, de bladen met de slinger, de toetsen, en de buik van Luiaard in spiegelschrift |
+| `spel/verhaal/plein3.gd`, `remise.gd` | zaak 3: het plein met de natte sporen, en de tram met zijn haken |
+| `Regie.leg_op_elkaar`, `klap_haakjes`, `leg_baan`, `veeg_schoon`, `veeg_weg`, `schrijf_briefje`, `knip_los` | zaak 3: de stapel, de haakjes, de stukken straat, mos en stof wegvegen, een briefje schrijven |
+| `spel/ui/stapel.gd`, `haakjes.gd`, `baanstuk.gd`, `mos.gd`, `briefje.gd`, `raam.gd` | wat daarvoor in beeld komt |
+| `gereedschap/kunst/klopt/tram.py` | haalt de plekken `schuur`, `remise`, `fonteinhof`, `beverwerk` en het vel `klopt_tram` uit de kast |
 | `gereedschap/kunst/klopt/zeil.py` | haalt de tekeningen van zaak 2 uit de kast (`kast/beeld/klopt_ding`, getekend in `gereedschap/kunst/onderdelen/klopt_ding.gd`) |
 | `spel/ui/stroken.gd`, `film.gd`, `rijm.gd`, `bakje.gd`, `kijkje.gd` | de losse stroken, de film, het rijm, het bakje, en door een raam kijken |
 | `spel/verhaal/hoofdstuk<nr>.gd` | wat er na elkaar gebeurt |
@@ -58,7 +75,8 @@ Zaak 1 en 2 staan allebei op het beginscherm; een tik op het oor van een map haa
 - Na deze laatste wijzigingen heeft geen proefspeler het nog gespeeld.
 
 ## Wat nog niet goed is
-- Zaak 2 is alleen door een nagedaan kind gespeeld (in de browser, met echte vingers en met de stemmen op hun eigen tempo), nog niet door een proefspeler of een kind.
+- Zaak 2 en 3 zijn alleen door een nagedaan kind gespeeld (in de browser, met echte vingers en met de stemmen op hun eigen tempo), nog niet door een proefspeler of een kind.
+- De hik (*ge, hik, gebeurd*) zegt de stem als een woord. Of dat grappig is of raar, moet iemand horen.
 - Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Ze staan in `spel/stem/nl/<id>.ogg`.
 - De microfoon bij het hardop lezen van een strook is alleen met een nagedaan oor geprobeerd, niet met een echt kind.
 - Het is gespeeld zonder videokaart en op een overvolle computer. Of het schuiven van het vel op een echte telefoon zo soepel voelt als bedoeld, moet iemand met een vinger proberen.
@@ -67,6 +85,7 @@ Zaak 1 en 2 staan allebei op het beginscherm; een tik op het oor van een map haa
 
 ## Wat de eigenaar moet beslissen
 1. De stemmen van Haak, Reiger, Geit, Bever, Luiaard, Nachtegaal en de meeuwen, en in zaak 2 die van Bakker, Wolf en Specht (`stemmen/keuze-klopt.html`).
-2. Een tweede verdachte? De redacteur stelt Ooievaar voor (`verhalen/uitgeschreven/redactie-klopt.md`): dan moet het kind met *tik, stil* kiezen wie het was. Dat maakt van "hoe" ook "wie".
-3. Mag een kind dat niet hardop wil lezen een strook altijd stil omhoog vegen? (Nu wel.)
-4. Nieuwe kleine woorden in beeld die niet uit het verhaal komen: "Stap in haar verhaal", "Scheur hem kapot", "Of lees hem voor", "In het dossier", "Verder", "Genoeg voor nu", en twee zinnen van Haak (`haak_hint_wet`, `haak_niet_deze`).
+2. Zaak 3: Regelrecht belt pas als de zaak dicht is (tik dan in hoofdstuk 11 op de telefoon), met de stem van Puntkomma uit Tenzij. Goed zo?
+3. Een tweede verdachte? De redacteur stelt Ooievaar voor (`verhalen/uitgeschreven/redactie-klopt.md`): dan moet het kind met *tik, stil* kiezen wie het was. Dat maakt van "hoe" ook "wie".
+4. Mag een kind dat niet hardop wil lezen een strook altijd stil omhoog vegen? (Nu wel.)
+5. Nieuwe kleine woorden in beeld die niet uit het verhaal komen: "Stap in haar verhaal", "Scheur hem kapot", "Of lees hem voor", "In het dossier", "Verder", "Genoeg voor nu", en twee zinnen van Haak (`haak_hint_wet`, `haak_niet_deze`).

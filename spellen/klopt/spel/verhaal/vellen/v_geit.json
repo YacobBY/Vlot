@@ -1,0 +1,92 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij gisteren",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": "Gisteren is er niets ge gebeurd.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Ik ben nergens geweest.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Ik heb niemand gezien.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Mijn voeten zijn droog. Allebei.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Dit heb ik helemaal zelf bedacht.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Vraag je door, zeg dan stap 1 nog een keer.",
+   "haak": "dat_is_een_plan"
+  }
+ ],
+ "naam": "Het blad van Geit",
+ "wie": "geit",
+ "actie": "Scheur hem kapot",
+ "versie": {
+  "avond": true,
+  "klok": [
+   7,
+   0
+  ],
+  "dingen": {
+   "zeil": false,
+   "wijzers": false,
+   "kaartjes": false
+  },
+  "los": [
+   {
+    "id": "snoer",
+    "vel": "klopt_ding",
+    "plaat": "snoer",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1200
+   },
+   {
+    "id": "machine",
+    "vel": "klopt_ding",
+    "plaat": "machine#0",
+    "px": [
+     116,
+     254
+    ],
+    "laag": 1416
+   }
+  ],
+  "gaten": [
+   {
+    "id": "baan",
+    "vel": "klopt_tram",
+    "plaat": "baan",
+    "px": [
+     52,
+     292
+    ],
+    "laag": 3
+   }
+  ],
+  "dieren": [
+   {
+    "id": "geit_thuis",
+    "plaat": "geit@cafe",
+    "px": [
+     30,
+     262
+    ],
+    "kijkt": 0,
+    "houding": "slaapt"
+   }
+  ]
+ }
+}

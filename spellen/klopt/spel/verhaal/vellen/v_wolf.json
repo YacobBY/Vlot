@@ -1,0 +1,64 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij gisteren",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": "Gisteren is er niets ge gebeurd.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Ik ben nergens geweest.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Ik heb niemand gezien.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Mijn voeten zijn droog. Allebei.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Dit heb ik helemaal zelf bedacht.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Vraag je door, zeg dan stap 1 nog een keer.",
+   "haak": "dat_is_een_plan"
+  }
+ ],
+ "naam": "Het blad van Wolf",
+ "wie": "wolf",
+ "actie": "Scheur hem kapot",
+ "versie": {
+  "avond": true,
+  "dingen": {
+   "kar": false
+  },
+  "gaten": [
+   {
+    "id": "baan",
+    "vel": "klopt_tram",
+    "plaat": "baan",
+    "px": [
+     134,
+     248
+    ],
+    "laag": 3
+   }
+  ],
+  "dieren": [
+   {
+    "id": "thuis",
+    "plaat": "wolf",
+    "px": [
+     104,
+     232
+    ],
+    "kijkt": 0,
+    "houding": "breit"
+   }
+  ]
+ }
+}

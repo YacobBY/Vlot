@@ -11,11 +11,11 @@ for f in sorted(glob.glob("spel/verhaal/*.gd")):
         for i in re.findall(r'"([a-z_0-9]+)"', deel):
             if i not in z and "_" in i and i not in dingen: fout.append(f"{f}: zin {i}")
     for i in re.findall(r'(?:lees_vel|in_versie|leg_versie|losse_strook|zoek|probeer)\("([a-z_0-9]+)"', s):
-        if i not in vellen: fout.append(f"{f}: vel {i}")
+        if i not in vellen and not i.endswith("_"): fout.append(f"{f}: vel {i}")
 for n, v in vellen.items():
     for q in v.get("zinnen", []):
         for i in ([q["haak"]] if "haak" in q else []) + q.get("letterlijk", []):
             if i not in z: fout.append(f"vel {n}: zin {i}")
 for k, v in z.items():
-    if v["wie"] == "haak" and not re.fullmatch(r"\(.*\)", v["tekst"]): fout.append(f"Haak zonder haakjes: {k}")
+    if v["wie"] == "haak" and k != "klopt" and not re.fullmatch(r"\(.*\)", v["tekst"]): fout.append(f"Haak zonder haakjes: {k}")
 print("\n".join("FOUT  " + f for f in fout) or f"goed  zinnen ({len(z)} zinnen, {len(vellen)} vellen)"); sys.exit(bool(fout))

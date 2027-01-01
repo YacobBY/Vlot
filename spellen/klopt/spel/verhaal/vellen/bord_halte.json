@@ -1,0 +1,15 @@
+{
+ "soort": "bord",
+ "kleur": "blauw",
+ "naam": "Het bord in de boom",
+ "titel": "HALTE FONTEIN",
+ "regels": [
+  "Tram van Praatum: Plein, Straat, Rivier",
+  "De tram vertrekt elk kwartier, als de klok slaat.",
+  "Is hij er nog niet, dan komt hij zo.",
+  "Wie wacht, mag zolang een wens doen.",
+  "De tram wacht op niemand, behalve op wie eraan komt lopen."
+ ],
+ "krijt": "Vandaag geen tram.",
+ "knop": "Gelezen"
+}

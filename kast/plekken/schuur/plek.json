@@ -1,0 +1,28 @@
+{
+ "id":"schuur",
+ "naam":"De schuur",
+ "gebied":"praatum",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,240],
+ "geluid":"wind",
+ "vloer":[[-6.25,56.25],[56.25,-6.25],[87.75,24.25],[24.25,87.75]],
+ "staan":{"speler":[51.75,44.25,2],"maatje":[41.25,60.75,0],"schildpad":[45.25,14.75,3],"bever":[20.25,57.75,0],"deur":[21.0,21.0,1],"links":[3.75,86.25,0]},
+ "uitgangen":[
+  {"id":"straat","naar":"praatstraat","vlak":[0,316,40,44],"loop":[20.75,77.25],"richting":"links"},
+  {"id":"deur","naar":"remise","vlak":[90,120,92,140],"loop":[26.0,26.0],"richting":"achter"}
+ ],
+ "blok":[],
+ "dingen":[
+  {"id":"slot","plaat":"slot#0","x":11.0,"z":11.0,"y":0,"d":40,"ver":false,"beeld":["slot#0"],"ms":300,"lus":false},
+  {"id":"emmer","plaat":"emmer#0","x":28.0,"z":28.0,"y":0,"d":0,"ver":false,"beeld":["emmer#0"],"ms":300,"lus":false},
+  {"id":"sleutel","plaat":"niets","x":29.0,"z":29.0,"y":0,"d":0,"ver":false,"beeld":["niets"],"ms":300,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"slot","ding":"slot","geluid":"ratel","doet":[{"schud":2}]},
+  {"id":"emmer","ding":"emmer","geluid":"klonk","doet":[{"schud":2}]}
+ ],
+ "verstop":[],
+ "eigen_zit":["schildpad","bever","deur","links"],
+ "avond":{"tint":[0.5,0.59,0.86],"lichtjes":[[246.0,128.0,46]]}
+}

@@ -14,6 +14,7 @@ var terug := {}                          ## {id, van, t}: het glijdt terug
 var wiebel := 0.0
 signal getikt(id: String)
 var voordoen := Callable()               ## f() -> Vector2 (schermmaat): een hand sleept het knipsel daarheen, steeds opnieuw
+var voordoen_wat := ""                   ## dit knipsel; leeg = het eerste in het bakje
 var gekozen := ""                        ## aangetikt, en niet gesleept: de volgende tik op de plek legt het daar
 var _doet := 0.0
 const LUS := 4.2                         ## s: zo lang duurt een keer voordoen, met de rust erna
@@ -127,10 +128,10 @@ func _teken_voordoen() -> void:
 	for n in 9:
 		var gg := fmod(n / 9.0 + t2 * 0.22, 1.0)
 		var b0 := vak_van(0).get_center()
-		for i in spullen.size(): if spullen[i]["plaat"] != null: b0 = vak_van(i).get_center()
+		for i in spullen.size(): if spullen[i]["plaat"] != null and voordoen_wat in ["", spullen[i]["id"]]: b0 = vak_van(i).get_center()
 		draw_circle(b0.lerp(doel, gg) - Vector2(0, sin(gg * PI) * 24.0), 3.6, Color(1.0, 0.95, 0.72, 0.9 * sin(gg * PI)))
 	for i in spullen.size():
-		if spullen[i]["plaat"] == null: continue
+		if spullen[i]["plaat"] == null or not voordoen_wat in ["", spullen[i]["id"]]: continue
 		var q: Platen.Plaat = spullen[i]["plaat"]
 		var g := smoothstep(0.35, 1.75, _doet)
 		var a := clampf(_doet / 0.25, 0.0, 1.0) * clampf((2.9 - _doet) / 0.4, 0.0, 1.0)

@@ -5,7 +5,8 @@ extends Control
 ##   var k := Kaart.maak(2)      k.gekozen.connect(func(nr): ...)     nr = het volgende hoofdstuk, of 0 = genoeg voor nu
 signal gekozen(nr: int)
 const NAMEN: Array[String] = ["De bekentenissen", "Geit", "Bever", "Luiaard en de dichter", "De klok",
-	"Een bladzij per persoon", "Iedereen gelijk", "De volgorde", "De laatste bladzij", "Aan"]
+	"Een bladzij per persoon", "Iedereen gelijk", "De volgorde", "De laatste bladzij", "Aan",
+	"Precies hetzelfde", "Het gat", "De fontein", "De schuur", "Klopt"]
 var _nr := 1
 var _vak := Control.new()
 var _verder := Button.new()

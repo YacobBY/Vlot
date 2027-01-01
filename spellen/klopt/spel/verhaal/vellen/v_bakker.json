@@ -1,0 +1,64 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij gisteren",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": "Gisteren is er niets ge gebeurd.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Ik ben nergens geweest.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Ik heb niemand gezien.",
+   "haak": "daar_kom_ik_niet_doorheen"
+  },
+  {
+   "t": "Mijn voeten zijn droog. Allebei.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Dit heb ik helemaal zelf bedacht.",
+   "klopt_niet": true
+  },
+  {
+   "t": "Vraag je door, zeg dan stap 1 nog een keer.",
+   "haak": "dat_is_een_plan"
+  }
+ ],
+ "naam": "Het blad van Bakker",
+ "wie": "hamster",
+ "actie": "Scheur hem kapot",
+ "versie": {
+  "avond": true,
+  "dingen": {
+   "kar": false
+  },
+  "gaten": [
+   {
+    "id": "baan",
+    "vel": "klopt_tram",
+    "plaat": "baan",
+    "px": [
+     230,
+     200
+    ],
+    "laag": 3
+   }
+  ],
+  "dieren": [
+   {
+    "id": "thuis",
+    "plaat": "hamster",
+    "px": [
+     196,
+     186
+    ],
+    "kijkt": 0,
+    "houding": "slaapt"
+   }
+  ]
+ }
+}
