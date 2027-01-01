@@ -19,10 +19,16 @@
   "een_maan_van_papier": {"wie": "krul", "regie": "slow; say it plainly, amused, calm", "keer": 1.2, "rust": 0.7, "stukken": [["", "Een"], ["", "maan.", 0.9], ["", "Van papier."]], "meng": {"stem/nl/een_maan_van_papier": [0, "stem/klank/m", 1, 2]}},
   "zeg_maar_mmm": {"wie": "eend", "regie": "bright, encouraging, friendly", "keer": 1.0, "rust": 0.5, "stukken": [["", "Zeg maar"]], "meng": {"stem/nl/zeg_maar_mmm": [0, "stem/klank/m"]}},
   "haas_huisje_zwaait": {"wie": "haas", "regie": "clear and friendly, surprised, a bit out of breath", "stukken": [["stem/woord/h_je_huisje", "Je huisje"], ["stem/woord/h_zwaait", "zwaait"], ["stem/woord/h_naar_me", "naar me."]]},
+  "haas_nacht_of_dag": {"wie": "haas", "regie": "a real question at a normal pace, clear, tired and confused", "stukken": [["stem/woord/h_is_het_nou", "Is het nou"], ["stem/woord/h_nacht", "nacht,"], ["stem/woord/h_of_dag", "of dag?"]]},
+  "lied_koe": {"wie": "koe", "regie": "mooing like a cow: one long, very low moo on the vowel", "keer": 1.4, "rust": 0.6, "stukken": [["stem/woord/ku_koe", "Kuuu."], ["", "Kuuu."]]},
+  "lied_eend": {"wie": "eend", "regie": "quacking like a duck, one short sharp syllable", "keer": 0.8, "rust": 0.5, "stukken": [["stem/woord/ke_eend", "Kuh!"], ["", "Kuh!"]]},
+  "lied_schaap": {"wie": "schaap", "regie": "bleating like a sheep, the vowel long and trembling", "keer": 1.4, "rust": 0.6, "stukken": [["stem/woord/le_schaap", "Lèèè."], ["", "Lèèè."]]},
+  "lied_geit": {"wie": "geit", "regie": "one short syllable with a full mouth, dry", "keer": 0.9, "rust": 0.5, "stukken": [["stem/woord/ku_geit0", "Kuu."], ["", "Kuu."]]},
+  "lied_haan": {"wie": "haan", "regie": "one syllable at a time, clear, bright and proud, like a teacher", "keer": 0.9, "rust": 0.5, "stukken": [["stem/woord/ku_haan", "Kuu."], ["stem/woord/ke_haan", "Kuh."], ["stem/woord/le_haan", "Luh."], ["", "Kuu."]]},
   "aftelspel": {"wie": "krul", "regie": "a counting-out rhyme, slow and even, a small bounce in every beat, funny at the end", "keer": 1.0, "rust": 0.6, "stukken": [["spelletjes/stem/vers/aftel_13", "Hup,"], ["spelletjes/stem/vers/aftel_14", "hup,"], ["spelletjes/stem/vers/aftel_15", "hup,"], ["spelletjes/stem/vers/aftel_16", "en jij bent"], ["spelletjes/stem/vers/aftel_17", "weg!"]]}
  },
  "woorden": {
-  "stem/woord": {"naam": "Naam", "nap": "Nap", "nep": "Nep", "oep": "Oep", "oeps": "Oeps", "pe": "Pe", "sad": "Sat", "tep": "Tep", "toob": "Toop", "zwaar": "Zwaar", "palm": "Palm", "toet": "Toet", "tuis": "Thuis", "eez": "Eez"},
+  "stem/woord": {"naam": "Naam", "nap": "Nap", "nep": "Nep", "oep": "Oep", "oeps": "Oeps", "pe": "Pe", "sad": "Sat", "tep": "Tep", "toob": "Toop", "zwaar": "Zwaar", "palm": "Palm", "toet": "Toet", "tuis": "Thuis", "eez": "Eez", "kom": "Kom", "mok": "Mok", "nuu": "Nu", "meer": "Meer", "blau": "Blauw", "dag": "Dag"},
   "spelletjes/stem/woord": {"krul": "Krul", "eend": "Eend", "geit": "Geit"}
  },
  "lettergrepen": {
