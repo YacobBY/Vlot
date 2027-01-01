@@ -3,7 +3,7 @@
 ## Al beslist (1 januari 2027)
 - **Online:** van Los hoofdstukje 1 tot en met 5 en de spelletjes. Gedaan.
 - **GitHub:** ja, openbaar, met een betere naam: **Vlot**. Gedaan.
-- **Eerst Hup.** Daar werken we nu aan.
+- **Eerst Hup.** Verhaal 2 en 3 zijn nu te spelen, met stemmen. Daarna kwamen de zomer van Los en verhaal 2 van Tenzij.
 - **Startblad:** op elk bord staat ook de naam van het spel. Gedaan.
 - **Geen poep**, ook niet als grapje. In Hup is het nu *pop*.
 - **Leesspel** blijft staan zoals het is, op GitHub en online. Kopiëren mag.
@@ -12,7 +12,9 @@
 ## Nieuw om te vragen
 - **Los, hoofdstukje 11:** Kip zit op een hoop *mest* (nest wordt mest). Mag dat, of valt dat ook onder "geen poep"? Het staat nog niet online.
 - **Hup:** in de denkballon van Krul komen na een verkeerde volgorde de gekleurde mondjes in de goede volgorde te staan. Goed zo, of moet een kind het langer zelf uitzoeken?
-- **Stemmen:** alles praat nu met voorlopige stemmen (`stemmen/keuze.json`). Kiezen kan nog steeds met de menu's.
+- **Stemmen:** alles praat nu met voorlopige stemmen (`stemmen/keuze.json`). Kiezen kan nog steeds met de menu's. Nieuw in het menu van Hup: Haan, Koe en Schaap. De slak in Los heeft voorlopig de stem van Krul.
+- **Muziek:** voor elk spel ligt er een titeldeuntje klaar (`kast/geluid/luister.html`). Wil je dat op het beginscherm, of blijft het daar stil zoals in Leesspel en Baab?
+- **Tenzij, verhaal 2, hoofdstukje 5** is lang. Wie halverwege ophoudt begint de volgende keer bij Bever of bij Raaf. Goed zo, of liever echt in tweeen?
 
 ## Hup
 - Mag het spel twee keer naar het kind luisteren (*mmm* terugzeggen, meekraaien)? Er staat steeds een manier met de vinger naast. (schrijver)
