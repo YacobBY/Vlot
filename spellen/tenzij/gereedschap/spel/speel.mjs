@@ -2,6 +2,7 @@
 // Speelt Tenzij in een browser zonder scherm, met een nagedaan kind dat leest, sleept en tikt, en maakt foto's.
 //   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | straat] [--vanaf 1] [--stop formulier] [--met hond,emmer = hiermee probeert het eerst] [--foto tmp/foto/a] [--echt = op het eigen tempo] [--max 50]
 //   --tot 10            stop zodra dit hoofdstukje begint (6 = verhaal 2, 90 = de straat): --hoofdstuk 1 --tot 90 is het hele verhaal achter elkaar
+//   --kies 2            begint bij de derde zin als het mag kiezen wat het zegt; --typ Aa,e,n,d,klaar = dit typt het
 //   --doet              zegt erbij wat het nagedane kind probeert
 //   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
 //   --alleen titel      alleen een foto van het beginscherm
@@ -24,7 +25,7 @@ const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
 const tik = async (v) => { await p.mouse.click(...mid(v)); };
 const sleep = async (van, naar, tussen) => { await p.mouse.move(...mid(van)); await p.mouse.down(); await p.mouse.move(mid(van)[0], mid(van)[1] - 20, { steps: 2 }); await p.mouse.move(...mid(naar), { steps: 7 }); await slaap(160); if (tussen) await tussen(); await p.mouse.up(); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
-let kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
+let typNr = 0, kiesNr = +opt('kies', 0), kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 const klaar = async () => { console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten'); await ctx.close(); await br.close(); srv.close(); process.exit(0); };
 while (Date.now() - begin < max) {
@@ -53,7 +54,7 @@ while (Date.now() - begin < max) {
     await slaap(420 + (keer % 7) * 110);                  // niet steeds in dezelfde maat: anders valt elke poging net in de tel dat het spel bezig is
   }
   else if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
-  else if (w.soort === 'weg') { const u = Object.keys(k).find((n) => n.startsWith('uitgang')) ; if (k['weg']) await tik(k['weg']); else if (u) await tik(k[u]); await slaap(700); }
+  else if (w.soort === 'weg') { const u = k['uitgang:' + w.wat] ? 'uitgang:' + w.wat : Object.keys(k).find((n) => n.startsWith('uitgang')); if (k['weg']) await tik(k['weg']); else if (u) await tik(k[u]); await slaap(700); }
   else if (w.soort === 'lees' && k.blad) { await tik(k.blad); await slaap(300); }
   else if (w.soort === 'leg') {
     const id = w.mag.find((i) => k['tas:' + i] || k['los:' + i]), van = k['tas:' + id] ?? k['los:' + id], doel = k['doel:' + w.wat] ?? k['kring:' + w.wat];
@@ -64,6 +65,7 @@ while (Date.now() - begin < max) {
   else if (w.soort === 'borden') { const l = ['bord2', 'bord1', 'bord3', 'bord6'], b2 = k['ding:' + l[bordNr++ % l.length]]; if (b2) await tik(b2); await slaap(600); }
   else if (w.soort === 'otter') { if (k['tas:friet'] && k['doel:otter']) await sleep(k['tas:friet'], k['doel:otter']); else if (k['dier:otter']) await tik(k['dier:otter']); await slaap(500); }
   else if (w.soort === 'woord' && k['woord:' + w.wat]) { await tik(k['woord:' + w.wat]); await slaap(400); }
+  else if (w.soort === 'kies' && !r.zegt) { const v = k['keus:' + (kiesNr++ % w.n)]; if (v) { if (keer < 3) await maakFoto('kiest'); await tik(v); } await slaap(450); }
   else if (w.soort === 'plat') { await tik(k.figuur); await slaap(350); }
   else if (w.soort === 'worden') { if (r.t.benen !== 1) await tik(k.figuur); else if (k['los:dier:maatje']) await sleep(k['los:dier:maatje'], k['kring:voet'], () => maakFoto('sleept-puntkomma')); await slaap(450); }
   else if (w.soort === 'zetgoed') {
@@ -72,7 +74,7 @@ while (Date.now() - begin < max) {
     else if (w.wat === 'zwaai' && k['los:handschoen']) await sleep(k['los:handschoen'], k['kring:hand']);
     await slaap(700);
   }
-  else if (w.soort === 'schrijf' && k.toets_b) { for (const t of ['b', 'o', 'klaar']) { await tik(k['toets_' + t]); await slaap(220); } }
+  else if (w.soort === 'schrijf' && k.toets_b) { for (const t of opt('typ', k.toets_Aa && typNr++ > 0 ? 'Aa,b,e,n,klaar' : 'b,o,klaar').split(',')) { await tik(k['toets_' + t]); await slaap(220); } }
   else if (w.soort === 'regel' && !r.zegt) {
     const woord = Object.keys(k).find((n) => n.startsWith('woord:'));
     if (keer === 1 && woord) { await tik(k[woord]); await slaap(500); await maakFoto('woord-open'); }

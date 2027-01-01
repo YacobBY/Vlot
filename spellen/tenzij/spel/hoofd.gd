@@ -10,7 +10,7 @@ signal gewisseld(naam: String)
 signal randen_veranderd()
 
 const OVERGANG := 0.16
-const LAATSTE := 10                     ## zoveel hoofdstukjes zijn er: 1 tot en met 5 is verhaal 1, 6 tot en met 10 verhaal 2
+const LAATSTE := 15                     ## zoveel hoofdstukjes zijn er: 1 tot en met 5 is verhaal 1, 6 tot en met 10 verhaal 2, 11 tot en met 15 verhaal 3
 const STRAAT := 90                      ## het vrije stuk straat: geen hoofdstukje, wel te spelen zoals een hoofdstukje
 
 static var nu: Hoofd

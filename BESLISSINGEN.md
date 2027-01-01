@@ -3,7 +3,7 @@
 ## Al beslist (1 januari 2027)
 - **Online:** van Los hoofdstukje 1 tot en met 5 en de spelletjes. Gedaan.
 - **GitHub:** ja, openbaar, met een betere naam: **Vlot**. Gedaan.
-- **Eerst Hup.** Verhaal 2 en 3 zijn nu te spelen, met stemmen. Daarna kwamen de zomer van Los, verhaal 2 van Tenzij, en verhaal 2 en 3 van Bron.
+- **Eerst Hup.** Verhaal 2 en 3 zijn nu te spelen, met stemmen. Daarna kwamen de zomer van Los, verhaal 2 en 3 van Tenzij, en verhaal 2 en 3 van Bron.
 - **Startblad:** op elk bord staat ook de naam van het spel. Gedaan.
 - **Geen poep**, ook niet als grapje. In Hup is het nu *pop*.
 - **Leesspel** blijft staan zoals het is, op GitHub en online. Kopiëren mag.
@@ -18,6 +18,7 @@
 - **Bron, verhaal 2, hoofdstuk 7:** het kind kijkt acht tellen uit het raam, schrijft op wat het zag, en ziet dan zijn versie naast de echte. Er komt geen cijfer. Goed zo?
 - **Bron, verhaal 3:** onder de valse krant staat nu "Gemaakt door: jij." Wil je dat het spel een naam vraagt (die blijft op het toestel), of is dit goed?
 - **Bron, verhaal 3, slot:** er drijft een fles aan met *HOI* erin, geschreven door een kind van zes. Het kind schrijft terug, in hoogstens zes korte woorden, en de reiger brengt het stroomopwaarts. In Los komt die zin nog niet aan. Wil je dat de twee spellen op hetzelfde toestel elkaar zo een briefje sturen?
+- **Tenzij, verhaal 3, slot:** het kind schrijft zelf hoe de eerste regel afloopt (*..., tenzij het regent*), en die regel hangt daarna op het beginscherm, alleen op dit toestel. Alles mag, ook onzin. Goed zo?
 - **Tenzij, verhaal 2, hoofdstukje 5** is lang. Wie halverwege ophoudt begint de volgende keer bij Bever of bij Raaf. Goed zo, of liever echt in tweeen?
 
 ## Hup

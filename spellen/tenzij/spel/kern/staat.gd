@@ -10,7 +10,7 @@ signal veranderd()
 signal instelling_veranderd(naam: String, waarde: Variant)
 
 const BESTAND := "user://tenzij.json"
-const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "geleerd": {}, "gevonden": [], "verboden": [], "naam": "", "kaderegel": "", "kade": 0, "verder": "", "was": "paraplu", "instellingen": {}}
+const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "geleerd": {}, "gevonden": [], "verboden": [], "naam": "", "kaderegel": "", "kade": 0, "race": {}, "verder": "", "was": "paraplu", "instellingen": {}}
 
 var plek := "loketten"
 var gegevens: Dictionary = LEEG.duplicate(true)

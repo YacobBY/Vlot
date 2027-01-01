@@ -8,6 +8,7 @@ extends Node
 ##   await r.leer("paraplu", s)                                 de ambtenaar plakt er een strookje bij, en dat geldt vanaf dan ook
 ##   var wat := await r.leg_op("blad:naam", ["stempel_niemand"], [...])      wacht tot een van deze dingen daar neergelegd is
 ##   await r.tik("klok", [...])                                 wacht op een tik op dit ding of dier
+##   var nr := await r.kies(["Graag.", "Straks."])               onder in beeld staat wat jij kunt zeggen; het kind leest het, en kiest
 ##   await r.lees([{"t": "..."}])                               een papier voor je neus, tot je erop tikt
 ## Niets is fout. Blijft het stil (of tikt het kind op Puntkomma), dan komt er een hint; is er dan nog niets gebeurd, dan doet een handje het voor.
 ## Elke stap houdt meteen op als het verhaal gestopt is (`gestopt`).
@@ -73,6 +74,7 @@ func vlakken() -> Dictionary:
 	for id: String in handen.vind: if handen._vlak_los(id).has_area(): uit["ding:" + id] = handen._vlak_los(id)
 	for id: String in wereld.dieren(): if id != "speler" and wereld.dier(id).visible: uit["dier:" + id] = handen._scherm(wereld.dier(id).vlak())
 	if handen.overal: uit["blad"] = Rect2(wereld.size.x * 0.5 - 20.0, tas.position.y - 60.0, 40, 40)
+	if keuze != null and is_instance_valid(keuze): uit.merge(keuze.vlakken(), true)
 	if _script != null and _script.has_method("vlakken"): uit.merge(_script.vlakken(), true)
 	return uit
 
@@ -190,7 +192,7 @@ func deeltjes(soort: String, waar: Vector2, n := 8, breed := 12.0) -> void: if o
 func zet_ding(id: String, plaat: String, waar: Vector2, hoog := 0.0, diep := 0.0) -> void:
 	if not op_plek(): return
 	var v := Platen.van_plek(wereld.plek, waar)
-	wereld._maak_ding({"id": id, "atlas": "spul" if Platen._atlas("res://beeld/spul").has(plaat) else "spul2", "plaat": plaat, "beeld": [plaat], "x": v.x, "z": v.y, "y": hoog, "d": diep})
+	wereld._maak_ding({"id": id, "atlas": Platen._vel("spul", plaat).get_file(), "plaat": plaat, "beeld": [plaat], "x": v.x, "z": v.y, "y": hoog, "d": diep})
 	wereld._beeld_nu(wereld.ding(id), true)
 
 func vul_tas(l: Array) -> void:
@@ -341,6 +343,33 @@ func lees_bord(hints: Array = []) -> void:
 	_wacht = {"soort": "", "wat": ""}
 	bord.weg()
 
+## Wat zeg jij? Onder in beeld staan een paar zinnen (of het begin van een zin, met een paar woorden), het kind leest ze en kiest er een. Geeft het nummer.
+var keuze: Keuze
+func kies(opties: Array, begin_ := "", hints: Array = []) -> int:
+	if not op_plek(): return 0
+	keuze = Keuze.new()
+	keuze.opties = opties
+	keuze.begin = begin_
+	keuze.gesprek = gesprek
+	wereld.hang_op(keuze)
+	keuze.get_parent().move_child(keuze, -1)                         # boven de handen: dit wil zijn eigen tikken
+	keuze.leg(Rect2(tas.position, tas.size))
+	keuze.terug.connect(func() -> void: Hoofd.nu.naar_titel())
+	var k := keuze
+	wereld.resized.connect(func() -> void: if is_instance_valid(k) and op_plek(): k.leg(Rect2(tas.position, tas.size)))
+	_wacht = {"soort": "kies", "wat": begin_, "n": opties.size()}
+	var nr := [0]
+	await wacht_op(func() -> bool: return not is_instance_valid(k) or k.nr >= 0, hints + [func() -> void:
+		if is_instance_valid(k):                                     # het handje gaat ze langs, een voor een; het zegt niet welke
+			k.wijst = nr[0] % opties.size()
+			nr[0] += 1])
+	_wacht = {"soort": "", "wat": ""}
+	var uit := k.nr if is_instance_valid(k) else 0
+	if not gestopt: await pauze(0.25)
+	if is_instance_valid(k): k.queue_free()
+	keuze = null
+	return maxi(0, uit)
+
 ## De weg naar buiten is open: wacht tot het kind erheen loopt.
 func weg_door(uitgang: String, hints: Array = []) -> void:
 	if gestopt: return
@@ -440,8 +469,8 @@ func toon_blad(l: Array, bovenaan := false) -> void:
 func blad_weg() -> void: if op_plek(): blad.weg()
 
 ## Een papier om te lezen; een tik erop, en het gaat weg.
-func lees(l: Array, hints: Array = []) -> void:
-	toon_blad(l)
+func lees(l: Array, hints: Array = [], bovenaan := false) -> void:
+	toon_blad(l, bovenaan)
 	_wacht = {"soort": "lees", "wat": "blad"}
 	_getikt = ""
 	blad.verder = true

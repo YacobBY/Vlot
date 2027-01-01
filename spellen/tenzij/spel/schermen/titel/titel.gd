@@ -70,6 +70,7 @@ func _verzamel() -> Array:
 	var uit := []
 	var l: Array = Staat.gegevens["verboden"].duplicate()
 	l.reverse()                                                    # de nieuwste voorop
+	if Staat.gegevens["race"].has("regel1"): uit.append([["1. " + str(Staat.gegevens["race"]["regel1"]), false]])      # de eerste regel, zoals jij hem afmaakte
 	if Staat.gegevens["kaderegel"] != "": uit.append([[Staat.gegevens["kaderegel"], false]])      # jouw goede regel, van de Sluiskade
 	for v: Dictionary in l: uit.append([[Regels.verbod(v), true]])
 	var w: Array = Regels.geleerd.keys()

@@ -1,4 +1,4 @@
-# Tenzij: het kunstje, verhaal 1 en verhaal 2, de stand (1 januari 2027)
+# Tenzij: het kunstje en drie verhalen, de stand (1 januari 2027)
 
 ## Wat er is
 - **De regelmachine** (`spel/kern/regels.gd`, gegevens in `spel/regels/regels.json`). Een regel, een omschrijving en een ding zijn gegevens; de wereld rekent steeds uit of een regel geldt. Er is geen lijst met goede antwoorden. De regel leert van het kind: er komt een strookje bij ("behalve een emmer") en dat geldt meteen echt. Alles blijft bewaard op het toestel. Werkt er niets meer, dan komt er als laatste zin: *Wie dit helemaal uitleest, mag ook.*
@@ -13,7 +13,14 @@
   - 9 *De deur*: je mag het oudste bordje echt weghalen, en ziet wat er dan gebeurt.
   - 10 *Een goede regel*: het kind maakt zelf een regel uit strookjes (`ui/regelbouw.gd`), hangt hem op, en iedereen doet precies wat er staat. Raaf vindt hoogstens vier gaten. De regel die houdt hangt daarna op het beginscherm. Het is lang: wie halverwege ophoudt begint straks waar hij was.
   - Wat de hoofdstukjes delen staat in `verhaal/kade.gd` en `verhaal/deur.gd`. De plaatjes: `gereedschap/kunst/kade.py` haalt ze uit de kast.
-- **Het beginscherm**, met Verder, drie verhalen (3 is nog dicht), De straat en Spelletjes.
+- **Verhaal 3, De race met driehonderd regels** (`hoofdstuk11.gd` tot `hoofdstuk15.gd`), woord voor woord naar `tenzij-3.md`:
+  - 11 *Het is dinsdag*: op dinsdag rijmt men aan het loket. Het kind kiest het laatste woord van zijn zin; wat rijmt krijgt het mee, en dat ligt in de race in zijn boot. Dan schrijft het zijn badkuip in: een boot is alles wat drijft en een naam heeft, en een naam begint met een hoofdletter.
+  - 12 *Raaf*: in de Laan vol a, i, o, u bestaat de letter e niet. Kies je een zin met een e, dan vallen ze uit je tekstballon en blijven ze op straat liggen (`ui/laanballon.gd`, `ui/straatletters.gd`), en Uil antwoordt op wat er overblijft. In de laan heeft geen enkele gesproken zin een e.
+  - 13 *Klem*: twee boten met een natte vlag wachten op elkaar. Er zijn zes manieren eruit die kloppen en twee die net niet kloppen; er is geen lijst, alleen regel 88.
+  - 14 *De streep*: er is er geen, dus legt iedereen er zelf een. Het kind kan krijt, een natte vinger, een touw, een tomaat, zijn vlag of Puntkomma gebruiken.
+  - 15 *Regel 1*: hij zat onder de badkuip. Het kind plakt er een strookje onder, en schrijft bij *tenzij* zelf hoe hij afloopt. Die regel hangt daarna op het beginscherm.
+  - Gedeeld: `verhaal/race.gd` (wat het kind koos blijft bewaard, de boten die wegvaren) en `verhaal/start.gd` (de startsteiger, zwemmen, bordjes die omklappen). Kiezen wat je zegt: `ui/keuze.gd`, met `r.kies([...])`. De plaatjes: `gereedschap/kunst/race.py`.
+- **Het beginscherm**, met Verder, drie verhalen, De straat en Spelletjes.
 
 - **Na de eerste proefspeler** (`PROEFVERSLAG-verhaal.md`, een eenvoudig model als kind van tien) is dit anders:
   - Wat je op je figuur loslaat telt ruim, en wat het verhaal in je hand wil schuift daar zelf heen (de sleutel, het kaartje, de handschoen). In het magazijn zat daar een echte val: de sleutel bleef bij je voeten liggen en was niet meer op te pakken.
@@ -50,7 +57,7 @@
 - In de straat ligt het open regelbord over de bovenste borden; het gaat pas weg als je een ander bord kiest.
 - Van de "kleine dingen om te vinden" uit de tekst ontbreekt nog de laars in de tas van Otter.
 - De stemmen zijn voorlopig: gekozen op metingen, niet met oren. Wat de regelmachine zelf zegt blijft tekst.
-- Verhaal 2 is door een nagedaan kind gespeeld, in de proeven en in de browser, niet door een proefspeler. In hoofdstukje 6 tot en met 8 ontbreken een paar kleine dingen uit de tekst: de fles in de maneschijn, de punaises die omvallen.
+- Verhaal 2 en 3 zijn door een nagedaan kind gespeeld, in de proeven en in de browser, niet door een proefspeler. In hoofdstukje 6 tot en met 8 ontbreken een paar kleine dingen uit de tekst: de fles in de maneschijn, de punaises die omvallen.
 - **Niet geprobeerd op een echte telefoon of tablet**, alleen in een browser zonder scherm en in een onzichtbaar venster (360 x 640, 360 x 780, 768 x 1024, 1024 x 768). Slepen met een echte vinger moet iemand dus nog voelen.
 - **Of een kind het nu snapt is niet opnieuw bekeken.** Het hele verhaal (hoofdstukje 1 tot en met 5) is om 03:09 achter elkaar in de browser gespeeld, zonder fouten; maar door een nagedaan kind dat weet wat het moet doen. Laat nog een keer een proefspeler los, vooral op het magazijn en de brief.
 - `test.sh` slaat de vinger over en zag de val met de sleutel dus niet. Na een verandering aan slepen of tikken: ook `speel.mjs` of `foto.sh` (opdracht `naar:sleutel:150:250` laat iets op een punt los).

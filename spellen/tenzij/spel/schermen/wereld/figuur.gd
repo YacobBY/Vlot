@@ -129,7 +129,7 @@ func ding_vlak(slot: String) -> Rect2:
 func _kleed(slot: String, houding_ := "rust") -> void:
 	var s: Sprite2D = _ding[slot]
 	var id: String = t[slot]
-	var q := Spullen.plaat(id, houding_, 3 if slot == "hand" and kant() == 3 else 0)
+	var q := Spullen.plaat(id, houding_, 3 if slot == "hand" and kant() == 3 else 0, slot == "boven")
 	if q == null: return
 	s.texture = q.tex
 	s.offset = q.schuif if Regels.ding(id).has("dier") else Vector2(-floorf(q.tex.region.size.x * 0.5), -q.tex.region.size.y)

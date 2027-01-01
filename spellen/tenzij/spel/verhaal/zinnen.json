@@ -1596,6 +1596,744 @@
    "kijk": "deur",
    "regie": "Loud, every word separate, a glare at Raaf and then almost a grin."
   },
+  "het_is_dinsdag": {
+   "wie": "puntkomma",
+   "tekst": "Het is dinsdag; het spijt mij zeer.",
+   "kijk": "bord",
+   "regie": "Apologising for the calendar, sincerely."
+  },
+  "drijft_dat": {
+   "wie": "raaf",
+   "tekst": "Drijft dat?",
+   "kijk": "badkuip",
+   "regie": "Two cool words in passing, not unfriendly, not friendly."
+  },
+  "wie_staat_daar": {
+   "wie": "reiger",
+   "tekst": "Wie staat daar voor mijn loket?",
+   "kijk": "",
+   "regie": "Verse, four beats, spoken stiffly by someone who hates verse."
+  },
+  "wat_komt_u_doen": {
+   "wie": "reiger",
+   "tekst": "Wat komt u doen? Ik heb geen tijd.",
+   "kijk": "",
+   "regie": "Verse, clipped, through gritted beak, stress on 'tijd'."
+  },
+  "het_loket_gaat_dicht": {
+   "wie": "reiger",
+   "tekst": "Het loket gaat dicht. Het is al laat.",
+   "kijk": "klok",
+   "regie": "Verse, weary, stress on 'laat', glad it is the last one."
+  },
+  "het_spijt_mij": {
+   "wie": "reiger",
+   "tekst": "Het spijt mij. Ik weet niet wat.",
+   "kijk": "",
+   "regie": "Genuinely sorry and genuinely puzzled."
+  },
+  "volgende_3": {
+   "wie": "reiger",
+   "tekst": "Volgende.",
+   "kijk": "",
+   "regie": "Flat, to an empty hall."
+  },
+  "vervelend_ding": {
+   "wie": "reiger",
+   "tekst": "Dat is een heel vervelend ding.",
+   "kijk": "bel",
+   "regie": "Forced to rhyme with a bell: searching, then the line comes out stiff and deeply annoyed, stress on 'ding'."
+  },
+  "hoor_hoe_zijn_zin_ophoudt": {
+   "wie": "puntkomma",
+   "tekst": "Hoor hoe zijn zin ophoudt; zo moet de uwe ook ophouden.",
+   "kijk": "",
+   "regie": "Whispered tip."
+  },
+  "er_staan_er_drie": {
+   "wie": "puntkomma",
+   "tekst": "Loket; er staan er drie die zo klinken.",
+   "kijk": "",
+   "regie": "Stress on 'loket', helpful."
+  },
+  "u_komt_voor_de_race": {
+   "wie": "reiger",
+   "tekst": "Woensdag. U komt voor de race.",
+   "kijk": "bord",
+   "regie": "Relief on the first word, then business as usual."
+  },
+  "regel_een_is_zoek": {
+   "wie": "reiger",
+   "tekst": "Regel een is zoek. Al heel lang.",
+   "kijk": "reglement",
+   "regie": "An embarrassing fact stated with dignity."
+  },
+  "de_andere_gelden": {
+   "wie": "reiger",
+   "tekst": "De andere gelden.",
+   "kijk": "reglement",
+   "regie": "Firm."
+  },
+  "hij_was_kort": {
+   "wie": "schildpad",
+   "tekst": "Regel een. Die heb ik nog gekend. Hij was kort.",
+   "kijk": "reglement",
+   "regie": "Slow, fond, reaching for a memory that will not come."
+  },
+  "drijft_het": {
+   "wie": "reiger",
+   "tekst": "Drijft het.",
+   "kijk": "badkuip",
+   "regie": "Checklist question, no question mark."
+  },
+  "dat_is_het_eendje": {
+   "wie": "reiger",
+   "tekst": "Dat is het eendje. Niet het bad.",
+   "kijk": "badkuip",
+   "regie": "Precise, unimpressed."
+  },
+  "naam": {
+   "wie": "reiger",
+   "tekst": "Naam.",
+   "kijk": "badkuip",
+   "regie": "One word, pen ready."
+  },
+  "een_woord_geen_naam": {
+   "wie": "reiger",
+   "tekst": "Dat is een woord. Geen naam.",
+   "kijk": "badkuip",
+   "regie": "Patient correction."
+  },
+  "startnummer_zeven": {
+   "wie": "reiger",
+   "tekst": "Een boot. Startnummer zeven.",
+   "kijk": "badkuip",
+   "regie": "Brisk and matter-of-fact, a clerk reading out a start number, short and light."
+  },
+  "onder_naam_zit_een_stippellijn": {
+   "wie": "puntkomma",
+   "tekst": "Onder naam zit een stippellijn; u weet wat u te doen staat.",
+   "kijk": "reglement",
+   "regie": "Light nudge."
+  },
+  "een_hoofdletter_vooraan": {
+   "wie": "puntkomma",
+   "tekst": "Een hoofdletter vooraan; dan is elk woord een naam.",
+   "kijk": "reglement",
+   "regie": "Pleased with the trick."
+  },
+  "uw_vlag_de_laan": {
+   "wie": "reiger",
+   "tekst": "Uw vlag. De laan. Voor de start.",
+   "kijk": "reglement",
+   "regie": "Three instructions, pointing with his beak."
+  },
+  "ik_durfde_niet": {
+   "wie": "puntkomma",
+   "tekst": "De Laan vol a, i, o, u; daar ben ik nooit geweest. Ik durfde niet.",
+   "kijk": "",
+   "regie": "Names the letters as sounds, slowly; then small and honest."
+  },
+  "de_wezel_drijft": {
+   "wie": "reiger",
+   "tekst": "De wezel drijft. De wezel heeft een naam.",
+   "kijk": "puntkomma",
+   "regie": "Ticking two boxes, completely serious."
+  },
+  "startnummer_acht": {
+   "wie": "reiger",
+   "tekst": "Startnummer acht.",
+   "kijk": "puntkomma",
+   "regie": "Stamp in the voice."
+  },
+  "ik_trek_mij_terug": {
+   "wie": "puntkomma",
+   "tekst": "Ik trek mij terug; met uw goedvinden.",
+   "kijk": "",
+   "regie": "Very polite, slightly panicked."
+  },
+  "u_heeft_gewonnen": {
+   "wie": "reiger",
+   "tekst": "U heeft gewonnen.",
+   "kijk": "streep",
+   "regie": "Solemn congratulation."
+  },
+  "de_race_begint_over_een_uur": {
+   "wie": "reiger",
+   "tekst": "De race begint over een uur.",
+   "kijk": "",
+   "regie": "Same solemn tone, no sense of contradiction."
+  },
+  "wat_wil_jij_in_ons_pad": {
+   "wie": "uil",
+   "tekst": "Hallo. Wat wil jij in ons pad?",
+   "kijk": "",
+   "regie": "Slow, round and sleepy, one eye open; every word chosen with care."
+  },
+  "wat": {
+   "wie": "uil",
+   "tekst": "Wat?",
+   "kijk": "",
+   "regie": "Mild, honestly not understanding."
+  },
+  "wat_zal_dat_zijn": {
+   "wie": "uil",
+   "tekst": "Wat zal dat zijn?",
+   "kijk": "",
+   "regie": "Puzzled, kindly."
+  },
+  "raaf_is_uit": {
+   "wie": "uil",
+   "tekst": "Raaf is uit. Wacht maar bij mij.",
+   "kijk": "deur",
+   "regie": "Warm and unhurried."
+  },
+  "ik_maak_jouw_vlag": {
+   "wie": "uil",
+   "tekst": "Ik maak jouw vlag. Kom maar.",
+   "kijk": "",
+   "regie": "Warm, a craftswoman welcoming a customer."
+  },
+  "kijk_naar_dat_bord": {
+   "wie": "puntkomma",
+   "tekst": "Kijk naar dat bord; wat staat daar nooit op?",
+   "kijk": "bord1",
+   "regie": "Whispered, careful, choosing each word as if stepping on stones."
+  },
+  "daar_viel_wat": {
+   "wie": "puntkomma",
+   "tekst": "Daar valt wat; pak nu wat past in dit pad.",
+   "kijk": "",
+   "regie": "Careful, a little proud that he manages it."
+  },
+  "warm_sap_van_blad": {
+   "wie": "uil",
+   "tekst": "Wil jij th... warm sap van blad?",
+   "kijk": "kopje",
+   "regie": "Starts the forbidden word, stops on 'th', recovers smoothly."
+  },
+  "wat_2": {
+   "wie": "uil",
+   "tekst": "Wat?",
+   "kijk": "",
+   "regie": "Mild, cup held in mid-air."
+  },
+  "kok_wij_nooit": {
+   "wie": "uil",
+   "tekst": "Kok? Wij? Nooit. Ik kook, al jaar na jaar.",
+   "kijk": "kopje",
+   "regie": "Slow, round, a little amused at the idea of having a cook."
+  },
+  "wat_3": {
+   "wie": "uil",
+   "tekst": "Wat?",
+   "kijk": "puntkomma",
+   "regie": "Mild, looking at the weasel."
+  },
+  "dag_puntkomma": {
+   "wie": "uil",
+   "tekst": "Dag, P... dag, Puntkomma.",
+   "kijk": "puntkomma",
+   "regie": "Starts on 'P', stops, then says the full name slowly, tasting it."
+  },
+  "wat_klinkt_dat_mooi": {
+   "wie": "puntkomma",
+   "tekst": "Wat klinkt dat mooi; zo vaak als u wilt.",
+   "kijk": "",
+   "regie": "Very quiet, overwhelmed, trying to stay formal."
+  },
+  "puntkomma_drie_maal": {
+   "wie": "uil",
+   "tekst": "Puntkomma. Puntkomma. Puntkomma.",
+   "kijk": "puntkomma",
+   "regie": "Three times, slow and pleased, like trying a new sweet."
+  },
+  "ik_blijf_in_dit_pad": {
+   "wie": "puntkomma",
+   "tekst": "Ik blijf in dit pad.",
+   "kijk": "",
+   "regie": "Decided, happy, no semicolon for once."
+  },
+  "hoor_ik_aan_wat_jij_vaart": {
+   "wie": "uil",
+   "tekst": "Jouw boot. Wat is zijn naam?",
+   "kijk": "",
+   "regie": "A polite question, needle ready."
+  },
+  "ik_naai_wat_mag": {
+   "wie": "uil",
+   "tekst": "Ik naai wat mag.",
+   "kijk": "vlag",
+   "regie": "Matter-of-fact, stitching."
+  },
+  "houd_hoog": {
+   "wie": "uil",
+   "tekst": "Houd hoog; nat is kwijt.",
+   "kijk": "vlag",
+   "regie": "A warning, gentle but meant."
+  },
+  "dit_gaat_om_u": {
+   "wie": "puntkomma",
+   "tekst": "Dit gaat om u; hij wil dat u blijft waar u ligt.",
+   "kijk": "deur",
+   "regie": "Low and alarmed, still picking his words."
+  },
+  "jij_las_dat_al": {
+   "wie": "raaf",
+   "tekst": "Jij las dat al. Tja.",
+   "kijk": "",
+   "regie": "Calm, not embarrassed in the least."
+  },
+  "ik_vaar_in_o": {
+   "wie": "raaf",
+   "tekst": "Ik vaar in O. Jij in dat bad.",
+   "kijk": "",
+   "regie": "Cool, stating the match-up; says the boat's name as the long sound 'oo'."
+  },
+  "wat_raaf": {
+   "wie": "raaf",
+   "tekst": "Wat?",
+   "kijk": "",
+   "regie": "Pretending not to understand, amused."
+  },
+  "ik_kan_dat_jij_ook": {
+   "wie": "raaf",
+   "tekst": "Waarom? Ik kan dat. Jij ook, dacht ik.",
+   "kijk": "",
+   "regie": "Thoughtful, almost a compliment."
+  },
+  "bok_waar": {
+   "wie": "raaf",
+   "tekst": "Bok? Waar?",
+   "kijk": "",
+   "regie": "Two short, honestly alarmed questions; the only time he is caught off guard."
+  },
+  "tot_straks_bij_start": {
+   "wie": "raaf",
+   "tekst": "Tot straks. Bij start.",
+   "kijk": "",
+   "regie": "Short, a nod in the voice."
+  },
+  "ik_kom_al": {
+   "wie": "puntkomma",
+   "tekst": "Ik kom al; ooit woon ik in dit pad.",
+   "kijk": "",
+   "regie": "Dreamy, reluctant."
+  },
+  "de_start_is_over_tien_minuten": {
+   "wie": "otter",
+   "tekst": "Hèhè! De start is over tien minuten!",
+   "kijk": "",
+   "regie": "Bursting out from around the corner, loud, relieved to have his e's back."
+  },
+  "achtentachtig": {
+   "wie": "puntkomma",
+   "tekst": "Achtentachtig; dat stond op zijn deur, met andere woorden.",
+   "kijk": "bord1",
+   "regie": "Low and quick, a warning between friends."
+  },
+  "jij_zou_ook_wat_moeten_doen": {
+   "wie": "raaf",
+   "tekst": "Ik lees. Jij zou ook wat moeten doen.",
+   "kijk": "",
+   "regie": "Calm, almost helpful, which is unsettling."
+  },
+  "hm_2": {
+   "wie": "raaf",
+   "tekst": "Hm.",
+   "kijk": "vlag",
+   "regie": "A short low hum of respect."
+  },
+  "ik_hoef_nergens_heen": {
+   "wie": "raaf",
+   "tekst": "Dat wist ik. Ik hoef nergens heen.",
+   "kijk": "",
+   "regie": "Unbothered, settling back to read."
+  },
+  "op_uw_plaatsen": {
+   "wie": "reiger",
+   "tekst": "Op uw plaatsen.",
+   "kijk": "",
+   "regie": "Ceremonial, slow."
+  },
+  "een_open": {
+   "wie": "bever",
+   "tekst": "Een. Open.",
+   "kijk": "deur",
+   "regie": "Loud and short over the water."
+  },
+  "wij_wachten_op_hem": {
+   "wie": "puntkomma",
+   "tekst": "Wij wachten op hem; hij wacht op ons. Dat duurt.",
+   "kijk": "",
+   "regie": "Dry despair, clinging to the tap."
+  },
+  "droog_maar_ooit_nat": {
+   "wie": "reiger",
+   "tekst": "Droog. Maar ooit nat.",
+   "kijk": "vlag",
+   "regie": "Called from the quay, regretful and exact."
+  },
+  "ik_blijf": {
+   "wie": "raaf",
+   "tekst": "Ik blijf.",
+   "kijk": "",
+   "regie": "Two quiet words, settled."
+  },
+  "dit_is_een_doek": {
+   "wie": "puntkomma",
+   "tekst": "Mijn zakdoek voor bijzondere dagen; hij is nog nooit nat geweest.",
+   "kijk": "",
+   "regie": "Brave and a little shy; the second half says more than he means it to."
+  },
+  "niet_eerder_dan_hij": {
+   "wie": "puntkomma",
+   "tekst": "Niet eerder dan hij; over tegelijk staat er niets.",
+   "kijk": "bord1",
+   "regie": "Slow, a clerk reading between two words."
+  },
+  "er_ligt_een_touw": {
+   "wie": "puntkomma",
+   "tekst": "Er ligt een touw in de boot; twee boten aan een touw vertrekken samen.",
+   "kijk": "touw",
+   "regie": "Plainer hint, encouraging."
+  },
+  "geen_vlag_geen_natte": {
+   "wie": "reiger",
+   "tekst": "Geen vlag. Dan ook geen natte.",
+   "kijk": "vlag",
+   "regie": "Called from the quay, exact, a little put out that it is true."
+  },
+  "hij_blijft_een_o": {
+   "wie": "raaf",
+   "tekst": "Veeg maar. Welke letter zie je nu?",
+   "kijk": "",
+   "regie": "Without looking up from his book, calm; he already knows the answer and waits for the listener to see it."
+  },
+  "niet_hetzelfde_als_nooit": {
+   "wie": "raaf",
+   "tekst": "Niet eerder. Dat is niet hetzelfde als nooit.",
+   "kijk": "bord1",
+   "regie": "Slow, conceding a point to himself."
+  },
+  "wie_heeft_jou_dat_geleerd": {
+   "wie": "raaf",
+   "tekst": "Wie heeft jou dat geleerd?",
+   "kijk": "",
+   "regie": "A real question, curious, eyes flicking to the weasel."
+  },
+  "ik_tel": {
+   "wie": "raaf",
+   "tekst": "Ik tel. Jij telt te snel.",
+   "kijk": "",
+   "regie": "Firm, not rude."
+  },
+  "drie_twee_een": {
+   "wie": "raaf",
+   "tekst": "Drie. Twee. Een.",
+   "kijk": "",
+   "regie": "Even, exact, a full second between each word."
+  },
+  "nog_nooit_gezien": {
+   "wie": "bever",
+   "tekst": "Een. Dat heb ik nog nooit gezien.",
+   "kijk": "touw",
+   "regie": "Gruff wonder."
+  },
+  "honderdveertien": {
+   "wie": "raaf",
+   "tekst": "Honderdveertien is ook aardig.",
+   "kijk": "",
+   "regie": "Offhand, as if recommending a book."
+  },
+  "bezwaar": {
+   "wie": "meeuw",
+   "tekst": "Bezwaar!",
+   "kijk": "",
+   "regie": "Loud, crisp and self-important, calling out in court, every sound clear."
+  },
+  "als_boot_en_als_schipper": {
+   "wie": "schildpad",
+   "tekst": "Ik ben ingeschreven als boot. En als schipper. Vroeger mocht dat niet.",
+   "kijk": "",
+   "regie": "Slow, content, drifting away."
+  },
+  "waar_is_de_streep": {
+   "wie": "otter",
+   "tekst": "Eerst! Ik was eerst! Waar is de streep?",
+   "kijk": "",
+   "regie": "Out of breath, triumphant, then honestly puzzled."
+  },
+  "niet_aangeleverd": {
+   "wie": "reiger",
+   "tekst": "De streep is niet aangeleverd.",
+   "kijk": "",
+   "regie": "Official embarrassment, each word placed carefully."
+  },
+  "toen_won_de_burgemeester": {
+   "wie": "schildpad",
+   "tekst": "Er was er vroeger ook geen. Toen won altijd de burgemeester.",
+   "kijk": "",
+   "regie": "Slow, fond, no complaint in it."
+  },
+  "over_zeven_strepen": {
+   "wie": "otter",
+   "tekst": "Over de streep! Over zeven strepen! Gewonnen!",
+   "kijk": "",
+   "regie": "Jumping, louder with each sentence."
+  },
+  "u_heeft_gewonnen_2": {
+   "wie": "reiger",
+   "tekst": "U heeft gewonnen.",
+   "kijk": "",
+   "regie": "Solemn, correct."
+  },
+  "die_had_u_vroeger_niet": {
+   "wie": "schildpad",
+   "tekst": "Dat zijn strepen. Die had u vroeger niet.",
+   "kijk": "sok",
+   "regie": "Slow and interested, no mischief intended."
+  },
+  "u_heeft_ook_gewonnen": {
+   "wie": "reiger",
+   "tekst": "U heeft ook gewonnen.",
+   "kijk": "",
+   "regie": "Solemn, slightly strained, a turtle on his leg."
+  },
+  "ik_ben_een_streep": {
+   "wie": "puntkomma",
+   "tekst": "Ik ben een streep; dat is weer eens iets anders.",
+   "kijk": "",
+   "regie": "Lying flat, dignified, mildly pleased."
+  },
+  "dat_is_een_vlek": {
+   "wie": "reiger",
+   "tekst": "Dat is een vlek.",
+   "kijk": "",
+   "regie": "Flat verdict."
+  },
+  "er_staat_wat_een_streep_is": {
+   "wie": "puntkomma",
+   "tekst": "Er is geen streep; er staat wel wat een streep is.",
+   "kijk": "bord6",
+   "regie": "Quiet hint under the noise."
+  },
+  "wat_u_bij_u_heeft": {
+   "wie": "puntkomma",
+   "tekst": "Veel langer dan breed; kijkt u eens wat u bij u heeft.",
+   "kijk": "",
+   "regie": "Standing very straight while he says it."
+  },
+  "tegelijk": {
+   "wie": "reiger",
+   "tekst": "Tegelijk.",
+   "kijk": "",
+   "regie": "One troubled word."
+  },
+  "dat_is_er_een": {
+   "wie": "reiger",
+   "tekst": "Er staat: de winnaar. Dat is er een.",
+   "kijk": "bord6",
+   "regie": "Reading, then concluding, unhappy with the conclusion."
+  },
+  "ik_dus": {
+   "wie": "otter",
+   "tekst": "Ik dus!",
+   "kijk": "",
+   "regie": "Instant, cheerful."
+  },
+  "nog_overheen_aan_het_gaan": {
+   "wie": "schildpad",
+   "tekst": "Ik ben er nog overheen aan het gaan.",
+   "kijk": "sok",
+   "regie": "Slow, busy."
+  },
+  "wie_was_het_eerst": {
+   "wie": "raaf",
+   "tekst": "Wie was het eerst, als iedereen een eigen streep heeft?",
+   "kijk": "",
+   "regie": "Quiet and clear, cutting through; he truly wants to know."
+  },
+  "u_ging_woensdag_al": {
+   "wie": "puntkomma",
+   "tekst": "U ging woensdag al over een streep; ik zeg het maar.",
+   "kijk": "",
+   "regie": "Modest, dropping a bomb politely."
+  },
+  "dat_was_voor_de_start": {
+   "wie": "reiger",
+   "tekst": "Dat was voor de start.",
+   "kijk": "",
+   "regie": "Quick, sure of himself."
+  },
+  "staat_er_na_de_start": {
+   "wie": "raaf",
+   "tekst": "Staat er dat het na de start moet?",
+   "kijk": "bord6",
+   "regie": "Slow and level; he waits while Reiger looks it up."
+  },
+  "de_rivier_is_een_streep": {
+   "wie": "puntkomma",
+   "tekst": "De rivier is veel langer dan breed; wij zijn er de hele dag langs gevaren, en nooit eroverheen.",
+   "kijk": "",
+   "regie": "Looking far downstream, the idea dawning in the first half, a rueful little laugh in the second."
+  },
+  "ik_heb_toch_gelijk": {
+   "wie": "bever",
+   "tekst": "Een. Ik deed niet mee. Twee. Ik heb toch gelijk.",
+   "kijk": "",
+   "regie": "Gruff, joining a quarrel for the pleasure of it."
+  },
+  "bij_twijfel_regel_een": {
+   "wie": "reiger",
+   "tekst": "Bij twijfel beslist regel een.",
+   "kijk": "reglement",
+   "regie": "Loud, restoring order."
+  },
+  "regel_een_is_zoek_2": {
+   "wie": "reiger",
+   "tekst": "Regel een is zoek.",
+   "kijk": "reglement",
+   "regie": "Much quieter."
+  },
+  "die_voer_mee": {
+   "wie": "schildpad",
+   "tekst": "Regel een. Die hing nooit. Die voer mee.",
+   "kijk": "badkuip",
+   "regie": "Slow, the memory finally arriving, three small steps."
+  },
+  "die_is_van_mij": {
+   "wie": "reiger",
+   "tekst": "Die is van mij. Ik weet niet hoe lang al.",
+   "kijk": "sok",
+   "regie": "Defensive, then truly unsure."
+  },
+  "die_was_eerst": {
+   "wie": "otter",
+   "tekst": "Die was eerst!",
+   "kijk": "",
+   "regie": "Delighted, pointing."
+  },
+  "iets_wits_op_pootjes": {
+   "wie": "puntkomma",
+   "tekst": "De oprichters voeren in iets wits, op pootjes; het hing in de hal.",
+   "kijk": "badkuip",
+   "regie": "Slowly, remembering the painting, eyes on the tub."
+  },
+  "een_paraplu_u_gaat_voor_2": {
+   "wie": "reiger",
+   "tekst": "Een paraplu. U gaat voor.",
+   "kijk": "badkuip",
+   "regie": "A reflex he cannot stop; flat, then a confused silence."
+  },
+  "er_is_nog_een_kant": {
+   "wie": "puntkomma",
+   "tekst": "Erin zit niets; er is nog een kant.",
+   "kijk": "badkuip",
+   "regie": "Quiet hint."
+  },
+  "til_hem_boven_uw_hoofd": {
+   "wie": "puntkomma",
+   "tekst": "Til hem eens boven uw hoofd; dan kijkt u eronder.",
+   "kijk": "badkuip",
+   "regie": "Plain instruction, stepping back from the drip."
+  },
+  "al_een_regel_voor": {
+   "wie": "reiger",
+   "tekst": "Daar hadden wij dus al een regel voor.",
+   "kijk": "",
+   "regie": "Very quiet, humbled; the reverse of his usual line."
+  },
+  "is_dit_leuk": {
+   "wie": "raaf",
+   "tekst": "Is dit leuk?",
+   "kijk": "",
+   "regie": "A genuine question, slow, looking around the circle and then at the listener."
+  },
+  "dan_gelden_ze": {
+   "wie": "reiger",
+   "tekst": "Dan gelden ze. Wie is de winnaar.",
+   "kijk": "borden",
+   "regie": "Back to business, tired."
+  },
+  "en_nu": {
+   "wie": "raaf",
+   "tekst": "En nu?",
+   "kijk": "",
+   "regie": "Patient, over the noise."
+  },
+  "ik_vind_er_niks_meer_aan": {
+   "wie": "otter",
+   "tekst": "Ik vind er niks meer aan!",
+   "kijk": "",
+   "regie": "Fed up, throwing down his jumper; still somehow cheerful."
+  },
+  "nu_is_het_leuk": {
+   "wie": "puntkomma",
+   "tekst": "Nu is het leuk; dan gelden ze dus weer.",
+   "kijk": "borden",
+   "regie": "Thinking aloud, innocent, a clerk's reflex he instantly regrets."
+  },
+  "dan_is_het_niet_leuk_meer": {
+   "wie": "raaf",
+   "tekst": "Dan is het niet leuk meer.",
+   "kijk": "borden",
+   "regie": "Bubbling slightly, dry, amused."
+  },
+  "ik_had_niets_moeten_zeggen": {
+   "wie": "puntkomma",
+   "tekst": "Neemt u mij niet kwalijk; ik had niets moeten zeggen.",
+   "kijk": "",
+   "regie": "Mortified, over the clatter of signs."
+  },
+  "dat_gat_is_dicht_3": {
+   "wie": "reiger",
+   "tekst": "Dat gat is dicht.",
+   "kijk": "",
+   "regie": "Softer than ever before, almost kind."
+  },
+  "hij_past": {
+   "wie": "puntkomma",
+   "tekst": "Hij past; hij doet alleen niets. Net als ik, vroeger.",
+   "kijk": "",
+   "regie": "Moved, a small laugh in the last three words."
+  },
+  "tenzij_wat": {
+   "wie": "reiger",
+   "tekst": "Tenzij wat.",
+   "kijk": "",
+   "regie": "Two words, waiting; no impatience."
+  },
+  "dat_mag_jij_bedenken": {
+   "wie": "raaf",
+   "tekst": "Dat mag jij bedenken.",
+   "kijk": "",
+   "regie": "Quiet, direct, the nearest he comes to friendly."
+  },
+  "zo_staat_het_er_2": {
+   "wie": "reiger",
+   "tekst": "Zo staat het er. Dus zo is het.",
+   "kijk": "",
+   "regie": "Solemn, the creed of the city, with a trace of pleasure."
+  },
+  "nat_is_wat_ooit_nat_was": {
+   "wie": "schildpad",
+   "tekst": "Nat is wat ooit nat was.",
+   "kijk": "sok",
+   "regie": "Slow, floating on her back, perfectly content."
+  },
+  "die_geldt_niet": {
+   "wie": "reiger",
+   "tekst": "Dat was regel achtentachtig. Die geldt niet.",
+   "kijk": "",
+   "regie": "Prim, and for the first time relaxed."
+  },
+  "volgende_otter": {
+   "wie": "otter",
+   "tekst": "Volgende!",
+   "kijk": "",
+   "regie": "A cheeky imitation of Reiger, shouted from the water."
+  },
   "reiger_is_paraplu": {
    "wie": "reiger",
    "tekst": "Een paraplu. Dan ga ik voor.",

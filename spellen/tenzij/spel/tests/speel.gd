@@ -84,6 +84,10 @@ func _speel(r: Node) -> void:
 				r.figuur.zet("voet", "plant" if gedaan % 2 == 0 else "puntkomma")
 				gedaan += 1
 		"woord": if wachtte % 5 == 0: r.bord.open_woord(w["wat"])
+		"kies": if wachtte % 7 == 0 and r.keuze != null and is_instance_valid(r.keuze):
+			if OS.has_environment("KIJK"): print("KIEST ", r.keuze.opties[gedaan % r.keuze.opties.size()])
+			r.keuze.kies(gedaan % r.keuze.opties.size())
+			gedaan += 1
 		"borden":
 			if wachtte % 5 != 0: return
 			var l := ["bord2", "bord1", "bord3", "bord6", "bord4", "bord7", "bord8"] if nr != 90 else ["bord1", "bord2", "bord3", "bord4", "bord6", "bord7", "bord8", "boom"]

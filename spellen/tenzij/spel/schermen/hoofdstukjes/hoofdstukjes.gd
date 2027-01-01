@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
 ## De hoofdstukjes van een verhaal: een bord met een regel per hoofdstukje.
-const NAMEN := [["De vlek", "Niemand mag hier door", "Overig is op", "Op de plank", "Een brief"], ["Achteruit", "Elke nacht een", "Tien stappen", "De deur", "Een goede regel"]]
-const VERHAAL := ["Niemand", "Artikel 9"]
+const NAMEN := [["De vlek", "Niemand mag hier door", "Overig is op", "Op de plank", "Een brief"], ["Achteruit", "Elke nacht een", "Tien stappen", "De deur", "Een goede regel"], ["Het is dinsdag", "Raaf", "Klem", "De streep", "Regel 1"]]
+const VERHAAL := ["Niemand", "Artikel 9", "De race"]
 var _verhaal := 0
 var _knoppen: Array[Button] = []
 var _dicht := Button.new()

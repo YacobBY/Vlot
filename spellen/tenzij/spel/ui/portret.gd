@@ -19,6 +19,8 @@ static var figuren := {
 	"raaf": {"naam": "Raaf", "portret": "raaf", "plaat": "raaf"},
 	"schildpad": {"naam": "Schildpad", "portret": "schildpad", "plaat": "schildpad"},
 	"bever": {"naam": "Bever", "portret": "bever@sluis", "plaat": "bever@sluis"},
+	"uil": {"naam": "Uil", "portret": "oudeuil", "plaat": "oudeuil"},
+	"meeuw": {"naam": "De advocaat", "portret": "meeuw@toga", "plaat": "meeuw@toga"},
 }
 const INVAL := "wezel"         ## wie nog geen eigen plaat heeft
 
