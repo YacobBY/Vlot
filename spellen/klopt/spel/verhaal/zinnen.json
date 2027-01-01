@@ -2032,7 +2032,7 @@
    "wie": "meeuw2",
    "tekst": "niets ge, hik,",
    "kijk": "meeuwen",
-   "regie": "Carrying on at once; the hiccup exactly like everyone else's."
+   "regie": "Shrill, carrying on at once: two short clear words, then a tiny hiccup."
   },
   "meeuw_gisteren_3": {
    "wie": "meeuw3",
@@ -2050,7 +2050,7 @@
    "wie": "reiger",
    "tekst": "Gisteren? Gisteren is er niets ge, hik, gebeurd.",
    "kijk": "reiger",
-   "regie": "Stiff and careful, same melody and hiccup; for once not a denial."
+   "regie": "Stiff, careful and slow, every word separate; a small hiccup in the middle; for once not a denial."
   },
   "dat_zei_de_vorige_ook": {
    "wie": "haak",
@@ -2160,7 +2160,7 @@
    "wie": "geit",
    "tekst": "Gisteren is er niets ge, hik, gebeurd!",
    "kijk": "geit",
-   "regie": "Shouted from across the square, same melody, same hiccup."
+   "regie": "Called out from far across the square, loud and clear; a small hiccup in the middle."
   },
   "die_is_af": {
    "wie": "haak",
@@ -2654,7 +2654,7 @@
    "wie": "haak",
    "tekst": "(Wanneer? Ze is er anders om half vier 's middags.)",
    "kijk": "briefje",
-   "regie": "Dry.",
+   "regie": "Dry and quick; a sharp little question first.",
    "gevoel": "denkt"
   },
   "bever_waarom": {
@@ -2710,7 +2710,7 @@
    "wie": "haak",
    "tekst": "(Ik fluister altijd al.)",
    "kijk": "",
-   "regie": "Whispered, dry.",
+   "regie": "Very quiet, dry and matter-of-fact; every word clear.",
    "gevoel": "lacht"
   },
   "op_haar_eigen_dak": {
@@ -2765,13 +2765,13 @@
    "wie": "wolf",
    "tekst": "Gisteren is er niets ge, hik, gebeurd, hoor.",
    "kijk": "wolf",
-   "regie": "Whispered from a window, warm and conspiratorial; tiny real hiccup."
+   "regie": "Very soft and warm from an open window at night, almost a whisper but every word clear; a tiny hiccup in the middle."
   },
   "deze_keer_voor_ons": {
    "wie": "haak",
    "tekst": "(Stap zes. Deze keer voor ons.)",
    "kijk": "wolf",
-   "regie": "Whispered, touched.",
+   "regie": "Very quiet and touched; two short sentences, each word clear.",
    "gevoel": "lacht"
   },
   "schildpad_vertrekt_1": {
@@ -2791,7 +2791,7 @@
    "wie": "schildpad",
    "tekst": "Instappen.",
    "kijk": "tram",
-   "regie": "Clear and official, eleven years of waiting in it.",
+   "regie": "A conductor's call, calm and clear, all three syllables; eleven years of waiting in it.",
    "gevoel": "blij"
   },
   "reiger_niets_gewenst": {

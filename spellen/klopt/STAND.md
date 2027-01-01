@@ -2,12 +2,6 @@
 
 1 januari 2027. Gemaakt door de bouwer van het kunstje. De spelletjes staan in `STAND-spelletjes.md`.
 
-## Gepauzeerd op 1 januari 2027, 16:10: wat er aan zaak 3 nog moet
-Zaak 3 is gebouwd en speelt van begin tot eind (`test.sh` en `test_begin.sh` goed, en hoofdstuk 11 tot en met 15 in de browser met een nagedaan kind). Nog te doen, in deze volgorde:
-1. **Stemmen**: de 147 zinnen van zaak 3 worden ingesproken (`lokaal/stemmen/zeil2.sh ""`, log in `tmp/stemmen/tram.log`). Daarna `grep KIJK tmp/stemmen/tram.log`, en wat raar klinkt opnieuw met `lokaal/stemmen/over.sh`, `anders.sh` of `twee.sh`.
-2. **Op echt tempo spelen**, met stemmen: `gereedschap/spel/bouw.sh $PWD/tmp/uit-echt debug`, dan per hoofdstuk `node gereedschap/spel/speel.mjs --map tmp/uit-echt --echt --hoofdstuk 11 --max 330 --foto tmp/foto/e11`.
-3. `gereedschap/speelhoek.sh klopt` (de speelpagina heeft nu zaak 1 en 2), en dan pushen: de commit met zaak 3 staat alleen hier.
-
 ## Wat er te spelen is
 Zaak 1, alle vijf de hoofdstukken, van begin tot eind, met de tekst uit `verhalen/uitgeschreven/klopt-1.md`:
 1. **De bekentenissen**: de klok zwijgt, de brief van Luiaard, de rij, en de eerste versie (drie meeuwen, een wijzer die overal tegelijk ligt). Die versie scheurt vanzelf; zo leert het kind het vel schuiven.
@@ -75,6 +69,7 @@ De drie zaken staan op het beginscherm; een tik op het oor van een map haalt die
 - Na deze laatste wijzigingen heeft geen proefspeler het nog gespeeld.
 
 ## Wat nog niet goed is
+- Zaak 3 heeft stemmen sinds 1 januari 2027, 16:15 (acht zinnen een tweede keer ingesproken). Op echt tempo duren de hoofdstukken 115, 173, 109, 117 en 239 tellen.
 - Zaak 2 en 3 zijn alleen door een nagedaan kind gespeeld (in de browser, met echte vingers en met de stemmen op hun eigen tempo), nog niet door een proefspeler of een kind.
 - De hik (*ge, hik, gebeurd*) zegt de stem als een woord. Of dat grappig is of raar, moet iemand horen.
 - Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Ze staan in `spel/stem/nl/<id>.ogg`.

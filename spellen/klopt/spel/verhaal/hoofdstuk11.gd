@@ -34,6 +34,11 @@ func _plein() -> void:
 	r.vondst("mos", func() -> void:
 		r.hoor("snurk", -6.0)
 		await r.pauze(0.5))
+	r.vak("rol", Rect2(110, 166, 44, 40))
+	r.vondst("rol", func() -> void:                            # er hangt nog een blad in, en daar staat bijna niets op
+		r.hoor("papier", -4.0)
+		await r.lees_vel("uitleg_zwijgen")
+		await r.zeg("die_is_af"))
 	r.vondst("machine", func() -> void:                        # de g en de e zitten aan elkaar vast, en in het stof staat een hoef
 		r.hoor("knars", -4.0)
 		await r.zeg("twee_toetsen_tegelijk")

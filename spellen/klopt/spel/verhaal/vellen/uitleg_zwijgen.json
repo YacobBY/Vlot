@@ -1,0 +1,13 @@
+{
+ "soort": "getypt",
+ "titel": "Uitleg bij zwijgen",
+ "naam": "Het blad dat nog in de machine hangt",
+ "stappen": true,
+ "zinnen": [
+  {
+   "t": ""
+  }
+ ],
+ "leeg": 60,
+ "knop": "Laat maar hangen"
+}
