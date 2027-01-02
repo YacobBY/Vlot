@@ -142,6 +142,7 @@ func _init() -> void:
 	add_child(_doek)
 	for i in MEE:
 		var s := AudioStreamPlayer.new()
+		s.bus = "rest"                                            # onder een zin klinkt een bol zacht mee: tikt het kind terwijl Krul nog praat, dan praatten er anders twee even hard door elkaar
 		_spelers.append(s)
 		add_child(s)
 	resized.connect(_maat)
@@ -637,6 +638,7 @@ func _klink(b: Bol, tot: float) -> void:
 	p.volume_db = 0.0
 	p.pitch_scale = hoogte
 	p.play()
+	Geluid.begint.emit("bol/" + b.klank, 0.0)      # voor een proef, en voor wie nakijkt of er twee door elkaar praten
 	if tot < _duur(b.klank): p.set_meta("uit", _t + tot)
 	else: p.set_meta("uit", INF)
 

@@ -335,6 +335,8 @@ func stem(id: String, db := 0.0) -> bool:
 func stem_duur() -> float: return maxf(0.0, _eind - _klok) if _id != "" else 0.0
 
 func praat() -> bool: return _id != ""
+## Wat er nu klinkt: "nl/hoi_krul", "woord/soep"; "" = niets.
+func stem_id() -> String: return _id
 
 ## Alle losse geluidjes houden op: het verhaal is gestopt. Rustig: wie ze middenin afzet hoort een tik.
 func stop_geluidjes() -> void:

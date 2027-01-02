@@ -54,6 +54,7 @@ func _speel() -> void:
 			await get_tree().process_frame
 			if stil > (1.2 if not _voorgedaan else 4.0) and vinger < 0: await _hint()
 		bezig = true
+		if not Hoofd.rust: await wacht(maxf(0.0, stem.vers_bezig() - 1.0))      # wie vlug tikte hoort eerst het versje uit: bij "weg!" springt hij
 		await _spring(_laatst)
 		if dieren.all(func(d: Dictionary) -> bool: return d["in"]): await _feest()
 
@@ -69,7 +70,7 @@ func _hint() -> void:
 		if vinger >= 0 or tel >= KLOPPEN: break
 		hand_tik()
 		_klop(d["nr"])
-		await wacht(0.42)
+		await wacht(maxf(0.42, stem.vers_bezig() - 0.34))      # het handje klopt op de maat van het versje, niet erdoorheen
 	_voorgedaan = true
 	hand_weg()
 	stil = 0.0

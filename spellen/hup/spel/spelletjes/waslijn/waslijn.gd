@@ -55,7 +55,7 @@ func rijmt(w: String) -> bool: return w in RIJTJES[rijtje]
 func _speel() -> void:
 	leg()
 	await wacht(0.3)
-	stem.zin("was_zing")
+	await wacht(stem.zin("was_zing") + 0.1)                   # eerst Geit, dan zingt de was
 	while true:
 		rijtje = volgorde[beurt % volgorde.size()]
 		leg()

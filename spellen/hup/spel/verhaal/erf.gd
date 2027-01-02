@@ -205,9 +205,12 @@ func zing(b: String, kleur := "", wacht := true, klank := "", db := 0.0) -> void
 		Regie.wissel(s, VEL, brokplaat(b, kleur, true))
 		if not Hoofd.rust:
 			s.create_tween().tween_property(s, "scale", Vector2.ONE, 0.3).from(Vector2(1.12, 0.86)).set_trans(Tween.TRANS_BACK)
-	if not Hoofd.rust and not Hoofd.vlug: Geluid.stem(pad, db)
-	if wacht: await r.pauze(0.62)
-	else: await r.pauze(0.45)
+	var duur := 0.0
+	if not Hoofd.rust and not Hoofd.vlug:
+		Geluid.stem(pad, db)
+		duur = Geluid.stem_duur()
+	if wacht: await r.pauze(clampf(duur - 0.05, 0.62, 2.4))      # hij zegt het helemaal: het *kuuu* van Koe duurt ruim twee tellen, en rolde hij meteen door dan brak hij zichzelf af
+	else: await r.pauze(0.45)                                    # vlug achter elkaar, op de maat van kukeleku: van elk alleen het begin
 	if s != null and is_instance_valid(s): Regie.wissel(s, VEL, brokplaat(b, kleur))
 
 ## Hij rolt of hupst over de grond, van punt naar punt, en draait onderweg.

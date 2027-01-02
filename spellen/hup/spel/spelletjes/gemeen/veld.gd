@@ -94,15 +94,18 @@ func _druk(nr: int, p: Vector2) -> void:
 	if vinger >= 0 and nr != vinger: return          # een tweede vinger, of de muis van de hand die het toestel vasthoudt
 	vinger = nr
 	waar = p
+	stem.raak()
 	neer(p)
 func _schuif(nr: int, p: Vector2) -> void:
 	if nr != vinger: return
 	waar = p
+	stem.raak()
 	sleep(p)
 func _laat(nr: int, p: Vector2) -> void:
 	if nr != vinger: return
 	vinger = -1
 	waar = p
+	stem.raak()
 	op(p)
 
 # ------------------------------------------------------------------ tijd

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt Hup in een browser zonder scherm, met een nagedaan vingertje op de bollen, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | 0 = los spelen met de bollen] [--vanaf 3] [--foto tmp/foto/a] [--max 50] [--dpr 2] [--titel = alleen het beginscherm] [--stappen] [--midden = tikt en veegt over het midden van de harmonica, niet aan de einden] [--echt = op het tempo van een kind; anders vlugger]
+//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | 0 = los spelen met de bollen] [--vanaf 3] [--foto tmp/foto/a] [--max 50] [--dpr 2] [--titel = alleen het beginscherm] [--stappen] [--midden = tikt en veegt over het midden van de harmonica, niet aan de einden] [--echt = op het tempo van een kind; anders vlugger] [--praat = wat het spel zegt, ook elk geluid dat begint, met de tel erbij]
 // Elke nieuwe stap en elke nieuwe zin geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -12,7 +12,7 @@ const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
 const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });      // zonder videokaart: die is bezet
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 1), hasTouch: true });
 const p = await ctx.newPage(), fouten = [], begin = Date.now();
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(t); });
+p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(((Date.now() - begin) / 1000).toFixed(2), t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
 await p.goto(`${url}?vanaf=${opt('vanaf', '')}${vlag('echt') ? '' : '&vlug=1'}`);
 const slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));

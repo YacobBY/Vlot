@@ -48,6 +48,7 @@ func _lichten() -> Array:
 	for id: String in gloeit:
 		var s: float = gloeit[id] - r.harm._t
 		if s > 0.0 and l.size() < 8 and r.dier(id) != null: l.append([r.op_laag(r.dier(id).voet() - Vector2(0, 16)), 38.0, minf(1.0, s * 1.5) * 0.8])
+	if _oog != null and is_instance_valid(_oog) and _oog.visible and l.size() < 8: l.append([r.op_laag(_oog.position), 9.0, 1.0])      # het oog geeft zelf licht: anders is het weg zodra de bult dooft, en de derde keer blijft het juist open
 	if wakker and open_ <= 0.0 and l.size() < 8 and r.dier("krul") != null: l.append([r.op_laag(r.dier("krul").voet() + Vector2(14, -27)), 16.0, 0.85])
 	return l
 
@@ -105,7 +106,15 @@ func _droomt(id: String) -> void:
 ## Het groene oog van de poes: het gaat open, en weer dicht. De derde keer blijft het open: ze sliep al die tijd niet (verhalen/uitgeschreven/hup-1.md).
 const OOG := Vector2(-6, 4)              ## van waar ze ligt naar haar oog
 var _oog: Sprite2D
+var _pupil: Sprite2D
 var _oog_keer := 0
+## Zolang het oog open is kijkt de spleet naar waar je vinger het laatst was: links, midden of rechts (het oog is vijf puntjes breed, meer past er niet).
+func _volg_vinger() -> void:
+	var oog := _oog
+	while is_instance_valid(oog) and oog.is_inside_tree() and not r.gestopt:
+		if oog.visible: _pupil.position.x = clampf(roundf((r.wereld.toneel().get_local_mouse_position().x - oog.position.x) / 28.0), -1.0, 1.0)
+		await oog.get_tree().process_frame
+
 func _oog_open() -> void:
 	if not r.op_plek() or wakker or open_ > 0.3 or r.dier("poes") == null: return      # alleen in het donker: in het maanlicht zie je haar gewoon
 	_oog_keer += 1
@@ -113,12 +122,18 @@ func _oog_open() -> void:
 		var i := Image.create_empty(5, 4, false, Image.FORMAT_RGBA8)
 		for y in 4: for x in 5:
 			if (x in [0, 4]) and (y in [0, 3]): continue
-			i.set_pixel(x, y, Color("1c2a1a") if x == 2 else Color("8cf06a") if y < 3 else Color("5fc552"))
+			i.set_pixel(x, y, Color("8cf06a") if y < 3 else Color("5fc552"))
 		_oog = Sprite2D.new()
 		_oog.texture = ImageTexture.create_from_image(i)
 		_oog.position = BULT["poes"] + OOG
 		_oog.z_index = r.wereld.laag(BULT["poes"] + Vector2(0, 40))
 		r.wereld.toneel().add_child(_oog)
+		var zwart := Image.create_empty(1, 4, false, Image.FORMAT_RGBA8)      # de spleet: die kijkt je vinger na
+		zwart.fill(Color("1c2a1a"))
+		_pupil = Sprite2D.new()
+		_pupil.texture = ImageTexture.create_from_image(zwart)
+		_oog.add_child(_pupil)
+		_volg_vinger()
 	_oog.show()
 	_oog.scale = Vector2(1.0, 0.2)
 	if not Hoofd.rust: _oog.create_tween().tween_property(_oog, "scale:y", 1.0, 0.12)

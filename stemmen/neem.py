@@ -31,8 +31,9 @@ def plan(spel, uit):
 def zet(spel, *mappen):
     import numpy as np, soundfile as sf; from kies import cijfer, even_hard; from oor import kaal, fout; K, G, H = lees(HIER + "/keuze.json", {}), lees(HIER + "/gekozen.json"), {}; Z = zinnen(spel); d = f"{SPEL}/{spel}/spel/stem/nl"; os.makedirs(d, exist_ok=True)
     for q in [q for m in mappen for q in lees(m + "/luister.json")]: H.setdefault(q["naam"], []).append(q | {"wer": 0 if q["uitspraak"] <= .6 else round(fout(kaal(q["doel"]), kaal(q["hoor"])), 2)})
+    vast = lees(f"{SPEL}/{spel}/spel/stem/vast.json", {})      # zinnen die met de hand gekozen of bijgeknipt zijn: daar blijft zet af (spel/stem/vast.json: id -> waarom)
     for i, L in H.items():
-        if i not in Z: continue
+        if i not in Z or i in vast: continue
         v = np.array(G[K[Z[i]["wie"]]]["stem"]); q = max(L, key=lambda q: cijfer(q) + 2.5 * float(np.array(q["stem"]) @ v)); w, sr = sf.read(q["pad"], dtype="float64"); w = even_hard(w, sr)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "4", f"{d}/{i}.ogg"], input=np.asarray(w, "<f4").tobytes(), check=True)
         if q["wer"]: print("KIJK", i, "|", q["doel"], "|", q["hoor"])

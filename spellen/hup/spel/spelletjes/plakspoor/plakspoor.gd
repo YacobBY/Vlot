@@ -122,7 +122,7 @@ func _zet_neer() -> void:
 func _zoem() -> void:
 	krul["mond"] = 1.0
 	_golf = 1.0
-	stem.klank(klank)
+	if stem.bezig() < 0.12: stem.klank(klank)                   # niet dwars door een ding heen dat net zijn naam zegt
 
 ## Een ding zegt hoe het heet, met de klank vooraan nog eens lang: "mmm, muts".
 func _antwoord(d: Dictionary) -> void:
@@ -197,11 +197,13 @@ func _naar_buiten() -> void:
 	pad.append(g - Vector2(0, MEE * 62.0 * fd / 2.0 + 40.0))
 	var mee := dingen.filter(func(d: Dictionary) -> bool: return d["mee"] >= 0)
 	mee.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return p["mee"] < q["mee"])
+	await wacht(maxf(0.0, stem.bezig() - 0.4))                   # Krul is eerst uitgepraat, dan zegt elk ding zijn naam
+	var lang := 0.0
 	for d: Dictionary in mee:
-		await wacht(0.5)
+		await wacht(maxf(0.5, lang - 0.12))                       # elk woord mag uit voor het volgende komt
 		d["mond"] = 0.5
 		noot(d["p"] - Vector2(0, 30))
-		stem.woord(d["naam"], d["mee"] * 2.0)
+		lang = stem.woord(d["naam"], d["mee"] * 2.0)
 	while not pad.is_empty(): await get_tree().process_frame
 	for d in dingen: glijd(d, "pop", 0.0, 0.25)
 	create_tween().tween_property(self, "_spoor_a", 0.0, 0.4)

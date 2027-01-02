@@ -60,7 +60,7 @@ func op_scherm(p: Vector2) -> Vector2: return (p - cam) * f
 func _speel() -> void:
 	await wacht(0.4)
 	praat = stem.zin("stap_over")
-	await wacht(0.7)
+	await wacht(maxf(0.7, praat + 0.2))                       # eerst zegt Krul wat hij wil, dan pas het eerste woord
 	while true:
 		kleed.clear()
 		for w: String in RONDEN[ronde % RONDEN.size()]: await _woord(w)
@@ -107,7 +107,7 @@ func _hint() -> void:
 		krul["druk"] = 0.7
 		stem.geluid("klop", i * 3.0, -8.0)
 		praat = stem.stuk(woord, i + 1, 0.0, -2.0)
-		await wacht(0.62)
+		await wacht(maxf(0.62, praat - 0.1))                  # op de maat van de stukjes: de hand klopt pas weer als het vorige gezegd is
 	hand_weg()
 	stil = 0.0
 	_hint_bezig = false
@@ -341,11 +341,12 @@ func _picknick() -> void:
 	Geluid.speel("juich", -4.0)
 	praat = stem.zin("stap_picknick")
 	await _eend_erbij()
+	await wacht(stem.bezig())                                  # Krul is eerst uitgepraat
 	for d in kleed:
 		d["pop"] = 1.0
-		stem.woord(d["naam"], 2.0, -3.0)
+		var lang := stem.woord(d["naam"], 2.0, -3.0)
 		noot(op_scherm(d["p"] + Vector2(0, -16)))
-		await wacht(0.62)
+		await wacht(maxf(0.62, lang - 0.12))      # elk woord mag uit voor het volgende komt
 	fase = "opnieuw"
 	stil = 0.0
 	while fase == "opnieuw":

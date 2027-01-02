@@ -2,8 +2,19 @@
 
 Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das, verhaal 2: er woont iemand in Krul, en verhaal 3: het lied van Haan ligt in vier stukken. Er staat nergens een letter in beeld, op een na: de *o* die aan het eind wegwaait.
 
+## Erbij sinds 2 januari, tweede ronde (op echt tempo, met de stemmen)
+Gemeten met `speel.mjs --echt --praat`: het spel meldt in de browser elk geluid dat begint, ook een bol (`bol/s`) en wat een spelletje zegt (`spel/banaan`), met de tel erbij.
+- **Een woord of een brok mag uitklinken.** De volgende zin brak het af: van het *kuuu* van Koe (ruim twee tellen) hoorde je een halve tel (`_zeg_een` in `kern/regie.gd`, `zing` in `verhaal/erf.gd`). Vlug achter elkaar, op de maat van kukeleku, mag nog wel (`kraait`, en het rijtje na "Waar zijn ze?").
+- **Het aftelversje in hoofdstukje 3**: wie vlugger tikte dan het versje hoorde van elk stukje alleen het begin, en nooit het woord dat rijmt. De tik telt meteen (het dier wipt), het stukje komt als het vorige uit is.
+- **De spelletjes: nooit twee stemmen door elkaar** (`spelletjes/gemeen/stem.gd`). Ze waren gemaakt toen de dieren nog mompelden: Krul praatte dwars door het woord heen dat het spel al na een tel zei, en bij aftellen klonken de stukjes van het versje door elkaar, ook als het handje het voordeed. Een zin wacht nu tot wat er klinkt uit is, en wat het spel daarna zelf zegt wacht op de zin. Een vinger gaat voor: het antwoord op een tik klinkt meteen, en de zin houdt op. Een versje komt stukje na stukje, en een stukje van een woord breekt het vorige af (ba-naan).
+- **Een bol onder een zin klinkt zacht mee** (de bollen gaan door de kraan `rest`): tikt het kind terwijl Krul nog praat, dan praatten er twee even hard.
+- **Het oog van de poes** kijkt je vinger na (links, midden, rechts), en geeft zelf licht: het was weg zodra de bult doofde, terwijl het de derde keer juist open blijft.
+- **Mier, "Kijk dan! Hier!"**: er zat nog een half woord achter. Dat is eraf.
+- Hoofdstukje 13: Koe en Geit staan iets hoger, ze vielen half onder de rand.
+- Nagelopen: elk van de 745 gesproken bestanden is er en is niet leeg; Whisper en de klankenherkenner luisterden alle zinnen en stukjes na (`tmp/nakijk/`). Losse uitroepen van Eend en de stukjes van het lied verstaat Whisper niet, dat zegt weinig. Wat overblijft voor oren staat onderaan.
+
 ## Erbij sinds 2 januari (na het proefspelen in de browser)
-- **De kleine dingen uit verhaal 1** zijn er: de kikker op het dak van de put (Boot: hij kwaakt, en de derde keer springt hij in het meer), het groene oog van de poes (Maan: open en weer dicht, de derde keer blijft het open), de lepels aan de muur (Das: vijf op een rij, en Geit tikt er eentje mee) en het raam (Das: heel ver weg komt de pissebed aan over het spoor). Het oog volgt je vinger nog niet.
+- **De kleine dingen uit verhaal 1** zijn er: de kikker op het dak van de put (Boot: hij kwaakt, en de derde keer springt hij in het meer), het groene oog van de poes (Maan: open en weer dicht, de derde keer blijft het open), de lepels aan de muur (Das: vijf op een rij, en Geit tikt er eentje mee) en het raam (Das: heel ver weg komt de pissebed aan over het spoor). 
 - **Hoofdstukje 14**: de nachtlucht boven het beeld is nu even donker als de rest. Op een hoog scherm liep er een rechte streep door de lucht (`lucht_tint` in `schermen/wereld/wereld.gd`).
 - **Los spelen met de bollen**: na een onzinwoord hangen de bollen weer zoals Krul het zei, en na Eend komt er na drie klonten vanzelf een nieuw woord. Wie bleef schuiven maakte eerst eindeloos hetzelfde onzinwoord.
 - **Plakspoor**: Krul kruipt niet meer tot achter het huisje linksboven.

@@ -243,9 +243,11 @@ func _tellen() -> void:
 			, func() -> void:
 				await r.zeg("tik_iemand_aan")
 				await r.wijs_tik("eend")], i)
-		r.zeg(TELLEN[i])
 		Geluid.toon("tik", [0, 4, 0, 7][i % 4], 0.0)
 		_wip(wie)
+		if not (Hoofd.rust or Hoofd.vlug) and Geluid.stem_id().begins_with("nl/tel_"):      # het vorige stukje klinkt nog: dit komt erna. Wie vlugger tikte dan het versje hoorde van elk stukje alleen het begin, en nooit het woord dat rijmt
+			await r.tot(func() -> bool: return Geluid.stem_duur() < 0.06, 2.6)
+		r.zeg(TELLEN[i])
 		if Hoofd.rust: await r.pauze(0.1)
 	await r.pauze(0.9)
 	r.vak = Rect2(0, 232, 270, 84)                            # onder de boot: dan blijft te zien wie erin zit

@@ -4,3 +4,4 @@
 - `nl/` zijn de gesproken zinnen uit `spel/verhaal/zinnen.json` en `spel/spelletjes/zinnen.json`, en `woord/` de stukjes van Haas, Das en het lied van Haan (`brokken.json`): ook Humaneness Voice, ingesproken met `stemmen/neem.sh` in Vlot. Welke stem bij welk dier hoort staat in `stemmen/keuze.json` daar. De eigenaar koos met zijn oren: oep, en uit het aftelversje Haas, baas en jij bent (1 januari 2027).
 - Wat een echte opname is staat in `echt.json`; er is niets meer geplakt uit losse klanken.
 - `nl/haas_nacht_of_dag.ogg` is uit zijn eigen drie stukjes achter elkaar gezet (2 januari 2027), en de vlugge versie is daarvan gemaakt.
+- `vast.json`: zinnen waar `stemmen/neem.sh` af blijft, met waarom: `nl/kussen.ogg` (met de hand gekozen uit 54 pogingen, geen ervan verstaat Whisper) en `nl/kijk_dan_hier.ogg` (het halve woord achteraan is eraf).

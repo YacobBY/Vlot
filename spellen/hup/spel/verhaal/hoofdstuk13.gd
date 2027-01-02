@@ -3,7 +3,7 @@ extends RefCounted
 ## Hoofdstukje 13 (verhaal 3, 3): Lekukeku. De zon komt op zoals Haan kraait. Woord voor woord in verhalen/uitgeschreven/hup-3.md.
 ## Wat het kind doet: het lied uit elkaar trekken en anders leggen, en de zon doet wat hij hoort · de harmonica van Haas · tikken op wie het ook eens wil · het rijm: meer plakken
 const KRUL := Vector2(150, 292)
-const WAAR := {"eend": [Vector2(104, 298), 0], "koe": [Vector2(64, 350), 0], "schaap": [Vector2(216, 306), 3], "geit": [Vector2(240, 352), 3]}
+const WAAR := {"eend": [Vector2(104, 298), 0], "koe": [Vector2(64, 343), 0], "schaap": [Vector2(216, 306), 3], "geit": [Vector2(240, 345), 3]}
 const IEDER: Array[String] = ["eend", "koe", "schaap", "geit"]
 const HAAS := Vector2(150, 342)
 const ZO := ["le_schaap", "ku_koe", "ke_eend", "ku_geit"]      ## zo kraaide hij het

@@ -367,6 +367,9 @@ func _zeg_een(id: String) -> void:
 	if not op_plek(): return
 	_beurt += 1
 	var b := _beurt
+	if not (Hoofd.vlug or Hoofd.rust) and Geluid.stem_id().begins_with("woord/"):      # een woord of een brok van het lied dat nog klinkt mag eerst uit: van het *kuuu* van Koe hoorde je anders alleen *ku*
+		await tot(func() -> bool: return b != _beurt or Geluid.stem_duur() < 0.05, 2.6)
+		if gestopt or b != _beurt: return
 	var z := Zinnen.van(id)
 	var wie := str(z["wie"])
 	_spreekt = id
