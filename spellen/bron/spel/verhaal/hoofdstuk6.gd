@@ -38,6 +38,7 @@ func _pakjes() -> void:
 	r.raakvlak("raam", Rect2(206, 40, 62, 120), _uit_het_raam)
 	await r.pauze(0.8)
 	await r.zeg("twee_op_de_trap")
+	r.opdracht_straks("Maak een pakje open.")                    # de balk was hier leeg: je zag alleen twee gloeiende rondjes
 	var eerst := await r.kies({"rood": [Rect2(92, 184, 52, 38), rood], "blauw": [Rect2(178, 184, 52, 38), blauw]}, [
 		func() -> void:                                            # het rode touw springt los
 			r.hoor("draad_slap", -6.0)
@@ -45,6 +46,7 @@ func _pakjes() -> void:
 		func() -> void:                                            # Enzo laat zich zakken, en ruikt aan het blauwe
 			var e: Node2D = r.wereld.dier("enzo")
 			if e != null: e.create_tween().tween_property(e, "position", e.position + Vector2(24, 26), 0.6)])
+	r.opdracht_weg()
 	for kl: String in [eerst, "blauw" if eerst == "rood" else "rood"]:
 		if not r.op_plek() or kl == "": return
 		if kl != eerst: await r.pak(kl, Rect2(_stuk[kl].position - Vector2(26, 30), Vector2(52, 38)), [], _stuk[kl])
