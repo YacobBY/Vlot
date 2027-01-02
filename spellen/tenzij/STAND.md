@@ -36,6 +36,7 @@
   - **Het regelbord in de straat heeft een lipje** (`RegelBord.klap`): een tik schuift het omhoog, dan zie en raak je de borden erachter; nog een tik en het hangt er weer. Komt er een strookje bij, dan komt het vanzelf omlaag.
   - Bij het bouwen van een regel (hoofdstukje 10) lag het bouwbord over de knop terug heen: je kon het hoofdstukje niet uit. De knop staat er nu op, en de strookjes gaan eromheen.
   - Het stempel AFGEHAALD viel bij een korte naam over de naam: de stippeltjes krijgen dan een eigen regel.
+  - Op een liggend scherm (1024 x 768) zat je in hoofdstukje 10 vast: het bord met je eigen regel hing voor het oudste bordje, waar je op moest tikken. Het regelbord gaat daar nu eerst weg.
   - Proeven erbij: elk hoofdstukje ook met ophouden en terugkomen (`test.sh`, en in de browser `speel.mjs --hervat <stap>`); `speel.mjs --zegt` laat zien wat er gezegd wordt.
 
 ## Hoe je het start
@@ -61,6 +62,8 @@
 - `tmp/foto/best/5-post.png`: post op plank drie (hoofdstukje 5)
 
 ## Wat nog niet goed is
+- Op een liggend scherm valt de bovenkant van de plek weg. In hoofdstukje 10 zie je daardoor alleen de onderste regels van het oudste bordje (het is wel aan te tikken).
+- In de browser speelt het nagedane kind de vrije straat niet uit (`speel.mjs --hoofdstuk straat` blijft bij het eerste bord proberen); de straat is wel helemaal gespeeld in `test.sh` (h90) en met de hand bekeken.
 - Van de "kleine dingen om te vinden" uit de tekst ontbreekt nog de laars in de tas van Otter.
 - De stemmen zijn voorlopig: gekozen op metingen, niet met oren. Wat de regelmachine zelf zegt blijft tekst.
 - Verhaal 2 en 3 zijn door een nagedaan kind gespeeld, in de proeven en in de browser, niet door een proefspeler. In hoofdstukje 6 tot en met 8 ontbreken een paar kleine dingen uit de tekst: de fles in de maneschijn, de punaises die omvallen.

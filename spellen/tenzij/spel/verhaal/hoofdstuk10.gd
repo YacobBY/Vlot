@@ -305,6 +305,7 @@ func _terug() -> void:
 func _oude_regel() -> void:
 	if r.gestopt: return
 	r.stap("oude_regel")
+	r.bord.weg()                                                     # het bord met jouw regel hangt voor het oudste bordje: op een liggend scherm zag je dat niet meer, en kon je er niet op tikken
 	r.handen.vind = ["oudbord"]
 	r.wereld.gloei(["oudbord"])
 	var raak := [false]
