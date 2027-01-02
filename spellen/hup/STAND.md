@@ -2,6 +2,13 @@
 
 Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das, verhaal 2: er woont iemand in Krul, en verhaal 3: het lied van Haan ligt in vier stukken. Er staat nergens een letter in beeld, op een na: de *o* die aan het eind wegwaait.
 
+## Erbij sinds 2 januari (na het proefspelen in de browser)
+- **De kleine dingen uit verhaal 1** zijn er: de kikker op het dak van de put (Boot: hij kwaakt, en de derde keer springt hij in het meer), het groene oog van de poes (Maan: open en weer dicht, de derde keer blijft het open), de lepels aan de muur (Das: vijf op een rij, en Geit tikt er eentje mee) en het raam (Das: heel ver weg komt de pissebed aan over het spoor). Het oog volgt je vinger nog niet.
+- **Hoofdstukje 14**: de nachtlucht boven het beeld is nu even donker als de rest. Op een hoog scherm liep er een rechte streep door de lucht (`lucht_tint` in `schermen/wereld/wereld.gd`).
+- **Los spelen met de bollen**: na een onzinwoord hangen de bollen weer zoals Krul het zei, en na Eend komt er na drie klonten vanzelf een nieuw woord. Wie bleef schuiven maakte eerst eindeloos hetzelfde onzinwoord.
+- **Plakspoor**: Krul kruipt niet meer tot achter het huisje linksboven.
+- **Haas in hoofdstukje 13** had geen geluid als hij voorbij zoefde (`haas_nacht_of_dag_vlug`). De zin is nu uit zijn eigen drie stukjes aan elkaar gezet, en daar is de vlugge van gemaakt. Wordt Haas opnieuw ingesproken, zet dan in `stem/brokken.json` bij `haas_nacht_of_dag` ook `"heel": "stem/nl/haas_nacht_of_dag"`.
+
 ## Erbij sinds de ochtend van 1 januari
 - **Verhaal 3** (`hoofdstuk11.gd` tot `hoofdstuk15.gd`, met `erf.gd`), woord voor woord uit `verhalen/uitgeschreven/hup-3.md`. Nieuw: brokken, hele stukken van een lied met een eigen mond en een eigen dier (`ui/harmonica.gd`, `r.brokken`, `r.leg_lied`); wat er ligt zingt Haan, en de zon doet wat hij hoort. Twee brokken die verkeerd aan elkaar zitten trek je gewoon los.
 - **Haan, Koe en Schaap** hebben een voorlopige stem. De tussenstappen van dier naar Haan (`ku_koe_1`, `ku_koe_2` ...) en het fluitje van Geit maakt `gereedschap/stem/klank.py`.
@@ -41,7 +48,6 @@ Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje to
 - De klanken *ie*, *ui* en *g* zijn nieuw (1 januari 2027) en nog niet met oren gekozen.
 - Meeluisteren bij *mmm* zit er niet in: dat wacht op de eigenaar. Het gaat nu met een vinger op het huisje.
 - Nog niet op een echte telefoon geprobeerd, en er speelde nog geen kind mee.
-- Een paar kleine dingen uit de tekst van verhaal 1 ontbreken: het groene oog van de poes (Maan), de kikker op het dak van de put (Boot), de lepels en het raam (Das).
 
 ## Wat de eigenaar moet beslissen
 1. **De losse klanken** komen van Los. Klinken de *p* en de *t* in deze bollen goed, zonder "uh"? En de *d*: die duurt een halve tel.

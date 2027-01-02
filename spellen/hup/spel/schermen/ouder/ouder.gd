@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
-## "Voor grote mensen": wat het spel is, voorlezen zolang er geen stemmen zijn, het achtergrondgeluid, en opnieuw beginnen. Het enige scherm met letters.
+## "Voor grote mensen": wat het spel is, voorlezen (voor wie de stemmen niet hoort), het achtergrondgeluid, en opnieuw beginnen. Het enige scherm met letters.
 func begin(_g: Dictionary) -> void:
 	var fond := ColorRect.new()
 	fond.color = Color(Stijl.INKT, 0.55)
@@ -8,8 +8,9 @@ func begin(_g: Dictionary) -> void:
 	add_child(fond)
 	var v := veilig()
 	var vel := PanelContainer.new()
-	vel.position = v.position + Vector2(14, 14)
-	vel.size = v.size - Vector2(28, 28)
+	var boven := 58.0 if OS.has_feature("web") else 14.0      # in de browser zit rechtsboven de knop voor het hele scherm: die lag over de hoek van het blad
+	vel.position = v.position + Vector2(14, boven)
+	vel.size = v.size - Vector2(28, boven + 14.0)
 	add_child(vel)
 	var rol := ScrollContainer.new()
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -21,7 +22,7 @@ func begin(_g: Dictionary) -> void:
 	_tekst(k, "Voor grote mensen", 24)
 	_tekst(k, "Hup is voor groep 2: kinderen van 5 en 6 jaar. Er wordt niets gelezen en er staat nergens een letter. Je kind schuift losse klanken naar elkaar toe tot het een woord is: s - oe - p, soep. Dat plakken is precies wat het straks nodig heeft om te leren lezen.")
 	_tekst(k, "Hoe dichter de bollen bij elkaar hangen, hoe vlugger het woord klinkt. De volgorde telt: achterstevoren is soep een poes. Fout bestaat niet, en er loopt geen klok.")
-	_tekst(k, "Dit is een probeerversie: de dieren hebben nog geen stem, ze mompelen. Zet \"Ik lees voor\" aan: dan staat klein onderaan wie er praat en wat hij zegt, het gemompel houdt op, en alles wacht wat langer op jou.")
+	_tekst(k, "De dieren praten met stemmen uit de computer. Versta je ze niet goed, of staat het geluid uit? Zet \"Ik lees voor\" aan: dan staat klein onderaan wie er praat en wat hij zegt, en alles wacht wat langer op jou.")
 	_knop(k, "voorlezen", "", func(b: Button) -> void:
 		Staat.stel_in("voorlezen", not Staat.instelling("voorlezen", false))
 		_voorlezen(b))
@@ -39,7 +40,7 @@ func begin(_g: Dictionary) -> void:
 		Staat.begin_opnieuw()
 		klaar.emit({})
 		Hoofd.nu.ga("titel"))
-	_tekst(k, "Wat het spel onthoudt staat alleen op dit toestel. De losse klanken komen uit de computer: Humaneness Voice van LAION (CC BY 4.0), door ons gekozen en geknipt. Gemaakt met Godot, met stukken van Los, Leesspel en Baab. Licentie: GPL-3.0-or-later.", 14)
+	_tekst(k, "Wat het spel onthoudt staat alleen op dit toestel. De stemmen en de losse klanken komen uit de computer: Humaneness Voice van LAION (CC BY 4.0), door ons gekozen en geknipt. Gemaakt met Godot, met stukken van Los, Leesspel en Baab. Licentie: GPL-3.0-or-later.", 14)
 	_knop(k, "dicht", "Terug", func(_b: Button) -> void: klaar.emit({}))
 
 func _voorlezen(b: Button) -> void: b.text = "Ik lees voor: " + ("aan" if Staat.instelling("voorlezen", false) else "uit")

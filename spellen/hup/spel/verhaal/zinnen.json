@@ -307,7 +307,7 @@
   "die_is_van_mij": {"wie": "eend", "tekst": "Die is van mij!", "kijk": "zon", "regie": "Loud and thrilled, claiming it at once.", "plaatjes": ["brok:ke", "eend"]},
   "kuku_twee_keer": {"wie": "koe", "tekst": "Kuku. Dat ben ik twee keer.", "kijk": "zon", "regie": "Low, slow, pleased, counting.", "plaatjes": ["koe", "koe"]},
   "het_begint_met_ku": {"wie": "haan", "tekst": "Het begint met ku.", "kijk": "brokken", "regie": "Hoarse stage whisper, dignified and proud; a careful hint, tapping the air.", "plaatjes": ["brok:ku_koe", "stipjes"]},
-  "haas_nacht_of_dag_vlug": {"wie": "haas", "tekst": "Is het nou nacht of dag?", "kijk": "haas", "regie": "As fast as possible, one slurred word, out of breath and confused.", "plaatjes": ["volle_maan", "zon"], "van": "haas_nacht_of_dag", "vlug": 2.2},
+  "haas_nacht_of_dag_vlug": {"wie": "haas", "tekst": "Is het nou nacht of dag?", "kijk": "haas", "regie": "As fast as possible, one slurred word, out of breath and confused.", "plaatjes": ["volle_maan", "zon"], "van": "haas_nacht_of_dag", "vlug": 3.6},
   "haas_nacht_of_dag": {"wie": "haas", "tekst": "Is het nou nacht of dag?", "kijk": "harmonica", "regie": "The same question at a normal pace, clear, tired.", "plaatjes": ["volle_maan", "zon"], "brok": "haas_nacht_of_dag"},
   "ja": {"wie": "krul", "tekst": "Ja.", "kijk": "", "regie": "Slow, calm, an honest answer.", "plaatjes": ["volle_maan", "zon"]},
   "het_klopt": {"wie": "haan", "tekst": "Het klopt.", "kijk": "zon", "regie": "Hoarse stage whisper, dignified and proud; listening carefully, surprised.", "plaatjes": ["brok:ku_koe", "brok:ke", "brok:le", "brok:ku_geit"]},

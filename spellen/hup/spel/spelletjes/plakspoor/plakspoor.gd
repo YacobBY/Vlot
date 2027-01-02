@@ -175,7 +175,7 @@ func sleep(p: Vector2) -> void:
 
 ## Krul blijft helemaal in beeld.
 func _binnen(p: Vector2) -> Vector2:
-	var q := p.clamp(Vector2(24.0 * fd, 92), size - Vector2(24.0 * fd, 22))
+	var q := p.clamp(Vector2(30.0 * fd, 92), size - Vector2(30.0 * fd, 22))      # 24 was te krap: aan de rand stak zijn kop buiten beeld
 	var h := huisje()
 	if q.x < h.end.x + 20.0 * fd: q.y = maxf(q.y, h.end.y + 40.0 * fd)      # niet onder het huisje: daar zat hij half achter de knop, en wie dan op Krul tikt gaat het spelletje uit
 	return q
