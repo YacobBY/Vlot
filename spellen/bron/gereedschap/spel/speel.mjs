@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind dat echt veegt, sleept en tikt, en maakt foto's.
 //   --kies blauw,pers       wat het kiest als het twee dingen kan doen (anders het eerste)
-//   --luister               zolang er iemand praat doet het kind niets (met --echt --praat: dan zie je welke zinnen het spel zelf afkapt, tmp/tempo.py)
+//   --luister               zolang er iemand praat doet het kind niets (met --echt --praat: dan zie je welke zinnen het spel zelf afkapt, gereedschap/spel/tempo.py)
 //   --luier <stap> --luiertijd 5,9        bij deze stap doet het kind niets, en er komt een foto na 5 en na 9 tellen
 //   --hervat <stap> [--hervathoe sluit]   bij deze stap houdt het kind op (de pijl terug, of het tabblad herladen) en drukt dan op verder
 //   node gereedschap/spel/speel.mjs [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
