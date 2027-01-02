@@ -414,7 +414,6 @@ func handen_leeg() -> void:
 func regel(id: String, lezen: Array = [], doen: Array = [], af := Callable()) -> Dictionary:
 	if gestopt: await _nooit
 	bord.toon(id)
-	bord.klap = true                                                 # wat erachter staat (de borden in de straat) moet je kunnen zien en aantikken
 	_leg()
 	_wacht = {"soort": "regel", "wat": id}
 	handen.mag_slepen = true

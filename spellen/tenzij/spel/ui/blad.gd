@@ -132,7 +132,7 @@ func _draw() -> void:
 			while x < size.x - 20.0:
 				draw_rect(Rect2(x, y, 2.5, 2.5), Color("8a7a6a"))
 				x += 7.0
-			if stempels.has(d["vul"]): _teken_stempel(Vector2(minf(_vul_x(q) + 4.0, size.x - 138.0), op.y + _vul_y(q) + z.rij * 0.5), stempels[d["vul"]], _vul_x(q) + 4.0 > size.x - 138.0)      # past hij niet achter de regel, dan valt hij eroverheen: dun, zodat je de naam eronder nog leest
+			if stempels.has(d["vul"]): _teken_stempel(Vector2(minf(_vul_x(q) + 4.0, size.x - 138.0), op.y + _vul_y(q) + z.rij * 0.5 + (5.0 if q[4] else 0.0)), stempels[d["vul"]], _vul_x(q) + 4.0 > size.x - 138.0)      # past hij niet achter de regel, dan valt hij eroverheen: dun, zodat je de naam eronder nog leest
 		if d.get("vlek", false): _teken_vlek(Vector2(_vul_x(q) + 42.0, op.y + _vul_y(q) + z.rij * 0.5 + 1.0))
 		if d.has("hok"):
 			var r := Rect2(18, op.y + 2.0, 20, 20)

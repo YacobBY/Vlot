@@ -30,6 +30,14 @@
   - Geef je het kaartje aan Reiger, Puntkomma of de prullenbak, dan zegt er iemand iets over dat verder helpt.
   - De knop rechtsonder is nu een pijl naar links (hij leek op "klaar").
 
+- **Na het proefspelen van 2 januari 2027** (alle vijftien hoofdstukjes, de straat en de vier spelletjes in de browser, op 360 x 640, 320 x 568 en 1024 x 768; foto's van elke stap bekeken):
+  - **Verder gaat verder waar je was.** Elk hoofdstukje bestaat uit delen (`r.delen([...], hoogste)` in `kern/regie.gd`); bij welk deel je bent staat in `Staat.gegevens["deel"]`. De knop Verder begint bij dat deel, met de plek zoals hij toen was (dat doet `_zet_klaar` van het hoofdstukje, met `Hoofd.begin_bij()`). Kies je een hoofdstukje zelf uit de lijst, dan begint het vooraan; daarna brengt Verder je naar dat hoofdstukje terug. De straat is een uitstapje en laat de plek in het verhaal staan.
+  - Een verhaal dat gestopt is (de pijl terug) staat nu echt stil (`_nooit` in `regie.gd`). Eerst liep de code na een wachten soms door en greep naar een plek die er niet meer was.
+  - **Het regelbord in de straat heeft een lipje** (`RegelBord.klap`): een tik schuift het omhoog, dan zie en raak je de borden erachter; nog een tik en het hangt er weer. Komt er een strookje bij, dan komt het vanzelf omlaag.
+  - Bij het bouwen van een regel (hoofdstukje 10) lag het bouwbord over de knop terug heen: je kon het hoofdstukje niet uit. De knop staat er nu op, en de strookjes gaan eromheen.
+  - Het stempel AFGEHAALD viel bij een korte naam over de naam: de stippeltjes krijgen dan een eigen regel.
+  - Proeven erbij: elk hoofdstukje ook met ophouden en terugkomen (`test.sh`, en in de browser `speel.mjs --hervat <stap>`); `speel.mjs --zegt` laat zien wat er gezegd wordt.
+
 ## Hoe je het start
 - Een hoofdstukje vlug proberen: `?vanaf=2` in het adres begint bij het derde deel.
 - Proeven (ongeveer een halve minuut): `gereedschap/spel/test.sh`
@@ -53,15 +61,12 @@
 - `tmp/foto/best/5-post.png`: post op plank drie (hoofdstukje 5)
 
 ## Wat nog niet goed is
-- Ga je midden in een hoofdstukje weg, dan begint Verder weer vooraan in dat hoofdstukje.
-- In de straat ligt het open regelbord over de bovenste borden; het gaat pas weg als je een ander bord kiest.
 - Van de "kleine dingen om te vinden" uit de tekst ontbreekt nog de laars in de tas van Otter.
 - De stemmen zijn voorlopig: gekozen op metingen, niet met oren. Wat de regelmachine zelf zegt blijft tekst.
 - Verhaal 2 en 3 zijn door een nagedaan kind gespeeld, in de proeven en in de browser, niet door een proefspeler. In hoofdstukje 6 tot en met 8 ontbreken een paar kleine dingen uit de tekst: de fles in de maneschijn, de punaises die omvallen.
 - **Niet geprobeerd op een echte telefoon of tablet**, alleen in een browser zonder scherm en in een onzichtbaar venster (360 x 640, 360 x 780, 768 x 1024, 1024 x 768). Slepen met een echte vinger moet iemand dus nog voelen.
 - **Of een kind het nu snapt is niet opnieuw bekeken.** Het hele verhaal (hoofdstukje 1 tot en met 5) is om 03:09 achter elkaar in de browser gespeeld, zonder fouten; maar door een nagedaan kind dat weet wat het moet doen. Laat nog een keer een proefspeler los, vooral op het magazijn en de brief.
 - `test.sh` slaat de vinger over en zag de val met de sleutel dus niet. Na een verandering aan slepen of tikken: ook `speel.mjs` of `foto.sh` (opdracht `naar:sleutel:150:250` laat iets op een punt los).
-- In het register van hoofdstukje 5 valt het stempel AFGEHAALD bij een lange naam over de regel heen; het is dan dun gedrukt, zodat je de naam eronder leest.
 - **Het geluid is niet beluisterd.** Alles wat het spel vraagt bestaat, maar of het te hard, te zacht of te veel is moet met oren bepaald worden.
 - Wat de regelmachine zelf schrijft (*Een kussen heeft geen rand; ik heb gevoeld*, en de regels die Reiger over jou maakt) kan niet vooraf ingesproken worden; dat blijft tekst, of moet straks uit losse stukjes.
 - Wat van Los was en hier niet gebruikt wordt (letters vangen, schrijven, het oor) staat in `tmp/van-los/`; het mag weg.

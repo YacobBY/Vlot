@@ -83,6 +83,7 @@ func _bord(b: String) -> void:
 	var id: String = REGEL[b]
 	var w: String = Regels.regel(id)["leert"]
 	if b == "bord5": r.bord.open_woord(w)
+	r.bord.klap = true                                               # het regelbord hangt hier over de bovenste borden: met het lipje schuif je het omhoog, en dan kun je erbij
 	var spoor := await r.regel(id, ["straat_woord"], ["straat_lees_precies", "straat_in_de_zak"], func() -> bool: return _wil != "" and REGEL[_wil] != id or r._uitgang != "")
 	if r.gestopt or r._uitgang != "": return
 	if spoor.is_empty():                                             # een ander bord
@@ -194,6 +195,7 @@ func _klaar_met_verbod() -> void:
 	_bezig = false
 	r.handen.mag_slepen = true
 	if _nu != "":                                                     # het bord waar je mee bezig was komt terug
+		r.bord.klap = true
 		r.bord.toon(REGEL[_nu])
 		r.bord.open_woord(Regels.regel(REGEL[_nu])["leert"])
 		r._leg()

@@ -3,7 +3,7 @@
 //   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | straat] [--vanaf 1] [--stop formulier] [--met hond,emmer = hiermee probeert het eerst] [--foto tmp/foto/a] [--echt = op het eigen tempo] [--max 50]
 //   --tot 10            stop zodra dit hoofdstukje begint (6 = verhaal 2, 90 = de straat): --hoofdstuk 1 --tot 90 is het hele verhaal achter elkaar
 //   --kies 2            begint bij de derde zin als het mag kiezen wat het zegt; --typ Aa,e,n,d,klaar = dit typt het
-//   --doet              zegt erbij wat het nagedane kind probeert
+//   --doet              zegt erbij wat het nagedane kind probeert;  --zegt = elke zin die er gezegd wordt
 //   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
 //   --alleen titel      alleen een foto van het beginscherm
 //   --hervat sleutel    bij deze stap houdt het kind op (de pijl terug), en drukt dan op Verder: het moet verdergaan waar het was
@@ -26,7 +26,7 @@ const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
 const tik = async (v) => { await p.mouse.click(...mid(v)); };
 const sleep = async (van, naar, tussen) => { await p.mouse.move(...mid(van)); await p.mouse.down(); await p.mouse.move(mid(van)[0], mid(van)[1] - 20, { steps: 2 }); await p.mouse.move(...mid(naar), { steps: 7 }); await slaap(160); if (tussen) await tussen(); await p.mouse.up(); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
-let hervat = false, typNr = 0, kiesNr = +opt('kies', 0), kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
+let hervat = false, zei = '', typNr = 0, kiesNr = +opt('kies', 0), kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 const klaar = async () => { console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten'); await ctx.close(); await br.close(); srv.close(); process.exit(0); };
 while (Date.now() - begin < max) {
@@ -42,6 +42,7 @@ while (Date.now() - begin < max) {
     await slaap(500); continue;
   }
   if (r) speelt = true;
+  if (vlag('zegt') && r?.zegt && r.zegt !== zei) { zei = r.zegt; console.log('   »', zei); }
   if (r?.stap === opt('stop', '-')) break;
   if (r?.stap === opt('hervat', '-') && !hervat && k.terug && !r.zegt) {   // ophouden, en terugkomen met Verder
     hervat = true; await slaap(+opt('hervatna', 1200)); await maakFoto('hervat-voor'); await tik((await stand()).knoppen.terug); await slaap(1500);
