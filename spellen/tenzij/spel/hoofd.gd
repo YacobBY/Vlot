@@ -15,6 +15,7 @@ const STRAAT := 90                      ## het vrije stuk straat: geen hoofdstuk
 
 static var nu: Hoofd
 static var randen: Array[float] = [0.0, 0.0, 0.0, 0.0]      ## links, boven, rechts, onder: cameragat en veegbalk, in eenheden
+static var weet := false                ## voor de proefspeler, ?weet=1: de stand zegt ook wat er bij een regel zou werken
 static var vlug := false                ## de stemmen overslaan, met beweging: voor de proefspeler, ?vlug=1
 static var rust := false                ## zonder overgangen en wachttijden: voor proeven en voor ?rust=1
 
@@ -48,6 +49,7 @@ func _ready() -> void:
 	Brug.bericht.connect(_op_bericht)
 	rust = rust or Brug.uit_adres("rust") == "1"
 	vlug = Brug.uit_adres("vlug") == "1"
+	weet = Brug.uit_adres("weet") == "1"
 	await ga("titel")
 	print("[proef] spel staat ms=%d" % Time.get_ticks_msec())
 	Brug.stuur("staat")

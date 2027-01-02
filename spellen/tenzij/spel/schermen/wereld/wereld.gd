@@ -171,6 +171,9 @@ var _vrij_tot := INF               ## tot deze hoogte (eenheden) ligt er niets o
 var _ballon_tot := INF             ## zegt het maatje iets, dan ligt zijn ballon ook nog over het toneel: tot hier (zet_vrij)
 var _zak := 0.0                    ## eenheden die het toneel omhoog is omdat het hoger is dan dat
 var _zak_hand := -1.0              ## zoveel rijen omhoog omdat het kind het toneel zelf verschoof, tot het weer gaat lopen; -1 = niet
+## Het toneel past altijd helemaal boven de tas (2 januari 2027). Eerst vulde het op een tablet de hele breedte en schoof het omhoog: dan viel het bovenste kwart weg, en daar
+## hangen in Tenzij juist de borden die je moet lezen.
+var _past := true
 var _zak_min := 0.0                ## zoveel rijen minstens omhoog, zolang er iets groots onderin staat (maak_plaats)
 var _zak_rand := Vector3(0, 0, -INF)      ## de hoogste en de laagste rij die in beeld moet blijven, en wanneer dat uitgezocht is (_tijd)
 var _vorm: Speelvorm               ## een speelvorm die hier speelt (dekt = false)
@@ -404,6 +407,11 @@ func _leg() -> void:
 	if HOOG * _f > size.y and size.x > size.y * 0.9:                 # een scherm op zijn kant: hele stappen, en meer van een brede plek te zien
 		var s := maxf(0.01, get_viewport().get_screen_transform().x.x)
 		_f = maxf(1.0, floorf(size.y * s / HOOG)) / s
+	elif _past and (HOOG + _meer) * _f > minf(size.y, _vrij_tot) + 0.5:      # een tablet rechtop, of de kolom op een liggend scherm: het hele toneel boven de tas, zoals op een telefoon
+		_f = minf(size.y, _vrij_tot) / (HOOG + _meer)
+		var s := maxf(0.01, get_viewport().get_screen_transform().x.x)
+		var heel_ := floorf(_f * s + 0.02) / s                    # liever elke kunstpixel even groot, als dat haast niets kost
+		if heel_ >= 0.92 * _f: _f = heel_
 	var breed := minf(plek["maat"][0], size.x / _f)
 	_raam.size = Vector2(breed, HOOG + _meer) * _f
 	_toneel.scale = Vector2(_f, _f)

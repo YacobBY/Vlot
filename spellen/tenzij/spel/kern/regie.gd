@@ -55,7 +55,12 @@ func stop() -> void:
 	Geluid.zwijg()
 	get_tree().create_timer(4.0).timeout.connect(queue_free)      # wie nog op een tel wacht ziet dan dat het klaar is
 
-func stand() -> Dictionary: return {"kind": _script.kind() if _script != null and _script.has_method("kind") and op_plek() else [], "hoofdstuk": nummer, "stap": _stap, "wacht": _wacht, "zegt": gesprek.tekst if gesprek != null and is_instance_valid(gesprek) and gesprek.visible else "", "t": figuur.t if figuur != null and is_instance_valid(figuur) else {}}
+func stand() -> Dictionary: return {"kind": _script.kind() if _script != null and _script.has_method("kind") and op_plek() else [], "hoofdstuk": nummer, "stap": _stap, "wacht": _wacht, "zegt": gesprek.tekst if gesprek != null and is_instance_valid(gesprek) and gesprek.visible else "", "t": figuur.t if figuur != null and is_instance_valid(figuur) else {}, "uit": _uitwegen()}
+
+## Alleen voor het nagedane kind in de browser (?weet=1): wat er bij deze regel zou werken, met wat er in de zak zit. Zo kan het de vrije straat uitspelen.
+func _uitwegen() -> Array:
+	if not Hoofd.weet or _wacht["soort"] != "regel" or tas == null: return []
+	return Regels.uitwegen(_wacht["wat"], tas.spullen).map(func(u: Array) -> Dictionary: return u[1])
 
 func vlakken() -> Dictionary:
 	var uit := {}

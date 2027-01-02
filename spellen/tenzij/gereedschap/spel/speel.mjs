@@ -6,6 +6,7 @@
 //   --doet              zegt erbij wat het nagedane kind probeert;  --zegt = elke zin die er gezegd wordt
 //   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
 //   --alleen titel      alleen een foto van het beginscherm
+//   --hoofdstuk straat  speelt de vrije straat uit: bij elk bord --gaten 2 uitwegen (het spel zegt met ?weet=1 wat er zou werken), dan met het lipje naar het volgende bord, en naar huis
 //   --hervat sleutel    bij deze stap houdt het kind op (de pijl terug), en drukt dan op Verder: het moet verdergaan waar het was
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
@@ -20,12 +21,14 @@ const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScale
 const p = await ctx.newPage(), fouten = [];
 p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 400)); if (vlag('praat')) console.log(t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
-await p.goto(`${url}?vanaf=${opt('vanaf', '')}&bord=${opt('bord', '')}${vlag('echt') ? '' : '&vlug=1'}`);
+await p.goto(`${url}?vanaf=${opt('vanaf', '')}&bord=${opt('bord', '')}${vlag('echt') ? '' : '&vlug=1'}${opt('hoofdstuk', '1') === 'straat' ? '&weet=1' : ''}`);
 const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));
 const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
 const tik = async (v) => { await p.mouse.click(...mid(v)); };
 const sleep = async (van, naar, tussen) => { await p.mouse.move(...mid(van)); await p.mouse.down(); await p.mouse.move(mid(van)[0], mid(van)[1] - 20, { steps: 2 }); await p.mouse.move(...mid(naar), { steps: 7 }); await slaap(160); if (tussen) await tussen(); await p.mouse.up(); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
+const straat = opt('hoofdstuk', '1') === 'straat', BORDEN = ['bord1', 'bord2', 'bord3', 'bord4', 'bord6', 'bord7', 'bord8', 'boom'];
+let rondje = 0, perBord = 0, uitNr = 0;
 let hervat = false, zei = '', typNr = 0, kiesNr = +opt('kies', 0), kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 const klaar = async () => { console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten'); await ctx.close(); await br.close(); srv.close(); process.exit(0); };
@@ -68,6 +71,26 @@ while (Date.now() - begin < max) {
     if (id && doel) await sleep(van, doel, keer === 1 ? () => maakFoto('sleept-' + id) : null);
     else if (k.blad && !w.wat.startsWith('blad:')) await tik(k.blad);
     await slaap(400);
+  }
+  else if (straat && w.soort === 'borden') { const b2 = k['ding:' + BORDEN[rondje % BORDEN.length]]; if (vlag('doet')) console.log('   naar', BORDEN[rondje % BORDEN.length], b2 ? '' : 'IS ER NIET'); if (b2) await tik(b2); await slaap(700); }
+  else if (straat && w.soort === 'regel' && !r.zegt && r.uit?.length) {      // de vrije straat: bij elk bord een paar gaten, dan het volgende (met het lipje het regelbord omhoog), en aan het eind naar huis
+    if (perBord >= +opt('gaten', 2)) {
+      perBord = 0; rondje++;
+      if (rondje >= BORDEN.length) { const u = Object.keys(k).find((n) => n.startsWith('uitgang')); await maakFoto('naar-huis'); await tik(u ? k[u] : k.terug); await slaap(1500); continue; }
+      if (k.lip) { await maakFoto('lip-voor'); await tik(k.lip); await slaap(900); await maakFoto('lip-omhoog'); }
+      const k2 = (await stand()).knoppen, b2 = k2['ding:' + BORDEN[rondje]]; if (vlag('doet')) console.log('   naar', BORDEN[rondje], b2 ? '' : 'IS ER NIET');
+      if (b2) await tik(b2); await slaap(900); continue;
+    }
+    const t = r.uit[(uitNr++ + rondje) % r.uit.length]; if (vlag('doet')) console.log('   probeert', JSON.stringify(t), 'bij', w.wat);
+    for (let i = 0; i < 3 && (await stand()).regie?.t?.benen !== t.benen; i++) { await tik(k.figuur); await slaap(300); }
+    for (const pl of ['boven', 'hand', 'voet']) {
+      const s2 = await stand(), k2 = s2.knoppen, nu = s2.regie?.t?.[pl] ?? '';
+      if (s2.regie?.wacht?.soort !== 'regel' || nu === t[pl]) continue;
+      if (t[pl]) { const van = k2['tas:' + t[pl]] ?? k2['los:' + t[pl]] ?? k2['ding:' + t[pl]]; if (van) await sleep(van, k2['kring:' + pl], perBord === 0 ? () => maakFoto('sleept-' + t[pl]) : null); else if (vlag('doet')) console.log('   ', t[pl], 'IS ER NIET'); }
+      else if (k2[pl]) await sleep(k2[pl], [k2.terug[0] - 160, k2.terug[1], 40, 20]);
+      await slaap(450);
+    }
+    perBord++; await slaap(900); await maakFoto('gat-' + w.wat + '-' + perBord);
   }
   else if (w.soort === 'borden') { const l = ['bord2', 'bord1', 'bord3', 'bord6'], b2 = k['ding:' + l[bordNr++ % l.length]]; if (b2) await tik(b2); await slaap(600); }
   else if (w.soort === 'otter') { if (k['tas:friet'] && k['doel:otter']) await sleep(k['tas:friet'], k['doel:otter']); else if (k['dier:otter']) await tik(k['dier:otter']); await slaap(500); }
