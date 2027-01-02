@@ -6,7 +6,9 @@ extends RefCounted
 const TONEN := [0, 2, 4, 7, 9]           ## de stapstenen, van laag naar hoog
 const SCHOORSTEEN := Vector2(198, 70)
 
-static func klaar(extra: Array = []) -> void:
+const KIJKT := [{"schud": 1, "ms": 260}, {"wacht": 500}, {"geluid": "plons", "deeltjes": "druppel"}, {"wacht": 300}, {"beeld": "put#1", "ms": 500}, {"beeld": "put#2", "ms": 1700, "geluid": "kwaak"}, {"beeld": "put#1", "ms": 260}, {"beeld": "put#0", "ms": 100}]
+## put_vol = in Boot staat alles onder water: de kikker zit dan op het dak (hoofdstuk3.gd), en komt niet ook nog uit de put kijken
+static func klaar(extra: Array = [], put_vol := false) -> void:
 	var p := Platen.plek("beekweg")
 	if not p.get("hup", false):
 		p["hup"] = true
@@ -17,8 +19,9 @@ static func klaar(extra: Array = []) -> void:
 				"put":                                        # de emmer valt, heel lang; en de derde keer komt er iemand kijken wie dat steeds doet
 					g["geluid"] = ""
 					g["doet"] = [{"schud": 1, "ms": 260}, {"wacht": 700}, {"geluid": "plons", "deeltjes": "druppel"}, {"wacht": 400}]
-					g["derde"] = [{"schud": 1, "ms": 260}, {"wacht": 500}, {"geluid": "plons", "deeltjes": "druppel"}, {"wacht": 300}, {"beeld": "put#1", "ms": 500}, {"beeld": "put#2", "ms": 1700, "geluid": "kwaak"}, {"beeld": "put#1", "ms": 260}, {"beeld": "put#0", "ms": 100}]
+					g["derde"] = KIJKT
 				"busje": g["derde"] = [{"schud": 2, "geluid": "klik"}, {"wacht": 250}, {"schud": 2, "geluid": "klik"}]
+	for g: Dictionary in p["grapjes"]: if g["id"] == "put": g["derde"] = g["doet"] if put_vol else KIJKT
 	p["grapjes"] = p["grapjes"].filter(func(g: Dictionary) -> bool: return not g.get("even", false))      # wat alleen bij een ander hoofdstukje hoorde
 	for g: Dictionary in extra: p["grapjes"].append(g.merged({"even": true}))
 

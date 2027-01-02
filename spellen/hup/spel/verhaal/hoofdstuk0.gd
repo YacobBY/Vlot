@@ -48,23 +48,27 @@ func _een_woord(klanken: Array, van_haas := false) -> void:
 		await r.bollen(klanken)
 	var gemaakt := {}
 	var eend_hielp := false
+	var na_eend := 0                                     # zoveel klonten maakte het kind nog nadat Eend het omdraaide
 	r._wacht = {"soort": "plak", "wat": goed}
 	var wat := [""]
 	var op := func(l: Array) -> void: wat[0] = "".join(PackedStringArray(l))
 	r.harm.geplakt.connect(op)
-	while not r.gestopt and not volgende:
+	while not r.gestopt and not volgende and na_eend < 3:
 		r._wacht = {"soort": "plak", "wat": goed}
 		await r.met_hints(func() -> bool: return wat[0] != "" or volgende, [func() -> void: volgende = true] if eend_hielp else [r.doe_voor if nr == 1 and gemaakt.is_empty() else r.hint_handje, r.hint_handje, r.hint_klanken], 1.0 if nr == 1 and not eend_hielp else 3.5)
 		if volgende: break
 		var w: String = wat[0]
 		wat[0] = ""
 		r.geplakt.append(w)
+		if eend_hielp:                                       # er is hier niets nieuws meer te maken: na twee keer zegt Krul iets anders (een kind dat blijft schuiven wacht daar niet op)
+			na_eend += 1
 		if not _is_iets(w, goed):
 			if eend_hielp:                                   # Eend maakte er iets van dat niet bestaat: dat vindt ze prachtig
 				r.hoor("kwak", -2.0)
 				r.doe("eend", "juich", 900)
 				await r.pauze(0.9)
 			await r._onzin(w)
+			if is_instance_valid(r.harm): r.harm.slot = false      # ze hangen weer zoals Krul het zei: het kind mag verder
 			continue
 		if w == goed: r.wil("")
 		if not gemaakt.has(w) or w == "pop": await _valt(w)

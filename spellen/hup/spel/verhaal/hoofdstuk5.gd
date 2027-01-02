@@ -35,6 +35,47 @@ func _pan_op_krul() -> void:
 	if r.dier("krul") == null: return
 	r.kleed("krul", "krul@deur")
 
+## De lepels aan de muur: elke lepel een toon. Tik je ze alle vijf op een rij, dan tikt Geit er eentje mee. Met haar tanden (verhalen/uitgeschreven/hup-1.md).
+var _lepel := 0
+var _lepel_ms := 0
+func _lepels() -> void:
+	var nu := Time.get_ticks_msec()
+	_lepel = _lepel + 1 if nu - _lepel_ms < 2600 else 1
+	_lepel_ms = nu
+	Geluid.toon("lepel", [0, 2, 4, 7, 9][(_lepel - 1) % 5], 2.0)
+	if _lepel % 5 != 0 or r.dier("geit") == null: return
+	await r.pauze(0.45)
+	if not r.op_plek() or r.dier("geit") == null: return
+	r.dier("geit").opdracht("spring")
+	r.hoor("hap", -5.0)
+	Geluid.toon("lepel", 12, 3.0)
+
+## Het raam: buiten ligt het spoor in het maanlicht. Tik je erop, dan zie je heel ver weg iemand aankomen: de pissebed uit het brievenbusje. Hij is er morgen.
+const RAAM := Vector2(157, 112)          ## in het raam, bij het spoor: daar komt hij aan
+var _ver: Sprite2D
+func _raam() -> void:
+	if not r.op_plek() or (_ver != null and is_instance_valid(_ver)): return
+	var i := Image.create_empty(7, 4, false, Image.FORMAT_RGBA8)      # zo ver weg is hij maar een paar stipjes: een grijs ruggetje op pootjes
+	for x in range(1, 6): i.set_pixel(x, 0, Color("c9cee0"))
+	for x in 7: i.set_pixel(x, 1, Color("9aa0b8"))
+	for x in 7: i.set_pixel(x, 2, Color("7a8099") if x % 2 == 0 else Color("9aa0b8"))
+	for x in [1, 3, 5]: i.set_pixel(x, 3, Color("3a3f55"))
+	i.set_pixel(6, 1, Color("2a2d40"))
+	_ver = Sprite2D.new()
+	_ver.texture = ImageTexture.create_from_image(i)
+	_ver.position = RAAM
+	_ver.z_index = 2
+	r.wereld.toneel().add_child(_ver)
+	Geluid.toon("ting", 7, -10.0)
+	var weg := _ver
+	var t := weg.create_tween()
+	t.tween_property(weg, "position", RAAM + Vector2(4, 6), 2.8).from(RAAM + Vector2(10, -3))      # over het spoor, naar ons toe
+	t.parallel().tween_property(weg, "scale", Vector2.ONE, 2.8).from(Vector2.ONE * 0.6)
+	t.parallel().tween_property(weg, "modulate:a", 1.0, 0.4).from(0.0)
+	t.tween_property(weg, "modulate:a", 0.0, 0.5)
+	await t.finished
+	if is_instance_valid(weg): weg.queue_free()
+
 func _klein(id: String) -> void:
 	if r._wacht["soort"] == "tik": return
 	match id:
@@ -46,7 +87,8 @@ func _klein(id: String) -> void:
 		"haas": r.hoor("praat_haas")
 		"geit": r.hoor("hap", -6.0)
 		"das": r.hoor("praat_das")
-		"lepels": Geluid.toon("lepel", randi() % 8, 2.0)
+		"lepels": _lepels()
+		"raam": _raam()
 
 # ------------------------------------------------------------------ 1. te hoog
 
@@ -175,6 +217,10 @@ func _naar_keuken() -> void:
 	if r.gestopt: return
 	r.stap("keuken")
 	spullen.clear()
+	var p := Platen.plek("dashuis")
+	if not p.get("hup_raam", false):                           # het raam is iets om te vinden
+		p["hup_raam"] = true
+		p["grapjes"].append({"id": "raam", "vlak": [142, 68, 40, 54], "doet": [{"wacht": 60}]})
 	await r.begin("dashuis", {"avond": true}, func() -> void:
 		for d: String in ["pen", "wafel"]: r.wereld.toon_ding(d, false)
 		for id: String in KEUKEN: r.zet(id, KEUKEN[id], 0 if id in ["das", "krul", "poes"] else 3)

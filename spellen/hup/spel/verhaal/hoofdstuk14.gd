@@ -5,7 +5,7 @@ extends RefCounted
 const HAAN := Vector2(214, 306)
 const KRUL := Vector2(92, 300)
 const OEFEN := Vector2(156, 296)         ## hier zet hij een brok voor zich neer
-const SLAAPT := {"eend": [Vector2(50, 292), 0], "schaap": [Vector2(232, 262), 3], "geit": [Vector2(40, 352), 0], "haas": [Vector2(232, 350), 3]}
+const SLAAPT := {"eend": [Vector2(50, 292), 0], "schaap": [Vector2(232, 262), 3], "geit": [Vector2(40, 345), 0], "haas": [Vector2(232, 344), 3]}      ## niet lager: op een telefoon van 360 bij 640 viel de helft van Geit onder de rand
 const KEER := {"ku_koe": 3, "ke_eend": 2, "le_schaap": 2, "ku_geit": 2}      ## zo vaak doet het kind het na; daarna weet het hoe het gaat
 const FLUISTERT := {"ku_koe": "haan_ku_fluister", "ke_eend": "haan_ke_fluister", "le_schaap": "haan_le_fluister", "ku_geit": "haan_ku_fluister"}
 const HEMEL := [Vector2(38, 46), Vector2(96, 22), Vector2(150, 64), Vector2(238, 34)]

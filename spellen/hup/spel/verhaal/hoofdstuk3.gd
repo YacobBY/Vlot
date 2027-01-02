@@ -16,7 +16,7 @@ func speel(regie: Regie) -> void:
 	r = regie
 	var delen: Array[Callable] = [_water, _zwemmen, _boot, _instappen, _tellen, _varen]
 	var van := int(Brug.uit_adres("vanaf"))
-	Weggetje.klaar()
+	Weggetje.klaar([], true)
 	await r.begin("beekweg", {}, _zet_klaar.bind(van))
 	for d in delen.slice(van): if not r.gestopt: await d.call()
 	await r.klaar()
@@ -31,13 +31,57 @@ func _zet_klaar(van: int) -> void:
 	r.zet("poes", POES, 3)
 	r.zet("eend", Vector2(172, 246), 3, "drijft")
 	r.bij_tik = _klein
+	_zet_kikker()
 	if van > 2: r.zet("haas", Vector2(112, 334), 3)
 	if van > 2: _maak_boot()
 
 func _pan_als_hoed() -> void:
 	r.kleed("krul", "krul@pan")
 
+## De put is vol. De kikker zit nu boven op het dakje en zegt kwaak; de derde keer springt hij in het meer: het is nu allemaal van hem (verhalen/uitgeschreven/hup-1.md).
+const DAK := Vector2(227, 232)
+var kikker: Sprite2D
+var _kwaak := 0
+func _kikker_beeld(houding: String) -> void:
+	var p: Variant = load("res://spelletjes/gemeen/beeld.gd").dier("kikker", houding, 3)
+	if p == null or kikker == null: return
+	var a := AtlasTexture.new()
+	a.atlas = p.tex
+	a.region = p.vak
+	kikker.texture = a
+	kikker.offset = p.schuif
+func _zet_kikker() -> void:
+	if not ResourceLoader.exists("res://spelletjes/gemeen/beeld.gd") or not r.op_plek(): return
+	kikker = Sprite2D.new()
+	kikker.centered = false
+	kikker.position = DAK
+	kikker.z_index = r.wereld.laag(DAK + Vector2(0, 70))
+	r.wereld.toneel().add_child(kikker)
+	_kikker_beeld("rust")
+func _kikker_kwaakt() -> void:
+	if kikker == null or not is_instance_valid(kikker) or kikker.has_meta("weg"): return
+	_kwaak += 1
+	r.hoor("kwaak", -3.0)
+	_kikker_beeld("kwaak")
+	await r.pauze(0.55)
+	if not is_instance_valid(kikker): return
+	if _kwaak < 3 or Hoofd.rust:
+		_kikker_beeld("rust")
+		return
+	kikker.set_meta("weg", true)                                # de derde keer: met een boog het meer in
+	_kikker_beeld("sprong")
+	var van := kikker.position
+	var naar := Vector2(176, 262)
+	var t := kikker.create_tween()
+	t.tween_method(func(g: float) -> void: kikker.position = van.lerp(naar, g) - Vector2(0, sin(g * PI) * 44.0), 0.0, 1.0, 0.7)
+	await t.finished
+	if not r.op_plek() or not is_instance_valid(kikker): return
+	r.hoor("plons", -4.0)
+	r.wereld.deeltjes().strooi("druppel", naar, 8, 12.0)
+	kikker.queue_free()
+
 func _klein(id: String) -> void:
+	if id == "put": _kikker_kwaakt()
 	if Weggetje.tik(r, id) or r._wacht["soort"] == "tik": return
 	match id:
 		"eend": r.hoor("kwak", -6.0)

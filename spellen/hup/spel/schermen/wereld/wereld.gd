@@ -303,6 +303,7 @@ func _schilder() -> void:
 	_achter.texture = donker if avond else Platen.beeld(plek["id"])
 	_voor.texture = Platen.beeld(plek["id"], "voor")
 	_boven.texture = Platen.beeld(plek["id"], "boven_avond" if avond else "boven")
+	_tint_lucht()
 	_materialen.clear()
 	_verfkas.clear()
 	_materiaal = Avondlicht.materiaal(plek, false, 0.0, hoe) if avond else null
@@ -337,6 +338,19 @@ func _gloed_doel() -> float: return licht.get_slice("_", 1).to_int() / 4.0 if li
 
 func _zet_gloed() -> void:
 	for m in _materialen: Avondlicht.zet_gloed(m, gloed)
+	_tint_lucht()
+
+## In de nacht gaat de grote plaat door de nachtverf. De lucht erboven is een eigen plaat zonder verf: die moet even donker worden,
+## anders zie je op een hoog scherm een rechte streep dwars door de lucht (hoofdstukje 14 van Hup, 2 januari 2027).
+var lucht_mee: Array = []      ## wat de regie er nog boven legt (een vlak in de kleur van de lucht) kleurt mee
+func lucht_tint() -> Color:
+	if not avond or donkerte() != "nacht": return Color.WHITE
+	var d := Avondlicht.NACHT.lerp(Vector3.ONE * 0.99, gloed)
+	return Color(d.x, d.y, d.z)
+func _tint_lucht() -> void:
+	var k := lucht_tint()
+	if _boven != null: _boven.self_modulate = k
+	for c in lucht_mee: if is_instance_valid(c): c.self_modulate = k
 	var s: Node2D = _toneel.get_node_or_null("sterren")
 	if s != null: s.modulate.a = 1.0 - gloed * 0.8
 

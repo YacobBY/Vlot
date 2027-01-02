@@ -93,12 +93,40 @@ func _klein(id: String) -> void:
 func _droomt(id: String) -> void:
 	match id:
 		"eend": r.hoor("kwak", -6.0)
-		"poes": r.hoor("miauw", -12.0)
+		"poes":
+			r.hoor("miauw", -12.0)
+			_oog_open()
 		"haas":
 			for i in 6:
 				r.hoor("praat_haas", -6.0)
 				await r.pauze(0.09)
 		"krul": Geluid.toon("praat_krul_1", -3, -4.0)
+
+## Het groene oog van de poes: het gaat open, en weer dicht. De derde keer blijft het open: ze sliep al die tijd niet (verhalen/uitgeschreven/hup-1.md).
+const OOG := Vector2(-6, 4)              ## van waar ze ligt naar haar oog
+var _oog: Sprite2D
+var _oog_keer := 0
+func _oog_open() -> void:
+	if not r.op_plek() or wakker or open_ > 0.3 or r.dier("poes") == null: return      # alleen in het donker: in het maanlicht zie je haar gewoon
+	_oog_keer += 1
+	if _oog == null or not is_instance_valid(_oog):
+		var i := Image.create_empty(5, 4, false, Image.FORMAT_RGBA8)
+		for y in 4: for x in 5:
+			if (x in [0, 4]) and (y in [0, 3]): continue
+			i.set_pixel(x, y, Color("1c2a1a") if x == 2 else Color("8cf06a") if y < 3 else Color("5fc552"))
+		_oog = Sprite2D.new()
+		_oog.texture = ImageTexture.create_from_image(i)
+		_oog.position = BULT["poes"] + OOG
+		_oog.z_index = r.wereld.laag(BULT["poes"] + Vector2(0, 40))
+		r.wereld.toneel().add_child(_oog)
+	_oog.show()
+	_oog.scale = Vector2(1.0, 0.2)
+	if not Hoofd.rust: _oog.create_tween().tween_property(_oog, "scale:y", 1.0, 0.12)
+	else: _oog.scale = Vector2.ONE
+	var keer := _oog_keer
+	if keer >= 3: return
+	await r.pauze(1.3)
+	if keer == _oog_keer and is_instance_valid(_oog): _oog.hide()
 
 # ------------------------------------------------------------------ 0. zwart, en je hoort hoe het afliep
 
@@ -208,6 +236,7 @@ func _namen(w: String) -> bool:
 func _maan() -> void:
 	if not r.op_plek(): return
 	r.stap("licht")
+	if _oog != null and is_instance_valid(_oog): _oog.queue_free()      # het wordt licht: nu zie je de hele poes
 	await r.wordt("volle_maan", Vector2(212, 96))
 	if not r.op_plek(): return
 	r.harm.hide()

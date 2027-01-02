@@ -164,6 +164,8 @@ func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
 	_spiegel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_spiegel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wereld.add_child(_spiegel)
+	wereld.lucht_mee = [_lucht, _spiegel]
+	wereld._tint_lucht()
 	harm = Harmonica.new()
 	harm.hide()
 	_laag.add_child(harm)
@@ -920,7 +922,7 @@ func _onzin(w: String) -> void:
 		hoor("klik", 3.0)
 		await pauze(0.9)
 		await zeg("oeps_krul")
-	if _wacht["soort"] == "plak" and nummer > 0: await _hang_goed(_wacht["wat"], 0.45)
+	if _wacht["soort"] == "plak": await _hang_goed(_wacht["wat"], 0.45)      # ook bij het losse spelen: anders maakt wie gewoon weer schuift steeds hetzelfde onzinwoord
 	else:
 		await pauze(0.45)
 		if _harm_er(): harm.los()

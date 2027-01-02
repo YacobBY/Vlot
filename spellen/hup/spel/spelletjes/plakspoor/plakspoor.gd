@@ -174,7 +174,11 @@ func sleep(p: Vector2) -> void:
 	if pad.is_empty() or pad[-1].distance_to(p) > 7.0: pad.append(_binnen(p))
 
 ## Krul blijft helemaal in beeld.
-func _binnen(p: Vector2) -> Vector2: return p.clamp(Vector2(24.0 * fd, 92), size - Vector2(24.0 * fd, 22))
+func _binnen(p: Vector2) -> Vector2:
+	var q := p.clamp(Vector2(24.0 * fd, 92), size - Vector2(24.0 * fd, 22))
+	var h := huisje()
+	if q.x < h.end.x + 20.0 * fd: q.y = maxf(q.y, h.end.y + 40.0 * fd)      # niet onder het huisje: daar zat hij half achter de knop, en wie dan op Krul tikt gaat het spelletje uit
+	return q
 
 func _naar_buiten() -> void:
 	vinger = -1
