@@ -39,6 +39,15 @@
   - Op een liggend scherm (1024 x 768) zat je in hoofdstukje 10 vast: het bord met je eigen regel hing voor het oudste bordje, waar je op moest tikken. Het regelbord gaat daar nu eerst weg.
   - Proeven erbij: elk hoofdstukje ook met ophouden en terugkomen (`test.sh`, en in de browser `speel.mjs --hervat <stap>`); `speel.mjs --zegt` laat zien wat er gezegd wordt.
 
+- **Na de tweede ronde van 2 januari 2027** (liggend scherm, de vrije straat in de browser, op echt tempo met de stemmen, en Whisper langs alle zinnen):
+  - **Het hele toneel past altijd boven de tas**, ook op een tablet en in de kolom op een liggend scherm (`_past` in `wereld.gd`). Eerst vulde het daar de hele breedte en schoof het omhoog: het bovenste kwart viel weg, en daar hangen de borden. Naast het toneel blijft een strook papier over. Alle vijftien hoofdstukjes, de straat en de vier spelletjes zijn zo op 1024 x 768 gespeeld en bekeken (`tmp/liggend.sh`, vellen met `tmp/vel.sh`); 1366 x 768 en 1280 x 800 geven dezelfde kolom van 3 bij 4.
+  - **De vrije straat speelt in de browser uit**: `node gereedschap/spel/speel.mjs --hoofdstuk straat --max 420 --foto tmp/foto/straat`. Het spel zegt met `?weet=1` wat er bij een regel zou werken (`Regie._uitwegen`); het nagedane kind doet bij elk bord twee uitwegen, tikt op het lipje, en gaat naar het volgende bord. Het lipje is zo op de foto's bekeken.
+  - **De hulp kwam te vlug en te vaak.** De stilte werd geteld door iedereen die wachtte (het handje en het verhaal samen): de eerste hulp kwam na vier tellen in plaats van ruim acht, en de laatste zin bleef om de zeven tellen terugkomen. Nu telt de stilte een keer per beeld, en komt de laatste hulp steeds later terug (tot om de drie kwart minuut).
+  - Doet het kind wat de hulp zegt terwijl die nog klinkt, dan houdt de hulp meteen op (eerst gebeurde er twee, drie tellen niets). Een weggetikte zin praat niet door. Tussen twee zinnen zit een kwart tel adem: de opnamen zijn strak bijgeknipt.
+  - Op echt tempo (`speel.mjs --echt --weet --zegt`: het spel meldt wanneer elke zin begint en ophoudt) praat niemand door een ander heen en wordt er niets afgekapt, in hoofdstukje 1, 4, 7, 11 en 14. De lange stiltes zijn allemaal iets dat beweegt (de optocht met emmers duurt achttien tellen, Schildpad loopt negen tellen naar binnen).
+  - Op het beginscherm van een tablet hing het bordje onder de naam half voor het straatbord *Lezen verplicht* (er stond "Lezen erplicht"); het bordje houdt daar nu voor op.
+  - Whisper luisterde alle 422 zinnen na (`tmp/stemmen/naluister.py` in Vlot): 375 woord voor woord goed, de meeste andere alleen anders gespeld (dertien, 13). Elf zijn opnieuw ingesproken; zie onderaan.
+
 ## Hoe je het start
 - Een hoofdstukje vlug proberen: `?vanaf=2` in het adres begint bij het derde deel.
 - Proeven (ongeveer een halve minuut): `gereedschap/spel/test.sh`
@@ -62,8 +71,7 @@
 - `tmp/foto/best/5-post.png`: post op plank drie (hoofdstukje 5)
 
 ## Wat nog niet goed is
-- Op een liggend scherm valt de bovenkant van de plek weg. In hoofdstukje 10 zie je daardoor alleen de onderste regels van het oudste bordje (het is wel aan te tikken).
-- In de browser speelt het nagedane kind de vrije straat niet uit (`speel.mjs --hoofdstuk straat` blijft bij het eerste bord proberen); de straat is wel helemaal gespeeld in `test.sh` (h90) en met de hand bekeken.
+- Naast het toneel blijft op een tablet een kale strook papier over.
 - Van de "kleine dingen om te vinden" uit de tekst ontbreekt nog de laars in de tas van Otter.
 - De stemmen zijn voorlopig: gekozen op metingen, niet met oren. Wat de regelmachine zelf zegt blijft tekst.
 - Verhaal 2 en 3 zijn door een nagedaan kind gespeeld, in de proeven en in de browser, niet door een proefspeler. In hoofdstukje 6 tot en met 8 ontbreken een paar kleine dingen uit de tekst: de fles in de maneschijn, de punaises die omvallen.

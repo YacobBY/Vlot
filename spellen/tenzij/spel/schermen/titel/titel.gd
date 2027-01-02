@@ -119,6 +119,7 @@ func _draw() -> void:
 	var boven := Platen.beeld(STRAAT, "boven")
 	if boven != null: draw_texture_rect(boven, Rect2(_op - Vector2(0, 120.0 * _f - 0.5), Vector2(270, 120) * _f), false)
 	draw_texture_rect(a, Rect2(_op, Vector2(270, 360) * _f), false)
+	_bordvlak.clear()
 	var l: Array = _plek["dingen"].duplicate()
 	l.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return _diep(p) < _diep(q))
 	for d: Dictionary in l:
@@ -126,6 +127,7 @@ func _draw() -> void:
 		if q == null: continue
 		var r := Rect2(_op + (Platen.op_plek(_plek, d["x"], d["z"], d["y"]) + q.schuif) * _f, q.maat() * _f)
 		draw_texture_rect(q.tex, r, false)
+		if BORDEN.has(d["id"]): _bordvlak.append(r)
 		if BORDEN.has(d["id"]): _letters(Rect2(r.get_center() - r.size * BORDEN[d["id"]][1] * 0.5, r.size * BORDEN[d["id"]][1]), BORDEN[d["id"]][0])
 	_naam()
 	var y := _verder.position.y + 3.0                            # jij en Puntkomma staan op het bord "Verder", jij met iets boven je hoofd
@@ -139,6 +141,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 ## Een zin op een bord, zo groot als past.
+var _bordvlak: Array[Rect2] = []
 func _letters(vak: Rect2, tekst: String) -> void:
 	var maat := int(13.0 * _f)
 	while maat > 5:
@@ -170,8 +173,12 @@ func _naam() -> void:
 	var maat := int(b * 0.2)
 	var w := Stijl.KNOP.get_string_size("TENZIJ", HORIZONTAL_ALIGNMENT_LEFT, -1, maat).x
 	draw_string(Stijl.KNOP, Vector2(r.get_center().x - w * 0.5, r.get_center().y + maat * 0.36), "TENZIJ", HORIZONTAL_ALIGNMENT_LEFT, -1, maat, Color("f7f0dc"))
-	var z := Zetsel.zet(_eigen[_welke % _eigen.size()] if not _eigen.is_empty() else [["De stad waar elke regel geldt; precies zoals hij er staat.", false]], b * 0.84 - (26.0 if _eigen.size() < 2 else 44.0), 16)
-	var o := Rect2(r.get_center().x - b * 0.42 - wieg * 0.5, r.end.y + 9.0, b * 0.84, z.hoog + 16.0)
+	var ob := b * 0.84
+	var ox := r.get_center().x - b * 0.42
+	for sb: Rect2 in _bordvlak:                                    # op een breed scherm hangt rechts een heel bord van de straat (Lezen verplicht): het bordje onder de naam houdt daarvoor op. Op een telefoon valt dat bord toch al van de rand
+		if sb.end.x <= size.x + 1.0 and sb.position.x > r.get_center().x and sb.position.x < ox + ob + 4.0 and sb.end.y > r.end.y + 9.0 and sb.position.y < r.end.y + 60.0: ob = maxf(190.0, sb.position.x - 8.0 - ox)
+	var z := Zetsel.zet(_eigen[_welke % _eigen.size()] if not _eigen.is_empty() else [["De stad waar elke regel geldt; precies zoals hij er staat.", false]], ob - (26.0 if _eigen.size() < 2 else 44.0), 16)
+	var o := Rect2(ox - wieg * 0.5, r.end.y + 9.0, ob, z.hoog + 16.0)
 	for x: float in [0.25, 0.75]: draw_line(Vector2(o.position.x + o.size.x * x, r.end.y - 2.0), Vector2(o.position.x + o.size.x * x, o.position.y + 3.0), Color("4b3f52"), 3.0)
 	PixelVak.maak(Stijl.PAPIER, Color("b8453c"), Vector2.ZERO, 2, 4).draw(get_canvas_item(), o)
 	z.teken(self, o.position + Vector2(13, 7))
