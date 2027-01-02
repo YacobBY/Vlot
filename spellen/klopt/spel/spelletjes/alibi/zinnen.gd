@@ -3,6 +3,7 @@ extends RefCounted
 ## De zinnen van het alibi, en of ze bij elkaar passen. Elke zin zegt een paar feiten; twee zinnen botsen als ze over hetzelfde iets anders zeggen.
 ## Ook wat er niet letterlijk staat telt: wie slaapt hoort geen klok, en bij sterren schijnt er geen zon.
 ##   [soort, wat jij zegt, wat Geit zegt ([...] = daar nam ze een hap uit), feiten]
+##   Een vijfde stuk = wat er nog bij komt als jij het zegt ("We keken naar de sterren": dan was jij ook wakker; Geit zegt alleen dat zij ze telde).
 const ALLE := {
 	"fontein_samen": ["waar", "We zaten samen op de rand van de fontein.", "We zaten samen op de rand [van de fontein].", {"kat.plek": "fontein", "geit.plek": "fontein", "kat.doet": "zit", "geit.doet": "zit"}],
 	"cafe_samen": ["waar", "We zaten voor het café, ieder op een stoel.", "We zaten [voor het café], ieder op een stoel.", {"kat.plek": "cafe", "geit.plek": "cafe", "kat.doet": "zit", "geit.doet": "zit"}],
@@ -20,7 +21,7 @@ const ALLE := {
 	"schaduw": ["weer", "Onze schaduwen waren heel kort.", "Mijn schaduw was kort, [want de zon stond hoog].", {"weer": "droog", "licht": "dag"}],
 	"regen": ["weer", "Het regende de hele tijd.", "Het [regende] zo hard dat mijn oren drupten.", {"weer": "regen"}],
 	"nat": ["weer", "We werden kletsnat.", "[We werden kletsnat.] Ik heb mijn schort uitgewrongen.", {"weer": "regen"}],
-	"sterren": ["weer", "We keken naar de sterren.", "[Het was al donker.] Ik telde de sterren.", {"licht": "nacht", "weer": "droog", "geit.wakker": "ja"}],
+	"sterren": ["weer", "We keken naar de sterren.", "[Het was al donker.] Ik telde de sterren.", {"licht": "nacht", "weer": "droog", "geit.wakker": "ja"}, {"kat.wakker": "ja"}],
 	"maan": ["weer", "De maan hing boven de toren.", "De maan [hing] boven de toren, als een plak kaas.", {"licht": "nacht", "weer": "droog"}],
 	"klok": ["hoor", "We hoorden de klok slaan. Vals, zoals altijd.", "We hoorden allebei [de klok]. Vals, zoals altijd.", {"geluid": "klok", "kat.wakker": "ja", "geit.wakker": "ja"}],
 	"stil": ["hoor", "Het was doodstil.", "[Het was doodstil.] Je kon een mier horen lopen.", {"geluid": "stil"}],
@@ -34,20 +35,26 @@ const KEYS: Array[String] = ["geit.plek", "kat.plek", "geit.doet", "kat.doet", "
 const PLEKNAAM := {"fontein": "bij de fontein", "cafe": "voor het café", "toren": "bij de toren", "cel": "bij de telefooncel"}
 const DOETNAAM := {"zit": "zat", "staat": "stond", "slaapt": "sliep", "danst": "danste"}
 
-static func feiten(ids: Array) -> Dictionary:
+static func feiten(ids: Array, van_jou := false) -> Dictionary:
 	var f := {}
-	for id: String in ids: for k: String in ALLE[id][3]: f.get_or_add(k, {}).get_or_add(ALLE[id][3][k], []).append(id)
+	for id: String in ids:
+		var wat: Dictionary = ALLE[id][3].duplicate()
+		if van_jou and ALLE[id].size() > 4: wat.merge(ALLE[id][4])
+		for k: String in wat: f.get_or_add(k, {}).get_or_add(wat[k], []).append(id)
 	return f
 
 ## Alles wat botst: [{"wat": "geit.plek", "een": ["fontein", "fontein_samen", "jij"], "ander": ["toren", "toren_geit", "geit"]}]
 static func botst(jij: Array, geit: Array) -> Array:
-	var fj := feiten(jij)
+	var fj := feiten(jij, true)
 	var fg := feiten(geit)
 	var uit: Array = []
 	for k in KEYS:
 		var w: Array = []
 		for v: String in fj.get(k, {}): w.append([v, fj[k][v][0], "jij"])
 		for v: String in fg.get(k, {}): if not w.any(func(q: Array) -> bool: return q[0] == v): w.append([v, fg[k][v][0], "geit"])
+		if k == "geluid":                                       # de klok en een meeuw kun je allebei horen: dat past. Alleen "doodstil" botst met een geluid
+			if not w.any(func(q: Array) -> bool: return q[0] == "stil"): continue
+			w.sort_custom(func(x: Array, y: Array) -> bool: return x[0] == "stil" and y[0] != "stil")
 		if w.size() > 1:
 			# dezelfde twee zinnen zeggen maar een keer dat ze botsen (wie ergens anders zit, doet ook iets anders)
 			if uit.any(func(q: Dictionary) -> bool: return q["een"][1] == w[0][1] and q["ander"][1] == w[1][1]): continue

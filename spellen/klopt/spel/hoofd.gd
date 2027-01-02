@@ -144,6 +144,7 @@ func _op_bericht(soort: String, b: Dictionary) -> void:
 ## Wat er nu te zien en te tikken is, voor de proefspeler. Rechthoeken in pixels van het canvas.
 func stand() -> Dictionary:
 	var uit := {"scherm": naam, "wisselt": _wisselt, "oor": Oor.nu, "knoppen": {}}
+	uit["stem"] = Geluid.nu_stem()
 	var top: Scherm = blad() if blad() != null else scherm
 	if top == null: return uit
 	uit.merge(top.stand())

@@ -27,7 +27,7 @@ func _briefje() -> void:
 	if r.gestopt: return
 	await r.pauze(0.9)
 	await r.zeg("schrijf_het_in_stappen")
-	var uit: Array = await r.schrijf_briefje({"regels": 3, "stap": true, "knop": "Naar Bever", "stroken": [{"id": "uur", "t": "kom om twaalf uur naar de schuur", "regel": 0}, {"id": "niets", "t": "vraag niets", "regel": 1},
+	var uit: Array = await r.schrijf_briefje({"regels": 3, "stap": true, "knop": "Naar Bever", "hulp": ["uur", "ladder", "niets"], "stroken": [{"id": "uur", "t": "kom om twaalf uur naar de schuur", "regel": 0}, {"id": "niets", "t": "vraag niets", "regel": 1},
 		{"id": "ladder", "t": "neem een ladder mee", "regel": 2}, {"id": "tram", "t": "het is voor de tram", "regel": 2}]}, func(id: String) -> bool:
 		if id == "?tram": await r.bij_het_briefje(["als_het_er_staat"])
 		return id != "tram", func(ids: Array) -> bool:
@@ -600,7 +600,7 @@ func _rapport() -> void:
 	if r.gestopt: return
 	await r.pauze(1.0)
 	var nr := [0]
-	await r.schrijf_briefje({"kop": "Rapport. Zaak 3.", "regels": 1, "stroken": [{"id": "links", "t": "Iedereen stond met links in de fontein.", "regel": 0}, {"id": "wens", "t": "Ze wensten allemaal hetzelfde.", "regel": 0},
+	await r.schrijf_briefje({"kop": "Rapport. Zaak 3.", "regels": 1, "hulp": ["goed"], "stroken": [{"id": "links", "t": "Iedereen stond met links in de fontein.", "regel": 0}, {"id": "wens", "t": "Ze wensten allemaal hetzelfde.", "regel": 0},
 		{"id": "wat", "t": "Ik weet wat.", "regel": 0}, {"id": "goed", "t": "Gisteren is er niets gebeurd.", "regel": 0}]}, func(id: String) -> bool:
 		if id.begins_with("?"):
 			await r.bij_het_briefje([["als_het_er_staat_2", "die_ook_niet", "niet_schrijven"][mini(nr[0], 2)]])

@@ -1426,13 +1426,21 @@ func schrijf_briefje(o: Dictionary, mag: Callable, klaar_: Callable, hints: Arra
 	b.af.connect(func() -> void: af[0] = true)
 	var uit := []
 	var nr := 0
+	var hand: Array = [null]
 	while not gestopt:
 		_wacht = {"soort": "briefje", "wat": "|".join(PackedStringArray(b.los())), "ligt": b.ligt()}
 		if not await tot(func() -> bool: return legt[0] != "" or af[0], 6.0 if nr == 0 else HINT_S):
 			if gestopt: return []
 			if b._pak == "" and not hints.is_empty(): await _even_zeggen(b, [hints[nr % hints.size()]])
 			nr += 1
+			if nr >= 2 and is_instance_valid(b) and (hand[0] == null or not is_instance_valid(hand[0])):      # twee keer gezegd en nog niets: een hand tikt op een strook die erop hoort (`hulp` in de opdracht)
+				hand[0] = Handje.bij(func() -> Vector2:
+					for id: String in o.get("hulp", []): if id in b.los(): return b.strook_vlak(id).get_center() - b.global_position
+					return Vector2.INF)
+				b.add_child(hand[0])
 			continue
+		if hand[0] != null and is_instance_valid(hand[0]): hand[0].queue_free()
+		hand[0] = null
 		if gestopt: return []
 		_wacht = {"soort": "", "wat": ""}
 		if af[0]:

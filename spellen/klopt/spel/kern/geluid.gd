@@ -336,6 +336,9 @@ func stem_duur() -> float: return maxf(0.0, _eind - _klok) if _id != "" else 0.0
 
 func praat() -> bool: return _id != ""
 
+## Voor de proefspeler: welke stem er nu klinkt en hoe lang nog. Zo ziet hij of een zin wordt afgekapt en waar het lang stil blijft.
+func nu_stem() -> Dictionary: return {"id": _id, "nog": snappedf(stem_duur(), 0.01), "klinkt": _klinkt}
+
 ## Alle losse geluidjes houden op: het verhaal is gestopt. Rustig: wie ze middenin afzet hoort een tik.
 func stop_geluidjes() -> void:
 	for p in _spelers: if p.playing and not p in _sterft: _sterft.append(p)

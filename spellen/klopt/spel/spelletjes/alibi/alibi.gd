@@ -299,7 +299,7 @@ func _film() -> void:
 	_zet_dieren(true)
 	_leg()
 	Geluid.speel("film_nacht", -6.0)
-	_f = [Z.feiten(jij), Z.feiten(geit)]
+	_f = [Z.feiten(jij, true), Z.feiten(geit)]
 	_meng([])
 	if not await lees(0.8) or nr != _beurt: return
 	# 1. waar: ieder naar zijn plek. Is Geit in haar verhaal ergens anders, dan loopt ze eerst dwars door jou heen
@@ -339,9 +339,10 @@ func _film() -> void:
 		if not await _laat_botsen(["licht", "weer"], nr): return
 	# 4. en wat je hoorde
 	_toon_stroken(["geluid"])
-	var g := _twee("geluid", "")
-	for l in 2: if g[l] != "" and (l == 0 or g[1] != g[0]):
-		await _hoor(g[l], ["jij", "geit"][l], nr)
+	var gj: Array = _f[0].get("geluid", {}).keys()            # elk geluid dat genoemd is: in het midden als jullie het allebei zeggen, anders aan de kant van wie het zegt
+	var gg: Array = _f[1].get("geluid", {}).keys()
+	for g: String in gj + gg.filter(func(v: String) -> bool: return not v in gj):
+		await _hoor(g, "jij" if g in gj else "geit", nr, g in gj and g in gg)
 		if nr != _beurt or not is_inside_tree(): return
 	if not await _laat_botsen(["geluid", "geit.wakker", "kat.wakker"], nr): return
 	_klaar(nr)
@@ -387,25 +388,31 @@ func _laat_botsen(keys: Array, nr: int) -> bool:
 		_praat("")
 	return nr == _beurt and is_inside_tree()
 
-func _hoor(g: String, v: String, nr: int) -> void:
-	var p := Vector2(150, 70) if g == "klok" else Vector2(70 if v == "jij" else 196, 150)
+## Wat je hoort staat als woord in de lucht. Een geluid dat een paar keer klinkt staat als een trapje naar beneden: de woorden drijven omhoog, en zo valt er geen over het vorige
+## (eerst stonden drie keer BOINK half over elkaar, en dat las als "BBOINK"). Zegt iedereen hetzelfde, dan staat het in het midden; anders aan de kant van wie het zegt.
+func _hoor(g: String, v: String, nr: int, samen: bool = false) -> void:
+	var p := Vector2(135, 84) if samen else Vector2(74 if v == "jij" else 196, 84 if g == "klok" else 150)
 	var kleur := Color("3f78b5") if v == "jij" else Color("c24f6b")
 	match g:
 		"klok": for i in 3:
 			Geluid.speel("boink" if Geluid.bestaat("boink") else "bord_aan", 0.0)
-			_woorden.append({"tekst": "BOINK", "p": p + Vector2(i * 14 - 14, -i * 6), "t": 0.0, "kleur": kleur})
+			_woorden.append({"tekst": "BOINK", "p": p + _trap(i, 3, "BOINK"), "t": 0.0, "kleur": kleur})
 			if not await lees(0.6) or nr != _beurt: return
 		"stil":
 			_woorden.append({"tekst": "(stil)", "p": p, "t": 0.0, "kleur": kleur})
 			if not await lees(1.3) or nr != _beurt: return
 		"meeuw": for i in 2:
 			Geluid.speel("krijs" if Geluid.bestaat("krijs") else "piep", -4.0)
-			_woorden.append({"tekst": "KRIEE!", "p": p + Vector2(i * 20, -i * 8), "t": 0.0, "kleur": kleur})
+			_woorden.append({"tekst": "KRIEE!", "p": p + _trap(i, 2, "KRIEE!"), "t": 0.0, "kleur": kleur})
 			if not await lees(0.6) or nr != _beurt: return
 		"toeter": for i in 3:
 			Geluid.toon("toeter", [0, 4, -3][i], -3.0)
-			_woorden.append({"tekst": "TOET", "p": p + Vector2(i * 16, -i * 7), "t": 0.0, "kleur": kleur})
+			_woorden.append({"tekst": "TOET", "p": p + _trap(i, 3, "TOET"), "t": 0.0, "kleur": kleur})
 			if not await lees(0.45) or nr != _beurt: return
+## Waar het zoveelste woord van een rijtje staat: elk een regel lager en een stukje naar rechts.
+static func _trap(i: int, n: int, woord: String) -> Vector2:
+	var b := Stijl.KNOP.get_string_size(woord, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+	return Vector2((i - (n - 1) * 0.5) * b * 0.5, (i - (n - 1) * 0.5) * 24.0).round()
 
 func _klaar(nr: int) -> void:
 	fase = "af"
