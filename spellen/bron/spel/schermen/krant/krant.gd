@@ -63,6 +63,7 @@ var _verder := false
 var _leeg_gevraagd := false
 var _karig_gevraagd := false
 var _terug_t := -9.0
+var _praat_tot := -9.0                  ## tot dan praat er nog iemand: een volgende zin wacht zo lang
 var _wijs := ""                         ## een hint: "strook", "hendel", "schaar", "kader", "map:<id>"
 
 func begin(g: Dictionary) -> void:
@@ -971,6 +972,8 @@ func _leg_ballon() -> void:
 
 func zeg(ids: Variant) -> void:
 	for id: String in (ids if ids is Array else [ids]):
+		while _t < _praat_tot and not _verder and is_inside_tree(): await get_tree().process_frame      # de vorige zin eerst uit: wie vlug de post openmaakte, hoorde "Er ligt ook nog post van" en dan meteen de volgende zin eroverheen
+		if not is_inside_tree(): return
 		_praat += 1
 		var b := _praat
 		var z := Zinnen.van(id)
@@ -988,6 +991,7 @@ func zeg(ids: Variant) -> void:
 		Geluid.stem("nl/" + id)
 		var s := 0.0
 		var lang := 0.0 if Hoofd.rust or Hoofd.vlug else 0.9 + LETTER_S * str(z["tekst"]).length()
+		_praat_tot = _t + lang
 		while s < lang and not _verder and b == _praat and is_inside_tree():
 			await get_tree().process_frame
 			s += get_process_delta_time()
@@ -1001,6 +1005,7 @@ func zeg(ids: Variant) -> void:
 
 func stil() -> void:
 	_praat += 1
+	_praat_tot = -9.0
 	_ballon.visible = false
 	_hoofd.visible = false
 	_enzo.praat = false

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind dat echt veegt, sleept en tikt, en maakt foto's.
 //   --kies blauw,pers       wat het kiest als het twee dingen kan doen (anders het eerste)
+//   --luister               zolang er iemand praat doet het kind niets (met --echt --praat: dan zie je welke zinnen het spel zelf afkapt, tmp/tempo.py)
 //   --luier <stap> --luiertijd 5,9        bij deze stap doet het kind niets, en er komt een foto na 5 en na 9 tellen
 //   --hervat <stap> [--hervathoe sluit]   bij deze stap houdt het kind op (de pijl terug, of het tabblad herladen) en drukt dan op verder
 //   node gereedschap/spel/speel.mjs [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
@@ -59,6 +60,7 @@ while (Date.now() - begin < max) {
   const hier = `${s.scherm}-${s.lees ?? ''}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
   if (hier !== was && s.scherm) { was = hier; await slaap(600); await maakFoto(hier); for (const [n, v] of Object.entries((await stand()).knoppen ?? {})) { const [x, y] = midden(v); if ((x < 0 || x > b || y < 0 || y > h) && !buiten.has(n + hier)) { buiten.add(n + hier); console.log('BUITEN BEELD', n, Math.round(x), Math.round(y), 'bij', hier); } } if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
   if (r?.stap === opt('stop', '-')) break;
+  if (vlag('luister') && (r?.zin || s.krant?.praat)) { await slaap(150); continue; }      // een kind dat luistert: zolang er iemand praat doet het niets (met --echt: zo hoor je welke zinnen het spel zelf afkapt)
   if (r?.stap?.startsWith(opt('luier', '-')) && !luier) {   // bij deze stap doet het kind niets: foto's na zoveel tellen (--luiertijd 5,9), om te zien welke hulp er komt
     luier = true; const t0 = Date.now(); for (const t of opt('luiertijd', '5,10').split(',').map(Number)) { await slaap(Math.max(0, t * 1000 - (Date.now() - t0))); await maakFoto('luier_' + t); }
     was = ''; continue;
