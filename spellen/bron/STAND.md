@@ -56,7 +56,10 @@ Alle vijftien hoofdstukken in de echte browser gespeeld op een telefoon (360 x 6
 - Onder een stuk dat je leest schemerden de ballon en de knop van de plek door; daar ligt nu een donkere band. De bloemetjes van het behang liepen onder de brief van Wulp door.
 - Een lang stiftgedicht stond in letters van 11 punten: lange regels breken nu af en springen in. Het woord dat in de hals van de fles blijft steken viel half van het scherm.
 - De twee mappen van het havenboek heetten allebei *deel 31*; de tweede heet nu *duim*.
-- De proefspeler (`speel.mjs`) vindt de kantlijn nu ook op een liggend scherm.
+- Aan het bureau hielden de aanwijzingen na vier keer op. Blijft het stil, dan doet de hand het nu om de veertien tellen nog eens voor.
+- Spelletje *Wie was erbij?*: de rode slotzin liep op een telefoon van het scherm af; hij breekt nu in twee regels. Alle vier de spelletjes zijn op de drie schermmaten gespeeld, zonder fouten.
+- De proefspeler (`speel.mjs`) vindt de kantlijn nu ook op een liggend scherm, en kan *zomaar een krant* spelen (`--hoofdstuk 0`).
+- Nog open: wie halverwege een hoofdstuk stopt, begint dat hoofdstuk bij terugkomst vooraan (zijn kranten blijven wel bewaard). De delen van een hoofdstuk kunnen los beginnen (`?vanaf=`), maar wat een later deel van een eerder deel nodig heeft is niet overal bewaard.
 
 ## Wat nog niet goed is
 - Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Een tik op de ballon gaat verder.

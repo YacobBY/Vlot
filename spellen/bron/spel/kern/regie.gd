@@ -546,6 +546,10 @@ func gebeurt(wat: Array, hints: Array = [], klopt := Callable()) -> Variant:
 			else: tafel.wijs(h)
 			nr += 1
 			t = 0.0
+		elif not uit[1] and op_bureau() and nr >= hints.size() and t > 14.0 and not Hoofd.rust:      # de hints zijn op en het blijft stil: de hand doet het nog eens voor, zo lang als het duurt
+			var voor := hints.filter(func(q: Array) -> bool: return str(q[1]).begins_with("voor:"))
+			if not voor.is_empty(): tafel.doe_voor(str(voor[-1][1]).trim_prefix("voor:"))
+			t = 0.0
 	if is_same(_wacht, mijn): _wacht = {"soort": "", "wat": ""}      # wie ernaast meeloopt (de hints) mag niet wissen waar het verhaal intussen op wacht
 	if op_bureau(): tafel.wijs("")
 	return uit[0]

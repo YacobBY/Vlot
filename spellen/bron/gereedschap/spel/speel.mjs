@@ -57,7 +57,7 @@ while (Date.now() - begin < max) {
   const hier = `${s.scherm}-${s.lees ?? ''}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
   if (hier !== was && s.scherm) { was = hier; await slaap(600); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
   if (r?.stap === opt('stop', '-')) break;
-  if (s.scherm === 'titel') { if (speelt) { uit = true; break; } const n = k['hoofdstuk' + opt('hoofdstuk', '1')]; if (n) { await tik(opt('hoofdstuk', '1') === '0' ? k.los : n); await slaap(500); } await slaap(150); continue; }
+  if (s.scherm === 'titel') { if (speelt) { uit = true; break; } const n = opt('hoofdstuk', '1') === '0' ? k.los : k['hoofdstuk' + opt('hoofdstuk', '1')]; if (n) { await tik(n); await slaap(500); } await slaap(150); continue; }      // hoofdstuk 0 = zomaar een krant
   if (r) speelt = true;
   if (s.draad !== undefined) {                       // een draad van het ene knipsel naar het andere, tot er een blijft hangen
     const q = Object.entries(k).filter(([n]) => n.startsWith('knipsel:')); let n = s.draad;

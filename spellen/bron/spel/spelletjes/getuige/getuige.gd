@@ -299,8 +299,9 @@ func _draw() -> void:
 		draw_string(l, Vector2(x, y), _einde[0], HORIZONTAL_ALIGNMENT_CENTER, b, px, INKT)
 		if _einde[1] != "": draw_string(g, Vector2(x, y + px * 1.35), _einde[1], HORIZONTAL_ALIGNMENT_CENTER, b, px - 2, INKT)
 		var z := px - 1
-		while z > 12 and g.get_string_size(_einde[2], HORIZONTAL_ALIGNMENT_LEFT, -1, z).x > b: z -= 1
-		draw_string(g, Vector2(x, y + px * 2.7), _einde[2], HORIZONTAL_ALIGNMENT_CENTER, b, z, ROOD)
+		while z > 14 and g.get_string_size(_einde[2], HORIZONTAL_ALIGNMENT_LEFT, -1, z).x > b: z -= 1
+		var slot: Array = Voorpagina.breek(_einde[2], g, z, b)      # past het op een telefoon niet op een regel, dan op twee: eerst viel het eind van de zin van het scherm
+		for i in slot.size(): draw_string(g, Vector2(x, y + px * (2.7 if slot.size() == 1 else 2.5) + i * z * 1.15), slot[i], HORIZONTAL_ALIGNMENT_CENTER, b, z, ROOD)
 	_pijl.queue_redraw()
 
 var _pijl := _maak_pijl()
