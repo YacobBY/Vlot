@@ -2,7 +2,7 @@
 extends Scherm
 ## Het prikbord. Trek een rode draad van het ene knipsel naar het andere: kunnen ze niet allebei waar zijn, dan blijft hij strak staan en hangt er een vraag aan. Kunnen ze wel samen, dan zakt hij slap
 ## naar beneden en rolt terug op de klos. Verder gebeurt er niets.
-##   var s := await Hoofd.nu.ga("draad", {"knipsels": [{"id": "foto", "soort": "foto", "tekst": "..."}], "paren": [{"a": "foto", "b": "havenboek", "vraag": "Beest of boomstam?"}], "nodig": "..."})
+##   var s := await Hoofd.nu.ga("draad", {"knipsels": [{"id": "foto", "soort": "foto", "tekst": "..."}], "paren": [{"a": "foto", "b": "havenboek", "vraag": "Beest of boomstam?"}], "nodig": "...", "bijten": [["krat", "havenboek"]]})      bijten = paren die elkaar ook tegenspreken, zonder vraag erbij
 ##   s.verbonden   een paar gevonden        s.gereed   het kind wil verder (er hangt minstens een vraag)
 signal verbonden(paar: Dictionary)
 signal los(a: String, b: String)
@@ -148,6 +148,14 @@ func _verbind(a: String, b: String) -> void:
 		if nodig.is_empty() or gevonden.any(func(q: Dictionary) -> bool: return q["vraag"] in nodig):
 			_verder.show()
 			_ballon.hide()                                       # de knop komt waar de ballon hing; wat Enzo zei is nu gedaan
+		return
+	for q: Array in _g.get("bijten", []): if q[0] == a and q[1] == b or q[0] == b and q[1] == a:      # ze spreken elkaar tegen, maar er is nog niemand voor: de draad blijft hangen, met een leeg kaartje (een goede tegenspraak krijgt nooit een slappe draad)
+		var p := {"a": a, "b": b, "vraag": "  "}
+		if gevonden.any(func(g: Dictionary) -> bool: return g["a"] in [a, b] and g["b"] in [a, b]): return
+		gevonden.append(p)
+		_strak[p["vraag"]] = 1.0
+		Geluid.speel("draad")
+		verbonden.emit(p)
 		return
 	_laat_vallen(_punt(a), _punt(b))
 	los.emit(a, b)

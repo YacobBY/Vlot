@@ -10,7 +10,7 @@ def zoek(begin):
     r = [b for b in blok if b.startswith(begin)]; assert len(r) == 1, (begin, len(r)); return r[0]
 # id: [begin van het blok, soort papier, wat er op de map staat, hoofdstuk, eerste regel is de kop?]
 STUK = {
- 'foto': ['GROOT NIEUWS', 'foto', 'foto', 1, 0, {'foto': 'bult'}], 'hotel': ['Geachte redactie,\n\nVergeeft', 'brief', 'hotel', 1, 0, {'kop': 'Hotel De Luifel'}], 'stadhuis': ['VERKLARING VAN HET STADHUIS\n\nNamens', 'stadhuis', 'stadhuis', 1, 1, {}], 'krat': ['Aan de krant.\n', 'krat', '???', 1, 0, {}],
+ 'foto': ['GROOT NIEUWS', 'foto', 'foto', 1, 0, {'foto': 'bult'}], 'hotel': ['Geachte redactie,\n\nVergeeft', 'brief', 'hotel', 1, 0, {'kop': 'Hotel De Luifel'}], 'stadhuis': ['VERKLARING VAN HET STADHUIS\n\nDe burgemeester laat', 'stadhuis', 'stadhuis', 1, 1, {}], 'krat': ['Aan de krant.\n', 'krat', '???', 1, 0, {}],
  'gastenboek': ['GASTENBOEK VAN', 'brief', 'gasten', 2, 1, {}], 'friet': ['NIEUW! MONSTERFRIET', 'menu', 'friet', 2, 1, {}], 'stadhuis2': ['TWEEDE VERKLARING', 'stadhuis', 'stadhuis', 2, 1, {}], 'havenboek': ['HAVENBOEK VAN MONDING\n', 'boek', 'haven', 2, 1, {}],
  'havenboek2': ['Pont niet gevaren.', 'boek', 'haven', 3, 0, {'kop': 'HAVENBOEK VAN MONDING'}], 'wulp': ['Beste pontbaas,', 'behang', 'Wulp', 3, 0, {}], 'school': ['Aan de krant van de overkant', 'schrift', 'school', 3, 0, {}], 'bakker': ['VOOR DE OVERKANT', 'plank', 'bakker', 3, 1, {}], 'advertentie': ['Hierbij bied ik aan', 'advertentie', 'Meeuw', 3, 0, {}],
  'gesprek': ['GESPREK MET MEEUW', 'blok', 'Meeuw', 4, 1, {}], 'helling': ['SCHEEPSWERF DE HELLING', 'nat', 'werf', 4, 1, {}],

@@ -126,6 +126,7 @@ func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
 	_vrij = {}
 	_raak = {}
 	_punten = {}
+	_enzo_px = Vector2.INF
 	tafel = null
 	wereld = await Hoofd.nu.ga("wereld", g)
 	if gestopt: return
@@ -166,7 +167,26 @@ func zet(wie: String, px: Vector2, kijkt := 0, houding := "", hoog := 0.0, plaat
 		n.zet_schaduw(false)
 		n.diep = 40.0
 		n.zet_neer(v)
+		_enzo_px = px
+		_enzo_staat = n.position
+		_hang_enzo()
 	return n
+
+## Op een laag scherm (een laptop, een liggende tablet) schuift het toneel omhoog tot de vloer boven de balk staat, en valt de bovenkant van de plek weg. Hing Enzo daar
+## (aan de rand van het prikbord, aan het raam boven de brug), dan zag je hem niet en kon je hem niet aantikken. Dan hangt hij aan de rand van het scherm. Vliegt of valt hij, dan blijven we eraf.
+var _enzo_px := Vector2.INF
+var _enzo_staat := Vector2.INF
+func _hang_enzo() -> void:
+	if not op_plek() or _enzo_px == Vector2.INF: return
+	var n: Node2D = wereld.dier("enzo")
+	if n == null or n.position != _enzo_staat: return
+	var boven: float = -wereld.op_scherm(Vector2.ZERO).y / maxf(0.01, wereld.maat())      # zoveel kunstpixels van de plek vallen nu boven het scherm
+	var naar := Platen.van_plek(wereld.plek, Vector2(_enzo_px.x, maxf(_enzo_px.y, boven + 4.0) + 59.0))
+	if naar.is_equal_approx(n.voxel): return
+	var z := n.z_index                                           # het hoofdstuk zette hem soms voor iets anders langs (de kroonluchter)
+	n.zet_neer(naar)
+	n.z_index = z
+	_enzo_staat = n.position
 func haal_weg(wie: String) -> void: if op_plek(): wereld.haal_weg(wie)
 func toon(ding: String, ja := true) -> void: if op_plek() and not wereld.ding(ding).is_empty(): wereld.toon_ding(ding, ja)
 func beeld(ding: String, naam: String, lus := false) -> void: if op_plek() and not wereld.ding(ding).is_empty(): wereld.zet_beeld(ding, naam, lus)
@@ -308,6 +328,7 @@ func even_bord(tekst: String, px: Vector2, s := 2.6) -> void:
 
 func _leg_raak() -> void:
 	if not op_plek(): return
+	_hang_enzo()
 	for k: Node in _boven.get_children(): if k.has_meta("vlak"):
 		var v: Rect2 = k.get_meta("vlak")
 		k.size = (v.size * wereld.maat()).max(Vector2(60, 60))      # nooit kleiner dan een vingertop
@@ -330,6 +351,7 @@ func pak(id: String, vlak: Rect2, hints: Array = [], plaatje: Node2D = null) -> 
 		if is_instance_valid(gloed) and op_plek() and _spreekt == "" and HEET.has(id): paneel.opdracht("Tik op %s." % HEET[id]))
 	var gepakt := [false]
 	raakvlak(id, vlak, func() -> void: gepakt[0] = true)
+	wereld.zet_raakvlak(id, vlak, true)                          # wat je nu moet pakken blijft in beeld: op een laag scherm hingen de knipsels van het prikbord boven de rand, en dan zat je vast (hoofdstuk 10)
 	_wacht = {"soort": "tik", "wat": id}
 	var nr := 0
 	while not gestopt and not gepakt[0]:
@@ -577,6 +599,7 @@ func gebeurt(wat: Array, hints: Array = [], klopt := Callable()) -> Variant:
 		elif not uit[1] and op_bureau() and nr >= hints.size() and t > 14.0 and not Hoofd.rust:      # de hints zijn op en het blijft stil: de hand doet het nog eens voor, zo lang als het duurt
 			var voor := hints.filter(func(q: Array) -> bool: return str(q[1]).begins_with("voor:"))
 			if not voor.is_empty(): tafel.doe_voor(str(voor[-1][1]).trim_prefix("voor:"))
+			else: tafel.doe_wat_nu()                                  # er was geen gebaar bij de aanwijzingen (hoofdstuk 2 en verder): dan wat er nu het eerst te doen is
 			t = 0.0
 	if is_same(_wacht, mijn): _wacht = {"soort": "", "wat": ""}      # wie ernaast meeloopt (de hints) mag niet wissen waar het verhaal intussen op wacht
 	if op_bureau(): tafel.wijs("")

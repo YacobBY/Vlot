@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind dat echt veegt, sleept en tikt, en maakt foto's.
 //   --kies blauw,pers       wat het kiest als het twee dingen kan doen (anders het eerste)
+//   --luier <stap> --luiertijd 5,9        bij deze stap doet het kind niets, en er komt een foto na 5 en na 9 tellen
 //   --hervat <stap> [--hervathoe sluit]   bij deze stap houdt het kind op (de pijl terug, of het tabblad herladen) en drukt dan op verder
 //   node gereedschap/spel/speel.mjs [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
 // Elke nieuwe stap geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
@@ -13,8 +14,8 @@ const [b, h] = opt('maat', '360x780').split('x').map(Number), max = +opt('max', 
 const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
 const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 2), hasTouch: true });
-const p = await ctx.newPage(), fouten = [];
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(t); });
+const p = await ctx.newPage(), fouten = [], t0 = Date.now();
+p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(((Date.now() - t0) / 1000).toFixed(2), t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
 if (opt('staat', '')) await ctx.addInitScript(() => {});
 await p.goto(`${url}?vanaf=${opt('vanaf', '')}&kop=${encodeURIComponent(opt('kop', ''))}${vlag('echt') ? '' : '&vlug=1'}`);
@@ -22,7 +23,7 @@ const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)
 const midden = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2], tik = async (v) => { await p.mouse.click(...midden(v)); };
 const sleep = async (van, naar, foto_ = '') => { await p.mouse.move(...van); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(van[0] + (naar[0] - van[0]) * i / 8, van[1] + (naar[1] - van[1]) * i / 8); await slaap(22); } if (foto_) { await slaap(160); await maakFoto(foto_); } await p.mouse.up(); await slaap(320); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
-let hervat = false, nachtNr = 0, nr = 0, was = '', uit = false, speelt = false, geknipt = false, geplakt = false;
+const buiten = new Set(); let hervat = false, luier = false, nachtNr = 0, nr = 0, was = '', uit = false, speelt = false, geknipt = false, geplakt = false;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 const hoofdstuk = opt('hoofdstuk', '1'), gewoon = { 6: ['huib_blad:hij,huib_blad:is,huib_blad:niet,huib_blad:gekomen', ''], 7: ['huishoudboek:kletsnat', '!'], 8: ['havenboek32:twee,havenboek32:nachten,havenboek32:op,havenboek32:de,havenboek32:brug', ''], 9: ['pogingen:kom,pogingen:je,pogingen:naar,pogingen:de,pogingen:brug', '?'], 10: ['gevraagd:gevraagd,gevraagd:roeiboot,gevraagd:voor,gevraagd:twee', ''],
   11: ['school3:wie,school3:heeft,school3:dit,school3:geschreven', '?'], 12: ['huib3:de,huib3:helft,huib3:is,huib3:waar', ''], 13: ['stempels:wie,stempels:zag,stempels:het', '?'], 14: ['buiten:papegaai,school3:heeft,huib3:krant,school3:geschreven', ''], 15: ['eerste_zin:het,eerste_zin:houdt,eerste_zin:niet,eerste_zin:op', ''] }[hoofdstuk] ?? ['foto:beest,foto:in,foto:gracht', '!'];
@@ -56,8 +57,12 @@ async function plakken() {
 while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
   const hier = `${s.scherm}-${s.lees ?? ''}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
-  if (hier !== was && s.scherm) { was = hier; await slaap(600); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
+  if (hier !== was && s.scherm) { was = hier; await slaap(600); await maakFoto(hier); for (const [n, v] of Object.entries((await stand()).knoppen ?? {})) { const [x, y] = midden(v); if ((x < 0 || x > b || y < 0 || y > h) && !buiten.has(n + hier)) { buiten.add(n + hier); console.log('BUITEN BEELD', n, Math.round(x), Math.round(y), 'bij', hier); } } if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
   if (r?.stap === opt('stop', '-')) break;
+  if (r?.stap?.startsWith(opt('luier', '-')) && !luier) {   // bij deze stap doet het kind niets: foto's na zoveel tellen (--luiertijd 5,9), om te zien welke hulp er komt
+    luier = true; const t0 = Date.now(); for (const t of opt('luiertijd', '5,10').split(',').map(Number)) { await slaap(Math.max(0, t * 1000 - (Date.now() - t0))); await maakFoto('luier_' + t); }
+    was = ''; continue;
+  }
   if (r?.stap?.startsWith(opt('hervat', '-')) && !hervat) {   // ophouden (de pijl terug, of met --hervathoe sluit: het tabblad herladen) en terugkomen met de knop verder: het moet verdergaan bij het deel waar het was
     hervat = true; await slaap(+opt('hervatna', 1500)); await maakFoto('hervat_voor');
     if (opt('hervathoe', 'terug') === 'sluit') { await p.reload(); await slaap(1500); } else { const q = (await stand()).knoppen?.terug; if (!q) { console.log('HERVAT: hier is geen pijl terug'); break; } await tik(q); await slaap(900); const q2 = await stand(); if (q2.scherm === 'krant' && q2.knoppen?.terug) await tik(q2.knoppen.terug); }      // aan het bureau vraagt de pijl het na: twee keer tikken

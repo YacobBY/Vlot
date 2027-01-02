@@ -93,7 +93,7 @@ func _kade() -> void:
 
 func _prikbord() -> void:
 	r.stap("draad")
-	var gevonden := await r.draad({"knipsels": KNIPSELS, "paren": PAREN, "nodig": "Wat zag je echt?"}, "rode_draad")
+	var gevonden := await r.draad({"knipsels": KNIPSELS, "paren": PAREN, "bijten": [["school", "advertentie"]], "nodig": "Wat zag je echt?"}, "rode_draad")
 	if gevonden.any(func(p: Dictionary) -> bool: return p["vraag"] == "Waarom vaart de pont niet?"): Staat.onthoud("otter_bang", true)
 
 func _bureau() -> Dictionary:

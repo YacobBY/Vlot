@@ -10,7 +10,9 @@ const KNIPSELS := [
 	{"id": "krat", "soort": "krat", "van": "zonder naam", "tekst": "Er zit niks in."},
 	{"id": "hotel", "soort": "brief", "van": "hotel", "tekst": "een bult in het water"},
 	{"id": "stadhuis2", "soort": "stadhuis", "van": "stadhuis, nu", "tekst": "Wat er in het water ligt, ligt daar met medeweten van het stadhuis."}]
-const PAREN := [{"a": "foto", "b": "havenboek", "vraag": "Beest of boomstam?"}, {"a": "stadhuis", "b": "stadhuis2", "vraag": "Ligt er nu iets of niet?"}, {"a": "krat", "b": "hotel", "vraag": "Niks of een bult?"}]
+const PAREN := [{"a": "foto", "b": "havenboek", "vraag": "Beest of boomstam?"}, {"a": "stadhuis", "b": "stadhuis2", "vraag": "Ligt er nu iets of niet?"}, {"a": "krat", "b": "hotel", "vraag": "Niks of iets?"},
+	{"a": "krat", "b": "foto", "vraag": "Niks of iets?"}, {"a": "stadhuis", "b": "hotel", "vraag": "Ligt er nu iets of niet?"}, {"a": "stadhuis", "b": "foto", "vraag": "Ligt er nu iets of niet?"}]      # zoals in de tabel van de schrijver: ook de visser en de eerste verklaring tegen de foto
+const BIJTEN := [["krat", "havenboek"], ["krat", "stadhuis2"], ["stadhuis", "havenboek"]]      ## spreken elkaar ook tegen: de draad blijft hangen, met een leeg kaartje
 var r: Regie
 
 func speel(regie: Regie) -> void:
@@ -90,7 +92,7 @@ func _hal() -> void:
 
 func _prikbord() -> void:
 	r.stap("draad")
-	var gevonden := await r.draad({"knipsels": KNIPSELS, "paren": PAREN, "nodig": "Beest of boomstam?"}, "rode_draad")
+	var gevonden := await r.draad({"knipsels": KNIPSELS, "paren": PAREN, "bijten": BIJTEN, "nodig": "Beest of boomstam?"}, "rode_draad")
 	Staat.onthoud("vragen", gevonden.map(func(p: Dictionary) -> String: return p["vraag"]))
 
 func _bureau() -> Dictionary:

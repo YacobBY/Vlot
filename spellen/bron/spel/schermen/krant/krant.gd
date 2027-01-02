@@ -1059,6 +1059,17 @@ func doe_voor(wat: String) -> void:
 		naar = van + Vector2(0, 42)
 	if van != Vector2.INF: Voordoen.op(_rand, van, naar)
 
+## Het blijft stil en de aanwijzingen zijn op: de hand doet voor wat er nu het eerst te doen is. Een stuk pakken, een woord knippen, naar de krant, het woord op de kop leggen, of drukken.
+func doe_wat_nu() -> void:
+	if _bezig: return
+	var woorden := hand.any(func(q: Strook) -> bool: return q.foto == "")
+	if not kop.is_empty(): doe_voor("hendel" if drukken else "bakje")
+	elif woorden: doe_voor("sleep" if nu == "krant" else "map:krant")
+	elif not knippen: return
+	elif nu == "krant" or _vel() == null or _vel().voorkant():
+		for id: String in _mappen: if not id in ["krant", "la", nu]: return doe_voor("map:" + id)
+	else: doe_voor("woord")
+
 func _process(delta: float) -> void:
 	_t += delta
 	var v := _vel()                                              # Enzo hangt aan de rand van wat er bovenop ligt: een foto is korter dan een vel

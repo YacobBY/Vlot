@@ -69,11 +69,11 @@ De tweede heeft een stempel van het stadhuis, en is getypt:
 ```lees
 VERKLARING VAN HET STADHUIS
 
-Namens de burgemeester deelt de woordvoerder het volgende mee.
-Er is op dit moment geen reden om aan te nemen dat er iets in de gracht ligt dat er niet hoort te liggen.
-Mocht er toch iets liggen, dan is het stadhuis daarvan op de hoogte, of wordt het dat zo spoedig mogelijk.
+De burgemeester laat dit zeggen door zijn woordvoerder.
+Er is geen reden om aan te nemen dat er iets in de gracht ligt.
+Ligt er toch iets, dan weet het stadhuis dat al. Of anders heel snel.
 Van gevaar is geen sprake, voor zover van gevaar sprake kan zijn.
-Bewoners wordt gevraagd rustig te blijven en gewoon door te gaan met waar zij mee bezig waren.
+Blijf rustig, en ga gewoon door met waar u mee bezig was.
 De burgemeester zelf is vandaag niet bereikbaar. Hij is wel in de buurt.
 
 Reiger, woordvoerder
@@ -190,10 +190,10 @@ Wij maken Monding mal.
 ```lees
 TWEEDE VERKLARING VAN HET STADHUIS
 
-Het stadhuis heeft met belangstelling kennisgenomen van de belangstelling.
-De burgemeester heeft altijd gezegd dat de gracht bijzonder is, of zou dat gezegd hebben als het hem gevraagd was.
+Het stadhuis ziet met belangstelling hoeveel belangstelling er is.
+De burgemeester heeft altijd gezegd dat de gracht bijzonder is. Of hij had het gezegd, als iemand het gevraagd had.
 Wat er in het water ligt, ligt daar met medeweten van het stadhuis.
-Bezoekers zijn welkom. Zij worden verzocht het beest niet te voeren, voor zover er een beest is.
+Bezoekers zijn welkom. Wilt u het beest niet voeren, voor zover er een beest is.
 Over de vraag wat het is, doet het stadhuis geen uitspraken. Over de vraag of het blijft, ook niet.
 
 Reiger, woordvoerder
@@ -561,10 +561,10 @@ Getypt, met stempel:
 ```lees
 VIERDE VERKLARING VAN HET STADHUIS
 
-Het stadhuis steunt de boomstam, en heeft dat in zekere zin altijd gedaan.
-De burgemeester was bij het ophalen aanwezig, op gepaste afstand, achter het publiek.
-Hij is daarbij bijna in het water gevallen. Het stadhuis hecht aan het woord bijna.
-Van een beest is het stadhuis niets bekend. Van iets anders ook niet.
+Het stadhuis steunt de boomstam, en heeft dat eigenlijk altijd gedaan.
+De burgemeester was bij het ophalen aanwezig, op veilige afstand, achter het publiek.
+Hij is daarbij bijna in het water gevallen. Het stadhuis vindt het woord bijna belangrijk.
+Van een beest weet het stadhuis niets. Van iets anders ook niet.
 
 Reiger, woordvoerder
 ```

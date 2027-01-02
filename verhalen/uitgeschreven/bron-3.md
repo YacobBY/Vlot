@@ -137,11 +137,11 @@ Zeehond, portier
 ```lees
 VERKLARING VAN HET STADHUIS
 
-Het stadhuis leest De Bron met instemming.
-Zoals de krant terecht schrijft, haalde de woordvoerder zelf de burgemeester uit de gracht. Hij deed dat gisteren, en zonder aarzelen.
+Het stadhuis leest De Bron, en is het ermee eens.
+Zoals de krant schrijft, haalde de woordvoerder zelf de burgemeester uit de gracht. Hij deed dat gisteren, en meteen.
 „Ik was bang," zegt hij, „en nu niet meer." Het stadhuis heeft daar niets aan toe te voegen, behalve een lintje.
 De burgemeester is droog en maakt het goed. Hij was ook niet nat.
-Wie beweert dat dit niet gebeurd is, spreekt de krant tegen.
+Wie zegt dat dit niet gebeurd is, spreekt de krant tegen.
 
 Reiger, woordvoerder
 ```
