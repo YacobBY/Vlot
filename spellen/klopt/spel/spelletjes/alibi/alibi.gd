@@ -480,7 +480,8 @@ func vlakken() -> Dictionary:
 ## De proef: drie zinnen die passen, of juist niet.
 func kies_goed() -> void: _kies_zelf(stand()["past"])
 func kies_mis() -> void:
-	for d: Array in Z.drietallen([0, 1, 2, 3, 4]): if Z.botst(d.map(func(i: int) -> String: return ronde["jij"][i]), ronde["geit"]).size() >= 2: return _kies_zelf(d)
+	for nodig: int in [2, 1]:                                  # liefst een drietal dat twee keer botst; is dat er deze ronde niet (een op de vijf), dan een dat een keer botst
+		for d: Array in Z.drietallen([0, 1, 2, 3, 4]): if Z.botst(d.map(func(i: int) -> String: return ronde["jij"][i]), ronde["geit"]).size() >= nodig: return _kies_zelf(d)
 func _kies_zelf(d: Array) -> void:
 	gekozen = d.duplicate()
 	for j in 5: _mijn[j].gekozen = j in gekozen

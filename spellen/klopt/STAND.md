@@ -68,6 +68,21 @@ De drie zaken staan op het beginscherm; een tik op het oor van een map haalt die
 - Niet veranderd: de brief las hij niet. Ook begreep hij "een poot die tikt en een poot die zwijgt" niet. Dat is aan de schrijver en de eigenaar.
 - Na deze laatste wijzigingen heeft geen proefspeler het nog gespeeld.
 
+## Proefspel van 2 januari 2027 (in de browser, alles van begin tot eind)
+Alle vijftien hoofdstukken en de vier spelletjes gespeeld op 360 x 640, 320 x 568 en 1024 x 768; daarna dom (bij elke stap ernaast tikken en twintig tellen niets doen: `speel.mjs --dom`), en in zes hoofdstukken halverwege gestopt met het kruisje en teruggekomen (`--terug <stap>`). Hoofdstuk 11 ook op echt tempo met de stemmen. Nergens een fout of een plek waar je vastzit; elke zin heeft geluid, en in alle twaalf hik-zinnen zit het hikje.
+Gevonden en hersteld:
+- Hoofdstuk 7: een fout in het bakje (de hand die het voordoet werd nog een keer getekend nadat hij weg was).
+- Het beginscherm legde altijd zaak 1 vooraan tot die uit was. Nu ligt vooraan waar het kind mee bezig was, of het volgende hoofdstukje.
+- De vouw in een vel liep dwars door een regel (het dienstboek): hij ligt nu tussen twee regels.
+- Zaak 3, de vijf bladen: op een telefoon staken ze buiten beeld en lagen de plaatjes van wie ze zijn onder elkaar. Nu is van elk blad het plaatje te zien.
+- De stukken straat: de hulp was steeds dezelfde zin. Nu lichten om en om twee randen op die passen.
+- Het briefje aan Bever: wie met "vraag niets" begon kreeg "Stap 1" op de tweede regel, met een lege erboven.
+- De naam KLOPT lag op een telefoon onder de knop voor volledig scherm.
+- De proef met het nagespeelde kind (Alibi) ging een op de vijf keer mis: niet elke ronde heeft een drietal dat twee keer botst.
+Gezien en zo gelaten:
+- Op een liggend scherm staat het spel als een smalle kolom in het midden.
+- In het Alibi staan twee keer BOINK half over elkaar (jouw verhaal en dat van Geit): zo is het bedoeld, maar het leest als "BBOINK".
+
 ## Wat nog niet goed is
 - Zaak 3 heeft stemmen sinds 1 januari 2027, 16:15 (acht zinnen een tweede keer ingesproken). Op echt tempo duren de hoofdstukken 115, 173, 109, 117 en 239 tellen.
 - Zaak 2 en 3 zijn alleen door een nagedaan kind gespeeld (in de browser, met echte vingers en met de stemmen op hun eigen tempo), nog niet door een proefspeler of een kind.
