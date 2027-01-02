@@ -17,7 +17,7 @@ func speel(regie: Regie) -> void:
 	r = regie
 	k = Race.new(r)
 	await r.begin("letterpad", {"staplek": "speler", "avond": true, "dicht": ["straat", "steeg"], "blijf": true}, _zet_klaar)
-	for d: Callable in [_wat_wil_jij, _warm_sap, _dag_puntkomma, _de_vlag, _de_deur, _naar_buiten].slice(mini(Hoofd.begin_bij(), 5)): if not r.gestopt: await d.call()
+	await r.delen([_wat_wil_jij, _warm_sap, _dag_puntkomma, _de_vlag, _de_deur, _naar_buiten], 5)
 	await r.klaar(13)
 
 func _zet_klaar() -> void:

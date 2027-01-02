@@ -14,7 +14,7 @@ func speel(regie: Regie) -> void:
 	r = regie
 	k = Kade.new(r)
 	await r.begin("sluiskade", {"staplek": "speler", "dicht": ["straat"], "blijf": true}, _zet_klaar)
-	for d: Callable in [_tweede, _derde, _vierde, _de_kaart, _naar_de_deur, _door_het_gat, _zuidwester].slice(mini(Hoofd.begin_bij(), 5)): if not r.gestopt: await d.call()
+	await r.delen([_tweede, _derde, _vierde, _de_kaart, _naar_de_deur, _door_het_gat, _zuidwester], 5)
 	await r.klaar(8)
 
 func _zet_klaar() -> void:

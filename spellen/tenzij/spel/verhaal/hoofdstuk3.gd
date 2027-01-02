@@ -11,7 +11,7 @@ var _gezegd := {}
 func speel(regie: Regie) -> void:
 	r = regie
 	await r.begin("loketten", {"staplek": "speler", "dicht": ["straat"]}, _zet_klaar)
-	for d: Callable in [_formulier_een, _de_lijst, _het_kaartje, _inname, _bewaard].slice(mini(Hoofd.begin_bij(), 3)): if not r.gestopt: await d.call()
+	await r.delen([_formulier_een, _de_lijst, _het_kaartje, _inname, _bewaard], 3)
 	await r.klaar(4)
 
 func _zet_klaar() -> void:

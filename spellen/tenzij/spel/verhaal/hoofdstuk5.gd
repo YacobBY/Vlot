@@ -14,7 +14,7 @@ var _zwaaide := false                    ## de handschoen aan de haak zwaaide ze
 func speel(regie: Regie) -> void:
 	r = regie
 	await r.begin("gevonden", {"maatje": "", "staplek": "speler", "dicht": ["hal"]}, _zet_klaar)
-	for d: Callable in [_schrijven, _bezorgen, _post, _de_brief, _register, _ochtend].slice(Hoofd.begin_bij()): if not r.gestopt: await d.call()
+	await r.delen([_schrijven, _bezorgen, _post, _de_brief, _register, _ochtend])
 	await r.klaar(Hoofd.STRAAT)                                      # je hebt je naam terug, en buiten hangen acht borden
 
 func _zet_klaar() -> void:

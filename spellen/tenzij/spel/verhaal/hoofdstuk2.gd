@@ -20,6 +20,7 @@ func speel(regie: Regie) -> void:
 	await r.zeg(["dit_is_de_rechtstraat", "wie_het_niet_mag"])
 	if Hoofd.begin_bij() < 1: await _borden()
 	else: r.tas.erbij("friet")
+	r.bij_deel(1)                                                    # wie hierna ophoudt, begint de volgende keer bij Otter
 	await _otter()
 	await _raaf()
 	await r.klaar(3)

@@ -18,7 +18,7 @@ func speel(regie: Regie) -> void:
 	var van := clampi(Hoofd.begin_bij(), 0, delen.size() - 1)      # voor proeven en foto's
 	await r.begin("loketten", {"maatje": "", "dicht": ["straat"], "staplek": "speler"}, _zet_klaar)
 	if van > 1: await r.loop("speler", "loket")
-	for d in delen.slice(van): if not r.gestopt: await d.call()
+	await r.delen(delen)
 	await r.klaar(2)
 
 func _zet_klaar() -> void:

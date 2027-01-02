@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Node
 ## Wat het spel onthoudt, in een bestand op het toestel zelf (user://tenzij.json; in de browser de opslag van de pagina). Er gaat niets naar buiten.
+##   Staat.gegevens["deel"]              bij welk deel van het hoofdstukje je was: wie halverwege ophoudt gaat met Verder daar weer verder (Regie.delen)
 ##   Staat.uit(1)   Staat.is_uit(1)      dit hoofdstukje is uit          Staat.pak("friet")   Staat.heeft("friet")   wat er voorgoed in de zak zit
 ##   Staat.leer()                        de strookjes die de ambtenaar plakte (Regels.geleerd): die blijven hangen, ook morgen
 ##   Staat.gegevens["verboden"]          de regels die Reiger maakte over wat jij deed: [toestand, ...]
@@ -10,7 +11,7 @@ signal veranderd()
 signal instelling_veranderd(naam: String, waarde: Variant)
 
 const BESTAND := "user://tenzij.json"
-const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "geleerd": {}, "gevonden": [], "verboden": [], "naam": "", "kaderegel": "", "kade": 0, "race": {}, "verder": "", "was": "paraplu", "instellingen": {}}
+const LEEG := {"versie": 1, "hoofdstuk": 1, "deel": 0, "uit": [], "tas": [], "geleerd": {}, "gevonden": [], "verboden": [], "naam": "", "kaderegel": "", "kade": 0, "race": {}, "verder": "", "was": "paraplu", "instellingen": {}}
 
 var plek := "loketten"
 var gegevens: Dictionary = LEEG.duplicate(true)

@@ -24,8 +24,8 @@ func begin(_g: Dictionary) -> void:
 	Geluid.sfeer("wind")
 	_plek = Platen.plek(STRAAT)
 	_eigen = _verzamel()
-	_knop(_verder, "verder", "Verder" if Staat.gegevens["uit"].size() > 0 else "Beginnen", "", 30)
-	_verder.pressed.connect(func() -> void: _speel(_waar()))
+	_knop(_verder, "verder", "Verder" if Staat.gegevens["uit"].size() > 0 or int(Staat.gegevens["deel"]) > 0 else "Beginnen", "", 30)
+	_verder.pressed.connect(func() -> void: _speel(_waar(), true))
 	_knop(_straat, "straat", "De straat", "Zacht", 20)
 	_straat.pressed.connect(func() -> void: _speel(Hoofd.STRAAT))
 	_knop(_spelletjes, "spelletjes", "Spelletjes", "Zacht", 20)
@@ -59,12 +59,14 @@ func _knop(b: Button, naam_: String, tekst: String, soort: String, maat: int) ->
 	add_child(b)
 
 func _waar() -> int:
+	var was := int(Staat.gegevens["hoofdstuk"])                      # het hoofdstukje waar het kind mee bezig was, ook als het dat zelf uit de lijst koos
+	if was >= 1 and was <= Hoofd.LAATSTE and Hoofd.is_er(was) and not Staat.is_uit(was): return was
 	for nr in range(1, Hoofd.LAATSTE + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
 	return 1
 
-func _speel(nr: int) -> void:
+func _speel(nr: int, hervat := false) -> void:
 	Geluid.speel("kies")
-	Hoofd.nu.speel(nr)
+	Hoofd.nu.speel(nr, hervat)
 
 func _verzamel() -> Array:
 	var uit := []

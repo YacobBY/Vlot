@@ -59,7 +59,7 @@ func _exit_tree() -> void:
 
 static func hoofdstuk(nr: int) -> String: return "res://verhaal/hoofdstuk%d.gd" % nr if nr != STRAAT else "res://verhaal/straat.gd"
 static var vanaf := 0                   ## voor proeven en foto's: begin een hoofdstukje bij dit deel (in de browser ?vanaf=2)
-static func begin_bij() -> int: return maxi(vanaf, int(Brug.uit_adres("vanaf")))
+static func begin_bij() -> int: return maxi(maxi(vanaf, int(Brug.uit_adres("vanaf"))), int(Staat.gegevens["deel"]))      # of waar het kind de vorige keer was (speel(nr, true))
 static func is_er(nr: int) -> bool: return ResourceLoader.exists(hoofdstuk(nr))
 
 func _zet_breed(b: int) -> void:
@@ -115,9 +115,12 @@ func vraag(naam_: String, gegevens := {}) -> Dictionary:
 func blad() -> Scherm:
 	return _boven.get_child(_boven.get_child_count() - 1) as Scherm if _boven.get_child_count() > 0 else null
 
-func speel(nr: int) -> void:
+## `hervat` = de knop Verder: was het kind al in dit hoofdstukje, dan begint het bij het deel waar het was. Anders vooraan.
+func speel(nr: int, hervat := false) -> void:
 	stop_verhaal()
-	Staat.gegevens["hoofdstuk"] = nr
+	if nr != STRAAT:                                                 # de straat is een uitstapje: daarna ga je verder in het verhaal waar je was
+		if not hervat or int(Staat.gegevens["hoofdstuk"]) != nr: Staat.gegevens["deel"] = 0
+		Staat.gegevens["hoofdstuk"] = nr
 	Staat.bewaar()
 	var r: Node = load("res://kern/regie.gd").new()
 	regie = r

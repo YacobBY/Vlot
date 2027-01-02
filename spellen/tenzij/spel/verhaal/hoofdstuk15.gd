@@ -16,7 +16,7 @@ func speel(regie: Regie) -> void:
 	r = regie
 	k = Start.new(r)
 	await r.begin("startsteiger", {"staplek": "speler", "avond": true, "dicht": ["stad"], "blijf": true}, _zet_klaar)
-	for d: Callable in [_onder_het_bad, _is_dit_leuk, _in_het_water, _laatste_strookje, _slot].slice(mini(Hoofd.begin_bij(), 4)): if not r.gestopt: await d.call()
+	await r.delen([_onder_het_bad, _is_dit_leuk, _in_het_water, _laatste_strookje, _slot], 4)
 	await r.klaar()
 
 func _zet_klaar() -> void:

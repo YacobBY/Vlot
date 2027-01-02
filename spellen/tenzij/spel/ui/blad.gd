@@ -56,8 +56,10 @@ func leg() -> void:
 		if breed > 400.0: maat += 3
 		var inspring := 30.0 if d.has("hok") else 0.0
 		var z := Zetsel.zet([[str(d.get("t", "")), false]], breed - 36.0 - inspring - (44.0 if d.has("plaatje") else 0.0), maat, d.get("kop", false))
-		_regels.append([d, z, y, inspring])
-		y += maxf(z.hoog, 34.0 if d.has("plaatje") else 0.0) + (8.0 if d.get("kop", false) else 3.0)
+		var eind: float = z.woorden[-1]["x"] + z.woorden[-1]["b"] if not z.woorden.is_empty() else 0.0
+		var los := d.has("vul") and breed - (18.0 + inspring + eind + 8.0) - 20.0 < 124.0      # achter de zin past geen stempel meer (een lange naam): dan krijgen de stippeltjes een eigen regel, anders valt het stempel over de naam
+		_regels.append([d, z, y, inspring, los])
+		y += maxf(z.hoog + (z.rij if los else 0.0), 34.0 if d.has("plaatje") else 0.0) + (8.0 if d.get("kop", false) else 3.0)
 		for id: String in z.ids(): if id in open:
 			var o := Zetsel.zet(Regels.stukjes(id), breed - 60.0, maat - 2)
 			_regels.append([{"uitleg": id}, o, y + 5.0, 18.0])
@@ -88,8 +90,9 @@ func vlak(naam: String) -> Rect2:
 		if q[0].get("vlek", false) and naam == "vlek": return Rect2(global_position + Vector2(_vul_x(q) - 4.0, q[2] + _vul_y(q) - 6.0), Vector2(100, 36))
 	return Rect2()
 ## De laatste regel van de zin: daar staan de stippeltjes, of de vlek.
-func _vul_y(q: Array) -> float: return q[1].woorden[-1]["y"] if not q[1].woorden.is_empty() else 0.0
+func _vul_y(q: Array) -> float: return (q[1].woorden[-1]["y"] if not q[1].woorden.is_empty() else 0.0) + (q[1].rij if q.size() > 4 and q[4] else 0.0)
 func _vul_x(q: Array) -> float:
+	if q.size() > 4 and q[4]: return 18.0 + q[3] + 28.0
 	var w: Dictionary = q[1].woorden[-1] if not q[1].woorden.is_empty() else {"x": 0.0, "b": 0.0}
 	return 18.0 + q[3] + w["x"] + w["b"] + 8.0
 

@@ -24,6 +24,7 @@ var nummer := 1
 var wereld: Scherm
 var figuur: Figuur
 var tas: Tas
+signal _nooit()                         ## wordt nooit gegeven: wie hierop wacht staat voorgoed stil (zie tot)
 var bord: RegelBord
 var blad: Blad
 var gesprek: Gesprek
@@ -65,10 +66,12 @@ func vlakken() -> Dictionary:
 		uit["figuur"] = handen._scherm(figuur.vlak())
 		for p: String in Regels.PLEKKEN: uit["kring:" + p] = Rect2(handen._kring(p) - Vector2(4, 4), Vector2(8, 8))
 	if bord.visible: for id: String in Regels.alles()["woorden"]: if bord.woord_vlak(id).has_area(): uit["woord:" + id] = bord.woord_vlak(id)
+	if bord.visible and bord.klap: uit["lip"] = Rect2(bord.global_position + bord.lip().position, bord.lip().size)
 	for n: String in handen.doelen: uit["doel:" + n] = handen.doelen[n].call()
 	for id: String in handen.los: uit["los:" + id] = handen._vlak_los(id)
 	if figuur != null and is_instance_valid(figuur): for p: String in Regels.PLEKKEN: if figuur.t[p] != "": uit[p] = handen._scherm(figuur.ding_vlak(p))
 	if blad.visible: uit["blad"] = blad.get_global_rect()
+	if not gesprek.visible: uit["terug"] = Rect2(tas.global_position + tas.terug().position, tas.terug().size)
 	if blad.visible and blad.vlak("vlek").has_area(): uit["vlek"] = blad.vlak("vlek")
 	if _wacht["soort"] == "tik": uit["doel"] = _vlak_van(_wacht["wat"])
 	for id: String in handen.vind: if handen._vlak_los(id).has_area(): uit["ding:" + id] = handen._vlak_los(id)
@@ -83,6 +86,20 @@ func _vlak_van(w: String) -> Rect2:
 	return handen._scherm(d.vlak() if d != null else wereld._vlak_ding(w, true))      # het tikvlak: bij een lamp aan een lang snoer is dat alleen de lamp
 
 func op_plek() -> bool: return not gestopt and wereld != null and is_instance_valid(wereld) and wereld.is_inside_tree()
+
+## De delen van een hoofdstukje, na elkaar. Bij welk deel het kind is blijft bewaard: wie halverwege ophoudt, gaat met Verder bij dat deel weer verder.
+## `hoogste` = het laatste deel waar een hoofdstukje los kan beginnen (wat daarna komt heeft nodig wat er net voor gebeurde).
+func delen(l: Array, hoogste := 99) -> void:
+	hoogste = mini(hoogste, l.size() - 1)
+	for i in range(clampi(Hoofd.begin_bij(), 0, hoogste), l.size()):
+		if gestopt: return
+		bij_deel(mini(i, hoogste))
+		await l[i].call()
+
+func bij_deel(i: int) -> void:
+	if gestopt or int(Staat.gegevens["deel"]) == i: return
+	Staat.gegevens["deel"] = i
+	Staat.bewaar()
 
 func stap(naam: String) -> void:
 	if gestopt or naam == _stap: return
@@ -104,7 +121,8 @@ func tot(klaar: Callable, seconden := INF) -> bool:
 		t += dt
 		_stil += dt
 		was = nu
-	return not gestopt
+	if gestopt: await _nooit                                         # het verhaal is gestopt en de plek is weg: wie hier wachtte gaat niet meer verder (wat erna komt zou grijpen naar wat er niet meer is)
+	return true
 
 func pauze(s: float) -> void: await tot(func() -> bool: return false, s if not Hoofd.vlug else minf(s, 0.12))
 
@@ -127,12 +145,12 @@ func wacht_op(klaar: Callable, hints: Array = []) -> bool:
 # ------------------------------------------------------------------ de plek
 
 func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
-	if gestopt: return
+	if gestopt: await _nooit
 	var g := {"plek": plek, "speler": "jij", "maatje": "wezel"}
 	g.merge(gegevens, true)
 	Staat.plek = plek
 	wereld = await Hoofd.nu.ga("wereld", g)
-	if gestopt: return
+	if gestopt: await _nooit
 	figuur = wereld.dier("speler")
 	handen = Handen.new()
 	bord = RegelBord.new()
@@ -177,7 +195,7 @@ func _leg() -> void:
 	bord.breed = minf(maat.x - 16.0, 480.0)
 	bord.leg()
 	bord.thuis = r[1] + 8.0
-	bord.position = Vector2(roundf((maat.x - bord.breed) * 0.5), bord.thuis if bord.visible and bord.zin == "" or not bord.visible or bord._gaat == null or not bord._gaat.is_running() else bord.position.y)
+	bord.position = Vector2(roundf((maat.x - bord.breed) * 0.5), bord.rust_y() if bord.visible and bord.zin == "" or not bord.visible or bord._gaat == null or not bord._gaat.is_running() else bord.position.y)
 	blad.breed = minf(maat.x - 28.0, 440.0)
 	blad.leg()
 	blad.position = Vector2(roundf((maat.x - blad.breed) * 0.5), maxf(r[1] + 8.0, tas.position.y - blad.size.y - 12.0) if not blad.bovenaan else r[1] + 8.0)      # onderaan: dan blijf je jezelf en het loket zien
@@ -217,6 +235,7 @@ func krijg(id: String, van: Vector2) -> void:
 	var t := create_tween()
 	t.tween_method(func(g: float) -> void: s.position = a.lerp(b, g) - Vector2(0, sin(g * PI) * 90.0), 0.0, 1.0, 0.6).set_trans(Tween.TRANS_SINE)
 	await t.finished
+	if gestopt or not is_instance_valid(s): await _nooit
 	s.queue_free()
 	tas.weg.erase(id)
 	tas.schud[id] = 1.0
@@ -226,8 +245,9 @@ func krijg(id: String, van: Vector2) -> void:
 
 func zeg(ids: Variant) -> void:
 	for id: String in (ids if ids is Array else [ids]):
-		if gestopt: return
+		if gestopt: await _nooit
 		await _zeg_een(id)
+	if gestopt: await _nooit
 
 func wie_is(wie: String) -> Node2D:
 	var d: Node2D = wereld.dier(wie)
@@ -299,7 +319,7 @@ func _op_verandering() -> void:
 
 ## Wacht op een tik op een dier of een ding van de plek. Blijft het stil, dan komen de hints, en gloeit het.
 func tik(wat: String, hints: Array = []) -> void:
-	if gestopt: return
+	if gestopt: await _nooit
 	_wacht = {"soort": "tik", "wat": wat}
 	_getikt = ""
 	if wereld.dier(wat) != null: wereld.dier(wat).zet_wolk(true)
@@ -324,7 +344,7 @@ func tik(wat: String, hints: Array = []) -> void:
 
 ## Een regel die ergens hangt, om te lezen: hij komt groot voor je neus, en een tik doet hem weer weg. Een woord met een stippellijn klapt open.
 func lees_regel(id: String, hints: Array = []) -> void:
-	if gestopt: return
+	if gestopt: await _nooit
 	bord.toon(id)
 	_leg()
 	await lees_bord(hints)
@@ -334,7 +354,7 @@ func lees_bord(hints: Array = []) -> void:
 	_wacht = {"soort": "lees", "wat": "blad"}
 	_getikt = ""
 	await pauze(0.9)                                                  # een tik die nog van het bordje zelf was telt niet
-	if gestopt: return
+	if gestopt: await _nooit
 	_getikt = ""
 	handen.overal = true
 	await wacht_op(func() -> bool: return _getikt in ["blad", "bord"], hints if not hints.is_empty() else [func() -> void: handen.wijs_tik(Vector2(wereld.size.x * 0.5, tas.position.y - 40.0))])
@@ -372,7 +392,7 @@ func kies(opties: Array, begin_ := "", hints: Array = []) -> int:
 
 ## De weg naar buiten is open: wacht tot het kind erheen loopt.
 func weg_door(uitgang: String, hints: Array = []) -> void:
-	if gestopt: return
+	if gestopt: await _nooit
 	wereld.gegevens["dicht"] = wereld.gegevens.get("dicht", []).filter(func(u: String) -> bool: return u != uitgang)
 	_uitgang = ""
 	handen.mag_lopen = true
@@ -392,8 +412,9 @@ func handen_leeg() -> void:
 
 ## Het bord komt voor je neus en blijft er, en de wereld rekent steeds uit of jij eraan voldoet. `af` = het kind gaat iets anders doen (een ander bord); dan is het antwoord leeg. `lezen` = hints zolang het woord met de stippellijn nog niet open is, `doen` = daarna.
 func regel(id: String, lezen: Array = [], doen: Array = [], af := Callable()) -> Dictionary:
-	if gestopt: return {}
+	if gestopt: await _nooit
 	bord.toon(id)
+	bord.klap = true                                                 # wat erachter staat (de borden in de straat) moet je kunnen zien en aantikken
 	_leg()
 	_wacht = {"soort": "regel", "wat": id}
 	handen.mag_slepen = true
@@ -411,6 +432,7 @@ func regel(id: String, lezen: Array = [], doen: Array = [], af := Callable()) ->
 		if not w in bord.open:
 			if nr[0] < lezen.size(): await zeg(lezen[nr[0]])
 			if op_plek() and not w in bord.open:
+				bord.klap_om(false)
 				bord.licht_op(w, 2.0)
 				handen.wijs_tik(bord.woord_vlak(w).get_center())
 			nr[0] += 1
@@ -440,7 +462,8 @@ func _doe_voor(id: String, nr: int) -> void:
 
 ## De ambtenaar plakt er een strookje bij over wat je deed.
 func leer(id: String, s: Dictionary, zin := "", wie := "reiger") -> void:
-	if gestopt or s.is_empty() or s.has("vol"): return
+	if gestopt: await _nooit
+	if s.is_empty() or s.has("vol"): return
 	var w: String = Regels.regel(id)["leert"]
 	if not Regels.leer(w, s, tas.spullen + handen.los.values()): return
 	Staat.leer()
@@ -483,7 +506,7 @@ func lees(l: Array, hints: Array = [], bovenaan := false) -> void:
 ## Wacht tot een van `mag` op `waar` gelegd is; geeft welke. Iets anders gaat terug. `waar`: "blad:naam" (stippeltjes of een hokje), "boven", "hand", "voet", een dier of een ding van de plek.
 ## Op je figuur telt overal: wat om je pols hoort schuift daar zelf heen. `ander` = f(ding, waar): het kind legt het bij iemand anders.
 func leg_op(waar: String, mag: Array, hints: Array = [], ander := Callable()) -> String:
-	if gestopt: return ""
+	if gestopt: await _nooit
 	handen.wil = waar if waar in Regels.PLEKKEN else ""
 	handen.enig = waar if mag.size() == 1 else ""
 	handen.doelen[waar] = _doel.bind(waar)
@@ -541,7 +564,7 @@ func _doel(waar: String) -> Rect2:
 func dan(f: Callable) -> void: await f.call()
 
 func klaar(volgende := 0) -> void:
-	if gestopt: return
+	if gestopt: await _nooit
 	stap("klaar")
 	Staat.uit(nummer)
 	hoor("einde")

@@ -103,10 +103,10 @@ func op(p: Vector2) -> void:
 func _wat(p: Vector2) -> String:
 	if gesprek.visible and gesprek.get_global_rect().has_point(p): return "gesprek"
 	if not gesprek.visible and Rect2(tas.global_position + tas.terug().position, tas.terug().size).has_point(p): return "terug"
-	if overal and not (bord.visible and bord.get_global_rect().has_point(p)): return "overal"
+	if overal and not bord.raakt(p): return "overal"
 	if blad != null and blad.visible and (overal_blad or blad.get_global_rect().has_point(p)): return "blad"
 	if til != "" and (_s.position.distance_to(p) < 40.0 or Rect2(tas.global_position + tas.vak(til).position, tas.vak(til).size).has_point(p)): return "til"
-	if bord.visible and bord.get_global_rect().has_point(p): return "bord"
+	if bord.raakt(p): return "bord"
 	if tas.get_global_rect().has_point(p):
 		var id := tas.op(p - tas.global_position)
 		return "tas:" + id if id != "" else "tas"

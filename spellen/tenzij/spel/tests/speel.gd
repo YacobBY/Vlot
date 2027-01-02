@@ -3,6 +3,7 @@ extends SceneTree
 ## Speelt een hoofdstukje van begin tot eind, zonder beeld en zonder wachten, met een nagedaan kind dat leest en doet.
 ##   godot --headless --path spel --script res://tests/speel.gd -- 1              hoofdstukje 1 (90 = de vrije straat)
 ##   ... -- 1 traag      het kind doet eerst een hele tijd niets (alle hints), en dan iets verkeerds
+##   ... -- 1 hervat 2 [60]   het kind houdt op zodra het bij deel 2 is (60 beeldjes later), en drukt dan op Verder: het moet bij dat deel verdergaan en uitkomen
 ## Eindigt met UIT en code 0, of met VAST en code 1.
 var nr := 1
 var traag := false
@@ -11,15 +12,20 @@ var vorige := ""
 var gedaan := 0
 var rondjes := 0
 var per_bord := 0
+var hervat := -1
+var hervat_na := 40
+var hervat_tel := 0
 
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	if not a.is_empty(): nr = int(a[0])
 	traag = a.size() > 1 and a[1] == "traag"
+	if a.size() > 2 and a[1] == "hervat": hervat = int(a[2])
+	if a.size() > 3: hervat_na = int(a[3])
 	root.size = Vector2i(360, 780)
 	await process_frame
 	var staat: Node = root.get_node("Staat")
-	staat.pad = "user://proef_%d_%s.json" % [nr, traag]
+	staat.pad = "user://proef_%d_%s_%d_%d.json" % [nr, traag, hervat, hervat_na]
 	staat.begin_opnieuw()
 	load("res://hoofd.gd").set("rust", true)
 	var h: Node = load("res://hoofd.tscn").instantiate()
@@ -38,6 +44,18 @@ func _initialize() -> void:
 		if staat.is_uit(nr): break
 		var nu_ := str(r.stand())
 		if nu_ != zover[0]: zover = [nu_, Time.get_ticks_msec()]
+		if hervat >= 0 and int(staat.gegevens["deel"]) >= hervat:
+			hervat_tel += 1
+			if hervat_tel > hervat_na:                              # het kind houdt op, en komt terug met Verder
+				print("HERVAT bij deel ", staat.gegevens["deel"], ", stap ", r.stand()["stap"])
+				hervat = -1
+				await h.naar_titel()
+				for i in 5: await process_frame
+				h.speel(nr, true)
+				zover = ["", Time.get_ticks_msec()]
+				vorige = ""
+				wachtte = 0
+				continue
 		_speel(r)
 	var r2: Node = h.regie
 	print("STAPPEN ", r2.stappen if is_instance_valid(r2) else [])

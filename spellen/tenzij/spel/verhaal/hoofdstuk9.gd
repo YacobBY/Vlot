@@ -12,7 +12,7 @@ func speel(regie: Regie) -> void:
 	r = regie
 	d = Deur.new(r)
 	await r.begin("sluisdeur", {"staplek": "speler", "blijf": true, "dicht": ["kade"]}, _zet_klaar)
-	for s: Callable in [_waarschuwing, _straal, _bordje, _leeg].slice(mini(Hoofd.begin_bij(), 3)): if not r.gestopt: await s.call()
+	await r.delen([_waarschuwing, _straal, _bordje, _leeg], 3)
 	await r.klaar(10)
 
 func _zet_klaar() -> void:

@@ -82,19 +82,29 @@ func _hier(i: int) -> bool: return strookjes[i][0] == nu_rij() or strookjes[i][0
 ## Waar elk strookje ligt, onderaan; wat al op het bordje zit laat een lege plek. Alleen die van het vakje dat aan de beurt is.
 func plek(i: int) -> Rect2:
 	if not _hier(i): return Rect2()
+	var l := _plekken(size.x - 10.0)
+	var k := terug().grow(4.0)
+	if l.values().any(func(v: Rect2) -> bool: return v.intersects(k)): l = _plekken(size.x - 10.0 - k.size.x)      # rechtsonder staat de knop terug: daar ligt geen strookje overheen
+	return l.get(i, Rect2())
+
+func _plekken(breed: float) -> Dictionary:
 	var x := 12.0
 	var rij := 0
-	var uit := Rect2()
+	var uit := {}
 	for j in strookjes.size():
 		if not _hier(j): continue
 		var b := Stijl.LEES_VET.get_string_size(TEKST[strookjes[j][1]], HORIZONTAL_ALIGNMENT_LEFT, -1, _maat()).x + 24.0
-		if x + b > size.x - 10.0 and x > 12.0:
+		if x + b > breed and x > 12.0:
 			x = 12.0
 			rij += 1
-		if j == i: uit = Rect2(x, rij, minf(b, size.x - 24.0), 0)
+		uit[j] = Rect2(x, rij, minf(b, breed - 14.0), 0)
 		x += b + 10.0
 	var hoog := minf(43.0, (size.y - Hoofd.randen[3] - boven - 20.0) / (rij + 1))      # vier onder elkaar: dan wat dichter op elkaar
-	return Rect2(uit.position.x, boven + 14.0 + uit.position.y * hoog, uit.size.x, minf(36.0, hoog - 5.0))
+	for j: int in uit: uit[j] = Rect2(uit[j].position.x, boven + 14.0 + uit[j].position.y * hoog, uit[j].size.x, minf(36.0, hoog - 5.0))
+	return uit
+
+## De knop terug, rechtsonder: het bord ligt over de zak heen, en vangt elke tik. Zonder deze knop kon je hier niet weg.
+func terug() -> Rect2: return Rect2(size.x - 54.0, size.y - Hoofd.randen[3] - 54.0, 48.0, 48.0)
 func _maat() -> int: return 18 if size.x < 470.0 else 20
 
 func _gui_input(e: InputEvent) -> void:
@@ -121,6 +131,10 @@ func op(p: Vector2) -> void:
 	var i := _sleept
 	_sleept = -1
 	queue_redraw()
+	if i < 0 and terug().has_point(p) and terug().has_point(_neer):
+		Geluid.speel("kies")
+		Hoofd.nu.naar_titel()
+		return
 	if eraf_knop >= 0.0:
 		if p.y < _eraf_vak().end.y + 10.0: eraf.emit()                    # een tik op het bord zelf is ook goed
 		return
@@ -195,6 +209,11 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(0, boven, size.x, size.y - boven), Color("E9735B"))      # de voering van Puntkomma, vol strookjes
 	draw_rect(Rect2(0, boven, size.x, 5.0), Color("7d3329"))
+	var k := terug()                                                 # dezelfde knop als in de zak
+	draw_style_box(PixelVak.maak(Color("F9D9C8"), Color("7d3329"), Vector2.ZERO), k)
+	var kc := k.get_center() - Vector2(0, 2)
+	draw_line(kc + Vector2(-9, 0), kc + Vector2(11, 0), Color("7d3329"), 4.0)
+	draw_polyline(PackedVector2Array([kc + Vector2(-1, -9), kc + Vector2(-10, 0), kc + Vector2(-1, 9)]), Color("7d3329"), 4.0)
 	var b := _bordvak()
 	draw_rect(Rect2(b.position + Vector2(5, 7), b.size), Color(0.15, 0.1, 0.2, 0.3))
 	draw_rect(b, Color("8a5a32") if not vast else Color("5f5868"))

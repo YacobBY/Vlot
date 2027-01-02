@@ -6,6 +6,7 @@
 //   --doet              zegt erbij wat het nagedane kind probeert
 //   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
 //   --alleen titel      alleen een foto van het beginscherm
+//   --hervat sleutel    bij deze stap houdt het kind op (de pijl terug), en drukt dan op Verder: het moet verdergaan waar het was
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -25,7 +26,7 @@ const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
 const tik = async (v) => { await p.mouse.click(...mid(v)); };
 const sleep = async (van, naar, tussen) => { await p.mouse.move(...mid(van)); await p.mouse.down(); await p.mouse.move(mid(van)[0], mid(van)[1] - 20, { steps: 2 }); await p.mouse.move(...mid(naar), { steps: 7 }); await slaap(160); if (tussen) await tussen(); await p.mouse.up(); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
-let typNr = 0, kiesNr = +opt('kies', 0), kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
+let hervat = false, typNr = 0, kiesNr = +opt('kies', 0), kindNr = 0, bordNr = 0, nr = 0, was = '', uit = false, speelt = false, keer = 0;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 const klaar = async () => { console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten'); await ctx.close(); await br.close(); srv.close(); process.exit(0); };
 while (Date.now() - begin < max) {
@@ -42,6 +43,11 @@ while (Date.now() - begin < max) {
   }
   if (r) speelt = true;
   if (r?.stap === opt('stop', '-')) break;
+  if (r?.stap === opt('hervat', '-') && !hervat && k.terug && !r.zegt) {   // ophouden, en terugkomen met Verder
+    hervat = true; await slaap(+opt('hervatna', 1200)); await maakFoto('hervat-voor'); await tik((await stand()).knoppen.terug); await slaap(1500);
+    const t = await stand(); await maakFoto('hervat-titel'); if (t.scherm !== 'titel') { console.log('HERVAT: de pijl terug bracht ons niet naar het begin, maar naar', t.scherm); break; }
+    await tik(t.knoppen.verder); await slaap(2600); const n = await stand(); await maakFoto('hervat-na'); console.log('HERVAT bij', opt('hervat'), '-> verder bij stap', n.regie?.stap, 'hoofdstuk', n.regie?.hoofdstuk); was = ''; continue;
+  }
   if (r && String(r.hoofdstuk) === opt('tot', '-')) { uit = true; break; }
   if (r && vlag('een') && String(r.hoofdstuk) !== opt('hoofdstuk', '1')) { uit = true; break; }
   keer++;

@@ -12,7 +12,7 @@ func speel(regie: Regie) -> void:
 	r = regie
 	_plu = Staat.gegevens["was"] != "handschoen"
 	await r.begin("gevonden", {"maatje": "", "staplek": "speler", "dicht": ["hal"]}, _zet_klaar)
-	for d: Callable in [_donker, _rechten, _sleutel, _schildpad, _achterop, _pen].slice(Hoofd.begin_bij()): if not r.gestopt: await d.call()
+	await r.delen([_donker, _rechten, _sleutel, _schildpad, _achterop, _pen], 4)
 	await r.klaar(5)
 
 func _zet_klaar() -> void:
@@ -28,6 +28,18 @@ func _zet_klaar() -> void:
 	r.handen.mag_lopen = false
 	r.handen.vind = ["tuba", "buste", "wekker", "koffer"]
 	r.bij_tik = _vind
+	var van := mini(Hoofd.begin_bij(), 4)                            # wie halverwege ophield en terugkomt: wat er al gebeurd was, is er weer
+	if van >= 1:                                                     # de lamp is aan, en Puntkomma zit er
+		var v := Platen.van_plek(w.plek, Vector2(190, 240))
+		var p: Node2D = w.zet_dier({"id": "puntkomma", "plaat": "wezel", "x": v.x, "z": v.y, "kijkt": 3, "houding": "zit"})
+		p.z_index = r.figuur.z_index + 2
+		w.zet_beeld("lamp", "lamp#aan")
+		w.toneel().modulate = Color.WHITE
+	if van >= 2: w.zet_beeld("paraplu", "paraplu#open")
+	if van >= 3: r.figuur.zet("hand", "sleutel")
+	if van >= 4:
+		var v := Platen.van_plek(w.plek, Vector2(236, 334))
+		w.zet_dier({"id": "schildpad", "plaat": "schildpad", "x": v.x, "z": v.y, "kijkt": 0})
 
 func _donker() -> void:
 	r.stap("donker")

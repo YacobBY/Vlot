@@ -22,6 +22,9 @@ var _strook := 1.0
 var _hoogte := 0.0
 var _kleur := Color("8B4A3A")
 var thuis := 8.0                        ## hier hangt het, op het scherm (de regie zegt het)
+var klap := false                       ## het mag omhoog: eronder staan dingen waar je bij moet kunnen (de borden in de straat). Onderaan hangt dan een lipje
+var klein := false                      ## het is omhoog geschoven: alleen het lipje hangt er nog
+const LIP := Vector2(72, 24)
 var _gaat: Tween
 
 func _init() -> void:
@@ -36,6 +39,7 @@ func toon(id: String) -> void:
 	extra = ""
 	_kleur = Color(Regels.regel(id)["kleur"])
 	if was != id or not visible: open.clear()
+	klein = false
 	_verschijn(was != id or not visible)
 
 func toon_zin(tekst: String, kleur := Color("8B4A3A"), erbij := "") -> void:
@@ -45,6 +49,8 @@ func toon_zin(tekst: String, kleur := Color("8B4A3A"), erbij := "") -> void:
 	extra = erbij
 	_kleur = kleur
 	if nieuw: open.clear()
+	klap = false
+	klein = false
 	_verschijn(nieuw)
 
 func _verschijn(nieuw: bool) -> void:
@@ -63,6 +69,8 @@ func weg() -> void:
 	if not visible: return
 	regel = ""
 	zin = ""
+	klap = false
+	klein = false
 	if Hoofd.rust: return hide()
 	if _gaat != null: _gaat.kill()
 	var t := create_tween()
@@ -87,8 +95,32 @@ func leg() -> void:
 	size = Vector2(breed, _hoogte)
 	queue_redraw()
 
+## Waar het hangt als het stil hangt: thuis, of omhoog geschoven tot alleen het lipje nog te zien is.
+func rust_y() -> float: return thuis if not klein else thuis + 4.0 - size.y
+
+## Het lipje onder het bord, in zijn eigen punten.
+func lip() -> Rect2: return Rect2(roundf((size.x - LIP.x) * 0.5), size.y - 3.0, LIP.x, LIP.y) if klap else Rect2()
+
+## Ligt dit punt van het scherm op het bord (of op zijn lipje)?
+func raakt(p: Vector2) -> bool: return visible and (get_global_rect().has_point(p) or lip().grow(8.0).has_point(p - global_position))
+
+## Omhoog of weer omlaag. Omhoog: je ziet weer wat erachter staat, en de regel blijft gelden.
+func klap_om(wil := not klein) -> void:
+	if not klap or wil == klein: return
+	klein = wil
+	Geluid.speel("blad" if klein else "papier")
+	if _gaat != null: _gaat.kill()
+	if Hoofd.rust:
+		position.y = rust_y()
+		return
+	_gaat = create_tween()
+	_gaat.tween_property(self, "position:y", rust_y(), 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 ## Een tik op het bord, in zijn eigen punten. Geeft het woord, of "".
 func tik(p: Vector2) -> String:
+	if klap and (klein or lip().grow(8.0).has_point(p)):
+		klap_om()
+		return ""
 	var id := _zin.woord_op(p - RUIMTE) if _zin != null else ""
 	for q: Array in _onder: if id == "": id = q[1].woord_op(p - Vector2(RUIMTE.x + 6.0, q[2]))
 	if id == "" or not Regels.alles()["woorden"].has(id): return ""
@@ -111,6 +143,7 @@ func open_woord(id: String) -> void:
 	if not id in open: open.append(id)
 	gelezen[id] = true
 	leg()
+	klap_om(false)                                                   # er staat iets nieuws op: dan wil je het zien
 
 func licht_op(id: String, s := 0.9) -> void:
 	licht[id] = 1.0
@@ -126,6 +159,7 @@ func plak() -> void:
 	_strook = 0.0
 	var t := create_tween()
 	t.tween_property(self, "_strook", 1.0, 0.3)
+	if _gaat != null and _gaat.is_running(): return                  # het schuift net omlaag
 	var was := position.y
 	var v := create_tween()
 	v.tween_property(self, "position:y", was + 7.0, 0.07)
@@ -155,6 +189,15 @@ func _draw() -> void:
 	if _zin == null: return
 	var p := PixelVak.PX
 	draw_rect(Rect2(6, 8, size.x - 6, size.y), Color(0.15, 0.1, 0.2, 0.22))
+	if klap:                                                         # het lipje: hieraan schuif je het bord omhoog en weer omlaag
+		var l := lip()
+		draw_rect(Rect2(l.position + Vector2(3, 4), l.size), Color(0.15, 0.1, 0.2, 0.22))
+		var lv := PixelVak.maak(Stijl.PAPIER, _kleur, Vector2.ZERO, 2, 5)
+		lv.dik = 4
+		lv.draw(get_canvas_item(), l)
+		var m := l.get_center() + Vector2(0, 1.0 + (sin(_t * 3.0) * 1.5 if klein else 0.0))
+		var h := 5.0 if klein else -5.0
+		draw_colored_polygon(PackedVector2Array([m + Vector2(-9, -h), m + Vector2(9, -h), m + Vector2(0, h)]), _kleur.lerp(Color.BLACK, 0.15))
 	var vak := PixelVak.maak(Stijl.PAPIER, _kleur, Vector2.ZERO, 2, 5)
 	vak.dik = 4
 	vak.draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
