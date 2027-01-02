@@ -4,7 +4,7 @@ extends RefCounted
 ## Verhaal 3: op het erf. Haan is hees, en zijn lied ligt in vier stukken (verhalen/uitgeschreven/hup-3.md; waar elke tekening staat: productie/gaten-hup.md).
 ## Wat de vijf hoofdstukjes samen hebben: de zon, het licht, de kom en de brokken, en de kleine dingen om te vinden.
 ##   Erf.klaar([...])                voor r.begin("erf"): alleen de grapjes die bij dit verhaal horen, en wat dit hoofdstukje erbij zet
-##   e.zet_klaar("avond")            erin: geen mesthoop, en de zon staat waar hij hoort
+##   e.zet_klaar("avond")            erin: de zon staat waar hij hoort
 ##   await e.zon("scheef")           hij komt op: recht, scheef, om (ondersteboven), half, rolt. "weg" = hij zakt, en het wordt weer schemer
 ##   e.leg("sok#0", waar)            een los ding uit het vel van de tekenaar
 ##   await e.in_de_kom("ke_eend")    een brok rolt de kom in, tok, en zegt wat hij is
@@ -35,7 +35,7 @@ static func klaar(extra: Array = []) -> void:
 	p["grapjes"] = p["grapjes"].filter(func(g: Dictionary) -> bool: return g["id"] == "luik") + extra
 
 func zet_klaar(zon_nu := "weg") -> void:
-	for d: String in ["mest", "nest", "emmer"]: r.wereld.toon_ding(d, false)      # geen mesthoop; en waar de emmer staat zit Eend
+	for d: String in ["nest", "emmer"]: r.wereld.toon_ding(d, false)      # waar de emmer staat zit Eend
 	r.vak = Rect2(0, 192, 270, 74)       # de bollen hangen voor de paal, onder Haan: zo blijft de zon vrij
 	stand = zon_nu
 	_op = Vector2(0, ZAKT if zon_nu == "weg" else 40.0 if zon_nu == "half" else 0.0)
