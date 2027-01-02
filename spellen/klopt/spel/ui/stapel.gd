@@ -34,7 +34,7 @@ func _ready() -> void:
 func maat_() -> Vector2: return Vector2(minf(212.0, size.x * 0.58), minf(212.0, size.x * 0.58) * 0.66)
 func doel() -> Vector2: return Vector2(size.x * 0.5, size.y * 0.37)
 func _leg() -> void:
-	var v := [Vector2(0.27, 0.14), Vector2(0.74, 0.19), Vector2(0.25, 0.60), Vector2(0.76, 0.56), Vector2(0.48, 0.78)]
+	var v := [Vector2(0.27, 0.24), Vector2(0.74, 0.12), Vector2(0.25, 0.63), Vector2(0.76, 0.50), Vector2(0.55, 0.86)]      # links steeds een stuk lager dan rechts: zo blijft van elk blad de hoek met het plaatje van wie het is te zien
 	for i in _bladen.size(): if not _bladen[i]["ligt"]: _bladen[i]["p"] = Vector2(clampf(size.x * v[i % 5].x, maat_().x * 0.5 + 8.0, size.x - maat_().x * 0.5 - 8.0), size.y * v[i % 5].y)      # op een smal scherm staken ze links en rechts buiten beeld: het begin van elke regel en het plaatje van wie het is vielen weg
 	queue_redraw()
 

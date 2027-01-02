@@ -160,7 +160,7 @@ func _leg() -> void:
 	for i in _tabs.size():
 		_tabs[i].position = Vector2(14.0 + (i % Hoofd.PER_ZAAK) * (bt + 6.0), h - 62.0)
 		_tabs[i].size = Vector2(bt, 48)
-	_naam.position = Vector2(0, v.position.y + 16.0)
+	_naam.position = Vector2(0, v.position.y + 16.0 + (30.0 if size.x < 480.0 else 0.0))      # op een telefoon staat rechtsboven de knop voor volledig scherm (van de pagina): die lag over de T
 	_naam.size = Vector2(size.x, 92.0)
 	for c: Control in _mappen + [_naam]: c.queue_redraw()
 
