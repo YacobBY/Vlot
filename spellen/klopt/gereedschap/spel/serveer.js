@@ -9,9 +9,10 @@
 'use strict';
 const http = require('http'), https = require('https'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib');
 const SOORT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
-  '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.gz': 'application/gzip' };
+  '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.gz': 'application/gzip',
+  '.css': 'text/css; charset=utf-8', '.woff': 'font/woff', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json' };      // zonder text/css laden Firefox en Safari het startblad van Vlot zonder opmaak
 const UIT = path.join(__dirname, "../../tmp/uit");
-const PAKT_IN = ['.html', '.js', '.mjs', '.json', '.txt', '.wasm', '.pck', '.ttf'];
+const PAKT_IN = ['.html', '.js', '.mjs', '.json', '.txt', '.wasm', '.pck', '.ttf', '.css', '.svg'];
 
 /** Geeft { srv, url }. Zonder bijzondere koppen, net als GitHub Pages. */
 function serveer({ map, poort = 0, gast = '127.0.0.1', slot = null }) {

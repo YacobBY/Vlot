@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends RefCounted
-## Plaatjes van woorden 8, de dingen die in de verhalen van Los van letter wisselen: stoep vest feest mest boem kast kwast spook spoor tegel zegel kegel tafel wafel hamer ladder adder doos kok
+## Plaatjes van woorden 8, de dingen die in de verhalen van Los van letter wisselen: stoep vest feest boem kast kwast spook spoor tegel zegel kegel tafel wafel hamer ladder adder doos kok
 ## deur vogel kam.
 const Klei := preload("res://onderdelen/woorden/klei.gd")
 const R := preload("res://onderdelen/woorden/rij.gd")
 const P := preload("res://kern/palet.gd")
 const Ruis := preload("res://kern/ruis.gd")
 
-static func tabel() -> Dictionary: return {"stoep": stoep, "vest": vest, "feest": feest, "mest": mest, "boem": boem, "kast": kast, "kwast": kwast, "spook": spook, "spoor": spoor, "tegel": tegel,
+static func tabel() -> Dictionary: return {"stoep": stoep, "vest": vest, "feest": feest, "boem": boem, "kast": kast, "kwast": kwast, "spook": spook, "spoor": spoor, "tegel": tegel,
 	"zegel": zegel, "kegel": kegel, "tafel": tafel, "wafel": wafel, "hamer": hamer, "ladder": ladder, "adder": adder, "doos": doos, "kok": kok, "deur": deur, "vogel": vogel, "kam": kam}
 
 static func V(x: float, y: float, z := 0.0) -> Vector3: return Vector3(x, y, z)
@@ -88,20 +88,6 @@ static func feest() -> Object:
 		k.lijn(V(q[0], q[1] + 9, q[2]), V(q[0], 36.0, 0.6), P.HOUT[5])
 	# confetti
 	for q: Array in [[-18, 3, 12, 0], [-3, 2, 16, 2], [18, 3, 14, 1], [1, 9, 8, 4], [22, 8, 9, 3], [-21, 12, 6, 2], [-1, 22, 6, 6]]: k.pix(V(q[0], q[1], q[2]), ["XX"], {"X": kl[q[3]][0][2]}, true)
-	return k.plaat()
-
-static func mest() -> Object:
-	var k := Klei.new()
-	var b := R.BRUIN
-	var stro := func(l: Vector3) -> Variant:
-		var s := Ruis.punt(floori((l.x + l.y * 0.5) / 3.6), floori((l.y - l.x * 0.34) / 1.3) + floori(l.z / 3.0) * 17, 7)
-		return [R.GOUD, 3] if s < 0.13 else (1 if s < 0.34 else (-1 if s > 0.84 else 0))
-	for q: Array in [[0, 7, 0, 22, 11, 17], [-12, 5, 5, 12, 8, 11], [12, 5, 5, 12, 8, 11], [-1, 15, -1, 13, 9, 11]]: k.bol(V(q[0], q[1], q[2]), V(q[3], q[4], q[5]), b, 3, 4.0).verf = stro
-	for q: Array in [[V(-18, 7, 10), V(-26, 9, 12)], [V(-7, 22, 2), V(-13, 27, 2)], [V(5, 22, 2), V(9, 27, 3)], [V(-10, 4, 16), V(-15, 1, 21)], [V(9, 4, 15), V(12, 1, 21)], [V(18, 9, 6), V(25, 12, 7)]]: k.lijn(q[0], q[1], R.GOUD[3])
-	var vl := {"X": R.INKT[4], "w": P.WATER[3], "r": R.ROOD[2]}
-	k.pix(V(-13, 34, 2), ["ww.ww", "wwXww", ".XXXr", ".XXX."], vl, true)
-	k.pix(V(15, 30, 2), ["ww.ww", "wwXww", "rXXX.", ".XXX."], vl, true)
-	for x: float in [-1.0, 7.0]: k.pix(V(x, 35 - x * 0.3, 0), [".g..", "gg..", "g...", "gg..", ".gg.", "..g.", ".gg."], {"g": P.MOS[3]}, true)
 	return k.plaat()
 
 static func boem() -> Object:

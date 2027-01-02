@@ -4,19 +4,20 @@
 //   --luister               zolang er iemand praat doet het kind niets (met --echt --praat: dan zie je welke zinnen het spel zelf afkapt, gereedschap/spel/tempo.py)
 //   --luier <stap> --luiertijd 5,9        bij deze stap doet het kind niets, en er komt een foto na 5 en na 9 tellen
 //   --hervat <stap> [--hervathoe sluit]   bij deze stap houdt het kind op (de pijl terug, of het tabblad herladen) en drukt dan op verder
-//   node gereedschap/spel/speel.mjs [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
+//   node gereedschap/spel/speel.mjs [--browser webkit|firefox = de browser van een iPad, of Firefox (in een nagedaan scherm)] [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
 // Elke nieuwe stap geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
 const require = createRequire(import.meta.url), a = process.argv.slice(2), opt = (n, d) => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, vlag = (n) => a.includes('--' + n);
-const { chromium } = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright');
+const pw = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright'), soort = opt('browser', 'chromium');      // --browser webkit|firefox: de browser van een iPad, of Firefox
+if (soort === 'firefox' && !process.env.SPEEL_XVFB) { const r = require('child_process').spawnSync('xvfb-run', ['-a', '-s', '-screen 0 1600x1200x24', process.execPath, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, SPEEL_XVFB: '1' } }); process.exit(r.status ?? 1); }      // Firefox zonder scherm heeft geen WebGL: hij krijgt een nagedaan scherm (Xvfb), nooit het echte
 const { serveer } = require('./serveer.js');
 const [b, h] = opt('maat', '360x780').split('x').map(Number), max = +opt('max', 60) * 1000, foto = opt('foto', '');
 const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
-const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const br = await pw[soort].launch(soort === 'chromium' ? { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] } : soort === 'firefox' ? { headless: false, firefoxUserPrefs: { 'webgl.force-enabled': true } } : {});
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 2), hasTouch: true });
 const p = await ctx.newPage(), fouten = [], t0 = Date.now();
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(((Date.now() - t0) / 1000).toFixed(2), t); });
+p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) && !/glBlitFramebuffer: Read and write color/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(((Date.now() - t0) / 1000).toFixed(2), t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
 if (opt('staat', '')) await ctx.addInitScript(() => {});
 await p.goto(`${url}?vanaf=${opt('vanaf', '')}&kop=${encodeURIComponent(opt('kop', ''))}${vlag('echt') ? '' : '&vlug=1'}`);
@@ -53,7 +54,9 @@ async function plakken() {
   s = await stand();
   for (const t of opt('teken', gewoon[1]).split('').filter(Boolean)) { if (t === '"') await sleep(midden(s.knoppen['lood:„”']), [midden(s.knoppen['kop:0'])[0], midden(s.knoppen['kop:0'])[1] + 30], 'aanhalen'); else { await tik(s.knoppen['lood:' + t]); await slaap(350); } }
   await maakFoto('geplakt'); s = await stand(); console.log('KOP', s.krant?.kop, '->', s.krant?.tafereel);
-  await sleep(midden(s.knoppen.hendel), [midden(s.knoppen.hendel)[0], midden(s.knoppen.hendel)[1] + 60]); await slaap(520); await maakFoto('pers'); await slaap(900); await maakFoto('stapel');
+  await sleep(midden(s.knoppen.hendel), [midden(s.knoppen.hendel)[0], Math.min(midden(s.knoppen.hendel)[1] + 60, h - 4)]); await slaap(520);      // niet onder de rand van het scherm door: Firefox geeft dat loslaten niet door
+  { const na = await stand(); if (!na.krant?.bezig && na.regie?.wacht?.wat === 'gedrukt' && na.knoppen?.hendel) { await tik(na.knoppen.hendel); await slaap(520); } }      // niet ver genoeg getrokken (de hendel staat onderaan): een tik op de hendel drukt ook
+  await maakFoto('pers'); await slaap(900); await maakFoto('stapel');
 }
 while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
@@ -71,7 +74,7 @@ while (Date.now() - begin < max) {
     let t = {}; for (let i = 0; i < 80 && t.scherm !== 'titel'; i++) { await slaap(400); t = await stand(); }
     await slaap(1200); await maakFoto('hervat_titel'); if (t.scherm !== 'titel') { console.log('HERVAT: niet op het beginscherm, maar', t.scherm); break; }
     await tik((await stand()).knoppen.speel); let n = {}; for (let i = 0; i < 40 && !n.regie; i++) { await slaap(300); n = await stand(); }
-    await slaap(2200); n = await stand(); await maakFoto('hervat_na'); console.log('HERVAT bij stap', opt('hervat'), 'deel', r.deel, '-> verder in hoofdstuk', n.regie?.hoofdstuk, 'deel', n.regie?.deel, 'stap', n.regie?.stap); was = ''; continue;
+    await slaap(2200); n = await stand(); await maakFoto('hervat_na'); geknipt = geplakt = false; console.log('HERVAT bij stap', opt('hervat'), 'deel', r.deel, '-> verder in hoofdstuk', n.regie?.hoofdstuk, 'deel', n.regie?.deel, 'stap', n.regie?.stap); was = ''; continue;
   }
   if (s.scherm === 'titel') { if (speelt) { uit = true; break; } const n = opt('hoofdstuk', '1') === '0' ? k.los : k['hoofdstuk' + opt('hoofdstuk', '1')]; if (n) { await tik(n); await slaap(500); } await slaap(150); continue; }      // hoofdstuk 0 = zomaar een krant
   if (r) speelt = true;
@@ -151,7 +154,7 @@ while (Date.now() - begin < max) {
   else if (w.soort === 'kijk') { const e = Object.entries(k).filter(([n]) => n.startsWith('kijk:')); if (k.verder) { await tik(k.verder); await slaap(300); } else if (e.length) { await tik(e[Math.floor(Math.random() * e.length)][1]); await slaap(700); await maakFoto('kijkt'); } }
   await slaap(140);
 }
-await maakFoto('eind');
+await maakFoto('eind'); if (!uit && vlag('stappen')) console.log('stand:', JSON.stringify(await stand()).slice(0, 2500));
 console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten');
 await ctx.close(); await br.close(); srv.close();
 process.exit(0);

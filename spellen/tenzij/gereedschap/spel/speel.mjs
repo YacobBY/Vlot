@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt Tenzij in een browser zonder scherm, met een nagedaan kind dat leest, sleept en tikt, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | straat] [--vanaf 1] [--stop formulier] [--met hond,emmer = hiermee probeert het eerst] [--foto tmp/foto/a] [--echt = op het eigen tempo] [--max 50]
+//   node gereedschap/spel/speel.mjs [--browser webkit|firefox = de browser van een iPad, of Firefox (in een nagedaan scherm)] [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | straat] [--vanaf 1] [--stop formulier] [--met hond,emmer = hiermee probeert het eerst] [--foto tmp/foto/a] [--echt = op het eigen tempo] [--max 50]
 //   --tot 10            stop zodra dit hoofdstukje begint (6 = verhaal 2, 90 = de straat): --hoofdstuk 1 --tot 90 is het hele verhaal achter elkaar
 //   --kies 2            begint bij de derde zin als het mag kiezen wat het zegt; --typ Aa,e,n,d,klaar = dit typt het
 //   --doet              zegt erbij wat het nagedane kind probeert;  --zegt = elke zin die er gezegd wordt
@@ -13,14 +13,15 @@
 import { createRequire } from 'module';
 import fs from 'fs';
 const require = createRequire(import.meta.url), a = process.argv.slice(2), opt = (n, d) => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, vlag = (n) => a.includes('--' + n);
-const { chromium } = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright');
+const pw = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright'), soort = opt('browser', 'chromium');      // --browser webkit|firefox: de browser van een iPad, of Firefox
+if (soort === 'firefox' && !process.env.SPEEL_XVFB) { const r = require('child_process').spawnSync('xvfb-run', ['-a', '-s', '-screen 0 1600x1200x24', process.execPath, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, SPEEL_XVFB: '1' } }); process.exit(r.status ?? 1); }      // Firefox zonder scherm heeft geen WebGL: hij krijgt een nagedaan scherm (Xvfb), nooit het echte
 const { serveer } = require('./serveer.js');
 const [b, h] = opt('maat', '360x640').split('x').map(Number), max = +opt('max', 50) * 1000, foto = opt('foto', ''), met = opt('met', '').split(',').filter(Boolean);
 const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
-const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const br = await pw[soort].launch(soort === 'chromium' ? { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] } : soort === 'firefox' ? { headless: false, firefoxUserPrefs: { 'webgl.force-enabled': true } } : {});
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 2), hasTouch: true });
 const p = await ctx.newPage(), fouten = [], t0 = Date.now();
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 400)); if (vlag('praat') || vlag('weet') && t.startsWith('STEM ')) console.log(((Date.now() - t0) / 1000).toFixed(1), t); });
+p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) && !/glBlitFramebuffer: Read and write color/.test(t)) fouten.push(t.slice(0, 400)); if (vlag('praat') || vlag('weet') && t.startsWith('STEM ')) console.log(((Date.now() - t0) / 1000).toFixed(1), t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
 await p.goto(`${url}?vanaf=${opt('vanaf', '')}&bord=${opt('bord', '')}${vlag('echt') ? '' : '&vlug=1'}${opt('hoofdstuk', '1') === 'straat' || vlag('weet') ? '&weet=1' : ''}`);
 const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));

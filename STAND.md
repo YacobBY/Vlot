@@ -27,6 +27,16 @@
 - **Hup:** wie klanken in een verkeerde volgorde plakt krijgt meteen hulp (de volgorde in gekleurde mondjes, dan het handje, dan plakt het handje mee). Waar je moet tikken klopt een ring. De stapstenen en de plassen doen het nu echt.
 - **Tenzij:** op straat klopt er een ring om de borden die je nog niet las, Puntkomma en de duif wijzen er een aan, en iets net naast Otter loslaten telt ook.
 
+## Andere browsers, 2 januari 2027
+Alles was alleen in Chromium gespeeld. Nu ook in WebKit (de browser van een iPad) en Firefox, met de speelbots (`speel.mjs --browser webkit|firefox`; Firefox krijgt een nagedaan scherm, zonder scherm heeft hij geen WebGL).
+- **Gespeeld:** van elk spel hoofdstukje 1 en een hoofdstukje in het midden, op telefoonmaat (390x844) en iPad-maat (768x1024 en 1024x768), en van Los en Hup een spelletje. Alles loopt uit zonder fouten; lettertypen, slepen en vegen kloppen.
+- **WebKit meldt bij elk spel** `glBlitFramebuffer: Read and write color attachments cannot be the same image`. Dat komt uit Godot zelf, het beeld is goed, en de speelbots slaan die melding over. Op een echte iPad is dit niet nagekeken.
+- **Het geheel** (`gereedschap/web/geheel.mjs blad|bezoek`, na `gereedschap/speelhoek.sh`): het startblad op telefoon, iPad en laptop in de drie browsers; elk spel opent vanaf het startblad en de terugknop van de browser brengt je terug. Eerste bezoek 20 tot 27 MB per spel, 23 tot 30 tellen op een lijn van 8 Mbit, met een wachtscherm waarop de letters een voor een oplichten. Een tweede bezoek zonder internet speelt.
+- **Geluid en bewaren** (`gereedschap/web/geluid.mjs`): het geluid loopt na de eerste tik, zonder foutmelding; de stand blijft bewaard als het tabblad herladen wordt (Bron, in beide browsers). De browsers van Playwright houden geluid niet tegen voor de eerste tik, een echte iPad wel: dat is hier niet na te doen.
+- **De microfoon in Los:** weigert de browser, dan gaat het spel door (WebKit). Blijft de vraag van de browser openstaan (Firefox), dan kan het kind op "Nee, ik lees met mijn vinger" tikken.
+- **Hersteld:** de proefserver (`serveer.js` in elk spel) gaf de opmaak van het startblad niet als `text/css` mee, zodat het thuis in Firefox en Safari kaal bleef. Twee speelbots bleven hangen door hun eigen veeg (Hup: vier bollen op 390 breed; Bron: de hendel onder de rand van het scherm).
+- **Nog niet:** in de spellen zelf is geen knop terug naar het startblad; op een iPad die het spel als app op het beginscherm heeft staat er dan geen terugknop.
+
 ## Het eerste voor de volgende keer
 - Alles wat nieuw is laten proefspelen: Hup verhaal 2 en 3, Tenzij verhaal 2 en 3, Bron verhaal 2 en 3, Los hoofdstukje 16 tot en met 20, en de andere spellen met stemmen.
 - Klopt: zaak 2 en 3 speelde nog geen proefspeler. De lange lijsten met zinnen in zaak 1 zijn korter: er komen alleen nog de zinnen terug die over die plek gaan.

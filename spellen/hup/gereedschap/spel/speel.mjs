@@ -1,19 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt Hup in een browser zonder scherm, met een nagedaan vingertje op de bollen, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | 0 = los spelen met de bollen] [--vanaf 3] [--foto tmp/foto/a] [--max 50] [--dpr 2] [--titel = alleen het beginscherm] [--stappen] [--midden = tikt en veegt over het midden van de harmonica, niet aan de einden] [--echt = op het tempo van een kind; anders vlugger] [--praat = wat het spel zegt, ook elk geluid dat begint, met de tel erbij]
+//   node gereedschap/spel/speel.mjs [--browser webkit|firefox = de browser van een iPad, of Firefox (in een nagedaan scherm)] [--map tmp/uit] [--maat 360x640] [--hoofdstuk 1 | 0 = los spelen met de bollen] [--vanaf 3] [--foto tmp/foto/a] [--max 50] [--dpr 2] [--titel = alleen het beginscherm] [--stappen] [--midden = tikt en veegt over het midden van de harmonica, niet aan de einden] [--echt = op het tempo van een kind; anders vlugger] [--praat = wat het spel zegt, ook elk geluid dat begint, met de tel erbij]
 // Elke nieuwe stap en elke nieuwe zin geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
 const require = createRequire(import.meta.url), a = process.argv.slice(2), opt = (n, d) => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, vlag = (n) => a.includes('--' + n);
-const { chromium } = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright');
+const pw = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright'), soort = opt('browser', 'chromium');      // --browser webkit|firefox: de browser van een iPad, of Firefox
+if (soort === 'firefox' && !process.env.SPEEL_XVFB) { const r = require('child_process').spawnSync('xvfb-run', ['-a', '-s', '-screen 0 1600x1200x24', process.execPath, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, SPEEL_XVFB: '1' } }); process.exit(r.status ?? 1); }      // Firefox zonder scherm heeft geen WebGL: hij krijgt een nagedaan scherm (Xvfb), nooit het echte
 const { serveer } = require('./serveer.js');
 const [b, h] = opt('maat', '360x640').split('x').map(Number), max = +opt('max', 50) * 1000, foto = opt('foto', ''), nr_h = opt('hoofdstuk', '1');
 const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
-const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });      // zonder videokaart: die is bezet
+const br = await pw[soort].launch(soort === 'chromium' ? { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] } : soort === 'firefox' ? { headless: false, firefoxUserPrefs: { 'webgl.force-enabled': true } } : {});      // zonder videokaart: die is bezet
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 1), hasTouch: true });
 const p = await ctx.newPage(), fouten = [], begin = Date.now();
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(((Date.now() - begin) / 1000).toFixed(2), t); });
+p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) && !/glBlitFramebuffer: Read and write color/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(((Date.now() - begin) / 1000).toFixed(2), t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
+if (opt('traag', '') && soort === 'chromium') await (await ctx.newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +opt('traag', 1) });      // --traag 6: een zes keer zo trage computer
 await p.goto(`${url}?vanaf=${opt('vanaf', '')}${vlag('echt') ? '' : '&vlug=1'}`);
 const slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));
 const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2], tik = async (v) => { await p.mouse.click(...mid(v)); };
@@ -48,7 +50,8 @@ while (Date.now() - begin < max) {
   if (w.soort === 'plak' && l.length && !r.bezig && !r.zin) {
     if (r.vast && r.bollen.join('') !== w.wat) {                                  // omdraaien: aan het linkereind pakken en over de top naar rechts
       const m = l[Math.floor(l.length / 2)][1], R = Math.abs(l[0][1][0] - m[0]); await sleep(Array.from({ length: 26 }, (_, i) => [m[0] + Math.cos(Math.PI + i / 25 * Math.PI) * R, m[1] + Math.sin(Math.PI + i / 25 * Math.PI) * R]), 900, 'draait');
-    } else if (!r.vast) { const m = l[Math.floor(l.length / 2)][1]; for (const [i, kant] of [[0, -1], [l.length - 1, 1]]) { const nu = (await stand()).knoppen ?? {}, q = Object.entries(nu).filter(([n]) => n.startsWith('bol:')).sort(([x], [y]) => +x.split(':')[1] - +y.split(':')[1]).map(([, v]) => mid(v)); if (q.length !== l.length) break; await sleep(recht(q[i], [q[1][0] + kant * l[0][2] * 0.7, q[1][1]]), 800, i === 0 ? 'schuift' : ''); await slaap(300); } }
+    // De eindbol schuift tot tegen zijn buurbol: bij vier bollen trok een veeg naar de tweede bol de rij weer los (op 390 breed bleef lamp zo hangen).
+    } else if (!r.vast) { const m = l[Math.floor(l.length / 2)][1]; for (const [i, kant] of [[0, -1], [l.length - 1, 1]]) { const nu = (await stand()).knoppen ?? {}, q = Object.entries(nu).filter(([n]) => n.startsWith('bol:')).sort(([x], [y]) => +x.split(':')[1] - +y.split(':')[1]).map(([, v]) => mid(v)); if (q.length !== l.length) break; const buur = q[i === 0 ? 1 : q.length - 2]; await sleep(recht(q[i], [buur[0] + kant * l[0][2] * 0.7, buur[1]]), 800, i === 0 ? 'schuift' : ''); await slaap(300); } }
     await slaap(500);
   }
   if (w.soort === 'veeg') { const P = [[50, 293], [94, 304], [123, 284], [110, 249], [152, 212], [203, 190], [214, 178], [166, 158], [142, 145], [190, 120]].map(([x, y]) => [x * b / 270, h - (360 - y) * b / 270]); await sleep(P, 1600, 'zingt'); }
