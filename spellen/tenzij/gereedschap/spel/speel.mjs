@@ -7,6 +7,7 @@
 //   --een               stop als dit hoofdstukje uit is (anders gaat het verhaal vanzelf door met het volgende)
 //   --alleen titel      alleen een foto van het beginscherm
 //   --hoofdstuk straat  speelt de vrije straat uit: bij elk bord --gaten 2 uitwegen (het spel zegt met ?weet=1 wat er zou werken), dan met het lipje naar het volgende bord, en naar huis
+//   --echt --weet       op het eigen tempo, en het spel zegt wanneer elke zin begint en ophoudt (STEM begin/eind; AFGEKAPT = er praatte nog iemand, INGEHAALD = een andere zin kwam ertussen)
 //   --hervat sleutel    bij deze stap houdt het kind op (de pijl terug), en drukt dan op Verder: het moet verdergaan waar het was
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
@@ -18,10 +19,10 @@ const [b, h] = opt('maat', '360x640').split('x').map(Number), max = +opt('max', 
 const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
 const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 2), hasTouch: true });
-const p = await ctx.newPage(), fouten = [];
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 400)); if (vlag('praat')) console.log(t); });
+const p = await ctx.newPage(), fouten = [], t0 = Date.now();
+p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 400)); if (vlag('praat') || vlag('weet') && t.startsWith('STEM ')) console.log(((Date.now() - t0) / 1000).toFixed(1), t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
-await p.goto(`${url}?vanaf=${opt('vanaf', '')}&bord=${opt('bord', '')}${vlag('echt') ? '' : '&vlug=1'}${opt('hoofdstuk', '1') === 'straat' ? '&weet=1' : ''}`);
+await p.goto(`${url}?vanaf=${opt('vanaf', '')}&bord=${opt('bord', '')}${vlag('echt') ? '' : '&vlug=1'}${opt('hoofdstuk', '1') === 'straat' || vlag('weet') ? '&weet=1' : ''}`);
 const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));
 const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2];
 const tik = async (v) => { await p.mouse.click(...mid(v)); };

@@ -16,6 +16,7 @@ extends Node
 const HINT_S := 8.5
 const PER_LETTER := 0.06                ## s: zo lang staat een zin zonder stem in beeld
 const ADEM_S := 1.3
+const ADEM_NA := 0.25                  ## s: zo lang blijft een gezegde zin nog staan, en is het stil, voor de volgende komt
 const HOOG := 160.0
 const LANG := 236.0
 
@@ -35,6 +36,7 @@ var _stap := ""
 var _wacht := {"soort": "", "wat": ""}
 var _getikt := ""
 var _gelegd := []                       ## [id, waar]
+var _stil_beeld := -1
 var _stil := 0.0                        ## s sinds het kind iets deed
 var _beurt := 0
 var _verder := false
@@ -124,7 +126,9 @@ func tot(klaar: Callable, seconden := INF) -> bool:
 		var nu := Time.get_ticks_usec()
 		var dt := minf((nu - was) / 1000000.0, 0.5) if not Hoofd.rust else 0.25
 		t += dt
-		_stil += dt
+		if Engine.get_process_frames() != _stil_beeld:                 # er wachten er vaak twee tegelijk (het handje dat wijst, en het verhaal): de stilte telt een keer per beeld. Eerst liep hij dan dubbel zo hard, en kwam de hulp al na vier tellen
+			_stil_beeld = Engine.get_process_frames()
+			_stil += dt
 		was = nu
 	if gestopt: await _nooit                                         # het verhaal is gestopt en de plek is weg: wie hier wachtte gaat niet meer verder (wat erna komt zou grijpen naar wat er niet meer is)
 	return true
@@ -136,13 +140,17 @@ func wacht_op(klaar: Callable, hints: Array = []) -> bool:
 	var nr := 0
 	_stil = 0.0
 	while not gestopt and not klaar.call():
-		if await tot(func() -> bool: return klaar.call() or _stil > HINT_S and handen.sleept == ""): if klaar.call(): break
+		var geduld := HINT_S if nr < maxi(1, hints.size()) else minf(HINT_S * (1.0 + 1.5 * (nr - hints.size() + 1)), 45.0)      # is alle hulp gezegd, dan komt de laatste steeds later terug: wie nadenkt wil niet om de acht tellen hetzelfde horen
+		if await tot(func() -> bool: return klaar.call() or _stil > geduld and handen.sleept == ""): if klaar.call(): break
 		if gestopt: return false
 		if not hints.is_empty():
 			var h: Variant = hints[mini(nr, hints.size() - 1)]
 			for q: Variant in (h if h is Array else [h]):
 				if q is Callable: await q.call()
-				elif not klaar.call(): await zeg(q)
+				elif not klaar.call():
+					_hulp_klaar = klaar                                  # doet het kind het terwijl de hulp nog klinkt, dan houdt de hulp op: anders lijkt het of de tik niet aankwam
+					await zeg(q)
+					_hulp_klaar = Callable()
 			nr += 1
 		_stil = 0.0
 	return not gestopt
@@ -264,6 +272,9 @@ func zeg_zelf(wie: String, tekst: String) -> void:
 	await _zeg_een(tekst)
 var _los := {}
 
+var _hulp_klaar := Callable()
+func _al_gedaan() -> bool: return _hulp_klaar.is_valid() and _hulp_klaar.call()
+
 func _zeg_een(id: String) -> void:
 	if not op_plek(): return
 	_beurt += 1
@@ -277,10 +288,14 @@ func _zeg_een(id: String) -> void:
 	wijs(str(z.get("kijk", "")))
 	var duur := ADEM_S + PER_LETTER * str(z["tekst"]).length()
 	if Hoofd.vlug: duur = 0.12
+	if Hoofd.weet: print("STEM begin %s t=%d%s" % [id, Time.get_ticks_msec(), (" AFGEKAPT %s nog %.1f" % [Geluid._id, Geluid.stem_duur()]) if Geluid.praat() and Geluid.stem_duur() > 0.25 else ""])      # voor het nagedane kind: praat er iemand door een ander heen?
 	if ResourceLoader.exists("res://stem/nl/%s.ogg" % id) and not Hoofd.vlug:
 		Geluid.stem("nl/" + id)
-		await tot(func() -> bool: return _verder or b != _beurt or not Geluid.praat(), 12.0)
-	else: await tot(func() -> bool: return _verder or b != _beurt, duur)
+		await tot(func() -> bool: return _verder or b != _beurt or not Geluid.praat() or _al_gedaan(), 12.0)
+		if (_verder or _al_gedaan()) and b == _beurt: Geluid.zwijg()      # weggetikt, of het kind deed al wat de hulp zei: dan praat de stem niet door zonder ballon
+		elif b == _beurt: await tot(func() -> bool: return _verder or b != _beurt or _al_gedaan(), ADEM_NA)      # een adem voor de volgende begint: de opnamen zijn strak bijgeknipt, en zonder dit valt de een de ander in de rede
+	else: await tot(func() -> bool: return _verder or b != _beurt or _al_gedaan(), duur)
+	if Hoofd.weet: print("STEM eind %s t=%d%s" % [id, Time.get_ticks_msec(), " INGEHAALD" if b != _beurt else " TIK" if _verder else ""])
 	if gestopt or b != _beurt: return
 	if is_instance_valid(gesprek):
 		gesprek.hoofd.praat = false
