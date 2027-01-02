@@ -1,0 +1,6 @@
+Letters in dit spel, allemaal ingekort tot de tekens die het Nederlands nodig heeft:
+  Leesletter-*.ttf   Andika, SIL (OFL 1.1, zie OFL-Leesletter.txt)
+  Nunito-*.ttf       Nunito (OFL 1.1, zie OFL-Nunito.txt)
+  Kop-Bold.ttf       Noto Serif Display Bold, Google (OFL 1.1, https://openfontlicense.org)
+  Krant-*.ttf        Noto Serif, Google (OFL 1.1, https://openfontlicense.org)
+  Typ-Bold.ttf       GNU FreeMono Bold, GNU Freefont contributors (GPL-3.0-or-later met letteruitzondering)

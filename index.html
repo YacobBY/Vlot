@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vlot: zes leesspellen aan een rivier</title>
+<meta name="description" content="Zes gratis leesspellen voor groep 2 tot en met 8, aan een en dezelfde rivier.">
+<meta name="theme-color" content="#8CC6EE">
+<link rel="icon" href="beeld/zon.webp" type="image/webp">
+<link rel="preload" href="letters/Leesletter-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="stijl.css">
+<script>
+// Is het buiten donker? Dan staat de kaart meteen in de avond. Gerekend met de zon boven Nederland, zonder iets te vragen of te versturen.
+(function (d) {
+  var nu = new Date(), vraag = /[?&]licht=(dag|avond)/.exec(location.search), rad = Math.PI / 180;
+  var dag = Math.floor((Date.UTC(nu.getUTCFullYear(), nu.getUTCMonth(), nu.getUTCDate()) - Date.UTC(nu.getUTCFullYear(), 0, 0)) / 864e5);
+  var hoog = -23.44 * Math.cos(2 * Math.PI * (dag + 10) / 365) * rad, hier = 52.1 * rad, b = 2 * Math.PI * (dag - 81) / 364;
+  var boog = Math.acos(Math.max(-1, Math.min(1, (Math.sin(-4 * rad) - Math.sin(hier) * Math.sin(hoog)) / (Math.cos(hier) * Math.cos(hoog)))));
+  var uur = nu.getUTCHours() + nu.getUTCMinutes() / 60 + 5.2 / 15 + (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 60;
+  var donker = vraag ? vraag[1] === 'avond' : Math.abs(uur - 12) > boog * 12 / Math.PI;
+  d.dataset.licht = donker ? 'avond' : 'dag';
+  d.className = 'js';
+  var vorm = matchMedia('(min-aspect-ratio: 1/1)').matches ? 'liggend' : 'staand', l = document.createElement('link');
+  l.rel = 'preload'; l.as = 'image'; l.href = 'beeld/' + vorm + (donker ? '-nacht' : '-dag') + '.webp';
+  document.head.appendChild(l);
+})(document.documentElement);
+</script>
+</head>
+<body>
+<main>
+  <div id="schuif"><div id="raam">
+    <div id="land">
+      <div id="blad">
+        <img alt="Een lange kaart van een rivier. Hij begint als een beekje tussen de stenen, en loopt langs een weggetje, een dorp, een dal met een molen, een stadje met een klokkentoren en een stad met een sluis naar een haven aan zee.">
+        <script>
+        (function (i, w) { i.dataset.naam = (matchMedia('(min-aspect-ratio: 1/1)').matches ? 'liggend' : 'staand') + (w.dataset.licht === 'avond' ? '-nacht' : '-dag'); i.src = 'beeld/' + i.dataset.naam + '.webp'; })(document.querySelector('#blad img'), document.documentElement);
+        </script>
+        <noscript><picture><source media="(min-aspect-ratio: 1/1)" srcset="beeld/liggend-dag.webp"><img src="beeld/staand-dag.webp" alt=""></picture></noscript>
+      </div>
+      <canvas id="leven" aria-hidden="true"></canvas>
+      <h1>Waar wil je spelen?</h1>
+      <!-- Zonder script staan hier de plaatsen al; kaart.js neemt ze over uit plaatsen.json. -->
+      <ol id="plaatsen">
+        <li class="p-hup"><span class="plaats"><span class="bord"><b>Hup</b><small>Het weggetje</small></span></span></li>
+        <li class="p-los"><a class="plaats" href="los/"><span class="bord"><b>Los</b><small>Het dorp</small></span></a></li>
+        <li class="p-leesspel"><a class="plaats" href="https://yacobby.github.io/Leesspel/spel/"><span class="bord"><b>Leesspel</b><small>Klaverdal</small></span></a></li>
+        <li class="p-klopt"><span class="plaats"><span class="bord"><b>Klopt</b><small>Praatum</small></span></span></li>
+        <li class="p-tenzij"><span class="plaats"><span class="bord"><b>Tenzij</b><small>Regelrecht</small></span></span></li>
+        <li class="p-bron"><span class="plaats"><span class="bord"><b>Bron</b><small>Monding</small></span></span></li>
+      </ol>
+      <div id="haak" hidden></div>
+    </div>
+  </div></div>
+  <button id="hemel" type="button" aria-label="Maak het avond"><span></span></button>
+  <button class="pijl terug" type="button" aria-label="Terug langs de rivier" hidden></button>
+  <button class="pijl verder" type="button" aria-label="Verder langs de rivier" hidden></button>
+  <p id="zegt" class="stil" role="status"></p>
+</main>
+
+<button id="groot" type="button" aria-haspopup="dialog">Voor grote mensen</button>
+
+<dialog id="uitleg" aria-labelledby="uitleg-kop">
+  <form method="dialog"><button class="dicht" aria-label="Sluiten">×</button></form>
+  <h2 id="uitleg-kop">Voor grote mensen</h2>
+  <p>Aan deze rivier liggen zes leesspellen. Op de kaart staan plaatsen en geen groepen. Zo kan een kind uit groep 6 gewoon naar Klaverdal, zonder dat er groep 4 bij staat.</p>
+  <ul id="uitleg-plaatsen"></ul>
+  <p class="klein">AVI zegt hoe moeilijk een tekst is. De M is het midden van het schooljaar en de E het eind: M4 is dus midden groep 4.</p>
+  <h3>Gratis</h3>
+  <p>Alle spellen zijn gratis.</p>
+  <h3>De stem van je kind</h3>
+  <p>De spellen luisteren mee als een kind voorleest. Dat luisteren gebeurt op het toestel zelf. De stem van een kind gaat nergens heen.</p>
+  <label class="keuze"><input type="checkbox" id="beweegt"> <span>De kaart beweegt</span></label>
+  <p class="klein">Is het buiten donker, dan wordt het op de kaart ook avond. Tik op de zon of de maan om te wisselen.</p>
+</dialog>
+
+<script src="beeld/rivier.js" defer></script>
+<script src="kaart.js" defer></script>
+</body>
+</html>
