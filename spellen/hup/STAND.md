@@ -3,7 +3,7 @@
 Een kind van vijf kan nu verhaal 1 spelen, van de dauwdruppel op Kruls huisje tot de soep bij Das, verhaal 2: er woont iemand in Krul, en verhaal 3: het lied van Haan ligt in vier stukken. Er staat nergens een letter in beeld, op een na: de *o* die aan het eind wegwaait.
 
 ## Erbij sinds 2 januari, tweede ronde (op echt tempo, met de stemmen)
-Gemeten met `speel.mjs --echt --praat`: het spel meldt in de browser elk geluid dat begint, ook een bol (`bol/s`) en wat een spelletje zegt (`spel/banaan`), met de tel erbij.
+Gemeten met `speel.mjs --echt --praat --stappen` en `gereedschap/spel/klinkt.py`: het spel meldt in de browser elk geluid dat begint, ook een bol (`bol/s`) en wat een spelletje zegt (`spel/banaan`), met de tel erbij.
 - **Een woord of een brok mag uitklinken.** De volgende zin brak het af: van het *kuuu* van Koe (ruim twee tellen) hoorde je een halve tel (`_zeg_een` in `kern/regie.gd`, `zing` in `verhaal/erf.gd`). Vlug achter elkaar, op de maat van kukeleku, mag nog wel (`kraait`, en het rijtje na "Waar zijn ze?").
 - **Het aftelversje in hoofdstukje 3**: wie vlugger tikte dan het versje hoorde van elk stukje alleen het begin, en nooit het woord dat rijmt. De tik telt meteen (het dier wipt), het stukje komt als het vorige uit is.
 - **De spelletjes: nooit twee stemmen door elkaar** (`spelletjes/gemeen/stem.gd`). Ze waren gemaakt toen de dieren nog mompelden: Krul praatte dwars door het woord heen dat het spel al na een tel zei, en bij aftellen klonken de stukjes van het versje door elkaar, ook als het handje het voordeed. Een zin wacht nu tot wat er klinkt uit is, en wat het spel daarna zelf zegt wacht op de zin. Een vinger gaat voor: het antwoord op een tik klinkt meteen, en de zin houdt op. Een versje komt stukje na stukje, en een stukje van een woord breekt het vorige af (ba-naan).
@@ -59,6 +59,15 @@ Gemeten met `speel.mjs --echt --praat`: het spel meldt in de browser elk geluid 
 - De klanken *ie*, *ui* en *g* zijn nieuw (1 januari 2027) en nog niet met oren gekozen.
 - Meeluisteren bij *mmm* zit er niet in: dat wacht op de eigenaar. Het gaat nu met een vinger op het huisje.
 - Nog niet op een echte telefoon geprobeerd, en er speelde nog geen kind mee.
+
+## Voor oren (2 januari, na het naluisteren)
+Dit verstaat Whisper of de klankenherkenner niet goed, en ik kan het niet horen:
+- `stem/nl/kussen.ogg` (Eend, "Kussen!"): nieuw gekozen, de duidelijkste van 54; de oude staat in `tmp/nakijk/kussen-oud.ogg`.
+- Eend zegt *ei* misschien als "eej": `stem/nl/een_ei_ik_heb_een_ei.ogg`, `dag_ei.ogg`, `ei.ogg` (Whisper schrijft "A", "hey", "Ey").
+- `stem/nl/kijk_dan_hier.ogg` (Mier): bijgeknipt.
+- `stem/woord/weg.ogg` (uit Los, met de nieuwe w): de klankenherkenner hoort er een klinker voor.
+- In de spelletjes slikt de stem de r in: `taart`, `vork`, `wortel`, `krul`; en de stukjes `olifant_2` ("lie") en `olifant_3` ("fant") zijn onduidelijk.
+- De stukken van het lied klinken na "Waar zijn ze?" en als Haan ze kraait vlug achter elkaar, elk een halve tel: zo staat het in het verhaal (op de maat van kukeleku), maar van het lange *kuuu* van Koe hoor je dan alleen het begin.
 
 ## Wat de eigenaar moet beslissen
 1. **De losse klanken** komen van Los. Klinken de *p* en de *t* in deze bollen goed, zonder "uh"? En de *d*: die duurt een halve tel.
