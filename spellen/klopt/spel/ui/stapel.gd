@@ -35,7 +35,7 @@ func maat_() -> Vector2: return Vector2(minf(212.0, size.x * 0.58), minf(212.0, 
 func doel() -> Vector2: return Vector2(size.x * 0.5, size.y * 0.37)
 func _leg() -> void:
 	var v := [Vector2(0.27, 0.14), Vector2(0.74, 0.19), Vector2(0.25, 0.60), Vector2(0.76, 0.56), Vector2(0.48, 0.78)]
-	for i in _bladen.size(): if not _bladen[i]["ligt"]: _bladen[i]["p"] = Vector2(size.x * v[i % 5].x, size.y * v[i % 5].y)
+	for i in _bladen.size(): if not _bladen[i]["ligt"]: _bladen[i]["p"] = Vector2(clampf(size.x * v[i % 5].x, maat_().x * 0.5 + 8.0, size.x - maat_().x * 0.5 - 8.0), size.y * v[i % 5].y)      # op een smal scherm staken ze links en rechts buiten beeld: het begin van elke regel en het plaatje van wie het is vielen weg
 	queue_redraw()
 
 func volgende() -> int:

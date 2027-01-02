@@ -57,7 +57,11 @@ func _thuis(id: String) -> Vector2:
 		if q == id: return Vector2((size.x - _sb()) * 0.5, y)
 		y += _sh(q) + 9.0
 	return Vector2.ZERO
-func _doel(id: String) -> Vector2: return Vector2(vel().position.x, _regel_y(int(_strook(id)["regel"]))) if _plek.has(id) else _thuis(id)
+## Op welke regel van het vel een strook ligt. Bij stappen schuiven ze aan: "Stap 1" staat bovenaan, ook als de regel erboven nog niet gelegd is (er stond "Stap 1: vraag niets" op de tweede regel, met een lege erboven).
+func _rij(id: String) -> int:
+	var r := int(_strook(id)["regel"])
+	return _ids().filter(func(q: String) -> bool: return q != id and _plek.has(q) and int(_strook(q)["regel"]) < r).size() if o.get("stap", false) else r
+func _doel(id: String) -> Vector2: return Vector2(vel().position.x, _regel_y(_rij(id))) if _plek.has(id) else _thuis(id)
 
 func _leg() -> void:
 	for id: String in _ids(): _p[id] = _doel(id)
@@ -137,7 +141,7 @@ func _draw() -> void:
 	if o.get("kop", "") != "": draw_string(Stijl.LEES_VET, v.position + Vector2(16.0, 38.0), str(o["kop"]), HORIZONTAL_ALIGNMENT_LEFT, -1, _m() + 3, Color("3d3245"))
 	for nr in int(o["regels"]):
 		var y := _regel_y(nr)
-		if not o.get("stap", false) or _ids().any(func(id: String) -> bool: return _plek.has(id) and int(_strook(id)["regel"]) == nr): continue
+		if not o.get("stap", false) or _ids().any(func(id: String) -> bool: return _plek.has(id) and _rij(id) == nr): continue
 		draw_rect(Rect2(v.position.x + 16.0, y + _m() * 1.5, v.size.x - 32.0, 1.5), Color("d9c79c"))
 	for id: String in _ids().filter(func(q: String) -> bool: return q != _pak) + ([_pak] if _pak != "" else []): _teken(id)
 

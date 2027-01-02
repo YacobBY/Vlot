@@ -1296,7 +1296,8 @@ func leg_baan(rij: Array, waar: Vector2, hints: Array) -> void:
 				_wacht["wat"] = ",".join(PackedStringArray(b.volgorde))
 				return af[0], HINT_S): break
 		if gestopt: return
-		if b._pak == "" and not hints.is_empty(): await _even_zeggen(b, [hints[nr % hints.size()]])
+		if b._pak == "" and not hints.is_empty() and nr % 2 == 0: await _even_zeggen(b, [hints[(nr / 2) % hints.size()]])
+		elif b._pak == "": b.wenk()                               # om en om: de hint, en twee randen die passen lichten op (er kwam alleen steeds dezelfde zin)
 		nr += 1
 	_wacht = {"soort": "", "wat": ""}
 	if gestopt: return

@@ -119,6 +119,7 @@ func _draw() -> void:
 
 ## Oppakken, erheen slepen, even laten passen: zo moet het.
 func _teken_voordoen() -> void:
+	if not voordoen.is_valid(): return                      # net weggehaald, en er wordt nog een keer getekend voor _process het merkt
 	var doel: Vector2 = voordoen.call()
 	if doel == Vector2.INF: return
 	doel -= global_position

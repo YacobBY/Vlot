@@ -17,6 +17,8 @@ var _past := 0
 var _t := 0.0
 var _gloed := 0.0
 var _hoog := {}                          ## stuk -> zoveel opgetild
+var _wenk: Array = []                    ## deze twee horen naast elkaar: hun rand licht even op
+var _wenk_t := 0.0
 
 static func maak(rij: Array, onder_: float) -> Baanstuk:
 	var b := Baanstuk.new()
@@ -85,6 +87,15 @@ func _gui_input(e: InputEvent) -> void:
 		_pak = ""
 		kijk()
 
+## Wie er niet uitkomt: twee stukken die aan elkaar horen en nog niet naast elkaar liggen lichten een paar tellen op, aan de rand waar ze passen.
+func wenk() -> void:
+	for i in 4:
+		var l := volgorde.find(GOED[i])
+		if l == 4 or volgorde[l + 1] != GOED[i + 1]:
+			_wenk = [GOED[i], GOED[i + 1]]
+			_wenk_t = 4.0
+			return
+
 ## Past er iets? Dan klikt het.
 func kijk() -> void:
 	var n := _passend()
@@ -99,6 +110,7 @@ func kijk() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_wenk_t = maxf(0.0, _wenk_t - delta)
 	for i in volgorde.size():
 		var id: String = volgorde[i]
 		_hoog[id] = move_toward(_hoog.get(id, 0.0), 1.0 if id == _pak else 0.0, delta * 6.0)
@@ -125,5 +137,8 @@ func _draw() -> void:
 		var om := v.duplicate()
 		om.append(v[0])
 		draw_polyline(om, Color("c9b48a") if _gloed <= 0.0 else Color("e0b060"), 2.5)
+		if _wenk_t > 0.0 and id in _wenk and _gloed <= 0.0:       # de rand die past: rechts van het ene stuk, links van het andere
+			var k := v.slice(0, 25) if id == _wenk[0] else v.slice(25, 50)
+			draw_polyline(k, Color("f2a93b", clampf(_wenk_t, 0.0, 1.0) * (0.65 + 0.35 * sin(_t * 7.0))), 6.0)
 		var h := Platen.portret(str(WIE[id]).get_slice("@", 0), "neutraal", 0, str(WIE[id]).get_slice("@", 1) if str(WIE[id]).contains("@") else "")
 		if h != null: draw_texture_rect(h.tex, Rect2(c - h.maat() * 0.22 * _b() / 68.0, h.maat() * 0.44 * _b() / 68.0), false, Color(1, 1, 1, 0.9))

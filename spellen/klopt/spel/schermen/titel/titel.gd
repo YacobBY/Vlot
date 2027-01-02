@@ -116,10 +116,17 @@ func _nog_dicht(m: Control, i: int) -> void:
 	_dicht = -1
 	m.queue_redraw()
 
+## Waar een kind verder gaat: het hoofdstukje waar het mee bezig was, of het volgende als dat uit is. Pas daarna het eerste dat nog niet uit is
+## (wie met zaak 2 begon kreeg na elk hoofdstukje weer zaak 1 voor zich).
 func _waar() -> int:
+	var laatst := int(Staat.gegevens["hoofdstuk"])
+	if Hoofd.is_er(laatst) and not Staat.is_uit(laatst): return laatst
+	if Staat.is_uit(laatst) and Hoofd.is_er(laatst + 1) and not Staat.is_uit(laatst + 1): return laatst + 1
 	for nr in range(1, Hoofd.LAATSTE + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
 	return 1
 func _waar_in(zaak: int) -> int:
+	var w := _waar()
+	if (w - 1) / Hoofd.PER_ZAAK == zaak: return w
 	for nr in range(zaak * Hoofd.PER_ZAAK + 1, (zaak + 1) * Hoofd.PER_ZAAK + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
 	return zaak * Hoofd.PER_ZAAK + 1
 func _oor(i: int) -> Rect2: return Rect2(Vector2(14 + i * 92.0, 0), Vector2(86, 20))

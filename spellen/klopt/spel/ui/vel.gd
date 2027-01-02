@@ -13,6 +13,7 @@ const PX := PixelVak.PX
 var gegevens := {}
 var _papier := Control.new()
 var _rol := ScrollContainer.new()
+var _vouw := 0.0                          ## zo hoog ligt de vouw in het papier
 var _kolom := VBoxContainer.new()
 var _knop := Button.new()
 var _foto := PratendPortret.new()
@@ -119,6 +120,7 @@ func _leg() -> bool:
 	var b := minf(size.x - 28.0, 460.0)
 	var binnen := b - 48.0
 	var hoog := 0.0                                          # een Label weet zijn hoogte pas een beeld later: dus zelf uitrekenen
+	var grenzen: Array[float] = []                           # tussen twee regels in: daar mag de vouw liggen
 	for k: Control in _kolom.get_children():
 		var l: Label = k if k is Label else k.get_child(1)
 		var br := binnen - (0.0 if k is Label else _nummer() + 6.0)
@@ -134,10 +136,13 @@ func _leg() -> bool:
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		if gegevens.get("veeg", false) and k.get_index() == 0: l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		hoog += h + 7.0
+		grenzen.append(22.0 + hoog - 3.5)
 	hoog += float(gegevens.get("leeg", 0.0))
 	var meest := size.y - r[1] - r[3] - 24.0
 	var h := minf(hoog + 44.0 + 74.0, meest)
 	_papier.size = Vector2(b, h)
+	_vouw = h * 0.5                                           # de vouw liep dwars door een regel heen (het dienstboek): hij ligt nu tussen twee regels, zo dicht bij het midden als kan
+	for g in grenzen: if g < h - 84.0 and (absf(g - h * 0.5) < absf(_vouw - h * 0.5) or _vouw == h * 0.5): _vouw = g
 	_papier.position = Vector2((size.x - b) * 0.5, r[1] + 12.0 + (meest - h) * 0.42)
 	_papier.pivot_offset = _papier.size * 0.5
 	_rol.position = Vector2(24, 22)
@@ -217,8 +222,8 @@ func _teken() -> void:
 			_papier.draw_rect(Rect2(q, Vector2(3, 3)), Color("ffd9a0"))
 		_papier.draw_rect(Rect2(9, 9, m.x - 18, m.y - 18), Color("b87443") if not blauw else Color("cfd8e6"), false, PX)
 		return
-	_papier.draw_rect(Rect2(6, m.y * 0.5, m.x - 12, PX), Color("e6d2a4"))
-	_papier.draw_rect(Rect2(6, m.y * 0.5 + PX, m.x - 12, PX), Color("fffaee"))
+	_papier.draw_rect(Rect2(6, _vouw - PX, m.x - 12, PX), Color("e6d2a4"))
+	_papier.draw_rect(Rect2(6, _vouw, m.x - 12, PX), Color("fffaee"))
 	if gegevens.has("vlek"): _vlek(str(gegevens["vlek"]), m)
 	else: _papier.draw_arc(Vector2(m.x * 0.80, m.y * 0.80), 30.0, 0.3, 5.6, 30, Color("d9b882", 0.45), 3.0)
 	if gegevens.has("wie"):
