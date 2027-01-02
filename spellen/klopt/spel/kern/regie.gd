@@ -414,6 +414,7 @@ var _hand: Handje
 ## `toon` = zet eerst in beeld waar de hint over gaat (bij de tweede hint, of als het kind al ergens anders tikte).
 func _hints(klaar_: Callable, hints: Array, voor := Callable(), toon := Callable()) -> bool:
 	var nr := 0
+	var zei := false                                          # er staat een hulpzin in het praatvak
 	_vraag = false
 	_afgeleid = false
 	_mis = 0
@@ -435,13 +436,16 @@ func _hints(klaar_: Callable, hints: Array, voor := Callable(), toon := Callable
 		if not hints.is_empty():
 			var h: Variant = hints[nr % hints.size()]
 			if h is Callable: await h.call()
-			else: await zeg(h)
+			else:
+				zei = true
+				await zeg(h)
 		nr += 1
 		if gestopt: return false
 		if klaar_.call(): break
 		if voor.is_valid() and (nr >= 2 or _mis >= 2 or hints.size() < 2): await voor.call()
 		wacht = 8.0
 	_hand_weg()
+	if zei and not gestopt: zaak.praat.stil()                # het kind deed het: de hulpzin gaat weg (bij de schuur stond de zin over de sleutel er nog toen de hand al op het slot tikte)
 	return not gestopt
 
 func _hand_weg() -> void:
