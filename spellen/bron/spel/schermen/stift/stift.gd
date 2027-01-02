@@ -168,9 +168,16 @@ func _teken() -> void:
 	_laag.draw_rect(r, Color("f2c869") if _uit["wie"] != "enzo" else Color("3a4470"))
 	_laag.draw_rect(Rect2(r.position.x, r.get_center().y - 3, r.size.x, 6), Color("8a5f3c"))
 	_laag.draw_rect(Rect2(r.get_center().x - 3, r.position.y, 6, r.size.y), Color("8a5f3c"))
-	var regels: Array = _uit["regels"]
+	var heel: Array = _uit["regels"]
+	var regels: Array = heel
 	var fs := 24
-	while fs > 11 and (regels.size() * fs * 1.45 + 30.0 > r.size.y - 20.0 or regels.any(func(q: String) -> bool: return Papier.KRANT.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 56.0)): fs -= 1
+	while fs > 11:                                               # een lange regel breekt liever dan dat alles piepklein wordt (negen regels op 11 punten las je niet meer)
+		regels = []
+		for q: String in heel:
+			var deel: Array = Voorpagina.breek(q, Papier.KRANT, fs, r.size.x - 70.0) if fs <= 17 else [q]
+			for i in deel.size(): regels.append(("   " if i > 0 else "") + str(deel[i]))      # het vervolg van een regel springt in: zo zie je nog wat een regel van het gedicht is
+		if regels.size() * fs * 1.45 + 30.0 <= r.size.y - 20.0 and not regels.any(func(q: String) -> bool: return Papier.KRANT.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 56.0): break
+		fs -= 1
 	var b := 90.0
 	for q: String in regels: b = maxf(b, Papier.KRANT.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
 	var m := Vector2(b + 36.0, maxf(1, regels.size()) * fs * 1.45 + 28.0)

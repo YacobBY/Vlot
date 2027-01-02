@@ -117,3 +117,4 @@ func terug() -> bool:
 	_leg_weg()
 	return true
 func stand() -> Dictionary: return {"kantlijn": _vel.letters_aan, "af": _af}
+func vlakken() -> Dictionary: return {"vel": Rect2(_vel.position, _vel.size)}      ## voor de proefspeler: op een liggend scherm staat het vel niet links

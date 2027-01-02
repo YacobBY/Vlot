@@ -69,7 +69,7 @@ while (Date.now() - begin < max) {
     continue;
   }
   if (s.kantlijn !== undefined) {                    // langs de kantlijn naar beneden vegen
-    if (!s.af) { await p.mouse.move(28, 26); await p.mouse.down(); for (let y = 26; y < h - 150; y += 7) { await p.mouse.move(28, y); await slaap(16); } await p.mouse.up(); await slaap(1200); await maakFoto('kantlijn'); }
+    if (!s.af) { const x = (k.vel?.[0] ?? 0) + 28; await p.mouse.move(x, 26); await p.mouse.down(); for (let y = 26; y < h - 150; y += 7) { await p.mouse.move(x, y); await slaap(16); } await p.mouse.up(); await slaap(1200); await maakFoto('kantlijn'); }
     const v = (await stand()).knoppen?.weg; if (v) await tik(v); await slaap(700); continue;
   }
   if (s.uitsnede !== undefined) {                    // het kader naar de tak slepen

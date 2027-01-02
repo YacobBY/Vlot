@@ -343,6 +343,7 @@ func _versier() -> void:
 		"behang":                                            # een stuk behang: bloemetjes
 			for i in range(0, int(size.x / 42.0) + 1): for j in range(0, int(size.y / 46.0) + 1):
 				var m := Vector2(i * 42.0 + (21.0 if j % 2 == 1 else 0.0), j * 46.0 + 14.0)
+				if m.x < 9.0 or m.x > size.x - 9.0 or m.y > size.y - 9.0: continue      # niet buiten het papier: onder de brief van Wulp stond een rij bloemetjes los in het donker
 				for k in 4: draw_rect(Rect2(m + Vector2([3, -3, 0, 0][k], [0, 0, 3, -3][k]) - Vector2(1.5, 1.5), Vector2(3, 3)), Color("b7899a", 0.30))
 				draw_rect(Rect2(m - Vector2(1, 1), Vector2(2, 2)), Color("d9b95c", 0.5))
 		"schrift":

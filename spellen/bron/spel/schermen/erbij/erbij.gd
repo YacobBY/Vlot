@@ -218,13 +218,13 @@ func _leg() -> void:
 	if fase in ["twee", "klaar"]:
 		var naast := size.x > size.y
 		var onder := 66.0
-		var hoog := (v.size.y - onder - 56.0) * (1.0 if naast else 0.5)
+		var hoog := (v.size.y - onder - 62.0) * (1.0 if naast else 0.5)
 		var b := minf((size.x - 24.0) * (0.5 if naast else 1.0), hoog * 270.0 / 236.0)
 		for i in 2:
 			var q: KadeFilm = [_film, _jouw][i]
 			q.kijk = Rect2(0, 92, 270, 236)
 			q.size = Vector2(b, b * 236.0 / 270.0)
-			q.position = Vector2(size.x * (0.25 + 0.5 * i) - b * 0.5 if naast else (size.x - b) * 0.5, v.position.y + 24.0 + (0.0 if naast else i * (q.size.y + 28.0)))
+			q.position = Vector2(size.x * (0.25 + 0.5 * i) - b * 0.5 if naast else (size.x - b) * 0.5, v.position.y + 30.0 + (0.0 if naast else i * (q.size.y + 28.0)))      # 30: 'Zo ging het' stond met zijn kop tegen de rand van het scherm
 		_klaar.size = Vector2(132, 50)
 		_klaar.position = Vector2(size.x * 0.5 + 24.0, v.end.y - 58.0)
 		_nog.size = Vector2(160, 50)

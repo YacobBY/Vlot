@@ -34,6 +34,7 @@ extends Scherm
 ## alles wat te tikken is, en waar je kunt staan, in beeld is (`_zak`); loop je naar een rand, dan schuift het mee.
 
 signal getikt(ding_id: String)
+signal verschoven()                     ## het toneel staat ergens anders op het scherm (camera, omhoog, van dichtbij)
 signal grapje_klaar(ding_id: String)
 signal uitgang(id: String)
 signal aangekomen(staplek: String)
@@ -444,6 +445,7 @@ func _zet_camera() -> void:
 	if _schuif.has("links"):
 		_schuif["links"].visible = _cam > 6.0
 		_schuif["rechts"].visible = _cam < plek["maat"][0] - _zicht() - 6.0
+	verschoven.emit()
 
 ## Zoveel lucht heeft deze plek boven haar beeld, en zoveel ervan is te zien. In kunstpixels: het toneel staat dan zoveel lager.
 func lucht_erbij() -> float: return BOVEN if _boven != null and _boven.texture != null else 0.0
@@ -484,6 +486,13 @@ func _zak_doel() -> float:
 	elif l != null: rij = minf(maxf(rij, l.voet().y + 8.0 - vrij), l.voet().y - 52.0)
 	rij = maxf(rij, _zak_min)
 	rij = clampf(rij, 0.0, maxf(0.0, HOOG - vrij))
+	if _zak_hand < 0.0 and not _nodig.is_empty():                # waar je nu uit moet kiezen gaat voor de vloer: de kwasten van de koorden hingen half achter de terugknop
+		var top := HOOG
+		var bodem := 0.0
+		for id: String in _nodig: if raakvlakken.has(id):
+			top = minf(top, maxf(0.0, raakvlakken[id].position.y - 24.0))      # 24: niet pal onder de terugknop
+			bodem = maxf(bodem, raakvlakken[id].end.y - vrij)
+		rij = minf(maxf(rij, bodem), top)
 	if _ballon_tot < _vrij_tot and _zak_hand < 0.0:             # je ziet jezelf altijd, desnoods met een strook papier onder het toneel, zoals op een telefoon
 		for n: Node2D in [l, _volger()]: if n != null: rij = maxf(rij, minf(n.voet().y + 6.0, HOOG) - _ballon_tot / _f)
 	return rij * _f
@@ -493,6 +502,16 @@ func _zak_schuift() -> bool:
 	var vrij := minf(size.y, _vrij_tot) / _f
 	return vrij < HOOG and size.x <= size.y * 0.9 and _zak_rand.y - _zak_rand.x > vrij + 1.0
 
+## Tikvlakken van de regie (kunstpixels): ook die blijven in beeld als het toneel schuift.
+var raakvlakken := {}
+var _nodig := {}                    ## hieruit kiest het kind nu (Regie.kies)
+func zet_raakvlak(id: String, vlak: Variant = null, nodig := false) -> void:
+	if vlak is Rect2: raakvlakken[id] = vlak
+	else: raakvlakken.erase(id)
+	if vlak is Rect2 and nodig: _nodig[id] = true
+	else: _nodig.erase(id)
+	_zak_rand.z = -INF
+
 func _zoek_rand() -> Vector3:
 	var hoogst := HOOG
 	var laagst := 0.0
@@ -501,6 +520,9 @@ func _zoek_rand() -> Vector3:
 		if not r.has_area(): continue
 		hoogst = minf(hoogst, r.get_center().y - 10.0)
 		laagst = maxf(laagst, r.get_center().y + 10.0)
+	for r: Rect2 in raakvlakken.values():                        # wat de regie erbij zette om op te tikken (de koorden van verhaal 2): op een tablet hingen die boven het scherm
+		hoogst = minf(hoogst, r.position.y)
+		laagst = maxf(laagst, minf(r.end.y, r.position.y + 60.0))
 	for u: Dictionary in plek.get("uitgangen", []):
 		if not _pijlen.has(u["id"]): continue
 		hoogst = minf(hoogst, _pijlen[u["id"]].get_meta("px").y - 15.0)

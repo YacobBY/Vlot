@@ -199,7 +199,8 @@ func _draw() -> void:
 		var g: float = _vlucht["t"]
 		var w: String = _vlucht["w"]
 		var b := Papier.KRANT_VET.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 16.0
-		var m: Vector2 = (_vlucht["van"] as Vector2).lerp(hals + Vector2(b * 0.3, 0), minf(1.0, g / 0.35)) if g < 0.75 else hals + Vector2(b * 0.3 + (g - 0.75) * 40.0, pow((g - 0.75) * 3.0, 2.0) * 120.0)
+		var uit := minf(hals.x + b * 0.3, size.x - b * 0.5 - 6.0) - hals.x      # het woord blijft in beeld: van burgemeester stond op een telefoon alleen "burgemees" op het scherm
+		var m: Vector2 = (_vlucht["van"] as Vector2).lerp(hals + Vector2(uit, 0), minf(1.0, g / 0.35)) if g < 0.75 else hals + Vector2(uit + (g - 0.75) * 40.0, pow((g - 0.75) * 3.0, 2.0) * 120.0)
 		draw_set_transform(m, sin(g * 40.0) * 0.06 if g > 0.35 and g < 0.75 else maxf(0.0, g - 0.75) * 2.0)
 		draw_rect(Rect2(-b * 0.5 - 1.5, -15.5, b + 3.0, 31), Color("2a1f2b"))
 		draw_rect(Rect2(-b * 0.5, -14, b, 28), Color("f6ecd2"))

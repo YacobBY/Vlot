@@ -4,6 +4,7 @@ extends Scherm
 const KLEIN := ["huib", "siem", "siemnat", "moeder", "kaartje", "stempel", "bon", "krant", "briefje", "groen", "meeuw", "krijt"]
 var _vel: Vel
 var _doek := ColorRect.new()
+var _band := ColorRect.new()          ## onder het vel: daar schemerden de ballon en de knop van de plek door, half onder 'leg weg'
 var _weg := Button.new()
 var _begin := Vector2.ZERO
 var _klaar := false
@@ -14,6 +15,9 @@ func begin(g: Dictionary) -> void:
 	_doek.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_doek)
 	_doek.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_band.color = Color(0.1, 0.07, 0.14, 0.9)
+	_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_band)
 	_vel = Vel.open(str(g["id"]), g.get("stuk", {}))
 	_vel.hoogst = 23.0 if not _vel.soort in KLEIN else 24.0      # hier hoef je niet te knippen: korte stukken mogen groter
 	add_child(_vel)
@@ -39,6 +43,8 @@ func _leg() -> void:
 	_weg.reset_size()
 	_weg.size = Vector2(150, 50)
 	_weg.position = Vector2((size.x - 150.0) * 0.5, v.end.y - 62.0)
+	_band.position = Vector2(0, _weg.position.y - 12.0)
+	_band.size = Vector2(size.x, size.y - _band.position.y)
 	_vel.position = Vector2((size.x - b) * 0.5, v.position.y + 14.0)
 	var hoog := _weg.position.y - 12.0 - _vel.position.y
 	_vel.leg(Vector2(b, hoog))

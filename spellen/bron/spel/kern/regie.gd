@@ -115,6 +115,7 @@ func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
 	wereld.getikt.connect(_op_tik)
 	wereld.dier_getikt.connect(_op_tik)
 	wereld.gegevens["tikbaar"] = []
+	wereld.verschoven.connect(_leg_raak)                         # de tikvlakken schuiven mee: anders lagen ze nog waar het toneel stond toen ze gemaakt werden
 	_leg()
 	if klaarzet.is_valid(): klaarzet.call()
 
@@ -255,6 +256,7 @@ func raakvlak(id: String, vlak: Rect2, wat: Callable) -> void:
 	_vrij[id] = wat
 	_raak[id] = vlak
 	_punten[id] = vlak.get_center()
+	if op_plek(): wereld.zet_raakvlak(id, vlak)
 	var k := Control.new()
 	k.name = "raak_" + id
 	k.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -347,6 +349,7 @@ func kies(opties: Dictionary, hints: Array = []) -> String:
 		_boven.add_child(g)
 		gloed.append(g)
 		raakvlak(id, opties[id][0], func() -> void: if gekozen[0] == "": gekozen[0] = id)
+		wereld.zet_raakvlak(id, opties[id][0], true)
 	_wacht = {"soort": "tik", "wat": opties.keys()[0]}
 	var nr := 0
 	while not gestopt and op_plek() and gekozen[0] == "":
@@ -367,6 +370,7 @@ func kies(opties: Dictionary, hints: Array = []) -> String:
 func haal_raak(id: String) -> void:
 	_vrij.erase(id)
 	_raak.erase(id)
+	if op_plek(): wereld.zet_raakvlak(id)
 	if op_plek(): for k: Node in _boven.get_children(): if k.name == "raak_" + id: k.queue_free()
 
 ## Iemand loopt naar een plek, in zijn eigen tempo: `s` tellen. In kunstpixels van de plek.

@@ -39,6 +39,7 @@ func begin(g: Dictionary) -> void:
 	_onder.add_theme_font_size_override("font_size", 18)
 	_onder.add_theme_color_override("font_color", Color("fbf0d4"))
 	_onder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_onder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_onder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_onder)
 	_weg.name = "weg"
@@ -66,8 +67,11 @@ func _leg() -> void:
 			var h := (hoog - 8.0) * (0.46 if i == 0 else 0.54)
 			q.position = Vector2((size.x - b) * 0.5 + (-3.0 if i == 0 else 3.0), v.position.y + 6.0 + i * ((hoog - 8.0) * 0.46 + 8.0))
 			q.leg(Vector2(b, h))
-	_onder.size = Vector2(size.x - 76.0, 30)
-	_onder.position = Vector2(4, v.end.y - 46.0)
+	var hint := "Eén zin staat er twee keer. Tik hem aan."          # op een telefoon past dat niet op een regel: het liep achter Enzo langs het scherm af
+	_onder.text = hint if Stijl.LEES_VET.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x <= size.x - 84.0 else hint.replace(". ", ".\n")
+	_onder.reset_size()
+	_onder.size = Vector2(size.x - 84.0, 56)
+	_onder.position = Vector2(8, v.end.y - 64.0)
 	_weg.size = Vector2(150, 50)
 	_weg.position = Vector2((size.x - 150.0) * 0.5, v.end.y - 58.0)
 	_enzo.leg(Vector2(size.x - 38.0, v.end.y - 80.0), Rect2(12.0, v.end.y - 168.0, size.x - 92.0, 92.0))

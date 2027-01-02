@@ -145,7 +145,9 @@ func _verbind(a: String, b: String) -> void:
 		_enzo.even("luistert", 1.2)
 		verbonden.emit(p)
 		var nodig: Array = _g["nodig"] if _g.get("nodig") is Array else [_g["nodig"]] if str(_g.get("nodig", "")) != "" else []
-		if nodig.is_empty() or gevonden.any(func(q: Dictionary) -> bool: return q["vraag"] in nodig): _verder.show()
+		if nodig.is_empty() or gevonden.any(func(q: Dictionary) -> bool: return q["vraag"] in nodig):
+			_verder.show()
+			_ballon.hide()                                       # de knop komt waar de ballon hing; wat Enzo zei is nu gedaan
 		return
 	_laat_vallen(_punt(a), _punt(b))
 	los.emit(a, b)

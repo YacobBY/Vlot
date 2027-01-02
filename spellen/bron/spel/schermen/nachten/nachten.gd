@@ -308,7 +308,10 @@ func _draw() -> void:
 	else: for i in 2: _teken_nacht(_twee(i), 1 + i, ["huib" if i == 0 else "siem"])
 	if _open < 0.5:
 		var t := "een nacht, maar welke?" if _toon < 0 else "de nacht van %s op %s" % [DAG[_toon], DAG[_toon + 1]]
-		_midden(t, _tekening().position.y - 9.0, Stijl.LEES_VET, 17, Color("fbf0d4"))
+		var fs := 17                                              # Enzo hangt rechts naast deze regel: op een telefoon viel de g van woensdag achter hem weg
+		while fs > 12 and Stijl.LEES_VET.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > size.x - 84.0: fs -= 1
+		var tb := Stijl.LEES_VET.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(Stijl.LEES_VET, Vector2(maxf(8.0, minf((size.x - tb) * 0.5, size.x - 74.0 - tb)), _tekening().position.y - 9.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("fbf0d4"))
 		_teken_briefjes()
 		for wie: String in waar: _teken_pop(wie)
 	else: _teken_regel()
@@ -324,10 +327,10 @@ func _teken_strook() -> void:
 	var q := _plaat("week")
 	draw_rect(Rect2(r.position + Vector2(3, 5), r.size), Color(0.1, 0.06, 0.12, 0.4))
 	draw_texture_rect_region(q.tex.atlas, r, q.tex.region)
+	var fs := 14 if s < 1.6 else 19                              # alle dagen even groot: woensdag stond er eerst in piepkleine letters naast de andere drie
+	for i in 4: while fs > 9 and Stijl.KNOP.get_string_size(DAG[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > _vak(i * 2).size.x + 1.0: fs -= 1
 	for i in 4:
 		var v := _vak(i * 2)
-		var fs := 14 if s < 1.6 else 19
-		while fs > 9 and Stijl.KNOP.get_string_size(DAG[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > v.size.x - 4.0: fs -= 1
 		draw_string(Stijl.KNOP, Vector2(v.get_center().x - Stijl.KNOP.get_string_size(DAG[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5, v.get_center().y + fs * 0.36), DAG[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("3a2f3c"))
 	var gloed: Array = []
 	if hoe == "zetten":

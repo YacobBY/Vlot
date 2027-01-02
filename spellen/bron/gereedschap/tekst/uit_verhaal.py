@@ -20,7 +20,7 @@ STUK = {
 STUK |= {
  'huib_brief': ['Aan De Bron.\nU heeft', 'huib', 'Huib', 6, 0, {}], 'huib_blad': ['Ruzie met Siem', 'huib', 'Huib 41', 6, 0, {'dagboek': 1}], 'siem_brief': ['Geachte krant,', 'siem', 'Siem', 6, 0, {}], 'siem_blad': ['Men heeft ruzie gehad', 'siem', 'Siem, lint', 6, 0, {'dagboek': 1}],
  'huishoudboek': ['HUISHOUDBOEK', 'moeder', 'moeder', 7, 1, {}], 'tram_voor': ['MONDINGSE TRAM', 'kaartje', 'tram', 7, 1, {}], 'tram_achter': ['Uitgestapt bij de brug', 'siem', 'achterop', 7, 0, {}],
- 'havenboek31': ['HAVENBOEK VAN MONDING, deel 31', 'boek', 'deel 31', 8, 1, {}], 'knipsel': ['DE BRON\nROEIBOOT OP DRIFT', 'knipsel', 'toen', 8, 1, {}], 'stempel': ['DINSDAG 23.50', 'stempel', 'stempel', 8, 0, {}], 'havenboek32': ['woensdag. Droog.', 'boek', 'deel 31', 8, 0, {'kop': 'HAVENBOEK, onder de duim'}],
+ 'havenboek31': ['HAVENBOEK VAN MONDING, deel 31', 'boek', 'deel 31', 8, 1, {}], 'knipsel': ['DE BRON\nROEIBOOT OP DRIFT', 'knipsel', 'toen', 8, 1, {}], 'stempel': ['DINSDAG 23.50', 'stempel', 'stempel', 8, 0, {}], 'havenboek32': ['woensdag. Droog.', 'boek', 'duim', 8, 0, {'kop': 'HAVENBOEK, onder de duim'}],
  'briefje': ["Dinsdag, twaalf uur 's nachts, op de brug.\nS.", 'siemnat', 'briefje', 9, 0, {}], 'pogingen': ['Eerste poging.', 'siem', 'pogingen', 9, 0, {}],
  'moeder2': ['Ze eten aan dezelfde tafel', 'moeder', 'moeder', 10, 0, {}], 'zonder_naam': ['Aan de krant. Niet met mijn naam', 'bon', '???', 10, 0, {}], 'gevraagd': ['GEVRAAGD:', 'gevraagd', 'gevraagd', 10, 0, {'handen': ['gevraagd', 'siem', 'huib', 'siem', 'huib', 'siem']}],      # de eerste regel is gedrukt, de andere zijn om en om geschreven
 }

@@ -1,6 +1,6 @@
 # Bron: de stand (het kunstje, en drie verhalen)
 
-Bijgewerkt op 1 januari 2027, 14:00. De spelletjes staan in `STAND-spelletjes.md` (andere bouwer).
+Bijgewerkt op 2 januari 2027. De spelletjes staan in `STAND-spelletjes.md` (andere bouwer).
 
 ## Starten
 - Bouwen: `gereedschap/spel/bouw.sh` (ongeveer een halve minuut), het resultaat staat in `tmp/uit`.
@@ -48,6 +48,15 @@ Bijgewerkt op 1 januari 2027, 14:00. De spelletjes staan in `STAND-spelletjes.md
 - Ballonnen blijven altijd in beeld: een lange zin krijgt kleinere letters.
 - Op de lege krant staat in elk vak wat er hoort (*hier komt de kop*, *de foto*, *het bericht*), tot er iets ligt. En *verder op het volgende blad »* staat er groter en donkerder.
 - Nog open uit dat verslag: de brieven van het stadhuis zijn lang en moeilijk (dat is aan de schrijver).
+
+### En na de proefronde van 2 januari 2027
+Alle vijftien hoofdstukken in de echte browser gespeeld op een telefoon (360 x 640), een klein toestel (320 x 568) en een liggend scherm (1024 x 768), en elke foto bekeken. Hersteld:
+- **Liggend en op een tablet bleef je in hoofdstuk 7 steken**: de twee koorden hingen boven het scherm. Wat je nu moet aantikken (`Regie.kies`) blijft in beeld als het toneel schuift (`wereld.zet_raakvlak`).
+- Prikbord: de ballon van Enzo lag half onder de knop *verder*. Twee bladzijden naast elkaar: de aanwijzing liep achter Enzo van het scherm af. De nachten: *woensdag* stond in piepkleine letters, en het opschrift viel achter Enzo weg.
+- Onder een stuk dat je leest schemerden de ballon en de knop van de plek door; daar ligt nu een donkere band. De bloemetjes van het behang liepen onder de brief van Wulp door.
+- Een lang stiftgedicht stond in letters van 11 punten: lange regels breken nu af en springen in. Het woord dat in de hals van de fles blijft steken viel half van het scherm.
+- De twee mappen van het havenboek heetten allebei *deel 31*; de tweede heet nu *duim*.
+- De proefspeler (`speel.mjs`) vindt de kantlijn nu ook op een liggend scherm.
 
 ## Wat nog niet goed is
 - Alles is ingesproken (1 januari 2027), met voorlopige stemmen: gekozen op metingen, niet met oren. Een tik op de ballon gaat verder.
