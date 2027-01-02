@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends RefCounted
-## Het erf van Kip: het rode hok met zijn trapje, de ren, de mesthoop die een nest hoort te zijn, en wat er rondscharrelt. `beeld` kiest het beeldje.
+## Het erf van Kip: het rode hok met zijn trapje, de ren, de hoop stro die een nest hoort te zijn, en wat er rondscharrelt. `beeld` kiest het beeldje.
 const Vorm := preload("res://kern/vorm.gd")
 const Ruis := preload("res://kern/ruis.gd")
 const Palet := preload("res://kern/palet.gd")
@@ -190,11 +190,11 @@ static func _hoogte(x: float, z: float) -> float:
 	var h := BERG * (1.0 - pow(d, 2.7))
 	return h - 1.6 * maxf(0.0, 1.0 - d * 2.3)            # een kuiltje in het midden
 
-## Een keurige, dampende hoop mest: netjes rond geschept, met stro erin. 0 tot 3: de damp kringelt.
-static func hoop(p := {}) -> Art.Plaat:
-	var k := int(p.get("beeld", 0))
+## Een hoop stro: los opgetast, met halmen die eruit steken. Hier hoort een nest te zijn. (Eerst een mesthoop; de eigenaar wil geen mest, 1 januari 2027.)
+static func hoop(_p := {}) -> Art.Plaat:
 	var v: Array = []
-	var a: Array = [Color("#A97F5F"), Palet.AARDE[3], Color("#90694F"), Palet.AARDE[4], Color("#72534A")]
+	var g: Array = Palet.GEEL
+	var a: Array = [g[0], g[1], g[2], g[3], g[4]]
 	for x in range(-18, 19):
 		for z in range(-18, 19):
 			var h := _hoogte(x, z) + (Ruis.punt(x >> 1, z >> 1, 3) - 0.5) * 1.3
@@ -203,18 +203,17 @@ static func hoop(p := {}) -> Art.Plaat:
 			for y in range(maxi(0, top - 4), top):
 				var w := Ruis.wolk(x * 1.3 + y * 2.0, z * 1.3 - y, 5.0, 5)
 				var c: Color = a[1] if w > 0.55 else (a[2] if w > 0.40 else a[3])
-				# de laagjes waarin hij geschept is
+				# de lagen waarin het stro is neergegooid
 				if (y + int(Ruis.vlek(x, z, 9.0, 2) * 3.0)) % 5 == 0: c = a[4]
 				var r := Ruis.punt(x * 3 + z, y * 5 + z, 8)
-				if r < 0.07: c = Palet.GEEL[3]
-				elif r < 0.10: c = Palet.GEEL[1]
-				elif r > 0.95: c = a[0]
+				if r < 0.07: c = HOUT[3]
+				elif r < 0.10: c = g[5]
+				elif r > 0.93: c = a[0]
 				v.append({"x": x, "y": y, "z": z, "k": c})
 	# lange strootjes die eruit steken
 	for q in [[10, 9, 5, 15, 9, 8], [4, 13, 11, 7, 6, 15], [-9, 5, 11, -12, 3, 15], [13, 5, -3, 18, 8, -4], [2, 14, 2, 6, 17, 0], [-6, 13, -4, -10, 16, -3], [12, 3, 11, 16, 1, 13]]:
 		Vorm.tak(v, Vector3(q[0], q[1], q[2]), Vector3(q[3], q[4], q[5]), 0.0, Palet.GEEL[2])
-	var berg := Art.bak(v)
-	return Lente.stapel([[berg, 0, 0], [Lente.damp(k, 4, [[-25, 34, 0.0], [-6, 46, 2.1], [22, 38, 4.0]]), 0, -BERG * 2 + 4]])
+	return Art.bak(v)
 
 ## Het nest: net zo groot, van stro en takjes gevlochten, met een zachte kuil en een paar veertjes.
 static func nest(_p := {}) -> Array:
@@ -257,7 +256,7 @@ static func nest(_p := {}) -> Array:
 
 const STIPPEN := [[-3.5, -3.0, 1.0], [0.6, -6.6, 0.6], [2.6, -2.6, 1.0], [-0.6, 0.6, 0.6], [4.8, 1.4, 0.6], [-5.0, 2.2, 0.7], [1.6, 3.4, 1.1], [-2.6, 5.2, 0.7], [4.6, 5.0, 0.6], [-2.0, -7.4, 0.5], [5.0, -4.6, 0.5]]
 
-## De mest wordt een nest: het stro groeit er van onderaf doorheen. Drie beeldjes, met het voetpunt van de berg.
+## De hoop stro wordt een nest: het vlechtwerk groeit er van onderaf doorheen. Drie beeldjes, met het voetpunt van de berg.
 static func wordt(p := {}) -> Art.Plaat:
 	var tot: float = [0.41, 0.50, 0.60][int(p.get("beeld", 0))]
 	var oud := hoop()

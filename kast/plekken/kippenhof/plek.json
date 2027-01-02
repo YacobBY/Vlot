@@ -16,7 +16,7 @@
   {"id":"deurtje","plaat":"deurtje#0","x":37.0,"z":67.0,"y":0,"d":1,"ver":false,"beeld":["deurtje#0"],"ms":120,"lus":false},
   {"id":"windhaan","plaat":"windhaan#0","x":26.0,"z":67.0,"y":36,"d":2,"ver":false,"beeld":["windhaan#0","windhaan#0","windhaan#0","windhaan#1","windhaan#0","windhaan#1","windhaan#0"],"ms":420,"lus":true},
   {"id":"ton","plaat":"ton#0","x":48.0,"z":100.0,"y":0,"d":0,"ver":false,"beeld":["ton#0"],"ms":120,"lus":false},
-  {"id":"mest","plaat":"mest#0","x":85.0,"z":54.0,"y":0,"d":0,"ver":false,"beeld":["mest#0","mest#1","mest#2","mest#3"],"ms":260,"lus":true},
+  {"id":"stro","plaat":"stro#0","x":85.0,"z":54.0,"y":0,"d":0,"ver":false,"beeld":["stro#0"],"ms":120,"lus":false},
   {"id":"nest","plaat":"nest#0","x":85.0,"z":54.0,"y":0,"d":0,"ver":false,"beeld":["nest#0"],"ms":120,"lus":false},
   {"id":"wordtnest","plaat":"niets","x":85,"z":54,"y":0,"d":1,"ver":false,"beeld":["niets"],"ms":170,"lus":false},
   {"id":"ei","plaat":"ei#0","x":85.0,"z":54.0,"y":8,"d":6,"ver":false,"beeld":["ei#0"],"ms":120,"lus":false},
@@ -36,7 +36,7 @@
   {"id":"kuiken","ding":"kuiken","vlak":[104,236,36,36],"geluid":"piep","doet":[{"beeld":"kuiken#3","ms":260},{"beeld":"kuiken#0","ms":120},{"beeld":"kuiken#3","ms":260},{"hop":5},{"beeld":"kuiken#2","ms":200},{"beeld":"kuiken#0","ms":200},{"beeld":"kuiken#1","ms":260},{"beeld":"kuiken#0","ms":160},{"beeld":"kuiken#1","ms":260},{"beeld":"kuiken#0","ms":100}],"derde":[{"beeld":"kuiken#3","ms":200},{"schuif":[8,4],"ms":260},{"beeld":"kuiken#2","ms":160},{"schuif":[8,4],"ms":260},{"beeld":"kuiken#1","ms":300},{"beeld":"kuiken#3","ms":400},{"beeld":"kuiken#2","ms":160},{"schuif":[-16,-8],"ms":500},{"beeld":"kuiken#0","ms":100}]},
   {"id":"windhaan","ding":"windhaan","vlak":[34,72,40,40],"geluid":"haan_kraait","doet":[{"beeld":"windhaan#1","ms":90},{"beeld":"windhaan#2","ms":90},{"beeld":"windhaan#3","ms":90},{"beeld":"windhaan#2","ms":90},{"beeld":"windhaan#1","ms":90},{"beeld":"windhaan#0","ms":90},{"beeld":"windhaan#1","ms":90},{"beeld":"windhaan#2","ms":90},{"beeld":"windhaan#3","ms":90},{"beeld":"windhaan#2","ms":90},{"beeld":"windhaan#1","ms":90},{"beeld":"windhaan#0","ms":200},{"beeld":"windhaan#4","ms":900},{"beeld":"windhaan#0","ms":100}]},
   {"id":"boom","ding":"bui","vlak":[200,54,66,68],"geluid":"blaadjes","doet":[{"beeld":"bui#0","ms":150},{"beeld":"bui#1","ms":150},{"beeld":"bui#2","ms":150},{"beeld":"bui#3","ms":150},{"beeld":"bui#4","ms":150},{"beeld":"bui#5","ms":150},{"beeld":"bui#6","ms":150},{"beeld":"bui#7","ms":150},{"beeld":"bui#8","ms":150},{"beeld":"bui#9","ms":150}]},
-  {"id":"mest","ding":"mest","vlak":[146,190,82,62],"geluid":"poef","doet":[{"schud":1},{"deeltjes":"stof"},{"wacht":300},{"schud":1}]},
+  {"id":"stro","ding":"stro","vlak":[146,190,82,62],"geluid":"poef","doet":[{"schud":1},{"deeltjes":"stof"},{"wacht":300},{"schud":1}]},
   {"id":"drinkbak","ding":"drinkbak","vlak":[232,166,36,36],"geluid":"druppel","doet":[{"schud":1},{"deeltjes":"druppel"}]}
  ],
  "verstop":[

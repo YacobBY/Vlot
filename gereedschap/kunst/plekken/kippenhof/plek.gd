@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends "res://kern/plekbouw.gd"
-## Het erf van Kip (Los, verhaal 3, hoofdstukje 1). Links het hok met zijn trapje, rechts de grote berg: mest waar een nest hoort. Uit de mest loopt een spoor
+## Het erf van Kip (Los, verhaal 3, hoofdstukje 1). Links het hok met zijn trapje, rechts de grote berg: een hoop stro waar een nest hoort. Uit het stro loopt een spoor
 ## van heel kleine pootjes, en midden op het erf houdt dat zomaar op. Van achter naar voren: lucht, het dorp met de molen, de wei, de ren in een hoek, het erf van zand.
 const Lente := preload("res://plekken/kippenhof/lente.gd")
 const O := Vector2i(135, 96)
@@ -30,7 +30,7 @@ func gegevens() -> Dictionary:
 				"derde": b_("kuiken", [[3, 200]]) + [{"schuif": [8, 4], "ms": 260}] + b_("kuiken", [[2, 160]]) + [{"schuif": [8, 4], "ms": 260}] + b_("kuiken", [[1, 300], [3, 400], [2, 160]]) + [{"schuif": [-16, -8], "ms": 500}] + b_("kuiken", [[0, 100]])},
 			{"id": "windhaan", "ding": "windhaan", "vlak": [34, 72, 40, 40], "geluid": "haan_kraait", "doet": b_("windhaan", [[1, 90], [2, 90], [3, 90], [2, 90], [1, 90], [0, 90], [1, 90], [2, 90], [3, 90], [2, 90], [1, 90], [0, 200], [4, 900], [0, 100]])},
 			{"id": "boom", "ding": "bui", "vlak": [200, 54, 66, 68], "geluid": "blaadjes", "doet": b_("bui", range(10).map(func(i): return [i, 150]))},
-			{"id": "mest", "ding": "mest", "vlak": [146, 190, 82, 62], "geluid": "poef", "doet": [{"schud": 1}, {"deeltjes": "stof"}, {"wacht": 300}, {"schud": 1}]},
+			{"id": "stro", "ding": "stro", "vlak": [146, 190, 82, 62], "geluid": "poef", "doet": [{"schud": 1}, {"deeltjes": "stof"}, {"wacht": 300}, {"schud": 1}]},
 			{"id": "drinkbak", "ding": "drinkbak", "vlak": [232, 166, 36, 36], "geluid": "druppel", "doet": [{"schud": 1}, {"deeltjes": "druppel"}]}],
 		"verstop": [plekje("bij_ton", 46, 268), plekje("onder_trapje", 120, 250), plekje("voor_berg", 196, 282), plekje("vooraan", 176, 336)],
 	}
@@ -92,13 +92,13 @@ func bouw() -> void:
 	for d in dingen: if d.id == "windhaan": d.merge({"beeld": ["windhaan#0", "windhaan#0", "windhaan#0", "windhaan#1", "windhaan#0", "windhaan#1", "windhaan#0"], "ms": 420, "lus": true}, true)
 	los("ton", "ton_", Vector2(30, 244), 4, {"lus": false})
 	_schaduw_en_blok("tonvorm", v(30, 244)[0], v(30, 244)[1], {}, {})
-	# --- de grote berg: mest, of een nest
+	# --- de grote berg: een hoop stro, of een nest
 	var w := v(BERG.x, BERG.y)
-	ding("mest", "hoop", w[0], w[1], 4, {"als": "mest", "ms": 260})
+	ding("stro", "hoop", w[0], w[1], 1, {"als": "stro", "lus": false})
 	ding("nest", "nest", w[0], w[1], 1, {"lus": false})
 	beeldje("niets", "niets")
 	for i in 3: beeldje("wordtnest#%d" % i, "wordt", {"beeld": i})
-	dingen.append({"id": "wordtnest", "plaat": "niets", "x": w[0], "z": w[1], "y": 0, "d": 1, "ver": false, "beeld": ["niets"], "ms": 170, "lus": false})      # van mest naar nest: wordtnest#0, #1, #2
+	dingen.append({"id": "wordtnest", "plaat": "niets", "x": w[0], "z": w[1], "y": 0, "d": 1, "ver": false, "beeld": ["niets"], "ms": 170, "lus": false})      # van stro naar nest: wordtnest#0, #1, #2
 	ding("ei", "ei", w[0], w[1], 3, {"y": 8, "d": 6, "lus": false})
 	los("pootjes", "pootjes", Vector2(176, 268), 1, {"lus": false, "ver": true})
 	# --- op het erf
