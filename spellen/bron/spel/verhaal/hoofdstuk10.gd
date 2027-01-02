@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends RefCounted
 ## Verhaal 2, hoofdstukje 5: Wat zet je in de krant? De pers is warm, en er ligt een map. Het kind kiest wat het eerst gebeurt: de broers, of de stad. Daarna een advertentie in twee handschriften, en het tweede stiftgedicht.
-## De tekst staat in verhalen/uitgeschreven/bron-2.md. ?vanaf=2 begint bij de map op de brug, ?vanaf=3 bij de advertentie, ?vanaf=4 bij de stift, ?vanaf=5 bij de krant op de mat.
+## De tekst staat in verhalen/uitgeschreven/bron-2.md. ?vanaf=2 begint bij de map op de brug, ?vanaf=4 bij de advertentie, ?vanaf=6 bij de stift, ?vanaf=7 bij de krant op de mat.
 var r: Regie
 var k: Redactie2
 var _huib: BrugOchtend.Broertje
@@ -10,28 +10,38 @@ var _siem: BrugOchtend.Broertje
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 de post, kiezen (en de map vullen), 2 op de brug, of het eerste bureau, 3 de ochtend van die krant en de nacht, 4 de advertentie en het tweede bureau, 5 de ochtend, 6 het stiftgedicht, 7 de krant op de mat
+	var eerst := str(Staat.weet("eerst10", "map"))               # wat het kind koos, voor wie daarna ophield
 	if van <= 1:
-		var eerst := await _kies()
-		if r.gestopt: return
+		r.deel(1)
+		eerst = await _kies()
+		if r.gestopt or eerst == "": return
+		Staat.onthoud("eerst10", eerst)
+		if eerst == "map": await _vul_map()
+	if r.gestopt: return
+	if van <= 3:
 		if eerst == "map":
-			await _vul_map()
+			r.deel(2)
 			await _op_de_brug()
 		else:
-			var krant := await _bureau("vrijdag", false)
+			var krant := await r.krant_van(2, "10", _bureau.bind("vrijdag", false), "vrijdag")
 			if r.gestopt or krant.is_empty(): return
 			r.stap("ochtend")
 			await r.ochtend(krant, "verder")
 			await _uit_het_raam(krant)
-	elif van == 2: await _op_de_brug()
 	if r.gestopt: return
-	if van <= 3:
-		await _gevraagd()
-		var krant := await _bureau("maandag", true)
+	if van <= 5:
+		var krant := await r.krant_van(4, "10", func() -> Dictionary:
+			await _gevraagd()
+			return await _bureau("maandag", true), "maandag")
 		if r.gestopt or krant.is_empty(): return
 		r.stap("ochtend2")
 		await r.ochtend(krant, "verder")
-	if van <= 4: await _stift()
+	if r.gestopt: return
+	if van <= 6:
+		r.deel(6)
+		await _stift()
+	r.deel(7)
 	await _op_de_mat()
 	await r.klaar()
 

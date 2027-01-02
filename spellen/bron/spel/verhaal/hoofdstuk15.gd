@@ -14,16 +14,26 @@ var _hoek := "niets"
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 Aanhaal zoekt een zin, 2 de fles, 3 Reiger, 4 de hoek kiezen, 5 het bureau, 6 de ochtend
 	load("res://verhaal/hoofdstuk11.gd").maak_vals()
 	if van <= 3:
+		r.deel(van)
 		r.stap("buiten")
 		await r.begin("pontkade", {}, _zet)
+		if van > 2 and r.op_plek():                                 # wie na de fles ophield: de fles is eruit, en Otter staat er nog
+			r.toon("fles", false)
+			r.zet("otter", Vector2(146, 300), 0)
 		if van <= 1: await _zoekt_een_zin()
-		if van <= 2: await _fles()
+		if van <= 2:
+			r.deel(2)
+			await _fles()
+		r.deel(3)
 		await _reiger()
-	if van <= 4: await _kies_hoek()
-	var krant := await _bureau()
+	if van <= 4:
+		r.deel(4)
+		await _kies_hoek()
+	else: _hoek = str(Staat.weet("hoek", "niets"))               # wie na het kiezen ophield: de hoek die hij toen koos
+	var krant := await r.krant_van(5, "15", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")
@@ -210,6 +220,7 @@ func _kies_hoek() -> void:
 	r.opdracht_weg()
 	if _hoek == "": _hoek = "niets"
 	Staat.onthoud("hoek_zin", _hoek == "zin")
+	Staat.onthoud("hoek", _hoek)
 	r.doe("aanhaal", "blij" if _hoek != "niets" else "sip", 1400)
 	await r.pauze(1.0)
 

@@ -12,11 +12,17 @@ var _boeken := 0
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
-	if van <= 2: await _kade(van)
-	if van <= 3: await _tekening()
-	if van <= 4: await _duim()
-	var krant := await _bureau()
+	var van := r.van()                                           # de delen: 1 de kade, 2 de schemer, 3 de tekening, 4 de duim, 5 het bureau, 6 de ochtend
+	if van <= 2:
+		r.deel(van)
+		await _kade(van)
+	if van <= 3:
+		r.deel(3)
+		await _tekening()
+	if van <= 4:
+		r.deel(4)
+		await _duim()
+	var krant := await r.krant_van(5, "8", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")
@@ -99,6 +105,7 @@ func _kade(van: int) -> void:
 		r.houding("otter", "")
 	r.stap("schemer")
 	if not r.op_plek(): return
+	r.deel(2)
 	_avond()
 	await r.pauze(1.0)
 	r.hoor("lichtjes")

@@ -1189,6 +1189,7 @@ func vlakken() -> Dictionary:
 	for t: String in _lood: uit["lood:" + t] = _lood[t]
 	uit["hendel"] = _hendel
 	uit["hand"] = _vak_hand
+	uit["terug"] = Rect2(_balk.position - Vector2(4, 4), Vector2(50, 60))      # de pijl terug (ligt er al iets op het blad: twee keer tikken)
 	if _ballon.visible: uit["ballon"] = _ballon.get_global_rect()
 	for i in hand.size(): uit["strook:%d" % i] = Rect2(hand[i].midden() - Vector2(4, 4), Vector2(8, 8))
 	for i in kop.size(): uit["kop:%d" % i] = Rect2(_blad.position + kop[i].midden() - Vector2(4, 4), Vector2(8, 8))

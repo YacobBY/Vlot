@@ -5,13 +5,14 @@ extends Node
 ##   Staat.las("gracht")                 dit woord knipte het kind uit: geteld voor "Voor grote mensen"
 ##   Staat.druk(krant)                   elke krant die je maakte blijft bewaard, en hangt aan de lijn      Staat.krant("1")  de laatste van dat hoofdstuk
 ##   Staat.onthoud("eerlijk", true)      iets wat het verhaal later weten moet
+##   gegevens["deel_van"], ["deel"]      in dit hoofdstuk was het kind bezig, bij dit deel: daar gaat het verder (Regie.deel)
 ##   Staat.instelling("achtergrond", true)   Staat.stel_in("achtergrond", false)
 
 signal veranderd()
 signal instelling_veranderd(naam: String, waarde: Variant)
 
 const BESTAND := "user://bron.json"
-const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "gelezen": {}, "stukken": [], "kranten": [], "gedicht": [], "onthoud": {}, "instellingen": {}}
+const LEEG := {"versie": 1, "hoofdstuk": 1, "deel_van": 0, "deel": 0, "uit": [], "tas": [], "gelezen": {}, "stukken": [], "kranten": [], "gedicht": [], "onthoud": {}, "instellingen": {}}
 
 var plek := "gracht"
 var gegevens: Dictionary = LEEG.duplicate(true)
@@ -26,7 +27,7 @@ func laad() -> void:
 	if j.parse(FileAccess.get_file_as_string(pad)) != OK or not j.data is Dictionary: return      # kapot: dan begint het vooraan, zonder melding
 	for k: String in LEEG: if typeof(j.data.get(k)) == typeof(LEEG[k]) or LEEG[k] is int and j.data.get(k) is float: gegevens[k] = j.data[k]
 	gegevens["uit"] = gegevens["uit"].map(func(n: Variant) -> int: return int(n))
-	gegevens["hoofdstuk"] = int(gegevens["hoofdstuk"])
+	for k: String in ["hoofdstuk", "deel_van", "deel"]: gegevens[k] = int(gegevens[k])
 
 func bewaar() -> void:
 	var f := FileAccess.open(pad, FileAccess.WRITE)

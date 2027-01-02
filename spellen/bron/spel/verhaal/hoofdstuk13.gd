@@ -14,19 +14,25 @@ var _vals: Sprite2D
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 naast elkaar, 2 de achterkant, 3 de stempels en de krantenjongen, 4 het prikbord, 5 het bureau, 6 de ochtend
 	var h11: GDScript = load("res://verhaal/hoofdstuk11.gd")
 	h11.maak_vals()
 	_maak_toen()
 	var beste: Dictionary = h11.beste()
 	if van <= 3:
+		r.deel(van)
 		await _zet()
 		if van <= 1: await _naast_elkaar(beste)
-		if van <= 2: await _achterkant(beste)
+		if van <= 2:
+			r.deel(2)
+			await _achterkant(beste)
+		r.deel(3)
 		await _stempels()
 		await _klop()
-	if van <= 4: await _prikbord()
-	var krant := await _bureau()
+	if van <= 4:
+		r.deel(4)
+		await _prikbord()
+	var krant := await r.krant_van(5, "13", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")

@@ -1,20 +1,25 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends RefCounted
 ## Hoofdstuk 5: De kop. Otter haalt zelf de boomstam uit de gracht, en onder de stam zit iets wat niemand kan verklaren. Hoe zeg je het tegen een stad die er zo gelukkig mee is? En 's avonds: het stiftgedicht.
-## De tekst staat in verhalen/uitgeschreven/bron-1.md. ?vanaf=2 begint bij het touw, ?vanaf=3 aan het bureau, ?vanaf=4 bij het stiftgedicht.
+## De tekst staat in verhalen/uitgeschreven/bron-1.md. ?vanaf=2 begint bij het touw, ?vanaf=3 aan het bureau, ?vanaf=5 bij het stiftgedicht.
 var r: Regie
 
 func speel(regie: Regie) -> void:
 	r = regie
-	var van := int(Brug.uit_adres("vanaf"))
-	if van <= 1: await _kade()
-	if van <= 2: await _touw()
-	if van <= 3:
-		var krant := await _bureau()
+	var van := r.van()                                           # de delen: 1 de kade, 2 het touw, 3 het bureau, 4 de pont en de ochtend, 5 het stiftgedicht
+	if van <= 1:
+		r.deel(1)
+		await _kade()
+	if van <= 2:
+		r.deel(2)
+		await _touw()
+	if van <= 4:
+		var krant := await r.krant_van(3, "5", _bureau)
 		if r.gestopt or krant.is_empty(): return
 		await _pont_vaart()
 		r.stap("ochtend")
 		await r.ochtend(krant, "verder")
+	r.deel(5)
 	await _stift()
 	await r.klaar()
 

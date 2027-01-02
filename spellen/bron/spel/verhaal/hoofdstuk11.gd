@@ -8,11 +8,15 @@ var k: Redactie2
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 de mat, 2 de post, 3 het bureau, 4 de ochtend
 	maak_vals()
-	if van <= 1: await _mat()
-	if van <= 2: await _post()
-	var krant := await _bureau()
+	if van <= 1:
+		r.deel(1)
+		await _mat()
+	if van <= 2:
+		r.deel(2)
+		await _post()
+	var krant := await r.krant_van(3, "11", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")

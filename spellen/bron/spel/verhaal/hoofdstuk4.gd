@@ -6,9 +6,11 @@ var r: Regie
 
 func speel(regie: Regie) -> void:
 	r = regie
-	var van := int(Brug.uit_adres("vanaf"))
-	if van <= 2: await _boot(van)
-	var krant := await _bureau()
+	var van := r.van()                                           # de delen: 1 de boot, 2 de uitsnede, 3 het bureau, 4 de ochtend
+	if van <= 2:
+		r.deel(van)
+		await _boot(van)
+	var krant := await r.krant_van(3, "4", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")
@@ -58,12 +60,13 @@ func _boot(van: int) -> void:
 		await r.zeg(["twee_munten", "laat_maar"])
 	r.stap("uitsnede")
 	if r.gestopt: return
+	r.deel(2)
 	r._wacht = {"soort": "lees", "wat": "uitsnede"}
 	r.hoor("papier")
 	var u: Dictionary = await Hoofd.nu.vraag("uitsnede", {})
 	r._wacht = {"soort": "", "wat": ""}
 	Staat.onthoud("uitsnede", u.get("foto", "tak"))
-	if van > 1 or not r.op_plek(): return
+	if not r.op_plek(): return
 	r.stap("nat")
 	var nat := r.spul("spul_briefje", Vector2(178, 216), 60.0)
 	await r.pak("nat", Rect2(156, 184, 44, 38), [], nat)

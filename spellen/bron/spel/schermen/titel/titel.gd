@@ -88,6 +88,8 @@ func _maak_knop(b: Button, naam: String, tekst: String, maat: int, soort: String
 	add_child(b)
 
 func _waar() -> int:
+	var bezig := int(Staat.gegevens["deel_van"])                    # het hoofdstuk waar het kind middenin zat, ook als het dat zelf uit het rijtje koos
+	if bezig >= 1 and Hoofd.is_er(bezig): return bezig
 	for nr in range(1, Hoofd.LAATSTE + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
 	return 1
 
@@ -143,7 +145,7 @@ func _leg() -> void:
 		_namen[i].reset_size()
 		_namen[i].position = Vector2((size.x - _namen[i].size.x) * 0.5, ry - 25.0)
 		ry -= 68.0
-	_speel.text = "begin" if Staat.gegevens["uit"].is_empty() else "verder"
+	_speel.text = "begin" if Staat.gegevens["uit"].is_empty() and int(Staat.gegevens["deel_van"]) == 0 else "verder"
 	_speel.size = Vector2(b, 54)
 	_speel.position = Vector2((size.x - b) * 0.5, ry - 14.0)
 	_leg_lijn()

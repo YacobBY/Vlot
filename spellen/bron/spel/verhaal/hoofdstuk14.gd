@@ -10,17 +10,21 @@ var _torens := 0
 
 func speel(regie: Regie) -> void:
 	r = regie
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 wie schrijft er, 2 de strookjes, 3 de lijst en het raam, 4 het bureau, 5 de ochtend
 	load("res://verhaal/hoofdstuk11.gd").maak_vals()
 	if van <= 3:
+		r.deel(van)
 		r.stap("zolder")
 		await r.begin("drukzolder", {}, _zet.bind(false))
 		if van <= 1: await _wie()
 		if van <= 1: await _afmaken()
-		if van <= 2: await _strookjes()
+		if van <= 2:
+			r.deel(2)
+			await _strookjes()
+		r.deel(3)
 		await _lijst()
 		await _raam()
-	var krant := await _bureau()
+	var krant := await r.krant_van(4, "14", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")

@@ -14,11 +14,17 @@ var _trommel: Sprite2D
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
-	if van <= 1: await _koorden()
-	if van <= 2: await _erbij()
-	if van <= 3: await _prikbord()
-	var krant := await _bureau()
+	var van := r.van()                                           # de delen: 1 de koorden, 2 erbij geweest, 3 het prikbord, 4 het bureau, 5 de ochtend
+	if van <= 1:
+		r.deel(1)
+		await _koorden()
+	if van <= 2:
+		r.deel(2)
+		await _erbij()
+	if van <= 3:
+		r.deel(3)
+		await _prikbord()
+	var krant := await r.krant_van(4, "7", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")

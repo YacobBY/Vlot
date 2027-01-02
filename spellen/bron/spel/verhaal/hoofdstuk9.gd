@@ -10,14 +10,18 @@ var _papier: Array = []
 func speel(regie: Regie) -> void:
 	r = regie
 	k = Redactie2.new(r)
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 de zak van de jas, 2 de speld, 3 het trommeltje en de broers, 4 het bureau, 5 de ochtend
 	if van <= 3:
+		r.deel(van)
 		await _zet()
 		if van <= 1: await _zak()
-		if van <= 2: await _speld()
+		if van <= 2:
+			r.deel(2)
+			await _speld()
+		r.deel(3)
 		await _trommeltje()
 		await _broers()
-	var krant := await _bureau()
+	var krant := await r.krant_van(4, "9", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")

@@ -1,20 +1,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends RefCounted
 ## Hoofdstuk 1: De foto. Meeuw komt met een vage foto van iets in de gracht. Je leest wat er die avond binnenkwam, knipt er een kop uit, en ziet de volgende ochtend wat de stad ermee doet.
-## De tekst staat in verhalen/uitgeschreven/bron-1.md. Voor proeven: ?vanaf=2 begint aan het bureau, ?vanaf=3 bij de ochtend (met ?kop=Beest in gracht!).
+## De tekst staat in verhalen/uitgeschreven/bron-1.md. De delen: 1 de redactie, 2 het bureau, 3 de ochtend. Voor proeven: ?vanaf=2 begint aan het bureau, ?vanaf=3 bij de ochtend (met ?kop=Beest in gracht!).
 var r: Regie
 
 func speel(regie: Regie) -> void:
 	r = regie
-	var van := int(Brug.uit_adres("vanaf"))
-	if van <= 1: await _redactie()
+	var van := r.van()
+	if van <= 1:
+		r.deel(1)
+		await _redactie()
 	var krant := {}
-	if van <= 2: krant = await _bureau()
+	if van <= 2 or Brug.uit_adres("vanaf") == "": krant = await r.krant_van(2, "1", _bureau)      # wie na het drukken ophield, ziet de ochtend van die krant
 	else:
 		var kop := Brug.uit_adres("kop") if Brug.uit_adres("kop") != "" else "Beest in gracht!"
 		krant = {"dag": "donderdag", "kop": kop, "tekst": ["Scherp is hij niet."], "foto": "bult", "naam": "", "uitslag": Stad.lees_tekst(kop)}
 		krant["kop"] = krant["uitslag"]["kop"]
 	if r.gestopt or krant.is_empty(): return
+	r.deel(3)
 	await _ochtend(krant)
 	await r.klaar()
 

@@ -32,9 +32,36 @@ var _getikt := ""
 var _vrij := {}                         ## dingen en dieren die altijd iets zeggen of doen als je erop tikt: id -> Callable of zinnen
 var _verder := false
 var _script: RefCounted
+signal _nooit()                          ## wordt nooit gegeven: wie hierop wacht staat voorgoed stil (zie tot)
+var _van := 1                           ## bij dit deel begint het hoofdstuk: vooraan, of waar het kind de vorige keer ophield
+
+# ------------------------------------------------------------------ de delen van een hoofdstuk
+
+## Een hoofdstuk bestaat uit genummerde delen (de hal, het prikbord, het bureau, de ochtend ...). Bij welk deel het kind is blijft bewaard: wie halverwege ophoudt, gaat daar verder.
+## Wat een later deel van een eerder deel nodig heeft staat in Staat (onthoud, kranten, eigen stukken), niet in het hoofdstuk zelf.
+##   var van := r.van()            bij dit deel beginnen: ?vanaf= uit het adres (voor proeven), of waar het kind was
+##   if van <= 2: r.deel(2) ...    het kind is nu bij deel 2
+func van() -> int:
+	var a := int(Brug.uit_adres("vanaf"))
+	return a if a > 0 else _van
+func deel(n: int) -> void:
+	if gestopt or nummer <= 0 or int(Staat.gegevens["deel_van"]) == nummer and int(Staat.gegevens["deel"]) == n: return
+	Staat.gegevens["deel_van"] = nummer
+	Staat.gegevens["deel"] = n
+	Staat.bewaar()
+	print("[proef] deel ", n)
+## Het bureau is deel `n`, de ochtend erna deel n + 1. Wie na het drukken ophield, krijgt bij terugkomst de krant die hij toen drukte (`dag`: alleen als het die krant is).
+func krant_van(n: int, bij: String, maak: Callable, dag := "") -> Dictionary:
+	var oud := Staat.krant(bij)
+	if van() > n and not oud.is_empty() and (dag == "" or str(oud.get("dag", "")) == dag) and int(Brug.uit_adres("vanaf")) == 0: return oud
+	deel(n)
+	var k: Dictionary = await maak.call()
+	if not gestopt and not k.is_empty(): deel(n + 1)
+	return k
 
 func speel(hoofdstuk: int) -> void:
 	nummer = hoofdstuk
+	_van = maxi(1, int(Staat.gegevens["deel"])) if hoofdstuk > 0 and int(Staat.gegevens["deel_van"]) == hoofdstuk else 1
 	Stad.verhaal = 3 if hoofdstuk > 10 else 2 if hoofdstuk > 5 else 1
 	_script = (load(Hoofd.hoofdstuk(hoofdstuk)) as GDScript).new()
 	await _script.speel(self)
@@ -46,7 +73,7 @@ func stop() -> void:
 	Geluid.zwijg()
 	get_tree().create_timer(4.0).timeout.connect(queue_free)      # wie nog op een tel wacht ziet dan dat het klaar is
 
-func stand() -> Dictionary: return {"hoofdstuk": nummer, "stap": _stap, "wacht": _wacht, "zin": _spreekt}
+func stand() -> Dictionary: return {"hoofdstuk": nummer, "deel": int(Staat.gegevens["deel"]), "stap": _stap, "wacht": _wacht, "zin": _spreekt}
 func vlakken() -> Dictionary:
 	var uit := {}
 	if op_plek() and _wacht["soort"] == "tik": uit["doel"] = Rect2(wereld.op_scherm(_raak[_wacht["wat"]].position), _raak[_wacht["wat"]].size * wereld.maat()) if _raak.has(_wacht["wat"]) else _vlak_van(_wacht["wat"])
@@ -74,7 +101,7 @@ func stap(naam: String) -> void:
 
 # ------------------------------------------------------------------ wachten
 
-## Wacht tot `klaar` waar is, of zoveel tellen. false = te lang, of het verhaal stopte.
+## Wacht tot `klaar` waar is, of zoveel tellen. false = te lang. Stopte het verhaal, dan komt hij niet meer terug.
 func tot(klaar: Callable, seconden := INF) -> bool:
 	var t := 0.0
 	var was := Time.get_ticks_usec()
@@ -84,7 +111,8 @@ func tot(klaar: Callable, seconden := INF) -> bool:
 		var nu := Time.get_ticks_usec()
 		t += minf((nu - was) / 1000000.0, 0.5) if not Hoofd.rust else 0.25
 		was = nu
-	return not gestopt
+	if gestopt: await _nooit                                     # het verhaal is gestopt en de plek is weg: wie hier wachtte gaat niet meer verder (wat erna komt zou grijpen naar wat er niet meer is)
+	return true
 func pauze(s: float) -> void: await tot(func() -> bool: return false, s if not Hoofd.vlug else minf(s, 0.25))
 func hoor(naam: String, db := 0.0) -> void: if not gestopt: Geluid.speel(naam, db)
 
@@ -631,6 +659,9 @@ func draad(gegevens: Dictionary, zin := "") -> Array:
 func klaar() -> void:
 	if gestopt: return
 	stap("klaar")
+	if int(Staat.gegevens["deel_van"]) == nummer:                 # uit: de volgende keer begint het weer vooraan
+		Staat.gegevens["deel_van"] = 0
+		Staat.gegevens["deel"] = 0
 	Staat.uit(nummer)
 	hoor("einde")
 	await pauze(0.8)

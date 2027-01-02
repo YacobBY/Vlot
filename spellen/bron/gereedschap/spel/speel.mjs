@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind dat echt veegt, sleept en tikt, en maakt foto's.
 //   --kies blauw,pers       wat het kiest als het twee dingen kan doen (anders het eerste)
+//   --hervat <stap> [--hervathoe sluit]   bij deze stap houdt het kind op (de pijl terug, of het tabblad herladen) en drukt dan op verder
 //   node gereedschap/spel/speel.mjs [--maat 360x640] [--hoofdstuk 1] [--vanaf 2] [--kop "Beest in gracht!"] [--knip "foto:beest,foto:in,foto:gracht"] [--teken "!"] [--zin foto:hij] [--foto tmp/foto/a] [--stop ochtend] [--max 60] [--echt]
 // Elke nieuwe stap geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
@@ -21,7 +22,7 @@ const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)
 const midden = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2], tik = async (v) => { await p.mouse.click(...midden(v)); };
 const sleep = async (van, naar, foto_ = '') => { await p.mouse.move(...van); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(van[0] + (naar[0] - van[0]) * i / 8, van[1] + (naar[1] - van[1]) * i / 8); await slaap(22); } if (foto_) { await slaap(160); await maakFoto(foto_); } await p.mouse.up(); await slaap(320); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
-let nachtNr = 0, nr = 0, was = '', uit = false, speelt = false, geknipt = false, geplakt = false;
+let hervat = false, nachtNr = 0, nr = 0, was = '', uit = false, speelt = false, geknipt = false, geplakt = false;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 8000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 const hoofdstuk = opt('hoofdstuk', '1'), gewoon = { 6: ['huib_blad:hij,huib_blad:is,huib_blad:niet,huib_blad:gekomen', ''], 7: ['huishoudboek:kletsnat', '!'], 8: ['havenboek32:twee,havenboek32:nachten,havenboek32:op,havenboek32:de,havenboek32:brug', ''], 9: ['pogingen:kom,pogingen:je,pogingen:naar,pogingen:de,pogingen:brug', '?'], 10: ['gevraagd:gevraagd,gevraagd:roeiboot,gevraagd:voor,gevraagd:twee', ''],
   11: ['school3:wie,school3:heeft,school3:dit,school3:geschreven', '?'], 12: ['huib3:de,huib3:helft,huib3:is,huib3:waar', ''], 13: ['stempels:wie,stempels:zag,stempels:het', '?'], 14: ['buiten:papegaai,school3:heeft,huib3:krant,school3:geschreven', ''], 15: ['eerste_zin:het,eerste_zin:houdt,eerste_zin:niet,eerste_zin:op', ''] }[hoofdstuk] ?? ['foto:beest,foto:in,foto:gracht', '!'];
@@ -57,6 +58,14 @@ while (Date.now() - begin < max) {
   const hier = `${s.scherm}-${s.lees ?? ''}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
   if (hier !== was && s.scherm) { was = hier; await slaap(600); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
   if (r?.stap === opt('stop', '-')) break;
+  if (r?.stap?.startsWith(opt('hervat', '-')) && !hervat) {   // ophouden (de pijl terug, of met --hervathoe sluit: het tabblad herladen) en terugkomen met de knop verder: het moet verdergaan bij het deel waar het was
+    hervat = true; await slaap(+opt('hervatna', 1500)); await maakFoto('hervat_voor');
+    if (opt('hervathoe', 'terug') === 'sluit') { await p.reload(); await slaap(1500); } else { const q = (await stand()).knoppen?.terug; if (!q) { console.log('HERVAT: hier is geen pijl terug'); break; } await tik(q); await slaap(900); const q2 = await stand(); if (q2.scherm === 'krant' && q2.knoppen?.terug) await tik(q2.knoppen.terug); }      // aan het bureau vraagt de pijl het na: twee keer tikken
+    let t = {}; for (let i = 0; i < 80 && t.scherm !== 'titel'; i++) { await slaap(400); t = await stand(); }
+    await slaap(1200); await maakFoto('hervat_titel'); if (t.scherm !== 'titel') { console.log('HERVAT: niet op het beginscherm, maar', t.scherm); break; }
+    await tik((await stand()).knoppen.speel); let n = {}; for (let i = 0; i < 40 && !n.regie; i++) { await slaap(300); n = await stand(); }
+    await slaap(2200); n = await stand(); await maakFoto('hervat_na'); console.log('HERVAT bij stap', opt('hervat'), 'deel', r.deel, '-> verder in hoofdstuk', n.regie?.hoofdstuk, 'deel', n.regie?.deel, 'stap', n.regie?.stap); was = ''; continue;
+  }
   if (s.scherm === 'titel') { if (speelt) { uit = true; break; } const n = opt('hoofdstuk', '1') === '0' ? k.los : k['hoofdstuk' + opt('hoofdstuk', '1')]; if (n) { await tik(n); await slaap(500); } await slaap(150); continue; }      // hoofdstuk 0 = zomaar een krant
   if (r) speelt = true;
   if (s.draad !== undefined) {                       // een draad van het ene knipsel naar het andere, tot er een blijft hangen

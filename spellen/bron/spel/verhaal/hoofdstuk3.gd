@@ -14,10 +14,14 @@ var r: Regie
 
 func speel(regie: Regie) -> void:
 	r = regie
-	var van := int(Brug.uit_adres("vanaf"))
-	if van <= 1: await _kade()
-	if van <= 2: await _prikbord()
-	var krant := await _bureau()
+	var van := r.van()                                           # de delen: 1 de kade, 2 het prikbord, 3 het bureau, 4 de ochtend
+	if van <= 1:
+		r.deel(1)
+		await _kade()
+	if van <= 2:
+		r.deel(2)
+		await _prikbord()
+	var krant := await r.krant_van(3, "3", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")

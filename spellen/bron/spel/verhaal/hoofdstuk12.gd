@@ -7,11 +7,15 @@ var _bollen := 5
 
 func speel(regie: Regie) -> void:
 	r = regie
-	var van := maxi(1, int(Brug.uit_adres("vanaf")))
+	var van := r.van()                                           # de delen: 1 de kade, 2 nagaan, 3 het bureau, 4 de ochtend
 	load("res://verhaal/hoofdstuk11.gd").maak_vals()
-	if van <= 1: await _kade()
-	if van <= 2: await _nagaan(van)
-	var krant := await _bureau()
+	if van <= 1:
+		r.deel(1)
+		await _kade()
+	if van <= 2:
+		r.deel(2)
+		await _nagaan(van)
+	var krant := await r.krant_van(3, "12", _bureau)
 	if r.gestopt or krant.is_empty(): return
 	r.stap("ochtend")
 	await r.ochtend(krant, "verder")
