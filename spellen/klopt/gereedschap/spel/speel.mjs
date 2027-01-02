@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map] [--terug stap = daar ophouden met het kruisje en weer beginnen] [--dom = bij elke stap eerst ernaast tikken en twintig tellen niets doen, met foto's van de hulp]
+//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map] [--zegt [alles] = bijhouden welke stem klinkt: afgekapte zinnen en lange stiltes, met alles ook elke zin] [--terug stap = daar ophouden met het kruisje en weer beginnen] [--dom = bij elke stap eerst ernaast tikken en twintig tellen niets doen, met foto's van de hulp]
 // Het nagedane kind sleept echt: het schuift het vel, pakt eerst een strook die niet klopt en dan de goede, en sleept het knipsel uit het bakje.
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
@@ -40,6 +40,7 @@ async function schrijf(vak, streken) {            // de streken van de letter, w
 while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
   const hier = `${s.scherm}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
+  for (const [naam, v] of Object.entries(k)) { const cx = v[0] + v[2] / 2, cy = v[1] + v[3] / 2; if ((cx < 0 || cy < 0 || cx > b || cy > h) && !gezocht.has('buiten' + naam + hier)) { gezocht.add('buiten' + naam + hier); console.log(`BUITEN BEELD ${naam} [${v.map(Math.round)}] bij ${hier}`); } }      /* iets om op te tikken waarvan het midden buiten het scherm ligt */
   if (hier !== was && s.scherm) { was = hier; await slaap(vlag('rust') ? 60 : 550); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
   if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } if (s.oor === 'luistert' || s.oor === 'opent') await p.evaluate(() => window.nepOor?.lees(1).catch(() => {})); else if (k.mag) await tik(k.mag); else if (k["hoofdstuk" + opt("hoofdstuk", "1")]) { await tik(k["hoofdstuk" + opt("hoofdstuk", "1")]); } else { const o = k["oor" + Math.ceil(+opt("hoofdstuk", "1") / 5)]; if (o) { await tik(o); await slaap(500); await maakFoto("titel_zaak"); } } await slaap(400); continue; }
   if (r) speelt = true;
@@ -84,7 +85,7 @@ while (Date.now() - begin < max) {
   await slaap(vlag('rust') ? 30 : 120);
 }
 await maakFoto('eind');
-if (vlag('zegt')) { const Z = await p.evaluate(() => window._zegt ?? []).catch(() => []), t = (q) => ((q.t - begin) / 1000).toFixed(1); let n = 0; for (let i = 0; i < Z.length; i++) { const q = Z[i]; if (q.id) n++; if (q.kapt) console.log(`AFGEKAPT ${t(q)} ${q.kapt} (nog ${q.rest.toFixed(1)} s) door ${q.id || 'stilte'} bij ${q.stap}`); if (!q.id && Z[i + 1] && Z[i + 1].t - q.t > 4000) console.log(`STIL ${t(q)} ${((Z[i + 1].t - q.t) / 1000).toFixed(1)} s bij ${q.stap} -> ${Z[i + 1].stap}, daarna ${Z[i + 1].id}`); } console.log(n, 'zinnen gehoord'); }
+if (vlag('zegt')) { const Z = await p.evaluate(() => window._zegt ?? []).catch(() => []), t = (q) => ((q.t - begin) / 1000).toFixed(1); let n = 0; for (let i = 0; i < Z.length; i++) { const q = Z[i]; if (q.id) n++; if (q.id && opt('zegt', '') === 'alles') console.log(`ZEGT ${t(q)} ${q.id} ${q.lang.toFixed(1)} s bij ${q.stap}`); if (q.kapt) console.log(`AFGEKAPT ${t(q)} ${q.kapt} (nog ${q.rest.toFixed(1)} s) door ${q.id || 'stilte'} bij ${q.stap}`); if (!q.id && Z[i + 1] && Z[i + 1].t - q.t > 4000) console.log(`STIL ${t(q)} ${((Z[i + 1].t - q.t) / 1000).toFixed(1)} s bij ${q.stap} -> ${Z[i + 1].stap}, daarna ${Z[i + 1].id}`); } console.log(n, 'zinnen gehoord'); }
 console.log(uit ? `UIT na ${((Date.now() - begin) / 1000).toFixed(0)} s` : `gestopt bij ${was}`, fouten.length ? `FOUTEN ${fouten.length}\n` + [...new Set(fouten)].slice(0, 8).join('\n') : 'geen fouten');
 await ctx.close(); await br.close(); srv.close();
 process.exit(0);

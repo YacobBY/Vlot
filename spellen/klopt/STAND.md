@@ -81,7 +81,16 @@ Gevonden en hersteld:
 - De proef met het nagespeelde kind (Alibi) ging een op de vijf keer mis: niet elke ronde heeft een drietal dat twee keer botst.
 Gezien en zo gelaten:
 - Op een liggend scherm staat het spel als een smalle kolom in het midden.
-- In het Alibi staan twee keer BOINK half over elkaar (jouw verhaal en dat van Geit): zo is het bedoeld, maar het leest als "BBOINK".
+
+## Tweede ronde proefspelen, 2 januari 2027 (nacht)
+Gespeeld: hoofdstuk 15 dom tot het eind (bij elke stap ernaast tikken en niets doen); alle vijftien hoofdstukken op 320 x 568 en op 1024 x 768 (liggend: een smalle kolom in het midden, niets valt weg, niets loopt vast); vijf hoofdstukken op echt tempo met de stemmen (`speel.mjs --echt --zegt`: die houdt bij welke stem klinkt, en meldt een zin die wordt afgekapt en een stilte van meer dan vier tellen). Whisper luisterde alle 464 zinnen na (`tmp/stemmen/naluister.py` in Vlot).
+Gevonden en hersteld:
+- Alibi: drie keer BOINK stond half over elkaar en las als "BBOINK". De geluiden staan nu als een trapje, elk op een eigen regel; zegt iedereen hetzelfde, dan in het midden, anders aan de kant van wie het zegt.
+- Alibi: "de klok" en "een meeuw" botsten (en ook als je ze allebei zelf koos). Twee geluiden kun je allebei horen: alleen "doodstil" botst nog met een geluid. En wie zelf zegt "We keken naar de sterren", was wakker: dat botst nu met "Ik lag te slapen".
+- Het briefje aan Bever en het rapport: wie niets doet kreeg alleen een zin van Haak. Na twee keer tikt nu een hand op een strook die erop hoort (`"hulp"` in de opdracht).
+- Acht zinnen die Whisper anders verstond zijn opnieuw ingesproken, met dezelfde stemmen: `zij_kan_er_wel_langs`, `niet_gaan_slapen`, `half_twaalf_kan`, `eroverheen_kan_ik_niet`, `wanneer` (Haak), `koud` (Haak), `bever_stap_zes` en `specht_rol`. De laatste vier zijn met de hand gekozen uit de nieuwe pogingen; niemand heeft ze beluisterd.
+- De proefspeler (`speel.mjs`): legt het uur terug als een tik ernaast het van het briefje haalde (daar bleef de domme ronde hangen), meldt iets om op te tikken dat buiten beeld ligt (BUITEN BEELD: bij een vel of strook die nog binnen komt schuiven is dat loos alarm), en `--zegt`.
+Let op met `OVER=... stemmen/neem.sh klopt ""`: de laatste stap kiest voor alle zinnen opnieuw de beste uit alle oude mappen, ook voor de zinnen met een hikje en de zinnen van Bakker, Wolf en Specht. Zet daarna met git terug wat je niet wilde veranderen.
 
 ## Wat nog niet goed is
 - Zaak 3 heeft stemmen sinds 1 januari 2027, 16:15 (acht zinnen een tweede keer ingesproken). Op echt tempo duren de hoofdstukken 115, 173, 109, 117 en 239 tellen.

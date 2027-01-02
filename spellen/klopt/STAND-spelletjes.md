@@ -41,6 +41,11 @@ Verder doet bijna alles iets als je erop tikt (dieren, raam, meter, de kist), st
 - Na het herstel (03:00): de vier spelletjes opnieuw van het beginscherm tot het eind in de browser (`speel.mjs`), zonder fouten; alle proeven hieronder en de nieuwe `proefkind.gd` goed; gekeken op 360 x 640, 360 x 780, 768 x 1024 en 1024 x 768. Foto's: `tmp/foto/best/hersteld-*.png`.
 - Foto's van de eerste versie: `tmp/foto/best/` (0-prikbord, 1-machine, 2-dader, 3-alibi, 4-sporen); gekeken op 360 x 640, 360 x 780 en een tablet.
 
+## 2 januari 2027: het Alibi
+- De woorden van de geluiden in de film (BOINK, TOET, KRIEE!) staan als een trapje: ze vielen over elkaar.
+- Twee geluiden botsen niet meer met elkaar (je kunt de klok en een meeuw horen), alleen "doodstil" botst met een geluid. De zin "De een hoorde ..., de ander ..." van Reiger komt daardoor niet meer voor.
+- Een zin kan een vijfde stuk hebben: feiten die er alleen bij komen als jij hem zegt (`sterren`: dan was de kat ook wakker).
+
 ## Wat nog niet goed is
 - Er zijn geen stemmen. De dieren praten in tekst die het spel zelf samenstelt; die kun je niet van tevoren inspreken. Dat hoeft bij groep 6 misschien ook niet: het kind leest hier alles zelf.
 - Het oor doet in de spelletjes nog niet mee: alles is stil lezen.
